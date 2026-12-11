@@ -1,0 +1,5 @@
+Chaque livraison montre les exigences qu'elle apporte
+- Dans l'onglet Livraisons, chaque livraison d'une implémentation liste les exigences qu'elle a apportées : nouvelles, au texte modifié, ou prouvées par un test pour la première fois.
+- Chaque numéro ouvre l'onglet Exigences sur la bonne ligne.
+- Les livraisons passées ont été reprises ; celles qui n'apportaient aucune exigence n'affichent rien.
+> Ouvrir GovCo, onglet Deliveries, livraison 49 : cliquer EX-124, la ligne s'ouvre dans Requirements.

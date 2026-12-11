@@ -1,0 +1,47 @@
+{#- « Vrai ou faux : l'IA », la porte 23 du calendrier (vrai_faux.py) : une affirmation à la fois, l'explication une fois la
+   réponse donnée, puis le score et la part des collègues qui se sont trompés. Sans script. -#}
+<link rel="stylesheet" href="{{ base }}/assets/avent.css?v={{ v_avent }}">
+<link rel="stylesheet" href="{{ base }}/assets/avent-jeux.css?v={{ v_jeux }}">
+{% macro part(ligne) %}{% if ligne.part is not none %}{% if ligne.part == 0 %}{{ t(langue, 'Aucun collègue ne s’est trompé.') }}{% else %}{{ t(langue, '%d %% des collègues se sont trompés.')|format(ligne.part) }}{% endif %}{% endif %}{% endmacro %}
+<div class="avent vf">
+  <p class="vf-retour"><a href="{{ base }}/adventcalendar">{{ t(langue, 'Retour au calendrier') }}</a></p>
+  <h1>{{ t(langue, "Vrai ou faux : l'IA") }}{% if essai %} <span class="badge badge-warning">{{ t(langue, 'Essai') }}</span>{% endif %}</h1>
+  {% if erreur %}<p class="election-refus" role="alert">{{ erreur }}</p>{% endif %}
+  {% if not connecte %}
+  <p class="vf-promesse">{{ t(langue, 'Connectez-vous pour répondre.') }} <a href="{{ base }}/index.html">{{ t(langue, 'Se connecter') }}</a></p>
+  {% elif affirmation %}
+  {% set faite = affirmation.vrai is defined %}
+  <p class="vf-avance">{{ t(langue, 'Affirmation %d sur %d')|format(affirmation.numero, total) }}</p>
+  <progress class="vf-jauge" max="{{ total }}" value="{{ repondues }}" aria-label="{{ t(langue, 'Affirmations répondues') }}"></progress>
+  <div class="vf-carte{% if faite %} vf-faite{% endif %}">
+    <p class="vf-texte">{{ affirmation.texte }}</p>
+    {% if faite %}
+    <div role="status">
+      <p class="vf-verdict {{ 'vf-juste' if affirmation.juste else 'vf-rate' }}"><strong>{{ t(langue, 'Bien vu.') if affirmation.juste else t(langue, 'Raté.') }}</strong> {{ t(langue, 'C’est vrai.') if affirmation.vrai else t(langue, 'C’est faux.') }}</p>
+      <p class="vf-pourquoi">{{ affirmation.pourquoi }}</p>
+      <p class="vf-part">{{ part(affirmation) if affirmation.part is not none else t(langue, 'La part des collègues qui se sont trompés s’affiche à partir de %d réponses.')|format(seuil) }}</p>
+    </div>
+    <p class="vf-boutons"><a class="btn" href="{{ adresse }}">{{ t(langue, 'Affirmation suivante') if reste else t(langue, 'Voir mon score') }}</a></p>
+    {% else %}
+    <form class="vf-boutons" method="post" action="{{ adresse }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="affirmation" value="{{ affirmation.cle }}">
+      <button class="btn" type="submit" name="reponse" value="vrai">{{ t(langue, 'Vrai') }}</button>
+      <button class="btn" type="submit" name="reponse" value="faux">{{ t(langue, 'Faux') }}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="vf-score"><strong>{{ score }}</strong> / {{ total }}</p>
+  <p class="vf-promesse">{% if score == total %}{{ t(langue, 'Sans faute !') }}{% elif score >= 7 %}{{ t(langue, 'Très beau score.') }}{% elif score >= 4 %}{{ t(langue, 'De quoi en discuter à la machine à café.') }}{% else %}{{ t(langue, 'Les idées reçues ont la vie dure.') }}{% endif %}</p>
+  <ol class="vf-bilan">
+    {% for ligne in lignes %}
+    <li class="{{ 'vf-juste' if ligne.juste else 'vf-rate' }}">
+      <p class="vf-bilan-texte">{{ ligne.texte }}</p>
+      <p class="vf-bilan-dit"><strong>{{ t(langue, 'Vrai') if ligne.vrai else t(langue, 'Faux') }}</strong>, {{ t(langue, 'vous aviez raison.') if ligne.juste else t(langue, 'vous aviez dit le contraire.') }}{% if ligne.part is not none %} {{ part(ligne) }}{% endif %}</p>
+      <details><summary>{{ t(langue, 'Pourquoi ?') }}</summary><p>{{ ligne.pourquoi }}</p></details>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  {% if essai and repondues %}<form method="post" action="{{ adresse }}/recommencer"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-secondary btn-sm" type="submit">{{ t(langue, 'Recommencer l’essai') }}</button></form>{% endif %}
+</div>

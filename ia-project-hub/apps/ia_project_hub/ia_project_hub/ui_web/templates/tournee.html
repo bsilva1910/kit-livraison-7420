@@ -1,0 +1,79 @@
+{#- La tournée des livraisons, le jeu de la porte 12-13 du calendrier de l'avent : la nuit dessinée par tournee.js dans
+   un canvas ; en version calme, les mêmes lieux sont aussi des boutons. Classement écrit ici, récrit après une partie. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail avent">
+{{ entete }}
+<main class="page avent-page tournee" data-tournee data-base="{{ base }}/adventcalendar/tournee" data-csrf="{{ csrf }}"
+      data-regles='{{ regles|tojson }}' data-noms='{{ noms|tojson }}' data-textes='{{ textes|tojson }}'>
+  <div class="tournee-tete">
+    <div>
+      <p class="sapin-jour">{{ t(langue, '12 et 13 décembre') }}</p>
+      <h1>{{ titre }}</h1>
+    </div>
+    <p class="avent-statut">
+      {% if apercu %}<span class="badge badge-warning">{{ t(langue, 'Aperçu') }}</span> {{ t(langue, 'Visible de tous le %s ; vos parties sont des essais.')|format(ouverture) }}{% endif %}
+      <a href="{{ calendrier }}">{{ t(langue, 'Revenir au calendrier') }}</a>
+    </p>
+  </div>
+  <div class="tournee-plateau">
+    <section class="tournee-jeu" aria-label="{{ t(langue, 'Le jeu') }}">
+      <div class="tournee-tableau">
+        <p class="tournee-mesure"><span>{{ t(langue, 'Score') }}</span><strong data-tournee-score>0</strong></p>
+        <p class="tournee-mesure"><span>{{ t(langue, 'Heure') }}</span><strong data-tournee-heure>23:00</strong></p>
+        <p class="tournee-mesure"><span>{{ t(langue, 'À bord') }}</span><span class="tournee-bord" data-tournee-bord></span></p>
+        <button type="button" class="btn btn-sm tournee-pause" data-tournee-pause hidden>{{ t(langue, 'Pause') }}</button>
+      </div>
+      <div class="tournee-scene">
+        <canvas class="tournee-toile" width="1200" height="640" data-tournee-toile role="img" aria-label="{{ t(langue, 'Un village sous la neige, la nuit : l’atelier au centre, dix maisons autour.') }}"></canvas>
+        <p class="tournee-annonce" data-tournee-annonce role="status" aria-live="polite"></p>
+        <div class="tournee-carte" data-tournee-carte="depart">
+          <h2>{{ t(langue, 'Tout livrer avant l’aube') }}</h2>
+          <ul>
+            <li>{{ t(langue, 'Chargez vos paquets à l’atelier, quatre au plus.') }}</li>
+            <li>{{ t(langue, 'Une maison allume sa bougie : passez devant avec le paquet qu’elle attend.') }}</li>
+            <li>{{ t(langue, 'Plus la bougie est haute et plus vous livrez d’affilée, plus vous gagnez de points. Gare aux renards.') }}</li>
+          </ul>
+          <p class="tournee-touches" data-tournee-vive><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> {{ t(langue, 'ou la souris ; espace pour une pause.') }}</p>
+          {% if not connecte %}<p class="tournee-note">{{ textes.sans_score }}</p>{% endif %}
+          <div class="tournee-choix">
+            <button type="button" class="btn tournee-partir" data-tournee-partir="vive">{{ t(langue, 'Partir en tournée') }}</button>
+            <button type="button" class="btn tournee-second" data-tournee-partir="calme">{{ t(langue, 'Version calme') }}</button>
+          </div>
+        </div>
+        <div class="tournee-carte" data-tournee-carte="pause" hidden>
+          <h2>{{ t(langue, 'Pause') }}</h2>
+          <div class="tournee-choix">
+            <button type="button" class="btn tournee-partir" data-tournee-reprendre>{{ t(langue, 'Reprendre') }}</button>
+            <button type="button" class="btn tournee-second" data-tournee-quitter>{{ t(langue, 'Abandonner') }}</button>
+          </div>
+        </div>
+        <div class="tournee-carte tournee-fin" data-tournee-carte="fin" hidden>
+          <h2>{{ textes.aube }}</h2>
+          <p class="tournee-total"><strong data-tournee-total>0</strong> <span>{{ t(langue, 'points') }}</span></p>
+          <p data-tournee-bilan></p>
+          <p data-tournee-verdict role="status"></p>
+          <div class="tournee-choix">
+            <button type="button" class="btn tournee-partir" data-tournee-rejouer>{{ t(langue, 'Rejouer') }}</button>
+            <button type="button" class="btn tournee-second" data-tournee-accueil>{{ t(langue, 'Changer de version') }}</button>
+          </div>
+        </div>
+      </div>
+      <div class="tournee-lieux" data-tournee-lieux hidden role="group" aria-label="{{ t(langue, 'Où aller') }}"></div>
+    </section>
+    <aside class="tournee-classement" aria-labelledby="tournee-classement">
+      <h2 id="tournee-classement">{{ t(langue, 'Classement') }}</h2>
+      <ol data-tournee-classement{% if not classement %} hidden{% endif %}>
+        {% for ligne in classement %}<li{% if ligne.moi %} class="tournee-moi" aria-current="true"{% endif %}><span class="tournee-rang">{{ ligne.place }}</span><span class="tournee-nom">{{ ligne.nom }}</span>{% if ligne.calme %}<span class="tournee-lune" title="{{ textes.calme }}"><span class="sr-only">{{ textes.calme }}</span></span>{% endif %}<strong>{{ ligne.score }}</strong></li>
+        {% endfor %}
+      </ol>
+      <p class="tournee-vide" data-tournee-vide{% if classement %} hidden{% endif %}>{{ t(langue, 'Personne n’a encore fait sa tournée.') }}</p>
+      <p class="tournee-place" data-tournee-place{% if not moi %} hidden{% endif %}>{% if moi %}{{ textes.place|format(moi.place, joueurs) }} {{ textes.meilleur|format(moi.score) }}{% endif %}</p>
+    </aside>
+  </div>
+</main>
+<footer class="foot"><div class="foot-inner"><span>{{ t(langue, "Le calendrier de l'avent de l'IA Factory") }}</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+<script src="{{ base }}/assets/tournee.js?v={{ v_js }}" defer></script>
+</body>
+</html>

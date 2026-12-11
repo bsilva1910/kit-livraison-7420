@@ -1,0 +1,602 @@
+{
+ "checked": "2026-12-07",
+ "models": [
+  {
+   "names": [
+    "bge-large-en-v1.5-ITG"
+   ],
+   "label": "BGE-large-en-v1.5 (BAAI)",
+   "identified": true,
+   "kind": "embedding",
+   "modalities": [
+    "texte",
+    "embedding"
+   ],
+   "uses": [
+    "embedding"
+   ],
+   "context": 512,
+   "size": 0.335,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "Embeddings de texte anglais, 1024 dimensions, entrée limitée à 512 jetons.",
+   "note_en": "English text embeddings, 1024 dimensions, input capped at 512 tokens.",
+   "sources": [
+    "https://huggingface.co/BAAI/bge-large-en-v1.5"
+   ],
+   "doubt": "Valeurs issues de la fiche HF connue, page non relue ce jour."
+  },
+  {
+   "names": [
+    "bge-m3",
+    "bge-m3-ITG"
+   ],
+   "label": "BGE-M3 (BAAI)",
+   "identified": true,
+   "kind": "embedding",
+   "modalities": [
+    "texte",
+    "embedding"
+   ],
+   "uses": [
+    "embedding"
+   ],
+   "context": 8192,
+   "size": 0.568,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "Embeddings multilingues (100+ langues), documents longs jusqu'à 8192 jetons, dense et épars.",
+   "note_en": "Multilingual embeddings (100+ languages), long documents up to 8192 tokens, dense and sparse.",
+   "sources": [
+    "https://huggingface.co/BAAI/bge-m3",
+    "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+   ],
+   "doubt": "Valeurs issues de la fiche HF connue, page non relue ce jour."
+  },
+  {
+   "names": [
+    "bge-reranker-large-ITG"
+   ],
+   "label": "BGE-Reranker-large (BAAI)",
+   "identified": true,
+   "kind": "rerank",
+   "modalities": [
+    "texte"
+   ],
+   "uses": [
+    "rerank"
+   ],
+   "context": 512,
+   "size": 0.56,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "Reclassement de passages (anglais/chinois), paires requête-passage de 512 jetons.",
+   "note_en": "Passage reranker (English/Chinese), query-passage pairs up to 512 tokens.",
+   "sources": [
+    "https://huggingface.co/BAAI/bge-reranker-large"
+   ],
+   "doubt": "Valeurs issues de la fiche HF connue, page non relue ce jour."
+  },
+  {
+   "names": [
+    "bge-reranker-v2-m3-ITG"
+   ],
+   "label": "BGE-Reranker-v2-m3 (BAAI)",
+   "identified": true,
+   "kind": "rerank",
+   "modalities": [
+    "texte"
+   ],
+   "uses": [
+    "rerank"
+   ],
+   "context": 8192,
+   "size": 0.568,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "Reclassement multilingue léger, basé sur bge-m3.",
+   "note_en": "Lightweight multilingual reranker built on bge-m3.",
+   "sources": [
+    "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+   ],
+   "doubt": "Taille 0,6B et base bge-m3 lues sur la fiche ; contexte 8192 hérité de bge-m3 (non écrit sur la fiche, exemple à 512)."
+  },
+  {
+   "names": [
+    "d3-ITG"
+   ],
+   "label": "d3 (non identifié)",
+   "identified": false,
+   "kind": null,
+   "modalities": [],
+   "uses": [],
+   "context": null,
+   "size": null,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": null,
+   "note_en": null,
+   "sources": [],
+   "doubt": "Aucun modèle public nommé « d3 » trouvé en recherche générique. Le nom ne prouve rien."
+  },
+  {
+   "names": [
+    "gemma-4-26b"
+   ],
+   "label": "Gemma 4 26B A4B (Google)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte",
+    "vision"
+   ],
+   "uses": [
+    "conversation",
+    "resume",
+    "extraction",
+    "classification"
+   ],
+   "context": 256000,
+   "size": 25.2,
+   "active": 3.8,
+   "cutoff": null,
+   "score": 4,
+   "score_date": "2026-12-07",
+   "note_fr": "MoE léger (3,8 Md actifs) pour conversation et extraction rapides, avec images.",
+   "note_en": "Light MoE (3.8B active) for fast chat and extraction, with image input.",
+   "sources": [
+    "https://artificialanalysis.ai/models/gemma-4-26b-a4b"
+   ],
+   "doubt": "Identifié comme la variante A4B d'après la taille 26b ; score AA v5.0.2 (variante raisonnement), échelle très basse."
+  },
+  {
+   "names": [
+    "gemma-4-31b",
+    "gemma-4-31b-ITG"
+   ],
+   "label": "Gemma 4 31B (Google)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte",
+    "vision"
+   ],
+   "uses": [
+    "conversation",
+    "resume",
+    "extraction",
+    "raisonnement",
+    "code"
+   ],
+   "context": 256000,
+   "size": 30.7,
+   "active": null,
+   "cutoff": null,
+   "score": 4,
+   "score_date": "2026-12-07",
+   "note_fr": "Modèle dense 31 Md avec vision, bon généraliste pour résumé et extraction.",
+   "note_en": "Dense 31B model with vision, solid generalist for summarisation and extraction.",
+   "sources": [
+    "https://artificialanalysis.ai/models/gemma-4-31b",
+    "https://artificialanalysis.ai/articles/gemma-4-everything-you-need-to-know"
+   ],
+   "doubt": "Score AA v5.0.2 (reasoning) = 4 ; des pages plus anciennes donnaient 39 (v4) et 29 (v4.1) : non comparables entre versions."
+  },
+  {
+   "names": [
+    "gpt-oss-120b"
+   ],
+   "label": "gpt-oss-120b (OpenAI)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte"
+   ],
+   "uses": [
+    "raisonnement",
+    "conversation",
+    "code",
+    "extraction"
+   ],
+   "context": 131072,
+   "size": 117,
+   "active": 5.1,
+   "cutoff": "2024-05",
+   "score": 4,
+   "score_date": "2026-12-07",
+   "note_fr": "MoE ouvert à raisonnement réglable, bon rapport coût/qualité, texte seul.",
+   "note_en": "Open MoE with adjustable reasoning, good cost/quality, text only.",
+   "sources": [
+    "https://artificialanalysis.ai/models/gpt-oss-120b"
+   ],
+   "doubt": "Score AA v5.0.2 (high) = 4."
+  },
+  {
+   "names": [
+    "llama3.1-8b"
+   ],
+   "label": "Llama 3.1 8B (Meta)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte"
+   ],
+   "uses": [
+    "conversation",
+    "classification",
+    "resume",
+    "extraction"
+   ],
+   "context": 128000,
+   "size": 8,
+   "active": null,
+   "cutoff": "2023-12",
+   "score": null,
+   "score_date": null,
+   "note_fr": "Petit modèle rapide pour classification et tâches simples, texte seul.",
+   "note_en": "Small fast model for classification and simple tasks, text only.",
+   "sources": [
+    "https://artificialanalysis.ai/models/llama-3-1-instruct-8b"
+   ],
+   "doubt": "Score AA non listé (N/A)."
+  },
+  {
+   "names": [
+    "llama3.3-70b"
+   ],
+   "label": "Llama 3.3 70B (Meta)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte"
+   ],
+   "uses": [
+    "conversation",
+    "resume",
+    "extraction",
+    "traduction"
+   ],
+   "context": 128000,
+   "size": 70,
+   "active": null,
+   "cutoff": "2023-12",
+   "score": null,
+   "score_date": null,
+   "note_fr": "Généraliste 70 Md multilingue, texte seul, ancienne génération.",
+   "note_en": "70B multilingual generalist, text only, older generation.",
+   "sources": [
+    "https://artificialanalysis.ai/models/llama-3-3-instruct-70b"
+   ],
+   "doubt": "Score AA non listé (N/A)."
+  },
+  {
+   "names": [
+    "mistral-medium-3.5-ITG"
+   ],
+   "label": "Mistral Medium 3.5 (Mistral AI)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte",
+    "vision"
+   ],
+   "uses": [
+    "conversation",
+    "resume",
+    "extraction",
+    "traduction",
+    "raisonnement"
+   ],
+   "context": 256000,
+   "size": 128,
+   "active": null,
+   "cutoff": null,
+   "score": 5,
+   "score_date": "2026-12-07",
+   "note_fr": "Modèle ouvert 128 Md avec vision, fort en français et en suivi d'instructions.",
+   "note_en": "Open 128B model with vision, good at multilingual and instruction following.",
+   "sources": [
+    "https://artificialanalysis.ai/models/mistral-medium-3-5",
+    "https://openrouter.ai/models/mistralai/mistral-medium-3-5"
+   ],
+   "doubt": "Score 5 (AA v5.0.2) ; des pages localisées affichent 30 (ancienne échelle). La partie « fort en français » vient de la gamme Mistral, non vérifiée sur la fiche."
+  },
+  {
+   "names": [
+    "mistral-ocr-4-ITG"
+   ],
+   "label": "Mistral OCR 4 (Mistral AI)",
+   "identified": true,
+   "kind": "ocr",
+   "modalities": [
+    "vision",
+    "ocr"
+   ],
+   "uses": [
+    "ocr",
+    "extraction"
+   ],
+   "context": null,
+   "size": null,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "OCR de documents : texte, blocs, cadres et confiance, 170 langues.",
+   "note_en": "Document OCR returning text, blocks, bounding boxes and confidence, 170 languages.",
+   "sources": [
+    "https://mistral.ai/news/ocr-4",
+    "https://docs.mistral.ai/models/ocr-4-0.md"
+   ],
+   "doubt": "Taille et contexte non publiés. La doc Mistral dit OCR 4.0 déprécié (retrait 30/09/2026) au profit de 4.1 : vérifier la version réellement servie."
+  },
+  {
+   "names": [
+    "multilingual-e5-large-ITG"
+   ],
+   "label": "multilingual-e5-large (intfloat)",
+   "identified": true,
+   "kind": "embedding",
+   "modalities": [
+    "texte",
+    "embedding"
+   ],
+   "uses": [
+    "embedding"
+   ],
+   "context": 512,
+   "size": 0.56,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "Embeddings multilingues 1024 dimensions, préfixes query/passage, 512 jetons.",
+   "note_en": "Multilingual embeddings, 1024 dimensions, query/passage prefixes, 512 tokens.",
+   "sources": [
+    "https://huggingface.co/intfloat/multilingual-e5-large"
+   ],
+   "doubt": "Taille 0,56 Md issue de la fiche connue (non visible dans l'extrait lu)."
+  },
+  {
+   "names": [
+    "muse-glimmer-30b-ITG"
+   ],
+   "label": "Muse Glimmer 30B (Meta)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte",
+    "vision"
+   ],
+   "uses": [
+    "conversation",
+    "raisonnement",
+    "code",
+    "extraction"
+   ],
+   "context": null,
+   "size": 29.6,
+   "active": null,
+   "cutoff": "2026-01",
+   "score": 6.3,
+   "score_date": "2026-12-07",
+   "note_fr": "Modèle dense 30 Md avec vision, orienté tâches d'agent et outils (Apache 2.0).",
+   "note_en": "Dense 30B vision model aimed at agentic and tool-use tasks (Apache 2.0).",
+   "sources": [
+    "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+    "https://sebastianraschka.com/llm-architecture-gallery/models/muse-glimmer-30b/"
+   ],
+   "doubt": "Score 6,3 rapporté par un résumé de recherche (AA v5.0), page AA non lue directement ; contexte non trouvé."
+  },
+  {
+   "names": [
+    "nemotron-3-super-120b-ITG"
+   ],
+   "label": "Nemotron 3 Super 120B A12B (NVIDIA)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte"
+   ],
+   "uses": [
+    "raisonnement",
+    "code",
+    "conversation",
+    "extraction"
+   ],
+   "context": 1000000,
+   "size": 120.6,
+   "active": 12.7,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "MoE hybride Mamba-Transformer, raisonnement et agents, contexte jusqu'à 1 M.",
+   "note_en": "Hybrid Mamba-Transformer MoE for reasoning and agents, context up to 1M.",
+   "sources": [
+    "https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b/modelcard",
+    "https://artificialanalysis.ai/models/nvidia-nemotron-3-super-120b-a12b"
+   ],
+   "doubt": "Score AA N/A."
+  },
+  {
+   "names": [
+    "qwen-latest"
+   ],
+   "label": "qwen-latest (alias Qwen)",
+   "identified": false,
+   "kind": null,
+   "modalities": [],
+   "uses": [],
+   "context": null,
+   "size": null,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": null,
+   "note_en": null,
+   "sources": [],
+   "doubt": "Alias mobile : cible exacte inconnue côté passerelle (probablement une version récente de Qwen, non vérifiable). Aucun fait attribué."
+  },
+  {
+   "names": [
+    "qwen3-coder-next"
+   ],
+   "label": "Qwen3-Coder-Next (Alibaba)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte"
+   ],
+   "uses": [
+    "code",
+    "raisonnement",
+    "extraction"
+   ],
+   "context": 256000,
+   "size": 79.7,
+   "active": 3,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "MoE 80 Md (3 Md actifs) spécialisé code et agents de programmation.",
+   "note_en": "80B MoE (3B active) specialised in code and coding agents.",
+   "sources": [
+    "https://artificialanalysis.ai/models/qwen3-coder-next"
+   ],
+   "doubt": "Score AA N/A ; usage code déduit du nom."
+  },
+  {
+   "names": [
+    "qwen3-embedding-8b"
+   ],
+   "label": "Qwen3-Embedding-8B (Alibaba)",
+   "identified": true,
+   "kind": "embedding",
+   "modalities": [
+    "texte",
+    "embedding"
+   ],
+   "uses": [
+    "embedding"
+   ],
+   "context": 32768,
+   "size": 8,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "Embeddings multilingues, 32k jetons, dimension réglable jusqu'à 4096.",
+   "note_en": "Multilingual embeddings, 32k tokens, adjustable dimension up to 4096.",
+   "sources": [
+    "https://arxiv.org/pdf/2506.05176v3",
+    "https://developer.mittwald.de/docs/v2/platform/aihosting/models/qwen3-embedding-8b/"
+   ],
+   "doubt": "Sources secondaires, fiche HF non lue."
+  },
+  {
+   "names": [
+    "qwen3.6-27b"
+   ],
+   "label": "Qwen3.6 27B (Alibaba)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte",
+    "vision"
+   ],
+   "uses": [
+    "code",
+    "raisonnement",
+    "conversation",
+    "extraction"
+   ],
+   "context": 262144,
+   "size": 27,
+   "active": null,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "Modèle dense 27 Md avec vision, fort en code ; remplacé par Qwen3.8 27B.",
+   "note_en": "Dense 27B vision model, strong at coding; superseded by Qwen3.8 27B.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.6-27B",
+    "https://artificialanalysis.ai/models/qwen3-6-27b"
+   ],
+   "doubt": "Score AA N/A (page déprécié)."
+  },
+  {
+   "names": [
+    "qwen3.6-35b-a3b"
+   ],
+   "label": "Qwen3.6 35B A3B (Alibaba)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte",
+    "vision"
+   ],
+   "uses": [
+    "conversation",
+    "extraction",
+    "code",
+    "resume"
+   ],
+   "context": 262144,
+   "size": 35,
+   "active": 3,
+   "cutoff": null,
+   "score": null,
+   "score_date": null,
+   "note_fr": "MoE 35 Md (3 Md actifs) avec vision, rapide pour usage général.",
+   "note_en": "35B MoE (3B active) with vision, fast for general use.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+    "https://artificialanalysis.ai/models/qwen3-6-35b-a3b"
+   ],
+   "doubt": "Score AA N/A ; AA donne 36B au total."
+  },
+  {
+   "names": [
+    "qwen3.8-27b",
+    "qwen3.8-27b-ITG"
+   ],
+   "label": "Qwen3.8 27B (Alibaba)",
+   "identified": true,
+   "kind": "conversation",
+   "modalities": [
+    "texte",
+    "vision"
+   ],
+   "uses": [
+    "code",
+    "raisonnement",
+    "conversation",
+    "extraction"
+   ],
+   "context": 262144,
+   "size": 27,
+   "active": null,
+   "cutoff": null,
+   "score": 20,
+   "score_date": "2026-12-07",
+   "note_fr": "Modèle dense 27 Md avec vision et réflexion réglable, orienté code et agents.",
+   "note_en": "Dense 27B vision model with adjustable thinking, aimed at coding and agents.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "https://artificialanalysis.ai/models/qwen3-8-27b"
+   ],
+   "doubt": "Score 20 = niveau d'effort Xhigh (18 medium, 16 low, 10 sans raisonnement), AA v5.0.2."
+  }
+ ]
+}

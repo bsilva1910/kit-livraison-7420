@@ -1,0 +1,83 @@
+{# Le menu du compte, posé à la place de <!--hub:user--> dans l'en-tête de chaque page : le même que dans les applications,
+   plus le choix de la langue. Le rôle sous le nom (20/10/2026) ; pour le tech admin, le changement de rôle (Tech admin,
+   PO, Lecteur), avec le SSO comme sans, comme GovCo ; sans le SSO, View as parmi les personnes déclarées. Avec le SSO,
+   ce qu'il a donné. #}
+{% set nom = nom_de(user, langue) %}
+{% set initiales = (nom.split()|map('first')|join)[:2]|upper %}
+{% if user.switched %}{# le tech admin qui agit avec un autre rôle : le bouton reste dans l'en-tête, couleur d'avertissement,
+   pour revenir ou changer encore (comme GovCo) #}
+<details class="role-view">
+  <summary aria-haspopup="menu">{{ t(langue, 'En tant que %s')|format(t(langue, roles[user.role])) }}</summary>
+  <div class="appbar-menu" role="menu">
+    <form method="post" action="{{ base }}/role">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="retour" value="{{ retour }}">
+      <button type="submit" class="menu-item" name="role" value="tech_admin" role="menuitem">{{ t(langue, 'Revenir en tech admin') }}</button>
+      {% for valeur, libelle in roles.items() if valeur not in ('tech_admin', user.role) %}<button type="submit" class="menu-item" name="role" value="{{ valeur }}" role="menuitem">{{ t(langue, 'Agir en tant que %s')|format(t(langue, libelle)) }}</button>{% endfor %}
+    </form>
+  </div>
+</details>
+{% endif %}
+{# le personnage de Noël (porte 9, 09/12/2026) : sa tête prend la place des initiales, le nom accessible ne change pas #}
+{% macro visage(grand) %}<span class="avatar{% if grand %} avatar-lg{% endif %}{% if personnage and personnage.tete %} avatar-tete{% endif %}">{% if personnage and personnage.tete %}<img class="avatar-head" src="{{ base }}/avatars/{{ personnage.tete }}.svg" alt="" width="64" height="64">{% else %}{{ initiales }}{% endif %}</span>{% endmacro %}
+<div class="appbar-user">
+  {% if a_repondre %}<a class="btn btn-secondary btn-sm" href="{{ base }}/demandes">{{ tn(langue, '%d en attente', a_repondre) }}<span class="sr-only"> : {{ t(langue, "Questions et demandes d'accès") }}</span></a>{% endif %}
+  {% if env_mark and env_mark.label %}<span class="env-badge {{ env_mark.css }}">{{ env_mark.label }}</span>{% endif %}
+  <details class="user-menu">
+    <summary aria-label="{{ initiales }}: {{ nom }}, {{ role }} - {{ t(langue, 'menu du compte') }}" aria-haspopup="menu">{{ visage(false) }}</summary>
+    <div class="appbar-menu" role="menu">
+      <div class="user-menu-id">{{ visage(true) }}
+        <div><span class="user-menu-name">{{ nom }}</span><span class="user-menu-role">{{ role }}</span></div></div>
+      {% if user.identity %}{# ce que le SSO a donné, tel qu'il l'a donné (20/10/2026, comme GovCo) : nom reçu, UID de la banque, adresse #}
+      <div class="user-menu-section"><span class="user-menu-label">{{ sso_label }}</span>
+        {% for valeur in [user.identity.received, ('UID ' ~ user.identity.uid) if user.identity.uid else '', user.identity.email] if valeur %}
+        <span class="user-menu-role">{{ valeur }}</span>{% endfor %}</div>
+      {% endif %}
+      <div class="user-menu-section"><span class="user-menu-label">{{ t(langue, 'Thème') }}</span>
+        <div class="segmented" role="radiogroup" aria-label="{{ t(langue, 'Thème') }}">
+          <button type="button" role="radio" data-theme-value="light">{{ t(langue, 'Clair') }}</button>
+          <button type="button" role="radio" data-theme-value="dark">{{ t(langue, 'Sombre') }}</button>
+          <button type="button" role="radio" data-theme-value="seasonal">{{ t(langue, 'Saison') }}</button></div></div>
+      <div class="user-menu-section">
+        <form method="post" action="{{ base }}/langue">
+          <input type="hidden" name="retour" value="{{ retour }}">
+          <span class="user-menu-label">{{ t(langue, 'Langue') }}</span>
+          <div class="segmented" role="radiogroup" aria-label="{{ t(langue, 'Langue') }}">
+            {% for valeur, libelle in langues.items() %}<button type="submit" name="langue" value="{{ valeur }}" role="radio" lang="{{ valeur }}" aria-checked="{{ 'true' if valeur == langue else 'false' }}"{% if valeur == langue %} class="active"{% endif %}>{{ libelle }}</button>
+            {% endfor %}</div>
+        </form>
+      </div>
+      {% if user.may_switch %}{# le tech admin agit avec un autre rôle, puis revient au sien (20/10/2026) #}
+      <div class="user-menu-section">
+        <form method="post" action="{{ base }}/role">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="retour" value="{{ retour }}">
+          <label class="user-menu-label" for="role-select">{{ t(langue, 'Agir en tant que') }}</label>
+          <select class="input" id="role-select" name="role" onchange="this.form.submit()">
+            {% for valeur, libelle in roles.items() %}<option value="{{ valeur }}"{% if valeur == user.role %} selected{% endif %}>{{ t(langue, libelle) }}</option>{% endfor %}
+          </select>
+          <noscript><button class="btn btn-secondary btn-sm">{{ t(langue, 'Voir') }}</button></noscript>
+        </form>
+      </div>
+      {% endif %}
+      {% if choix %}
+      <div class="user-menu-section">
+        <form method="post" action="{{ base }}/view-as">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label class="user-menu-label" for="view-as-select">View as</label>
+          <select class="input" id="view-as-select" name="login" onchange="this.form.submit()">
+            {% for valeur, libelle in choix %}<option value="{{ valeur }}"{% if valeur == user.login %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+          </select>
+          <noscript><button class="btn btn-secondary btn-sm">{{ t(langue, 'Voir') }}</button></noscript>
+        </form>
+      </div>
+      {% endif %}
+      <div class="user-menu-links">{% if personnage %}<a href="{{ personnage.quiz }}{% if personnage.fait %}?refaire=1{% endif %}">{{ t(langue, 'Refaire le quiz du personnage') if personnage.fait else t(langue, 'Faire le quiz du personnage') }}</a>
+        {% if personnage.tete %}<form method="post" action="{{ personnage.quiz }}/initiales"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="retour" value="{{ retour }}">
+          <button type="submit" class="menu-item">{{ t(langue, 'Revenir à mes initiales') }}</button></form>{% endif %}
+        {% endif %}{% if a_valider %}<a href="{{ base }}/exigences/a-valider">{{ t(langue, "Mes exigences à valider") }}</a>{% endif %}
+        {% if a_repondre is not none %}<a href="{{ base }}/demandes">{{ t(langue, "Questions et demandes d'accès") }}{% if a_repondre %} <span class="menu-count">{{ a_repondre }}</span>{% endif %}</a>{% endif %}
+        {% if aide %}<a href="{{ base }}/aide">{{ t(langue, "Demandes d'aide") }}</a>{% endif %}
+        <a href="mailto:{{ contact }}">{{ t(langue, "Contacter l'équipe") }}</a></div>
+      <div class="user-menu-foot">bnp-ui {{ ui_version }} - version {{ app_version }}</div>
+    </div>
+  </details>
+</div>

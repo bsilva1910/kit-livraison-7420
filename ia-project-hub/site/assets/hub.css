@@ -1,0 +1,960 @@
+/* IA Project Hub : ce que les pages ajoutent au kit UI BNP (tokens.css, components.css et theme.js, chargés avant ce
+   fichier et copiés du kit par la relève). Couleurs, tailles et espacements viennent des jetons (var(--x)) ; une pièce
+   du kit n'est jamais redessinée ici : le portail ajoute ses propres classes, ou rattache une règle à l'une d'elles.
+   Contrôlé par tests/test_style.py (python -m bnp_ui.audit, 0 erreur, 0 avertissement). */
+/* Le contenu défile dans main.page du kit (kit 0.8.0, 10/10/2026 ; avant, une classe du portail, la même règle). */
+:where(.page) h1 { font-size: var(--fs-20); margin: 0 0 var(--space-1); }
+:where(.page) h2 { font-size: var(--fs-16); margin: var(--space-5) 0 var(--space-3); }
+:where(.page) h3 { font-size: var(--fs-13); color: var(--text-secondary); margin: var(--space-4) 0 var(--space-2); }
+/* La phrase sous le titre : .lead du kit (avant, une classe du portail) ; ici son espace et sa largeur de lecture. */
+:where(.page) .lead { margin: 0 0 var(--space-4); max-width: 70ch; }
+.tabs + h2 { margin-top: 0; }
+
+/* Tableaux du portail (et ceux des textes rendus) : les colonnes du kit, sans classe à poser sur chaque table. */
+:where(.page) table { width: 100%; border-collapse: collapse; }
+:where(.page) th, :where(.page) td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); vertical-align: top; }
+:where(.page) th { font-size: var(--fs-12); color: var(--text-secondary); font-weight: var(--fw-semibold); }
+:where(.page) td.nowrap, :where(.page) th.nowrap { white-space: nowrap; }
+.bref td:first-child { width: 160px; }
+/* Un lien qui suit du texte dans une case du Résumé (« 3 connecteur(s) · Voir l'architecture ») ou dans une valeur d'une
+   liste .kv (`.lien-phrase` : « Voir les ateliers » du planning d'un projet) est souligné, comme dans une phrase du kit :
+   il se distingue sans sa couleur (axe link-in-text-block, WCAG 1.4.1, 26/11/2026). */
+.bref td a:not(.btn):not(.badge), a.lien-phrase { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Cartes des projets sur l'accueil */
+.projets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: var(--space-4); }
+.mes-demandes .projet:only-child { max-width: 480px; }  /* une seule demande garde la largeur d'une fiche */
+.projet { background: var(--surface); border-top: 3px solid var(--brand-rule); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.projet.prototype { border-top-color: var(--border-field); }
+.projet-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.projet-nom { font-size: var(--fs-16); font-weight: var(--fw-bold); color: var(--text-heading); }
+.projet-nom a { color: inherit; }
+.projet p { margin: 0; color: var(--text-secondary); }
+.projet-sujet { font-weight: var(--fw-semibold); color: var(--text); }
+.projet-pied { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--border); }
+.etiquettes { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.projet > .etiquettes { margin-top: calc(-1 * var(--space-2)); }
+/* Les chiffres d'une fiche en mini-tuiles (26/10/2026) : le chiffre en gras, son libellé dessous ; sous la description,
+   au bas de la fiche, à la même hauteur d'une fiche à l'autre */
+.chiffres-carte { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2); margin: 0; }
+.projet > .chiffres-carte { margin-top: auto; }
+.projet > .chiffres-carte ~ .projet-pied { margin-top: 0; }
+.chiffres-carte > div { display: flex; flex-direction: column-reverse; background: var(--surface-page); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); min-width: 0; }
+.chiffres-carte dt { font-size: var(--fs-12); color: var(--text-secondary); }
+.chiffres-carte dd { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-bold); color: var(--text-heading); }
+.chiffres-carte .sur { font-weight: var(--fw-regular); color: var(--text-muted); }
+
+/* Étiquettes des fiches de l'accueil (les états sont des .badge du kit depuis le 10/10/2026). */
+.tag { display: inline-block; font-size: var(--fs-12); font-weight: var(--fw-semibold); padding: calc(var(--space-1) / 2) var(--space-3); border-radius: var(--radius-full); white-space: nowrap; }
+.tag { background: var(--action-soft); color: var(--action-hover); }
+.tag-proto { background: var(--surface-page); color: var(--text-secondary); }
+/* Badge qui ouvre un livrable (accueil) : bordure, flèche, et au survol le fond plein et le soulignement. */
+.tag-lien { display: inline-flex; align-items: center; gap: var(--space-1); border: 1px solid currentColor; text-decoration: none; cursor: pointer; }
+.tag-lien:hover, .tag-lien:focus-visible { background: var(--action-text); color: var(--surface); border-color: var(--action-text); text-decoration: underline; }
+.tag-fleche { font-weight: var(--fw-bold); }
+/* Badge Prod (21/10/2026) : caché tant que le lien Prod n'est pas réglé, aux couleurs de succès du kit. */
+.tag-lien[hidden] { display: none; }
+.tag-prod { background: var(--success-bg); color: var(--success); }
+.tag-vide, .badge.etat-annulee { background: transparent; color: var(--text-muted); border: 1px dashed var(--border-field); }
+
+/* Chronologie des livraisons */
+.chrono { list-style: none; margin: 0; padding: 0; }
+.chrono > li.metier { border-left: 3px solid var(--green-900); padding-left: var(--space-3); }
+.chrono > li.technique { border-left: 3px solid var(--border-field); padding-left: var(--space-3); }
+.chrono li { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-5); padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+.chrono li:first-child { border-top: 0; }
+.chrono-quand { color: var(--text-secondary); font-size: var(--fs-12); }
+.chrono-num { font-weight: var(--fw-bold); color: var(--text-heading); display: block; font-size: var(--fs-13); }
+.chrono-titre { font-weight: var(--fw-semibold); color: var(--text); }
+.chrono-titre.vide { color: var(--text-muted); font-weight: var(--fw-regular); font-style: italic; }
+.chrono ul { margin: var(--space-2) 0 0; padding-left: var(--space-4); color: var(--text-secondary); }
+.chrono ul li { display: list-item; border: 0; padding: calc(var(--space-1) / 2) 0; }
+.chrono-exig { margin: var(--space-2) 0 0; color: var(--text-secondary); }
+.exigences tr:target > td { background: var(--action-soft); }
+
+/* Filtres Métier / Technique / Tout et filtres des exigences : trois boutons de même taille, sans script. */
+.chrono-filtre > input { position: absolute; opacity: 0; pointer-events: none; }
+.chrono-filtre > label { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-width: var(--btn-min-w); min-height: var(--control-h); padding: 0 var(--space-3); margin: 0 var(--space-2) var(--space-3) 0;
+  border: 1px solid var(--action-text); border-radius: var(--radius-sm); color: var(--action-text); background: var(--surface);
+  font-weight: var(--fw-semibold); cursor: pointer; }
+.chrono-filtre > label .nombre { font-weight: var(--fw-regular); }
+.chrono-filtre > input:checked + label { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+.chrono-filtre > input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+.filtre-metier:checked ~ .chrono > li.technique, .filtre-technique:checked ~ .chrono > li.metier { display: none; }
+/* Livraisons par environnement (atelier du 21/10/2026) : Prototype, Développement, Production */
+.env-filtre > .env-partie { display: none; }
+.env-proto:checked ~ .env-partie.env-proto, .env-dev:checked ~ .env-partie.env-dev,
+.env-prod:checked ~ .env-partie.env-prod { display: block; }
+.livrees { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.chrono .livrees li { display: grid; grid-template-columns: 9rem 1fr auto; align-items: baseline; gap: var(--space-2);
+  padding: var(--space-1) 0; border: 0; }
+.livree-num { display: inline-flex; align-items: baseline; gap: var(--space-1); white-space: nowrap; }
+.chrono-exig > summary { cursor: pointer; }
+.exig-valider { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.exig-valider .input { width: auto; min-width: 16rem; }
+.exig-valider[hidden] { display: none; }
+/* Des cases cochées (30/10/2026) : la barre flotte en bas de l'écran, où qu'on coche dans la liste */
+.exig-valider:not([hidden]) { position: fixed; z-index: 20; bottom: var(--space-4); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 2 * var(--space-4)); background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-2); padding: var(--space-2) var(--space-3); }
+/* La fiche d'une exigence, en lecture (30/10/2026) : sa phrase, ses champs en deux colonnes, la validation signée */
+.exig-fiche-phrase { margin: 0; flex: 1 1 24rem; }
+.exig-fiche-badges { display: inline-flex; gap: var(--space-2); flex-wrap: wrap; }
+.exig-fiche-champs { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0; }
+.exig-fiche-champs dt { color: var(--text-muted); }
+.exig-fiche-champs dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.exig-justificatif { display: block; max-width: min(100%, 36rem); height: auto; border: 1px solid var(--border);
+  border-radius: var(--radius-md); }
+.exig-vue-actions { justify-content: flex-start; flex-wrap: wrap; margin: 0 0 var(--space-3); }
+.exig-vue-actions > .exig-supprimer { margin-left: auto; }
+@media (max-width: 560px) { .exig-fiche-champs { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .exig-fiche-champs dd { margin-bottom: var(--space-2); } }
+.captures { margin: var(--space-2) 0 0; }
+.captures > summary { cursor: pointer; color: var(--text-secondary); }
+.capture { margin: var(--space-2) 0 0; }
+.capture-paire { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  gap: var(--space-2); max-width: 46rem; margin-top: var(--space-1); }
+.capture-paire img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.capture-vide { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10;
+  border: 1px dashed var(--border-field); border-radius: var(--radius-sm); }
+/* Sous une exigence (26/10/2026) : la cellule s'élargit quand on déplie, et sur un écran étroit l'avant et l'après
+   s'empilent plutôt que de rétrécir en timbres-poste */
+.exig-grille .captures[open] { min-width: 16rem; }
+@media (max-width: 1100px) {
+  .exig-grille .capture-paire, .exig-mes .capture-paire { grid-template-columns: minmax(0, 1fr); }
+  .exig-grille .capture-fleche, .exig-mes .capture-fleche { justify-self: center; transform: rotate(90deg); }
+}
+
+/* Documents de spécification : repliés, ouverts un par un. */
+.doc { background: var(--surface); margin-bottom: var(--space-3); }
+.doc > summary { cursor: pointer; padding: var(--space-3) var(--space-4); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.doc > summary::-webkit-details-marker { display: none; }
+.doc > summary:hover { background: var(--action-soft); }
+.doc[open] > summary { border-bottom: 1px solid var(--border); }
+.doc-titre { font-weight: var(--fw-bold); color: var(--text-heading); }
+.doc-contexte { color: var(--text-secondary); font-style: italic; margin: var(--space-3) 0 var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
+.doc-corps { padding: var(--space-1) var(--space-4) var(--space-5); max-width: 90ch; }
+.doc-corps h2 { font-size: var(--fs-16); margin: var(--space-5) 0 var(--space-2); }
+.doc-corps h3 { font-size: var(--fs-16); color: var(--action-hover); margin: var(--space-4) 0 var(--space-2); }
+.doc-corps h4, .doc-corps h5 { font-size: var(--fs-14); color: var(--text); margin: var(--space-3) 0 var(--space-1); }
+.doc-corps p { margin: var(--space-2) 0; }
+.doc-corps ul, .doc-corps ol { margin: var(--space-2) 0; padding-left: var(--space-5); }
+.doc-corps li { margin: var(--space-1) 0; }
+.doc-corps blockquote { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border-left: 4px solid var(--border-field); background: var(--surface-page); color: var(--text-secondary); }
+.doc-corps pre { background: var(--surface-page); padding: var(--space-3); overflow-x: auto; font-size: var(--fs-12); }
+code.inline { background: var(--surface-page); padding: 0 var(--space-1); font-size: var(--fs-12); }
+.scroll { overflow-x: auto; margin: var(--space-3) 0; }
+/* Données > Sources déclarées : un nom de champ ne se coupe pas au milieu ; chaque univers, une carte espacée */
+.table-champs td:first-child { white-space: nowrap; }
+.card.univers { margin-bottom: var(--space-3); }
+
+/* Les étapes d'un projet, côte à côte */
+.etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-4); margin-bottom: var(--space-2); }
+.etape { background: var(--surface); border-top: 3px solid var(--brand-rule); padding: var(--space-3) var(--space-4); }
+.etape.prototype { border-top-color: var(--border-field); }
+.etape-head { display: flex; flex-direction: column; gap: calc(var(--space-1) / 2); margin-bottom: var(--space-3); }
+.etape-role { font-size: var(--fs-12); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); }
+.etape-nom { font-size: var(--fs-16); font-weight: var(--fw-bold); color: var(--text-heading); }
+.reperes { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--fs-13); }
+.reperes dt { color: var(--text-secondary); }
+.reperes dd { margin: 0; font-weight: var(--fw-semibold); color: var(--text); text-align: right; }
+
+/* Fiche de santé d'une application : les repères de la dernière livraison, la version du kit et son retard. */
+.sante .reperes dd { min-width: 0; }
+.sante .reperes dd .badge { margin-left: var(--space-1); white-space: normal; }
+.sante-pied { margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--border); }
+
+/* Le besoin sans texte rédigé : la demande initiale, et d'où elle vient */
+.besoin { border-left: 5px solid var(--brand-rule); }
+.besoin p { margin: 0; max-width: 85ch; }
+.besoin .besoin-source { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--border); }
+
+/* Textes à sommaire (Méthodologie, Architecture, vues d'ensemble) : le sommaire à gauche, le texte à droite. */
+.methodo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.sommaire { position: sticky; top: var(--space-3); max-height: calc(100vh - 2 * var(--space-5)); overflow-y: auto; font-size: var(--fs-12); }
+.sommaire ul { list-style: none; margin: 0; padding: 0; }
+.sommaire li { padding: calc(var(--space-1) / 2) 0; }
+.sommaire li.t2 { font-weight: var(--fw-bold); margin-top: var(--space-3); text-transform: uppercase; letter-spacing: .3px; }
+.sommaire li.t2:first-child { margin-top: 0; }
+.sommaire li.t3 { padding-left: var(--space-2); }
+.methodo .doc-corps { max-width: none; min-width: 0; overflow-wrap: anywhere; }
+.methodo h2, .methodo h3 { scroll-margin-top: var(--space-3); }
+/* Le design system : le contenu de la page du kit (contenu.html), à droite du sommaire de ses sections. */
+.doc-kit { min-width: 0; }
+.design-doc .ref-section { scroll-margin-top: var(--space-3); }
+/* Dans un texte à sommaire, un tableau ne coupe jamais un mot au milieu (« Applicatio / n »). */
+.methodo .doc-corps table { overflow-wrap: normal; }
+.methodo .doc-corps td:first-child { hyphens: auto; }
+/* Deux niveaux d'un texte (Architecture, Méthodologie, Specs) : le sélecteur du kit, sous le titre. */
+.niveaux { margin: 0 0 var(--space-4); }
+
+/* Réglages : une adresse par livrable (les champs et les boutons sont ceux du kit). */
+.reglages .form-actions { justify-content: flex-start; align-items: center; }
+
+/* Infos d'un projet : les liens Proto, Dev, UAT et Prod (UAT et Prod quand leur adresse est réglée). */
+.liens-livrable { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+
+/* Avancement de l'implémentation sur les exigences : deux jauges, puis la grille du kit (atelier du 21/10/2026). */
+.jauge-ligne { display: grid; grid-template-columns: 200px 1fr 120px; align-items: center; gap: var(--space-3); margin: var(--space-2) 0; }
+.jauge { height: var(--space-2); background: var(--surface-page); border-radius: var(--radius-sm); overflow: hidden; }
+.jauge > span { display: block; height: 100%; background: var(--action); }
+.jauge-chiffre { font-size: var(--fs-12); color: var(--text-secondary); text-align: right; }
+.exig-outils { justify-content: flex-end; margin: var(--space-3) 0; }
+.exig-barre { flex-wrap: wrap; }
+.exig-replier { margin-left: auto; }
+.exigences td { vertical-align: top; }
+.exigences tr.annulee td:nth-child(4) { text-decoration: line-through; color: var(--text-muted); }
+.exig-actions > * { vertical-align: middle; }
+.exig-actions > * + * { margin-left: var(--space-2); }
+.exig-coche { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--fs-12); white-space: nowrap; cursor: pointer; }
+.exig-recherche { min-width: 18rem; }
+.exig-historique { margin-top: var(--space-1); }
+.exig-historique > summary { cursor: pointer; color: var(--text-secondary); }
+.exig-historique ol { margin: var(--space-1) 0 0; padding-left: var(--space-4); }
+/* La saisie : le formulaire à gauche, les exigences du même persona et du même écran à droite */
+.exig-saisie { align-items: start; }
+.exig-voisines-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); font-size: var(--fs-12); }
+.exig-voisines-liste .code { margin-right: var(--space-1); }
+.exig-voisines .small:not([hidden]) { display: block; margin-top: var(--space-2); }
+/* Le mini-éditeur (Je veux, Pour, Résultat attendu) et le texte mis en forme, partout où une exigence se lit */
+.exig-liste { margin: var(--space-1) 0; padding-left: var(--space-5); }
+.exig-liste li { margin: 0; }
+.editeur-barre { display: flex; gap: var(--space-1); margin-bottom: var(--space-1); }
+.editeur-barre .btn[aria-pressed="true"] { background: var(--surface-hover); color: var(--text); }
+.editeur-zone { height: auto; padding: var(--space-2) var(--space-3); overflow-y: auto; max-height: 24rem; font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+.editeur-zone:empty::before { content: attr(data-aide); color: var(--text-muted); }
+.editeur-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+[data-editeur] { position: relative; }
+
+/* Design system : la page de référence du kit, dans le cadre du portail */
+
+@media (max-width: 900px) {
+  .methodo { grid-template-columns: minmax(0, 1fr); }
+  .sommaire { position: static; max-height: none; }
+}
+
+/* Téléphone : un tableau large défile dans sa propre zone, la page ne déborde jamais ; les réglages s'empilent,
+   chaque adresse sous son libellé. */
+@media (max-width: 640px) {
+  .chrono li { grid-template-columns: 1fr; gap: var(--space-1); }
+  .chrono .livrees li { grid-template-columns: auto 1fr; }
+  .chrono .livrees li > .badge { grid-column: 2; justify-self: start; }
+  /* la jauge passe sous son nom et son chiffre : 180 + 120 px de colonnes fixes ne tiennent pas sur un téléphone */
+  .jauge-ligne { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-1); }
+  .jauge-ligne .jauge { grid-column: 1 / -1; grid-row: 2; }
+  .page table:not(.reglages-table) { display: block; overflow-x: auto; }
+  .reglages-table, .reglages-table tbody, .reglages-table tr, .reglages-table td { display: block; }
+  .reglages-table tr:first-child { display: none; }
+  .reglages-table tr { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+  .reglages-table td { border: 0; padding: var(--space-1) 0; }
+  .reglages-table td[data-titre]::before { content: attr(data-titre); display: block; font-size: var(--fs-12); color: var(--text-secondary); font-weight: var(--fw-semibold); }
+  .sante .reperes { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sante .reperes dt { margin-top: var(--space-2); }
+  .sante .reperes dd { text-align: left; }
+}
+
+/* Le tech admin qui agit avec un autre rôle (20/10/2026) : le bouton après le menu, toujours à la même place, couleur
+   d'avertissement pour ne pas oublier qu'on agit en PO ou en lecteur ; le même que GovCo */
+.role-view { position: relative; flex: none; margin-right: auto; }
+@media (min-width: 821px) { .appbar:has(> .role-view) > .appbar-nav { flex: 0 1 auto; } }
+.role-view > summary { list-style: none; display: inline-flex; align-items: center; height: var(--control-h-sm);
+  padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: var(--fs-13); font-weight: var(--fw-semibold);
+  background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); white-space: nowrap;
+  cursor: pointer; }
+.role-view > summary:hover, .role-view[open] > summary { border-color: var(--warning-accent); }
+.role-view > summary::-webkit-details-marker { display: none; }
+.role-view > summary::after { content: "\25BE"; margin-left: var(--space-1); font-size: var(--fs-10); }
+.role-view > .appbar-menu { left: auto; right: 0; }
+.role-view form { display: flex; flex-direction: column; }
+
+/* Droits d'accès (21/10/2026) : la liste et le formulaire côte à côte (.grid-2-1 du kit), la personne modifiée surlignée,
+   les projets d'un PO sur deux colonnes avec « Tout sélectionner », montrés seulement quand le rôle PO est coché. */
+.acces { align-items: start; }
+/* Les connexions du SSO sous un UID que personne n'a déclaré (26/10/2026), au-dessus de la liste */
+.acces-inconnus { margin-bottom: var(--space-4); }
+.acces .table tr[aria-current] td { background: var(--action-soft); }
+.acces-form .form-section:last-of-type { margin-bottom: 0; }
+.acces-projets-tete { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap;
+  margin: 0 0 var(--space-3); }
+.acces-projets-tete .form-section-title { margin: 0; }
+.acces-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); }
+.acces-form:not(:has(input[name="role"][value="po"]:checked)) .acces-projets { display: none; }
+@media (max-width: 560px) { .acces-choix { grid-template-columns: minmax(0, 1fr); } }
+.acces .chip { white-space: nowrap; }
+
+/* Menus locaux (atelier du 21/10/2026) : « Accéder à... » d'une fiche, Spécifications des onglets d'un projet, crayon des
+   liens. Un <details> dont la liste flotte sous le bouton ; hub.js le referme au clic ailleurs ou sur Échap. */
+.menu-local { position: relative; display: inline-block; }
+.menu-local > summary { list-style: none; cursor: pointer; }
+.menu-local > summary::-webkit-details-marker { display: none; }
+.menu-local-liste { position: absolute; z-index: 20; top: calc(100% + var(--space-1)); right: 0; min-width: 200px;
+  display: flex; flex-direction: column; padding: var(--space-1); background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-2); }
+.menu-local-liste > a { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--text);
+  white-space: nowrap; display: flex; justify-content: space-between; gap: var(--space-3); }
+.menu-local-liste > a:hover { background: var(--action-soft); text-decoration: none; }
+/* Un environnement pas réglé ou décoché (case Actif) : caché, display: flex ci-dessus ne l'emporte pas sur hidden. */
+.menu-local-liste > a[hidden], .acces-env[hidden] { display: none; }
+.menu-local-liste > a.active { font-weight: var(--fw-semibold); color: var(--text-heading); }
+.projet-head .acces-env { margin-left: auto; }
+.acces-env > summary::after, .onglets-groupe > summary::after { content: "\25BE"; margin-left: var(--space-1); font-size: var(--fs-10); }
+
+/* L'accueil : les tuiles comptent les projets par statut et filtrent les fiches (radios et CSS seuls). */
+.filtre-statut { position: absolute; opacity: 0; pointer-events: none; }
+.tuile-filtre { cursor: pointer; border: 1px solid var(--border); }
+.tuile-filtre:hover { border-color: var(--action); }
+#filtre-statut-tout:checked ~ .tiles [for="filtre-statut-tout"],
+#filtre-statut-prototypage:checked ~ .tiles [for="filtre-statut-prototypage"],
+#filtre-statut-developpement:checked ~ .tiles [for="filtre-statut-developpement"],
+#filtre-statut-recette:checked ~ .tiles [for="filtre-statut-recette"],
+#filtre-statut-production:checked ~ .tiles [for="filtre-statut-production"],
+#filtre-statut-cadrage:checked ~ .tiles [for="filtre-statut-cadrage"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+.accueil:has(#filtre-statut-prototypage:checked) .projet:not([data-statut="prototypage"]),
+.accueil:has(#filtre-statut-developpement:checked) .projet:not([data-statut="developpement"]),
+.accueil:has(#filtre-statut-recette:checked) .projet:not([data-statut="recette"]),
+.accueil:has(#filtre-statut-production:checked) .projet:not([data-statut="production"]),
+.accueil:has(#filtre-statut-cadrage:checked) .projet:not([data-statut="cadrage"]) { display: none; }
+
+/* L'en-tête d'un projet : nom, statut, environnements en boutons côte à côte, crayon du tech admin. */
+.projet-entete { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.projet-entete h1 { margin: 0; }
+.projet-envs { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; align-items: center; }
+.projet-envs > a[hidden] { display: none; }
+.reglages-crayon .menu-local-liste { min-width: min(520px, calc(100vw - 2 * var(--space-4))); padding: var(--space-3); }
+.reglages-crayon .reglages-table { width: 100%; }
+.reglages-crayon .reglages-table .input { width: 100%; }
+.reglages-actif { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tabs .onglets-groupe > summary { padding: var(--space-2) var(--space-3); color: var(--text-secondary); border-bottom: 2px solid transparent; }
+.tabs .onglets-groupe > summary.active { color: var(--text-heading); border-bottom-color: var(--action); }
+.tabs .onglets-groupe .menu-local-liste { left: 0; right: auto; }
+
+/* Résumé d'un projet : repères et builds côte à côte, chiffres des exigences en tuiles qui mènent à l'onglet, courbe. */
+.resume { align-items: start; margin-bottom: var(--space-4); }
+.resume .card { margin: 0; }
+.builds { width: 100%; }
+.kpi-exigences { margin-bottom: var(--space-3); }
+.kpi-exigences .tile:hover { border-color: var(--action); text-decoration: none; }
+/* la courbe : axe des nombres à gauche, axe du temps dessous, graduations en HTML pour que le texte ne s'étire pas */
+.courbe-exigences { margin: 0; }
+.courbe-titre { font-weight: var(--fw-semibold); color: var(--text-heading); margin-bottom: var(--space-3); }
+.courbe-zone { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-2); padding-top: var(--space-2); }
+.courbe-y { position: relative; font-size: var(--fs-12); color: var(--text-muted); text-align: right; }
+.courbe-y span { position: absolute; right: 0; transform: translateY(50%); line-height: 1; }
+.courbe-y .courbe-y-largeur { position: static; visibility: hidden; }
+.courbe-exigences svg { width: 100%; height: 160px; display: block; border-left: 1px solid var(--border-field);
+  border-bottom: 1px solid var(--border-field); overflow: visible; }
+.courbe-grille line { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.courbe-x { grid-column: 2; position: relative; height: 1.75em; font-size: var(--fs-12); color: var(--text-muted); }
+.courbe-x span { position: absolute; top: var(--space-1); transform: translateX(-50%); white-space: nowrap; }
+.courbe-x span:first-child { transform: none; }
+.courbe-x span:last-child { transform: translateX(-100%); }
+.courbe-exigences polyline { fill: none; stroke: var(--action); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.courbe-exigences polygon { fill: var(--action-soft); stroke: none; }
+
+/* Architecture d'un projet : les blocs du flux, de gauche à droite (de haut en bas sur un téléphone). */
+.flux { display: flex; align-items: stretch; gap: var(--space-2); flex-wrap: wrap; }
+.flux-bloc { flex: 1 1 160px; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-page); }
+.flux-app { border-color: var(--action); }
+.flux-titre { font-weight: var(--fw-semibold); color: var(--text-heading); }
+.flux-ligne { font-size: var(--fs-13); display: flex; justify-content: space-between; gap: var(--space-2); }
+.flux-fleche { align-self: center; color: var(--text-muted); font-weight: var(--fw-bold); }
+
+/* Release (22/10/2026) : la zone où glisser le zip, autour du bouton .file-pick du kit ; hub.js la marque survolée. */
+.release { align-items: start; }
+.depot-zone { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4); margin-bottom: var(--space-2); border: 2px dashed var(--border-field);
+  border-radius: var(--radius-md); background: var(--surface-hover); }
+.depot-survol .depot-zone { border-color: var(--action); background: var(--action-soft); }
+.depot-zone .file-pick-name:empty { display: none; }
+.depot-zone .file-pick-name { flex-basis: 100%; overflow-wrap: anywhere; }
+/* Les variables à reporter d'une release (28/10/2026) : des lignes de fichier de réglages, à chasse fixe. */
+.variables-env { font-family: var(--font-mono); font-size: var(--fs-12); }
+/* Les releases d'un dépôt (29/10/2026) : mêmes colonnes d'un tableau à l'autre ; dans chaque environnement, l'état
+   puis son bouton, l'un sous l'autre ; un état long revient à la ligne. Sur un écran étroit, la mise en page du kit. */
+@media (min-width: 768px) {
+  .releases-table { table-layout: fixed; }
+  .releases-table .rel-version { width: 9rem; }
+  .releases-table .rel-deposee { width: 13rem; }
+  .releases-table .rel-zip { width: 12rem; }
+}
+/* La page Release du menu (30/11/2026) : une ligne par dépôt ; dans Dev et Prod, la version et son état, puis le moment,
+   sans jamais déborder ; les boutons l'un à côté de l'autre, alignés à droite. */
+@media (min-width: 768px) {
+  .releases-menu { table-layout: fixed; }
+  .releases-menu .rel-projet { width: 15%; }
+  .releases-menu .rel-zip-dernier { width: 19%; }
+  .releases-menu .rel-actions { width: 15rem; }
+}
+.rel-env { display: flex; flex-direction: column; gap: var(--space-1); }
+.rel-env-tete { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.rel-env .badge { white-space: normal; text-align: left; }
+.rel-boutons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.rel-synchro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.rel-synchro form { margin: 0; }
+.table-bar-end .rel-synchro { flex-direction: row; align-items: center; margin-right: var(--space-3); }
+.rel-etape { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.rel-etape .badge { white-space: normal; text-align: left; }
+.rel-etape form { margin: 0; }
+
+/* Ateliers d'un projet (26/10/2026) : une carte par atelier, son compte rendu dépliable ; le transcript sur sa page,
+   chaque réplique avec son moment et son intervenant. */
+.ateliers { display: flex; flex-direction: column; gap: var(--space-3); }
+.ateliers .card { margin: 0; }
+.atelier-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
+.atelier .doc { margin: var(--space-2) 0; border: 1px solid var(--border); }
+.atelier-lire { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.transcript-page { max-width: 110ch; }
+.replique { display: grid; grid-template-columns: 5.5em 7em minmax(0, 1fr); gap: var(--space-3); margin: 0;
+  padding: var(--space-2) 0; border-top: 1px solid var(--border); }
+.replique:first-child { border-top: 0; }
+.replique-quand { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); }
+.replique-qui { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-secondary); }
+.replique-texte { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .replique { grid-template-columns: auto minmax(0, 1fr); }
+  .replique-texte { grid-column: 1 / -1; }
+}
+
+/* Planning du tech admin (26/10/2026) : une piste par projet sur un même axe du temps, défilant dans sa carte sur un
+   écran étroit ; la barre va du début du projet à aujourd'hui, à la couleur de son état. */
+.planning-defile { overflow-x: auto; overflow-y: hidden; padding: var(--space-1) 0; }
+.planning-grille { display: grid; grid-template-columns: minmax(9em, max-content) minmax(560px, 1fr); align-items: center;
+  row-gap: var(--space-1); column-gap: var(--space-3); }
+.planning-nom { font-size: var(--fs-13); font-weight: var(--fw-semibold); white-space: nowrap; }
+.planning-axe { position: relative; height: 1.75em; font-size: var(--fs-12); color: var(--text-muted);
+  border-bottom: 1px solid var(--border-field); }
+.planning-axe span { position: absolute; bottom: var(--space-1); white-space: nowrap; padding-left: var(--space-1); }
+.planning-piste { position: relative; height: var(--control-h-sm); background: var(--surface-page); border-radius: var(--radius-sm); }
+.planning-mois { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--border); }
+.planning-barre { position: absolute; top: calc(50% - var(--space-2) / 2); height: var(--space-2); border-radius: var(--radius-full); background: var(--data-info); opacity: 0.45; }
+.planning-barre.planning-bloque { background: var(--danger); }
+.planning-barre.planning-attente-metier, .planning-barre.planning-attente-banque { background: var(--warning); }
+.planning-barre.planning-termine { background: var(--success); }
+.planning-barre.planning-pause, .planning-barre.planning-aucun { background: var(--border-field); }
+.planning-piste > span { transform: translateX(-50%); }
+.planning-piste > .planning-mois, .planning-piste > .planning-barre { transform: none; }
+.planning-piste > .planning-echeance { transform: translateX(-50%) rotate(45deg); }
+.planning-livraison { position: absolute; top: calc(50% - var(--space-4) / 2); width: 2px; height: var(--space-4); display: inline-block; background: var(--action); }
+.planning-livraison.planning-technique { background: var(--text-muted); }
+.planning-atelier { position: absolute; top: calc(50% - var(--space-3) / 2); width: var(--space-3); height: var(--space-3); display: inline-block; border-radius: 50%;
+  background: var(--warning-accent); border: 2px solid var(--surface); }
+.planning-atelier.planning-prevu { background: var(--surface); border-color: var(--warning-accent); }
+.planning-echeance { position: absolute; top: calc(50% - var(--space-3) / 2); width: var(--space-3); height: var(--space-3); display: inline-block; background: var(--danger);
+  transform: translateX(-50%) rotate(45deg); }
+.planning-jour { position: absolute; top: -2px; bottom: -2px; width: 2px; display: inline-block; background: var(--text-heading); }
+.planning-legende { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
+.planning-legende > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.planning-legende .planning-livraison, .planning-legende .planning-atelier, .planning-legende .planning-echeance,
+.planning-legende .planning-jour { position: static; transform: none; }
+.planning-legende .planning-echeance { transform: rotate(45deg); }
+.planning-legende .planning-jour { height: var(--space-3); }
+.planning-table td { vertical-align: top; }
+.planning-table td:nth-child(3) { min-width: 16em; }
+.planning-table td:nth-child(6) { min-width: 22em; }
+.planning-table td:nth-child(7) { min-width: 14em; }
+.planning-depot + .planning-depot { margin-top: var(--space-1); }
+.planning-noter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.planning-noter .input { width: auto; }
+.planning-journal { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.planning-journal li { padding: var(--space-2) 0 var(--space-2) var(--space-3); border-top: 1px solid var(--border);
+  border-left: 3px solid var(--border-field); }
+.planning-journal li.planning-note { border-left-color: var(--action); }
+.planning-journal li.planning-transfert { border-left-color: var(--success); }
+.planning-journal li div { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Le bonhomme du hub (Ctrl+Shift+B, 18/11/2026), en surimpression de la page : Bruno debout en bas de l'écran, à gauche
+   d'un panneau de discussion flottant ; la page reste utilisable derrière (fenêtre non modale). */
+dialog.agent-fenetre { position: fixed; inset: auto var(--space-6) var(--space-6) auto; z-index: 40; margin: 0; padding: 0;
+  width: min(460px, calc(100vw - 320px)); border: 0; background: transparent; overflow: visible; color: inherit; }
+.agent-panneau { display: flex; flex-direction: column; max-height: calc(100vh - var(--header-h) - 2 * var(--space-6));
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-2); }
+.agent-panneau .drawer-body { overflow-y: auto; }
+.agent-panneau .drawer-head { cursor: grab; user-select: none; touch-action: none; }
+.agent-tire .drawer-head { cursor: grabbing; }
+.agent-tire .agent-panneau { box-shadow: var(--shadow-lift); }
+.agent-portrait { position: absolute; right: calc(100% - var(--space-4)); bottom: calc(-1 * var(--space-6));
+  height: min(380px, 62vh); aspect-ratio: 314 / 800; pointer-events: none; }
+.agent-corps, .agent-haut { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.agent-piece { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Les articulations, en part du personnage : le cou, le coude droit, les hanches */
+.agent-tete { transform-origin: 51% 21.5%; }
+.agent-bras { transform-origin: 84% 42%; }
+.agent-jambe-g { transform-origin: 32% 61%; }
+.agent-jambe-d { transform-origin: 63% 61%; }
+.agent-buste { transform-origin: 50% 62%; }
+/* Au repos, il respire et hoche un peu la tête ; hub.js reprend la main quand il bouge */
+.agent-fenetre:not(.agent-bouge) .agent-buste { animation: agent-souffle 3.6s ease-in-out infinite; }
+.agent-fenetre:not(.agent-bouge) .agent-tete { animation: agent-hoche 5.2s ease-in-out infinite; }
+@keyframes agent-souffle { 50% { transform: scaleY(1.012); } }
+@keyframes agent-hoche { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-1.6deg); } 60% { transform: rotate(1deg); } }
+.agent-absent { position: fixed; right: var(--space-6); bottom: var(--space-6); z-index: 40; max-width: 420px;
+  box-shadow: var(--shadow-2); }
+.agent { display: flex; flex-direction: column; gap: var(--space-3); }
+.agent-fil { display: flex; flex-direction: column; gap: var(--space-2); max-height: 42vh; overflow-y: auto; flex: none; }
+.agent-fil:has(~ .agent-proposition) { max-height: 22vh; }
+.agent-bulle { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); max-width: 88%;
+  white-space: pre-line; border: 1px solid var(--border); }
+.agent-agent { align-self: flex-start; background: var(--surface-hover); }
+.agent-personne { align-self: flex-end; background: var(--surface); border-color: var(--action); }
+.agent-attente { color: var(--text-muted); font-style: italic; }
+.agent-saisie textarea { width: 100%; }
+.agent-sujets { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.agent-sujets .chip { color: var(--text-muted); border: 1px solid var(--border); }
+.agent-sujets .agent-couvert { color: var(--text-heading); border-color: var(--success); }
+.agent-reprise { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: 0; }
+.agent-relance { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.agent-besoin { margin: var(--space-2) 0; max-height: 24vh; overflow-y: auto; }
+.agent-besoin summary { cursor: pointer; }
+.agent-besoin h3 { margin: var(--space-2) 0 0; font-size: var(--fs-14); }
+.agent-saisie .form-actions { flex-wrap: wrap; }
+/* Porte 15 (15/12/2026) : le bouton du CTO Office Portal qui l'appelle */
+.portail-bonhomme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.portail-bonhomme-tete { flex: none; width: calc(var(--space-7) + var(--space-2)); height: calc(var(--space-7) + var(--space-2)); overflow: hidden; border-radius: var(--radius-full); background: var(--surface-hover); }
+.portail-bonhomme-tete img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.portail-bonhomme-texte { flex: 1 1 260px; min-width: 0; }
+.portail-bonhomme-texte h2, .portail-bonhomme-texte p { margin: 0; }
+.portail-bonhomme-texte h2 { font-size: var(--fs-16); }
+.agent-proposition h3 { margin-top: 0; }
+.agent-arrivee .agent-portrait { animation: agent-monte 1.4s cubic-bezier(.22, 1.15, .36, 1) both; }  /* sans hâte (Bruno) */
+.agent-arrivee .agent-panneau { animation: agent-parle .45s ease-out 1.1s both; }  /* une fois Bruno arrivé */
+@keyframes agent-monte { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes agent-parle { from { transform: translateY(12px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Le bouton Parler pendant qu'on lui répond à la voix */
+.agent-saisie .agent-ecoute { border-color: var(--danger); color: var(--danger); }
+.agent-panneau .btn[hidden] { display: none; }  /* un .btn est inline-flex : hidden ne suffit pas */
+@media (prefers-reduced-motion: reduce) { .agent-arrivee .agent-portrait, .agent-arrivee .agent-panneau, .agent-buste,
+  .agent-tete { animation: none !important; } }
+.cadrage-bloc { margin-bottom: var(--space-4); }
+.cadrage-modifier { margin-top: var(--space-3); }
+.cadrage-prompt { width: 100%; font-family: var(--font-mono); font-size: var(--fs-12); }
+
+/* La documentation d'un projet (30/11/2026) : la présentation et les guides par rôle, à partager et à imprimer. */
+.doc-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-4); }
+.doc-carte { border-top: 3px solid var(--brand-rule); padding: var(--space-4); display: flex; flex-direction: column; }
+.doc-carte h2 { margin: var(--space-2) 0; }
+.doc-carte p { margin: 0 0 var(--space-2); }
+.doc-carte p:last-child { margin-top: auto; padding-top: var(--space-2); }
+.doc-carte-public { margin: 0; }
+.doc-actions { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); max-width: 210mm; }
+.doc-imprimable { max-width: 210mm; padding: 0; }
+.doc-bandeau { border-top: 6px solid var(--brand-rule); border-bottom: 1px solid var(--border); padding: var(--space-4) var(--space-5) var(--space-3); }
+.doc-bandeau h2 { font-size: var(--fs-20); margin: var(--space-1) 0; color: var(--text-heading); }
+.doc-logo { float: right; height: calc(var(--space-6) + var(--space-1)); width: auto; margin-left: var(--space-4); }
+.doc-projet { margin: 0; font-size: var(--fs-12); font-weight: var(--fw-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--action); }
+.doc-meta { margin: 0; font-size: var(--fs-12); color: var(--text-secondary); }
+.doc-imprimable .doc-corps { max-width: none; padding: var(--space-2) var(--space-5) var(--space-5); }
+.doc-imprimable .doc-corps h3 { color: var(--text-heading); border-bottom: 1px solid var(--border); padding-bottom: var(--space-1); }
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  /* L'en-tête, le pied et le défilement : la règle d'impression du kit ; ici ce que le portail ajoute. */
+  .projet-entete, .projet-entete + .lead, nav.tabs, .doc-actions, .agent { display: none !important; }
+  .doc-imprimable { max-width: none; box-shadow: none; border: 0; }
+  .doc-imprimable .doc-corps { font-size: 10.5pt; line-height: 1.4; padding: var(--space-2) 0 0; }
+  .doc-bandeau { padding: var(--space-3) 0; }
+  .doc-logo.appbar-logo-light { display: block !important; }
+  .doc-logo.appbar-logo-dark { display: none !important; }
+  .doc-imprimable h3, .doc-imprimable h4 { break-after: avoid; }
+  .doc-imprimable table, .doc-imprimable li { break-inside: avoid; }
+}
+/* Les écrans d'un document : l'application telle qu'on la voit, encadrée, sa légende dessous. */
+.doc-figure { margin: var(--space-3) 0 var(--space-4); }
+.doc-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.doc-figure figcaption { margin-top: var(--space-1); font-size: var(--fs-12); color: var(--text-secondary); }
+@media print { .doc-figure { break-inside: avoid; } }
+
+/* CTO Office Portal (30/11/2026) : la porte d'entrée des applications en production, ouverte à tous (/portal). */
+.portail-marque { display: inline-grid; grid-template-columns: repeat(2, var(--space-3)); gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-md); background: var(--green-900); }
+.portail-marque::before, .portail-marque::after { content: ""; width: var(--space-3); height: var(--space-3); border-radius: var(--radius-sm); background: var(--green-300); }
+.portail-bascule { margin: 0; }
+.portail-page { padding-top: 0; }
+.portail-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6);
+  margin: 0 calc(-1 * var(--space-5)) var(--space-5); padding: var(--space-6) var(--space-6);
+  background: radial-gradient(ellipse 60% 140% at 85% 0%, var(--green-700), transparent 70%), linear-gradient(120deg, var(--green-900), var(--green-800)); color: var(--white); }
+.portail-tete-texte { flex: 1 1 520px; min-width: 0; }
+.portail-tete-outils { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
+.portail-tete-outils .portail-meteo-synthese { margin: 0; }
+.portail-tete h1 { margin: 0; font-size: var(--fs-40); line-height: var(--lh-tight); color: var(--white); letter-spacing: -0.02em; }
+.portail-surtitre { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); font-size: var(--fs-13);
+  font-weight: var(--fw-semibold); letter-spacing: .08em; text-transform: uppercase; color: var(--green-300); }
+.portail-pouls { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-full); background: var(--green-500); animation: portail-pouls 1.8s ease-out infinite; }
+@keyframes portail-pouls { 0% { box-shadow: 0 0 0 0 var(--green-500); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.portail-sous-titre { display: block; margin-top: var(--space-2); font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--green-100); }
+.portail-recherche { display: block; flex: 0 1 420px; }
+.portail-recherche .input { width: 100%; }
+/* Les icônes du bandeau, reprises du premier portail à une taille intermédiaire (Bruno, 01/12/2026). */
+.portail-mosaique { flex: 0 0 250px; position: relative; height: 150px; margin-right: var(--space-5); }
+.portail-tuile { position: absolute; border-radius: 25%; box-shadow: var(--shadow-2); animation: portail-flotte 7s ease-in-out infinite; }
+.portail-tuile-1 { left: 28px; top: 4px; width: 76px; }
+.portail-tuile-2 { left: 124px; top: 0; width: 66px; animation-delay: .8s; }
+.portail-tuile-3 { left: 64px; top: 86px; width: 64px; animation-delay: 1.6s; }
+.portail-tuile-4 { left: 160px; top: 70px; width: 72px; animation-delay: 2.4s; }
+.portail-tuile-plus { position: absolute; left: 0; top: 100px; width: calc(var(--space-6) + var(--space-2)); height: calc(var(--space-6) + var(--space-2)); border-radius: var(--radius-lg); border: 2px dashed var(--green-300);
+  display: flex; align-items: center; justify-content: center; color: var(--green-100); font-size: var(--fs-20); }
+@keyframes portail-flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .portail-tuile { animation: none; } }
+.portail-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: var(--space-4); }
+/* Les en-têtes d'une même rangée ont la même hauteur (Bruno, 01/12/2026) : chaque carte prend deux rangées de la
+   grille, l'en-tête et le corps, en sous-grille ; d'une rangée à l'autre, la même hauteur minimale. */
+.portail-carte { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.portail-carte:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.portail-carte[hidden] { display: none; }
+.portail-carte-corps { display: flex; flex-direction: column; }
+/* La page d'une application (01/12/2026) : sa carte, puis ses documents en grille. */
+.portail-detail { display: flex; flex-direction: column; margin-bottom: var(--space-5); }
+.portail-detail:hover { transform: none; box-shadow: none; }
+.portail-detail h1 { margin: 0; font-size: var(--fs-24); color: var(--text-heading); }
+.portail-documents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-4); }
+.portail-document { display: flex; flex-direction: column; margin: 0; }
+.portail-document h3 { margin: 0; }
+.portail-document-actions { margin: auto 0 0; padding-top: var(--space-2); }
+.portail-carte-tete { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--space-7) * 2.5); padding: var(--space-3) var(--space-4); background: var(--green-50); }
+.portail-teinte-tprm { background: var(--teal-bg); }
+.portail-teinte-govco { background: var(--indigo-bg); }
+.portail-teinte-hc { background: var(--success-bg); }
+.portail-carte-tete h2 { margin: 0; font-size: var(--fs-20); color: var(--text-heading); }
+.portail-icone { width: var(--space-7); height: var(--space-7); flex: none; border-radius: 25%; box-shadow: var(--shadow-1); }
+.portail-icone-petite { width: var(--space-5); height: var(--space-5); border-radius: 25%; vertical-align: middle; }
+.portail-accroche { margin: 0; font-size: var(--fs-13); color: var(--text-secondary); }
+.portail-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-1) 0 0; }
+.portail-acces { margin: 0; padding: var(--space-1) var(--space-4); font-size: var(--fs-13); border-bottom: 1px solid var(--border); font-weight: var(--fw-semibold); color: var(--success); }
+.portail-sans-acces { font-weight: var(--fw-regular); color: var(--text-muted); }
+/* La météo des applications (porte 3 du calendrier de l'avent) : l'état en mots, le point du kit (.dot) à sa couleur. */
+.portail-meteo-synthese { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: calc(-1 * var(--space-2)) 0 var(--space-5); }
+.portail-meteo { padding: var(--space-1) var(--space-4); font-size: var(--fs-13); border-bottom: 1px solid var(--border); }
+.portail-meteo-perturbee { background: var(--warning-bg); }
+.portail-meteo-indisponible { background: var(--danger-bg); }
+.portail-meteo-note + .portail-meteo-note { margin-top: var(--space-1); }
+.portail-meteo-lien { color: var(--white); font-size: var(--fs-13); font-weight: var(--fw-semibold); text-decoration: underline; text-underline-offset: 2px; }
+.portail-meteo-bande { margin-top: var(--space-5); }
+.portail-meteo-bande-texte { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.portail-meteo-bande .portail-meteo-synthese { margin: 0; }
+.portail-tete-meteo { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.portail-tete-meteo .portail-meteo-synthese { margin-bottom: 0; }
+.portail-meteo-appli { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--fw-semibold); }
+.portail-meteo-note { margin: 0; font-size: var(--fs-13); color: var(--text-secondary); }
+.portail-phrase { margin: var(--space-3) var(--space-4) 0; font-size: var(--fs-14); }
+.portail-bloc { margin: var(--space-3) var(--space-4) 0; }
+.portail-bloc-titre { margin: 0 0 var(--space-1); font-size: var(--fs-12); font-weight: var(--fw-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.portail-bloc .chips, .portail-docs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.portail-doc { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md);
+  font-weight: var(--fw-semibold); text-decoration: none; }
+.portail-doc:hover { border-color: var(--action); background: var(--action-soft); }
+.portail-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding: var(--space-3) var(--space-4) var(--space-4); }
+/* Votre avis en un clic (porte 6 du calendrier de l'avent) : au bas de la carte, puis sur le Résumé du projet */
+.portail-avis { padding: var(--space-2) var(--space-4); border-top: 1px solid var(--border); }
+.portail-avis-choix { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
+.portail-avis-titre { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-secondary); }
+.portail-avis-message { margin: var(--space-1) 0; font-size: var(--fs-13); color: var(--text-secondary); }
+.portail-avis-apercu { margin: 0 0 var(--space-3); }
+.portail-avis .avis-bouton { min-width: 0; }
+.avis-bouton[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+.avis-pouce { flex: none; vertical-align: middle; }
+.avis-choix-fenetre { margin-bottom: var(--space-3); }
+.avis-mot { overflow-wrap: anywhere; }
+.avis-suite { margin-top: var(--space-2); }
+/* Une question au PO et la demande d'accès (portes 10 et 19 du calendrier de l'avent) : carte, page, écran du PO */
+.portail-demandes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border-top: 1px solid var(--border); }
+.portail-demandes > p, .portail-demande-etat { flex-basis: 100%; }
+.portail-demande-etat p { margin: var(--space-1) 0 0; }
+.texte-lignes { white-space: pre-line; overflow-wrap: anywhere; }
+.faq > summary { cursor: pointer; font-weight: var(--fw-semibold); padding: var(--space-2) 0; overflow-wrap: anywhere; }
+.faq + .faq:not(.card) { border-top: 1px solid var(--border); }
+.question + .question { border-top: 1px solid var(--border); margin-top: var(--space-3); padding-top: var(--space-3); }
+.question > p { margin: 0 0 var(--space-1); }
+.question-reponse { border-left: var(--space-1) solid var(--action); padding-left: var(--space-3); margin-top: var(--space-2); }
+.question-reponse p { margin: 0 0 var(--space-1); }
+.demande-reponse .checks, .demande-reponse .publier-texte { margin-top: var(--space-3); }
+.demande-reponse:not(:has([name="publier"]:checked)) .publier-texte { display: none; }
+/* Le sondage du mois : des étoiles au clavier comme à la souris, remplies jusqu'à celle qui est choisie */
+.etoiles { border: 0; margin: 0 0 var(--space-3); padding: 0; }
+.etoiles legend { padding: 0; font-weight: var(--fw-semibold); }
+.etoiles-choix { display: inline-flex; gap: var(--space-1); margin-top: var(--space-1); }
+.etoile { position: relative; cursor: pointer; line-height: 0; border-radius: var(--radius-md); }
+.etoile-dessin { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-linejoin: round; }
+.etoile:has(input:checked) .etoile-dessin, .etoile:has(~ .etoile input:checked) .etoile-dessin,
+.etoiles-choix:hover .etoile:hover .etoile-dessin, .etoiles-choix:hover .etoile:has(~ .etoile:hover) .etoile-dessin { fill: var(--amber); stroke: var(--amber); }
+.etoile:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+/* Visite guidée : une seule taille pour toutes les fenêtres, quelles que soient l'image et la légende (01/12/2026) */
+dialog.portail-visite[open] { display: flex; flex-direction: column; height: min(820px, calc(100vh - var(--space-6))); }
+.portail-visite .drawer-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.portail-etape { margin: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.portail-etape[hidden] { display: none; }
+.portail-etape img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: contain; object-position: center top;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-hover); }
+.portail-etape figcaption { margin-top: var(--space-3); font-size: var(--fs-16); height: 4.5em; overflow: auto; flex: none; }
+.portail-etape figcaption span { color: var(--text-secondary); }
+.portail-visite .drawer-head h2 { flex: 1; }
+.portail-visite-actions [hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .portail-tuile, .portail-pouls, .portail-carte { animation: none; transition: none; } }
+
+
+/* Monitoring (01/12/2026) : le badge d'un état qui n'est pas OK ouvre le détail ; Logs et Variables en dernière colonne */
+.badge-detail { border: 0; font: inherit; cursor: pointer; }
+.badge-detail:hover { text-decoration: underline; }
+.monitoring-actions { display: flex; gap: var(--space-1); }
+.detail-probleme { overflow-wrap: anywhere; }
+.variable-aide { cursor: help; text-decoration: underline dotted; }
+
+/* La page Météo en bulletin météo (01/12/2026, Bruno : « si on a dit météo, il faut que ça ressemble plutôt à une
+   météo ») : le ciel du jour change avec le pire temps des applications, une prévision par application avec ses sept
+   derniers jours, puis le serveur et sa base. Couleurs du kit seulement. */
+.picto { display: block; flex: none; }
+.picto line { stroke-linecap: round; }
+.picto-rayons line { stroke: var(--warning-accent); stroke-width: 3.5; }
+.picto-soleil { fill: var(--warning-accent); }
+.picto-nuage { fill: var(--white); stroke: var(--grey-300); stroke-width: 1.5; }
+.picto-nuage-sombre { fill: var(--grey-600); stroke: var(--grey-700); }
+.picto-eclair { fill: var(--warning); }
+.picto-pluie line { stroke: var(--info); stroke-width: 3; }
+.picto-brume line { stroke: var(--grey-400); stroke-width: 3.5; }
+.picto-grand { width: 132px; height: 132px; }
+.picto-moyen { width: 56px; height: 56px; }
+.picto-petit { width: var(--space-5); height: var(--space-5); }
+.picto-grand.picto-disponible .picto-rayons { transform-origin: 32px 32px; animation: meteo-rayons 40s linear infinite; }
+.picto-grand.picto-indisponible .picto-eclair { animation: meteo-eclair 4s steps(1) infinite; }
+@keyframes meteo-rayons { to { transform: rotate(360deg); } }
+@keyframes meteo-eclair { 0%, 100% { opacity: 1; } 92% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .picto-grand .picto-rayons, .picto-grand .picto-eclair { animation: none; } }
+
+.meteo-ciel { gap: var(--space-4) var(--space-6); padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.meteo-ciel.ciel-disponible { background: radial-gradient(circle at 10% 40%, var(--warning-accent), transparent 28%), linear-gradient(120deg, var(--info), var(--teal)); }
+.meteo-ciel.ciel-eclaircies { background: radial-gradient(circle at 10% 40%, var(--warning-accent), transparent 22%), linear-gradient(120deg, var(--info), var(--slate) 55%, var(--grey-600)); }
+.meteo-ciel.ciel-perturbee { background: linear-gradient(120deg, var(--slate), var(--grey-600) 55%, var(--grey-700)); }
+.meteo-ciel.ciel-indisponible { background: radial-gradient(circle at 12% 30%, var(--grey-600), transparent 45%), linear-gradient(120deg, var(--grey-800), var(--indigo)); }
+.meteo-ciel.ciel-inconnu { background: linear-gradient(120deg, var(--grey-700), var(--slate)); }
+/* En sombre, les jetons de texte du kit s'éclaircissent : un ciel de nuit sur ses fonds (audit du 02/12/2026, le texte
+   blanc y tombait à 1,7:1). Les ciels en gris fixe n'ont pas besoin de changer. */
+[data-theme="dark"] .meteo-ciel.ciel-disponible { background: radial-gradient(circle at 10% 40%, var(--warning-border), transparent 28%), linear-gradient(120deg, var(--info-bg), var(--teal-bg)); }
+[data-theme="dark"] .meteo-ciel.ciel-eclaircies { background: radial-gradient(circle at 10% 40%, var(--warning-border), transparent 22%), linear-gradient(120deg, var(--info-bg), var(--slate-bg) 55%, var(--grey-700)); }
+[data-theme="dark"] .meteo-ciel.ciel-perturbee { background: linear-gradient(120deg, var(--slate-bg), var(--grey-700)); }
+[data-theme="dark"] .meteo-ciel.ciel-indisponible { background: radial-gradient(circle at 12% 30%, var(--grey-700), transparent 45%), linear-gradient(120deg, var(--grey-800), var(--indigo-bg)); }
+[data-theme="dark"] .meteo-ciel.ciel-inconnu { background: linear-gradient(120deg, var(--grey-700), var(--slate-bg)); }
+.meteo-ciel .portail-tete-texte { flex: 1 1 420px; }
+.meteo-ciel .portail-meteo-synthese { margin: var(--space-4) 0 0; }
+.meteo-bulletin { margin: var(--space-2) 0 0; font-size: var(--fs-28); line-height: var(--lh-tight); font-weight: var(--fw-semibold); color: var(--white); }
+.meteo-indice { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); margin: 0; text-align: right; color: var(--white); }
+.meteo-indice-valeur { font-size: var(--fs-display); font-weight: var(--fw-bold); line-height: 1; letter-spacing: -0.03em; }
+.meteo-indice-sur { font-size: var(--fs-28); font-weight: var(--fw-regular); opacity: .75; }
+.meteo-indice-legende { font-size: var(--fs-14); opacity: .85; }
+
+.meteo-section { margin: var(--space-6) 0 var(--space-3); font-size: var(--fs-20); color: var(--text-heading); }
+.meteo-villes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-4); }
+.meteo-ville { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--surface); border: 1px solid var(--border);
+  border-top: 4px solid var(--success); border-radius: var(--radius-lg); }
+.meteo-ville.ciel-eclaircies { border-top-color: var(--warning-border); }
+.meteo-ville.ciel-perturbee { border-top-color: var(--warning); }
+.meteo-ville.ciel-indisponible { border-top-color: var(--danger); background: var(--danger-bg); }
+.meteo-ville.ciel-inconnu { border-top-color: var(--grey-400); }
+.meteo-ville-tete { display: flex; align-items: center; gap: var(--space-3); }
+.meteo-ville-nom { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; }
+.meteo-ville-nom h3 { margin: 0; font-size: var(--fs-16); }
+.meteo-mesures, .meteo-base-chiffres { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; }
+.meteo-mesures dt, .meteo-base-chiffres dt { font-size: var(--fs-12); color: var(--text-muted); }
+.meteo-mesures dd, .meteo-base-chiffres dd { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-semibold); }
+.meteo-ville-notes { flex: 1; }
+.meteo-jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-1); margin: 0; padding: var(--space-2) 0 0; list-style: none; border-top: 1px solid var(--border); }
+.meteo-jours li { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-1) 0; border-radius: var(--radius-md); }
+.meteo-jour-nom { font-size: var(--fs-12); color: var(--text-muted); }
+.meteo-jour-aujourdhui { background: var(--surface-hover); }
+.meteo-jour-aujourdhui .meteo-jour-nom { font-weight: var(--fw-semibold); color: var(--text); }
+
+.meteo-station { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); padding: var(--space-3) var(--space-5); border-radius: var(--radius-lg); background: linear-gradient(100deg, var(--info-bg), var(--surface)); border: 1px solid var(--info-border); }
+.meteo-section-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.meteo-regles { display: grid; gap: var(--space-4); margin: 0 0 var(--space-4); }
+.meteo-regles > div { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-4); align-items: center; }
+.meteo-regles .picto { grid-row: span 2; }
+.meteo-regles dt { align-self: end; font-weight: var(--fw-bold); color: var(--text-heading); }
+.meteo-regles dd { align-self: start; margin: 0; }
+.meteo-station.ciel-eclaircies { background: linear-gradient(100deg, var(--warning-bg), var(--surface)); border-color: var(--warning-border); }
+.meteo-station.ciel-perturbee { background: linear-gradient(100deg, var(--warning-bg), var(--surface)); border-color: var(--warning-border); }
+.meteo-station.ciel-indisponible { background: linear-gradient(100deg, var(--slate-bg), var(--surface)); border-color: var(--danger-border); }
+.meteo-station-titre { margin: 0; font-size: var(--fs-20); font-weight: var(--fw-semibold); color: var(--text-heading); }
+.meteo-releve { margin: var(--space-1) 0 0; font-size: var(--fs-13); color: var(--text-secondary); }
+.meteo-jauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+@media (max-width: 1279px) { .meteo-jauges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.meteo-jauge { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.meteo-jauge-tete h3 { margin: 0; font-size: var(--fs-16); color: var(--text-heading); font-weight: var(--fw-semibold); }
+.meteo-jauge-tete p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+.meteo-jauge-corps { display: flex; align-items: center; gap: var(--space-4); min-height: 124px; }
+.meteo-jauge-texte { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.meteo-jauge-valeur { margin: 0; font-size: var(--fs-40); font-weight: var(--fw-bold); line-height: 1; color: var(--text-heading); font-variant-numeric: tabular-nums; }
+.meteo-jauge-valeur.muted { font-size: var(--fs-16); font-weight: var(--fw-regular); }
+.meteo-jauge-taille { font-size: var(--fs-28); }
+.meteo-jauge-unite { font-size: var(--fs-20); font-weight: var(--fw-regular); color: var(--text-secondary); }
+.meteo-jauge-detail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--fs-13); color: var(--text-secondary); }
+.meteo-jauge-detail:empty { display: none; }
+.instr { flex: none; height: 124px; width: auto; overflow: visible; }
+.instr-barometre { width: 132px; height: auto; }
+.instr-verre { fill: var(--surface-hover); stroke: var(--grey-300); stroke-width: 1.5; }
+.instr-graduation { fill: none; stroke: var(--grey-400); stroke-width: 1.5; }
+.instr-seuil { stroke: var(--danger-border); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.instr-liquide { fill: var(--success); }
+.jauge-charge .instr-liquide { fill: var(--warning); }
+.jauge-tendu .instr-liquide { fill: var(--danger); }
+.jauge-vide .instr-liquide, .jauge-vide .instr-eau, .jauge-vide .instr-aiguille { opacity: 0.25; }
+.instr-eau { fill: var(--info); opacity: 0.8; }
+.instr-cadran { fill: none; stroke: var(--surface-hover); stroke-width: 14; }
+.instr-arc { fill: none; stroke-width: 8; }
+.instr-arc-calme { stroke: var(--success-border); }
+.instr-arc-charge { stroke: var(--warning-border); }
+.instr-arc-tendu { stroke: var(--danger-border); }
+.instr-aiguille { fill: var(--text-heading); }
+.instr-pivot { fill: var(--surface); stroke: var(--text-heading); stroke-width: 3; }
+.meteo-base .instr-eau { opacity: 0.6; }
+.meteo-courbe { display: block; width: 100%; height: 56px; margin-top: auto; overflow: visible; }
+.meteo-courbe-ligne { fill: none; stroke: var(--success); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.meteo-courbe-aire { fill: var(--success-bg); }
+.meteo-courbe-seuil { stroke: var(--danger-border); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.jauge-charge .meteo-courbe-ligne { stroke: var(--warning); }
+.jauge-charge .meteo-courbe-aire { fill: var(--warning-bg); }
+.jauge-tendu .meteo-courbe-ligne { stroke: var(--danger); }
+.jauge-tendu .meteo-courbe-aire { fill: var(--danger-bg); }
+.meteo-base .meteo-courbe-ligne { stroke: var(--info); }
+.meteo-base .meteo-courbe-aire { fill: var(--info-bg); }
+.meteo-courbe-legende { display: flex; justify-content: space-between; margin: 0; font-size: var(--fs-12); color: var(--text-muted); }
+.meteo-schemas-ouvrir { align-self: flex-start; }
+.meteo-schemas ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.meteo-schemas li { display: grid; grid-template-columns: minmax(120px, 340px) minmax(80px, 1fr) auto; align-items: center; gap: var(--space-3); font-size: var(--fs-13); }
+.meteo-schema-nom { font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meteo-schema-barre { height: var(--space-2); background: var(--surface-hover); border-radius: var(--radius-full); overflow: hidden; }
+.meteo-schema-barre span { display: block; height: 100%; background: var(--info); border-radius: var(--radius-full); }
+.meteo-schema-taille { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+
+/* L'écran Logs (03/12/2026) : le message revient à la ligne, la trace se déplie sous lui */
+.log-message { overflow-wrap: anywhere; }
+.log-trace pre { margin: var(--space-1) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--fs-12); }
+/* Écran Logs (07/12/2026) : la sortie du démarrage en un bloc, les repères sous le nom séparés d'un point. */
+.log-sortie { margin: 0; padding: var(--space-3) var(--space-4); background: var(--surface-page); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--fs-12); line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+.logs-meta { margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-2); }
+.logs-meta span + span::before { content: "\00b7"; margin-right: var(--space-2); }
+
+/* Le personnage de Noël dans le badge du compte (porte 9 du calendrier de l'avent) : sa tête, déjà ronde et sur son disque,
+   prend la place des initiales ; elle a son propre couvre-chef, le bonnet de saison du kit ne s'y pose pas. */
+.avatar-tete img { display: block; width: 100%; height: 100%; border-radius: var(--radius-full); }
+.avatar-tete .season-hat { display: none; }
+/* Les demandes d'aide et l'usage des applications (portes 14 et 21 du calendrier de l'avent) */
+.aide-mot p { margin: var(--space-1) 0 0; white-space: pre-line; overflow-wrap: anywhere; max-width: 60ch; }
+.usage-barres { display: inline-flex; align-items: flex-end; gap: calc(var(--space-1) / 2); height: var(--space-6); }
+.usage-barres > span { display: flex; align-items: flex-end; width: var(--space-2); height: 100%; }
+.usage-barres > span > span { display: block; width: 100%; min-height: 1px; background: var(--action); }
+.usage-tete { padding-top: var(--space-5); }
+/* Quoi de neuf ? et L'IA à la banque (portes des 17 et 18 décembre 2026) */
+.journal-filtre { margin-bottom: var(--space-5); }
+.journal-jour { margin-bottom: var(--space-5); }
+.journal-date { margin: 0 0 var(--space-2); font-size: var(--fs-16); color: var(--text-heading); }
+.journal-entree { display: flex; align-items: flex-start; gap: var(--space-4); margin: 0 0 var(--space-3); }
+.journal-texte { flex: 1; min-width: 0; }
+.journal-texte h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-1); font-size: var(--fs-16); }
+.journal-texte p { margin: 0; }
+.journal-muette { padding-top: var(--space-2); padding-bottom: var(--space-2); align-items: center; }
+.journal-muette .portail-icone { width: var(--space-5); height: var(--space-5); }
+.journal-muette .journal-texte { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.journal-muette h3 { margin: 0; font-size: var(--fs-14); }
+.journal-liste { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+.journal-liste li { margin-bottom: var(--space-2); overflow-wrap: anywhere; }
+.journal-liste .muted { display: block; font-size: var(--fs-13); }
+.ia-outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); }
+.ia-outil { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
+.ia-outil h3 { margin: 0; font-size: var(--fs-20); color: var(--text-heading); }
+.ia-outil p { margin: 0; }
+.ia-lignes { white-space: pre-line; overflow-wrap: anywhere; }
+.ia-fiche { margin: 0; font-size: var(--fs-13); }
+.ia-fiche dt { margin-top: var(--space-2); font-weight: var(--fw-semibold); color: var(--text-secondary); }
+.ia-fiche dd { margin: 0; }
+.ia-allowed { padding-left: var(--space-3); border-left: 3px solid var(--success); }
+.ia-forbidden { padding-left: var(--space-3); border-left: 3px solid var(--danger); }
+.ia-outil .ia-lien { margin-top: auto; padding-top: var(--space-2); }
+.ia-regles { padding-left: var(--space-6); }
+.ia-regles li { margin: var(--space-2) 0; }
+.ia-large { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; }
+.ia-large legend { padding: 0; margin-bottom: var(--space-1); font-size: var(--fs-13); font-weight: var(--fw-semibold); }
+.ia-adresse { overflow-wrap: anywhere; }
+
+/* La page Modèles IA (07/12/2026) : le filtre des cas d'usage en CSS seul, les courbes de latence, le journal */
+.passerelle-usages { margin-bottom: 0; }
+.passerelle-filtre:has(option[value="conversation"]:checked) tr[data-modele]:not([data-usages~="conversation"]),
+.passerelle-filtre:has(option[value="resume"]:checked) tr[data-modele]:not([data-usages~="resume"]),
+.passerelle-filtre:has(option[value="extraction"]:checked) tr[data-modele]:not([data-usages~="extraction"]),
+.passerelle-filtre:has(option[value="classification"]:checked) tr[data-modele]:not([data-usages~="classification"]),
+.passerelle-filtre:has(option[value="raisonnement"]:checked) tr[data-modele]:not([data-usages~="raisonnement"]),
+.passerelle-filtre:has(option[value="code"]:checked) tr[data-modele]:not([data-usages~="code"]),
+.passerelle-filtre:has(option[value="ocr"]:checked) tr[data-modele]:not([data-usages~="ocr"]),
+.passerelle-filtre:has(option[value="embedding"]:checked) tr[data-modele]:not([data-usages~="embedding"]),
+.passerelle-filtre:has(option[value="rerank"]:checked) tr[data-modele]:not([data-usages~="rerank"]),
+.passerelle-filtre:has(option[value="traduction"]:checked) tr[data-modele]:not([data-usages~="traduction"]) { display: none; }
+.passerelle-retires { padding: var(--space-2) var(--space-4) var(--space-3); margin: 0; }
+/* Valeur proposée par la référence publique (passerelle.card_of), à confirmer par le tech admin : en gris */
+.passerelle-filtre .propose, .passerelle-filtre .propose .chip { color: var(--text-muted); }
+.passerelle-legende { padding: var(--space-2) var(--space-4) 0; margin: 0; }
+/* Les modèles IA de la Météo, compacts (07/12/2026) : la passerelle sur la ligne du titre, un tableau d'une ligne par modèle */
+.meteo-modeles .meteo-section-tete { margin-bottom: var(--space-3); }
+.meteo-modeles-passerelle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; flex: 1 1 auto; }
+.meteo-modeles-table td { vertical-align: middle; }
+.meteo-modeles-table .picto-petit { vertical-align: middle; }
+.passerelle-courbes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-5); }
+.passerelle-courbe h3 { margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+.passerelle-courbe .meteo-courbe { margin-top: var(--space-2); }
+.passerelle-journal { list-style: none; margin: 0; padding: 0; }
+.passerelle-journal li { padding: var(--space-1) 0; border-top: 1px solid var(--border); }
+.passerelle-journal li:first-child { border-top: 0; }
+
+/* Le tableau de bord du tech admin (07/12/2026) : le bandeau « À traiter », la frise de la journée de chaque application
+   (une case par heure, couleurs des états du kit), les jauges du serveur. */
+.tb { display: flex; flex-direction: column; gap: var(--space-4); }
+.tb .grid-2-1 { align-items: start; }
+.tb-sous-titre { margin: var(--space-1) 0 0; }
+.tb-etat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.tb-etat-phrase { display: flex; flex-direction: column; gap: var(--space-1); }
+.tb-pouls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tb-pouls-item { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; color: inherit; min-width: 7.5rem; }
+.tb-pouls-item:hover { background: var(--surface-hover); }
+.tb-todo td { vertical-align: middle; }
+.tb-action { text-align: right; white-space: nowrap; }
+.tb-incident { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-2) 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; }
+.tb-incident:last-child { border-bottom: 0; }
+.tb-incident:hover strong { text-decoration: underline; }
+.tb-boutons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tb-appli { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.tb-appli-tete { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.tb-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+@media (max-width: 1279px) { .tb-trois { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tb-frise { display: inline-flex; gap: var(--space-1); }
+.tb-heure { display: inline-block; width: var(--space-2); height: var(--space-4); border-radius: var(--radius-sm); background: var(--grey-300); vertical-align: middle; }
+.tb-disponible, .tb-eclaircies { background: var(--green-500); }
+.tb-eclaircies { opacity: .6; }
+.tb-perturbee { background: var(--warning-accent); }
+.tb-indisponible { background: var(--danger); }
+.tb-inconnu, .tb-non-lue { background: var(--grey-600); }
+.tb-a-venir { background: var(--grey-100); outline: 1px solid var(--border); outline-offset: -1px; }
+.tb-legende { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-3) 0 0; }
+.tb-vide { padding: var(--space-3) var(--space-4); margin: 0; }
+.tb-jauges { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.tb-jauges > div { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.tb-jauges dd { margin: 0; display: flex; align-items: center; gap: var(--space-2); }
+.tb-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); border-top: 1px solid var(--border); margin: var(--space-3) 0 0; padding-top: var(--space-3); }
+.tb-chiffres { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.tb-chiffres dd { margin: 0; font-size: var(--fs-20); font-weight: 600; }
+.tb-compacte { margin-top: var(--space-3); }
+.tb-desync { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.tb-desync:last-child { border-bottom: 0; }
+
+/* Le suivi des incidents (07/12/2026, refaits le même jour avec les pièces du kit : cartes, .kv, .form-grid). */
+.incident-section { margin-bottom: var(--space-4); }
+.incident-carte { display: flex; flex-direction: column; }
+.incident-carte .card-head { align-items: flex-start; flex-wrap: nowrap; }
+.incident-gestes { margin-top: auto; }
+.incident-gestes .card-foot { align-items: center; }
+.incident-detail { margin: var(--space-2) 0 var(--space-4); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-13); }
+.incident-titre { min-width: 14rem; overflow-wrap: anywhere; }
+.incident-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.incident-note { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.incident-note:last-child { border-bottom: 0; }
+.incident-intertitre { margin-top: var(--space-4); }
+.incident-classement { grid-template-columns: repeat(4, minmax(0, 1fr)); }

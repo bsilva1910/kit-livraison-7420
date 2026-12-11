@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2300432A%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%226%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%233FC98A%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22%2300915A%22%2F%3E%3C%2Fsvg%3E">
+<title>Stratégie IA 2027</title>
+<style>
+:root{
+  color-scheme: light;
+  --vert:#00915A; --vert-f:#00623D; --vert-c:#EDF6F1; --vert-t:#C7E3D7; --vert-v:#3FC98A;
+  --encre:#15211B; --encre-2:#48584F; --encre-3:#6F7F76;
+  --trait:#E3E9E5;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#002718;color:#fff;
+  font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+.diapo{position:fixed;inset:0;display:none;flex-direction:column;justify-content:flex-start;
+  padding:9vmin 8vmin 12vmin;overflow-x:hidden;overflow-y:auto}
+.diapo.on{display:flex;animation:entree .42s cubic-bezier(.22,.61,.36,1) both}
+@keyframes entree{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.diapo.sombre{background:linear-gradient(158deg,#00623D 0%,#00432A 48%,#002718 100%);color:#fff}
+.diapo.sombre::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:7vmin 7vmin;
+  -webkit-mask-image:radial-gradient(70vmin 60vmin at 82% -6%,#000,transparent 72%);
+          mask-image:radial-gradient(70vmin 60vmin at 82% -6%,#000,transparent 72%)}
+.diapo.clair{background:#fff;color:var(--encre)}
+.dw{position:relative;z-index:1;width:100%;max-width:150vmin;margin:auto}
+
+.dk{font:700 1.55vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--vert-v);margin:0 0 3.2vmin;display:flex;align-items:center;gap:1.6vmin}
+.dk::after{content:"";height:1px;width:14vmin;background:currentColor;opacity:.4}
+.clair .dk{color:var(--vert-f)}
+.dh{font:400 clamp(28px,5.6vmin,68px)/1.1 var(--serif);letter-spacing:-.018em;margin:0;
+  max-width:22em}
+.ds{margin:2.6vmin 0 0;font:400 clamp(18px,3vmin,36px)/1.32 var(--serif);color:var(--vert-v)}
+.clair .ds{color:var(--vert-f)}
+.dp{margin:4vmin 0 0;font:600 1.7vmin/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.5)}
+.clair .dp{color:var(--encre-3)}
+.dsur{margin:0 0 3vmin;font:600 1.7vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.45)}
+
+/* devise */
+.dev{margin:0;padding:0 0 0 3.4vmin;border-left:.5vmin solid var(--vert-v);list-style:none}
+.dev li{margin:0 0 1.4vmin;font:400 clamp(22px,4.3vmin,54px)/1.28 var(--serif)}
+.dev li:last-child{margin:2.6vmin 0 0;color:var(--vert-v)}
+
+/* liste a puces */
+.dl{margin:4.6vmin 0 0;padding:0;list-style:none;max-width:60em}
+.dl li{position:relative;padding:2.4vmin 0 2.4vmin 4.4vmin;
+  font:400 clamp(18px,2.9vmin,34px)/1.4 var(--sans);border-top:1px solid var(--trait)}
+.sombre .dl li{border-top-color:rgba(255,255,255,.18)}
+.dl li::before{content:"";position:absolute;left:0;top:3.6vmin;width:2.4vmin;height:.35vmin;
+  background:var(--vert)}
+.sombre .dl li::before{background:var(--vert-v)}
+
+/* chiffres */
+.dch{display:grid;grid-template-columns:repeat(4,1fr);gap:4vmin;margin:6vmin 0 0}
+.dch .v{display:block;font:600 clamp(44px,10.5vmin,128px)/.95 var(--sans);letter-spacing:-.045em}
+.dch .l{display:block;margin-top:1.6vmin;font:600 clamp(13px,1.9vmin,23px)/1.3 var(--sans);
+  color:var(--vert-v)}
+
+/* deux colonnes */
+.d2{display:grid;grid-template-columns:1fr 1fr;gap:6vmin;margin:5vmin 0 0}
+.d2 h3{margin:0 0 2.2vmin;font:600 clamp(15px,2.2vmin,26px)/1.3 var(--sans)}
+.d2 ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.d2 li{counter-increment:n;padding:1.7vmin 0;font:400 clamp(15px,2.4vmin,29px)/1.3 var(--sans);
+  border-top:1px solid var(--trait);display:flex;gap:1.8vmin;align-items:baseline}
+.d2 li::before{content:counter(n);font:600 1.6vmin/1 var(--sans);color:var(--vert);min-width:2vmin}
+.d2 .pale{opacity:.42}
+.dchute{margin:5vmin 0 0;font:400 clamp(17px,2.7vmin,32px)/1.35 var(--serif);color:var(--vert-f)}
+.sombre .dchute{color:var(--vert-v)}
+
+/* citation */
+.dcite{margin:0;font:400 clamp(26px,5.2vmin,62px)/1.2 var(--serif);letter-spacing:-.015em;
+  padding-left:3.4vmin;border-left:.5vmin solid var(--vert-v);max-width:24em}
+
+/* projet */
+.d3{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:5vmin;margin:5vmin 0 0}
+.d3 h3{margin:0 0 2vmin;font:700 1.55vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vert-f)}
+.d3 p{margin:0;font:400 clamp(16px,2.5vmin,30px)/1.36 var(--serif);color:var(--encre)}
+.d3 ul{margin:0;padding:0;list-style:none}
+.d3 li{padding:1.5vmin 0;font:400 clamp(14px,2.05vmin,24px)/1.35 var(--sans);
+  border-top:1px solid var(--trait);color:var(--encre-2)}
+.d3 li:first-child{border-top:0;padding-top:0}
+.d3 .q{display:block;font:700 1.5vmin/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--vert);margin-bottom:.5vmin}
+.dgenre{display:inline-block;margin:0 0 2.4vmin;padding:.9vmin 2vmin;border-radius:99px;
+  background:var(--vert-c);color:var(--vert-f);font:700 1.5vmin/1 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase}
+
+/* couches */
+.dcq{margin:5vmin 0 0;display:grid;gap:1.6vmin;max-width:110vmin}
+.dcq div{display:grid;grid-template-columns:24vmin 1fr;gap:3vmin;align-items:center;
+  padding:2.4vmin 3vmin;border:1px solid rgba(255,255,255,.25);border-radius:1.4vmin}
+.dcq div:last-child{background:rgba(63,201,138,.14);border-color:rgba(63,201,138,.5)}
+.dcq b{font:600 clamp(14px,2.2vmin,26px)/1.2 SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--vert-v)}
+.dcq span{font:400 clamp(15px,2.4vmin,28px)/1.3 var(--sans)}
+
+/* chapo : la phrase qui dit pourquoi la diapositive est la */
+.dchapo{margin:2.4vmin 0 0;font:400 clamp(15px,2.35vmin,27px)/1.42 var(--sans);
+  color:var(--encre-2);max-width:52em}
+.sombre .dchapo{color:rgba(255,255,255,.74)}
+
+/* plan de la presentation */
+.dplan{margin:4.4vmin 0 0;padding:0;list-style:none;counter-reset:pl;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vmin}
+@media (max-width:820px){.dplan{grid-template-columns:1fr 1fr}}
+.dplan li{counter-increment:pl;padding:2.4vmin 2.8vmin;border:1px solid var(--trait);
+  border-radius:1.4vmin}
+.dplan li::before{content:counter(pl,decimal-leading-zero);display:block;margin-bottom:1.2vmin;
+  font:700 1.5vmin/1 var(--sans);letter-spacing:.14em;color:var(--vert-f)}
+.dplan b{display:block;font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans);color:var(--encre)}
+.dplan span{display:block;margin-top:.9vmin;font:400 clamp(13px,1.95vmin,22px)/1.4 var(--sans);
+  color:var(--encre-2)}
+
+/* tableau */
+.dtab{margin:4.2vmin 0 0;border-collapse:collapse;width:100%}
+.dtab th,.dtab td{text-align:left;padding:1.9vmin 2.2vmin;border-top:1px solid var(--trait);
+  font:400 clamp(13px,2.05vmin,24px)/1.36 var(--sans);vertical-align:top}
+.dtab thead th{border-top:0;font:700 1.5vmin/1.3 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--vert-f);padding-bottom:1.2vmin}
+.dtab tbody th{font-weight:600;color:var(--encre);width:26%}
+.dtab tbody td{color:var(--encre-2)}
+.dtab tbody td:last-child{background:var(--vert-c);color:var(--encre)}
+.sombre .dtab th,.sombre .dtab td{border-top-color:rgba(255,255,255,.18)}
+.sombre .dtab thead th{color:var(--vert-v)}
+.sombre .dtab tbody th{color:#fff}
+.sombre .dtab tbody td{color:rgba(255,255,255,.8)}
+.sombre .dtab tbody td:last-child{background:rgba(63,201,138,.14);color:#fff}
+
+/* ce que la demonstration couvre, ce qu'elle ne dit pas */
+.dbornes{display:grid;grid-template-columns:1fr 1fr;gap:5vmin;margin:4.4vmin 0 0}
+.dbornes h3{margin:0 0 2vmin;padding-left:2.6vmin;position:relative;
+  font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans)}
+.dbornes h3::before{content:"";position:absolute;left:0;top:.9vmin;width:1.3vmin;height:1.3vmin;
+  border-radius:50%}
+.dbornes .oui h3::before{background:var(--vert)}
+.dbornes .non h3::before{background:#9C4C17}
+.dbornes ul{margin:0;padding:0;list-style:none}
+.dbornes li{padding:1.6vmin 0;border-top:1px solid var(--trait);
+  font:400 clamp(13px,2.05vmin,24px)/1.36 var(--sans);color:var(--encre-2)}
+.dbornes li:first-child{border-top:0}
+.dbornes .oui{border-top:.4vmin solid var(--vert);padding-top:2.4vmin}
+.dbornes .non{border-top:.4vmin solid #9C4C17;padding-top:2.4vmin}
+
+/* repartition par projet */
+.dleg{display:flex;flex-wrap:wrap;gap:3vmin;margin:4vmin 0 0}
+.dleg span{display:inline-flex;align-items:center;gap:1.1vmin;
+  font:400 clamp(12px,1.85vmin,21px)/1 var(--sans);color:var(--encre-2)}
+.dleg i{width:1.5vmin;height:1.5vmin;border-radius:.4vmin;flex:none}
+.dleg i.p1,.dbar i.p1{background:#00734A}
+.dleg i.p2,.dbar i.p2{background:#5B3FA8}
+.dleg i.p3,.dbar i.p3{background:#9C4C17}
+.dmesures{display:grid;grid-template-columns:repeat(auto-fit,minmax(40vmin,1fr));
+  gap:3vmin 5vmin;margin:2.6vmin 0 0}
+.dmes h3{margin:0 0 1.4vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--encre-3)}
+.dbar{display:grid;grid-template-columns:minmax(14vmin,auto) 1fr auto;align-items:center;
+  gap:1.6vmin;padding:.6vmin 0}
+.dbar .q{font:400 clamp(12px,1.8vmin,21px)/1.2 var(--sans);color:var(--encre-2)}
+.dbar .piste{display:block;height:1.4vmin;background:#EEF2F0;border-radius:.45vmin;overflow:hidden}
+.dbar i{display:block;height:100%;border-radius:0 .45vmin .45vmin 0;min-width:.5vmin}
+.dbar b{font:600 clamp(13px,2vmin,23px)/1 var(--sans);color:var(--encre)}
+
+/* etapes numerotees */
+.detapes{margin:4.4vmin 0 0;padding:0;list-style:none;counter-reset:e;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3vmin}
+@media (max-width:900px){.detapes{grid-template-columns:1fr 1fr}}
+.detapes li{counter-increment:e;position:relative;padding-top:2.2vmin;
+  border-top:.4vmin solid var(--vert-t)}
+.detapes li::before{content:counter(e);position:absolute;top:-1.5vmin;left:0;width:2.8vmin;
+  height:2.8vmin;border-radius:50%;background:var(--vert);color:#fff;
+  font:700 1.55vmin/2.8vmin var(--sans);text-align:center}
+.detapes b{display:block;margin:1.6vmin 0 .9vmin;
+  font:600 clamp(14px,2.15vmin,25px)/1.3 var(--sans);color:var(--encre)}
+.detapes p{margin:0;font:400 clamp(12px,1.9vmin,22px)/1.4 var(--sans);color:var(--encre-2)}
+.sombre .detapes li{border-top-color:rgba(63,201,138,.45)}
+.sombre .detapes b{color:#fff}
+.sombre .detapes p{color:rgba(255,255,255,.76)}
+.sombre .dplan li{border-color:rgba(255,255,255,.25)}
+.sombre .dplan li::before{color:var(--vert-v)}
+.sombre .dplan b{color:#fff}
+.sombre .dplan span{color:rgba(255,255,255,.76)}
+
+/* ---- onboarding : bornes sur fond sombre, et le ton « nous » ---- */
+.dbornes .nous h3::before{background:var(--vert-v)}
+.dbornes .nous{border-top:.4vmin solid var(--vert-v);padding-top:2.4vmin}
+.sombre .dbornes li{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.8)}
+.sombre .dbornes .oui{border-top-color:var(--vert-v)}
+.sombre .dbornes .oui h3::before{background:var(--vert-v)}
+.sombre .dbornes .non{border-top-color:#E0A47A}
+.sombre .dbornes .non h3::before{background:#E0A47A}
+.sombre .dbornes .nous{border-top-color:#fff}
+.sombre .dbornes .nous h3::before{background:#fff}
+
+/* flux : des etapes reliees par des fleches */
+.dflux{margin:5vmin 0 0;padding:0;list-style:none;display:flex;gap:3.4vmin}
+.dflux li{position:relative;flex:1;padding:2.6vmin 2.4vmin;border:1px solid var(--trait);
+  border-radius:1.4vmin;background:#fff}
+.dflux li+li::before{content:"→";position:absolute;left:-3.1vmin;top:50%;transform:translateY(-50%);
+  font:600 2.6vmin/1 var(--sans);color:var(--vert)}
+.dflux b{display:block;font:600 clamp(15px,2.35vmin,28px)/1.25 var(--sans);color:var(--encre)}
+.dflux p{margin:1.2vmin 0 0;font:400 clamp(12px,1.85vmin,21px)/1.4 var(--sans);color:var(--encre-2)}
+.dflux li.ici{background:var(--vert);border-color:var(--vert);transform:translateY(-1.2vmin);
+  box-shadow:0 2vmin 4vmin -2vmin rgba(0,67,42,.55)}
+.dflux li.ici b,.dflux li.ici p{color:#fff}
+.fici{position:absolute;top:-1.4vmin;left:2.4vmin;padding:.6vmin 1.4vmin;border-radius:99px;
+  background:#002718;color:var(--vert-v);font:700 1.3vmin/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase}
+.sombre .dflux li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+.sombre .dflux li+li::before{color:var(--vert-v)}
+.sombre .dflux b{color:#fff}
+.sombre .dflux p{color:rgba(255,255,255,.76)}
+.dflux.court{margin-top:3.6vmin;gap:2.6vmin}
+.dflux.court li{padding:1.5vmin 1vmin;text-align:center;border-radius:99px}
+.dflux.court li+li::before{left:-2.3vmin;font-size:2vmin}
+.dflux.court b{font-size:clamp(12px,1.85vmin,21px)}
+
+/* regle : le numero en grand, ce qu'on evite, ce qu'on fait */
+.dregle{display:grid;grid-template-columns:1.2fr 1fr;gap:7vmin;align-items:center}
+.rgn{display:block;margin:0 0 1vmin;font:700 clamp(64px,17vmin,200px)/.82 var(--sans);
+  letter-spacing:-.06em;color:transparent;-webkit-text-stroke:.28vmin var(--vert)}
+.sombre .rgn{-webkit-text-stroke-color:var(--vert-v)}
+.rgchamps{margin:3.4vmin 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:1.2vmin}
+.rgchamps li{padding:1vmin 1.8vmin;border-radius:99px;background:var(--vert-c);color:var(--vert-f);
+  font:600 clamp(12px,1.75vmin,20px)/1 var(--sans)}
+.sombre .rgchamps li{background:rgba(63,201,138,.16);color:#fff}
+.rgd{display:grid;gap:2.4vmin}
+.rgd div{padding:2.6vmin 3vmin;border-radius:1.4vmin;border-left:.6vmin solid}
+.rgd h3{margin:0 0 1.4vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.16em;
+  text-transform:uppercase}
+.rgd ul{margin:0;padding:0;list-style:none}
+.rgd li{padding:1.1vmin 0;font:400 clamp(14px,2.2vmin,26px)/1.36 var(--serif)}
+.rgnon{background:#FBF3EE;border-color:#9C4C17}
+.rgnon h3{color:#9C4C17}
+.rgnon li{color:var(--encre-2)}
+.rgoui{background:var(--vert-c);border-color:var(--vert)}
+.rgoui h3{color:var(--vert-f)}
+.rgoui li{color:var(--encre)}
+.sombre .rgnon{background:rgba(224,164,122,.1);border-color:#E0A47A}
+.sombre .rgnon h3{color:#E0A47A}
+.sombre .rgnon li{color:rgba(255,255,255,.72)}
+.sombre .rgoui{background:rgba(63,201,138,.14);border-color:var(--vert-v)}
+.sombre .rgoui h3{color:var(--vert-v)}
+.sombre .rgoui li{color:#fff}
+
+/* echelle : les pourquoi en escalier, jusqu'au besoin */
+.dech{margin:4.4vmin 0 0;padding:0;list-style:none;display:grid;gap:1.4vmin}
+.dech li{margin-left:calc(var(--i) * 7vmin);display:flex;align-items:baseline;gap:2.4vmin;
+  padding:1.6vmin 2.4vmin;border-left:.4vmin solid var(--vert-t)}
+.dech .q,.dechfin .q{font:700 1.5vmin/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--vert-f);min-width:26vmin}
+.dech .r{font:400 clamp(16px,2.6vmin,31px)/1.3 var(--serif);color:var(--encre)}
+.dechfin{margin:3vmin 0 0 21vmin;display:grid;grid-template-columns:1.4fr 1fr;gap:2.4vmin}
+.dechfin div{padding:2.4vmin 3vmin;border-radius:1.4vmin}
+.dechfin .q{display:block;min-width:0;margin-bottom:1.2vmin}
+.dechfin b{font:600 clamp(17px,2.8vmin,33px)/1.25 var(--sans)}
+.dechfin .besoin{background:var(--vert);color:#fff}
+.dechfin .besoin .q{color:rgba(255,255,255,.75)}
+.dechfin .sol{border:.25vmin dashed var(--vert-t);color:var(--encre-2)}
+.dechfin .sol b{font-weight:400}
+
+/* statuts */
+.dstatuts{display:grid;grid-template-columns:repeat(4,1fr);gap:2vmin;margin:4.2vmin 0 0}
+.st{padding:2.2vmin 2.4vmin;border-radius:1.2vmin;border-top:.6vmin solid;background:#F6F8F7}
+.st b{display:block;font:700 clamp(13px,2vmin,24px)/1.2 var(--sans);color:var(--encre)}
+.st span{display:block;margin-top:.8vmin;font:400 clamp(12px,1.75vmin,20px)/1.35 var(--sans);
+  color:var(--encre-2)}
+.st.ok{border-color:var(--vert);background:var(--vert-c)}
+.st.attente{border-color:#B7791F}
+.st.idee{border-color:#5B3FA8}
+.st.plus{border-color:#8A9A91}
+.st.hors{border-color:#9C4C17}
+
+@media (max-aspect-ratio:1/1){
+  .dflux{flex-direction:column;gap:2vmin}
+  .dflux li+li::before{content:"↓";left:50%;top:-2vmin;transform:translateX(-50%)}
+  .dregle{grid-template-columns:1fr;gap:3vmin}
+  .dstatuts{grid-template-columns:1fr 1fr}
+  .dechfin{margin-left:0;grid-template-columns:1fr}
+  .dech li{margin-left:calc(var(--i) * 3vmin);flex-direction:column;gap:.6vmin}
+}
+
+/* ---- dix diapositives : deux d'avant fondues en une ---- */
+.dcite.petit{margin:0 0 3vmin;font-size:clamp(18px,3.1vmin,38px);max-width:34em}
+.ddouble{display:grid;grid-template-columns:1fr 1fr;gap:6vmin;margin:3.6vmin 0 0;align-items:start}
+/* deux bandes pleine largeur l'une sous l'autre : les familles cote a cote, les etapes en ligne */
+.ddouble.empile{grid-template-columns:1fr;gap:4vmin;margin-top:2.8vmin}
+.empile .mfs{display:grid;grid-template-columns:2fr 1fr;gap:3vmin}
+.empile .mv{font-size:clamp(30px,6vmin,72px)}
+.empile .betapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3vmin}
+.empile .betapes li,.empile .betapes li:first-child{border-top:1px solid var(--trait);padding-top:1.6vmin}
+.empile .betapes li::before,.empile .betapes li:first-child::before{top:1.6vmin}
+.bloc{min-width:0}
+.bk{margin:0 0 1.4vmin;font:700 1.55vmin/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--vert-f)}
+.sombre .bk{color:var(--vert-v)}
+.bt{margin:0 0 1.6vmin;font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans)}
+.bc{margin:0 0 1.6vmin;font:400 clamp(13px,1.95vmin,23px)/1.4 var(--sans);color:var(--encre-2)}
+.sombre .bc{color:rgba(255,255,255,.74)}
+.bp{margin:2vmin 0 0;font:400 clamp(14px,2.1vmin,25px)/1.38 var(--serif);color:var(--vert-f)}
+.sombre .bp{color:var(--vert-v)}
+.bpts{margin:0;padding:0;list-style:none}
+.bpts li{position:relative;padding:1.6vmin 0 1.6vmin 3.6vmin;border-top:1px solid var(--trait);
+  font:400 clamp(14px,2.2vmin,26px)/1.38 var(--sans)}
+.bpts li:first-child{border-top:0}
+.bpts li::before{content:"";position:absolute;left:0;top:2.8vmin;width:2vmin;height:.35vmin;
+  background:var(--vert)}
+.sombre .bpts li{border-top-color:rgba(255,255,255,.18)}
+.sombre .bpts li::before{background:var(--vert-v)}
+.b-cite{padding:3vmin 3.4vmin;border-radius:1.4vmin;background:var(--vert-c)}
+.bcite{margin:0;font:400 clamp(18px,3vmin,36px)/1.25 var(--serif);letter-spacing:-.01em;
+  color:var(--encre)}
+.b-cite .bp{color:var(--encre-2);font-family:var(--sans)}
+.betapes,.blignes{margin:0;padding:0;list-style:none;counter-reset:be}
+.betapes li,.blignes li{padding:1.3vmin 0;border-top:1px solid var(--trait)}
+.betapes li:first-child,.blignes li:first-child{border-top:0;padding-top:0}
+.betapes li{counter-increment:be;position:relative;padding-left:4.6vmin}
+.betapes li::before{content:counter(be);position:absolute;left:0;top:1.3vmin;width:2.8vmin;
+  height:2.8vmin;border-radius:50%;background:var(--vert);color:#fff;
+  font:700 1.5vmin/2.8vmin var(--sans);text-align:center}
+.betapes li:first-child::before{top:0}
+.betapes b,.blignes b{display:block;font:600 clamp(14px,2.1vmin,25px)/1.3 var(--sans)}
+.betapes span,.blignes span{display:block;margin-top:.4vmin;
+  font:400 clamp(12px,1.85vmin,22px)/1.38 var(--sans);color:var(--encre-2)}
+.sombre .betapes li,.sombre .blignes li{border-top-color:rgba(255,255,255,.18)}
+.sombre .betapes li::before{color:#002718;background:var(--vert-v)}
+.sombre .betapes span,.sombre .blignes span{color:rgba(255,255,255,.76)}
+.b-devise .dev li{font-size:clamp(17px,3.1vmin,38px);margin-bottom:.9vmin}
+.b-devise .dev li:last-child{margin-top:1.8vmin}
+.b-points,.b-etapes,.b-lignes,.b-boucle,.b-statuts,.b-bornes,.b-deux,.b-mesure{position:relative}
+
+/* la boucle, en anneau ; l'enchainement d'avant, pale, en dessous */
+.anneau{position:relative;height:30vmin;max-width:64vmin;margin:0 auto}
+.anneau::before{content:"";position:absolute;inset:3.4vmin 9vmin;border:.3vmin dashed rgba(63,201,138,.6);
+  border-radius:50%}
+.anneau .n{position:absolute;padding:1.1vmin 2vmin;border-radius:99px;background:var(--vert);
+  color:#fff;white-space:nowrap;font:600 clamp(12px,1.95vmin,23px)/1.1 var(--sans)}
+.n1{top:0;left:50%;transform:translateX(-50%)}
+.n2{right:0;top:50%;transform:translateY(-50%)}
+.n3{bottom:0;left:50%;transform:translateX(-50%)}
+.n4{left:0;top:50%;transform:translateY(-50%)}
+.anneau .f{position:absolute;font:600 2.8vmin/1 var(--sans);font-style:normal;color:var(--vert-v)}
+.f1{top:5.5vmin;right:15vmin}
+.f2{bottom:5.5vmin;right:15vmin}
+.f3{bottom:5.5vmin;left:15vmin}
+.f4{top:5.5vmin;left:15vmin}
+.anneau .centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  font:italic 400 clamp(14px,2.3vmin,27px)/1.2 var(--serif);color:var(--vert-v)}
+.clair .anneau .centre,.clair .anneau .f{color:var(--vert-f)}
+.avant{margin:3vmin 0 0;opacity:.55}
+.avant .at{display:block;margin-bottom:1vmin;font:700 1.4vmin/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase}
+.avant ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.6vmin 1.4vmin}
+.avant li{font:400 clamp(12px,1.8vmin,21px)/1.3 var(--sans)}
+.avant li+li::before{content:"→";margin-right:1.4vmin}
+
+/* la boucle relevee : deux familles de cartes, le chiffre par jour en grand */
+.mfs{display:flex;flex-direction:column;gap:2.4vmin}
+.mf{min-width:0}
+.mt{margin:0 0 1.2vmin;font:700 1.45vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vert-f)}
+.mcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26vmin),1fr));gap:1.6vmin}
+.mc{--c:var(--vert-f);padding:2vmin 2.2vmin;border-radius:1.2vmin;background:#fff;
+  border-top:.6vmin solid var(--c);box-shadow:0 .3vmin 1.4vmin rgba(21,33,27,.08)}
+.mc.p1{--c:#00734A}
+.mc.p2{--c:#5B3FA8}
+.mc.p3{--c:#9C4C17}
+.mc h4{margin:0 0 1vmin;font:600 clamp(13px,1.9vmin,23px)/1.2 var(--sans);color:var(--encre)}
+.mv{display:block;font:600 clamp(34px,7.2vmin,88px)/.9 var(--sans);letter-spacing:-.04em;color:var(--c);
+  font-variant-numeric:tabular-nums}
+.mu{display:block;margin-top:.6vmin;font:600 clamp(11px,1.5vmin,18px)/1.25 var(--sans);color:var(--encre-3)}
+.md{margin:1.4vmin 0 0;padding-top:1.2vmin;border-top:1px solid var(--trait);display:flex;flex-wrap:wrap;
+  gap:.4vmin 1.6vmin;font:400 clamp(12px,1.65vmin,20px)/1.35 var(--sans);color:var(--encre-2)}
+
+/* les chiffres, puis leur repartition, sur une seule diapositive */
+.dch.court{margin-top:3.4vmin}
+.dch.court .v{font-size:clamp(34px,7.4vmin,92px)}
+.clair .dch .l{color:var(--vert-f)}
+.clair .dch .v{color:var(--encre)}
+
+/* les trois projets, cote a cote */
+.dprojets{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;margin:4vmin 0 0}
+.pj{display:flex;flex-direction:column;padding:3vmin;border-radius:1.4vmin;background:#fff;
+  color:var(--encre);border-top:.8vmin solid var(--c)}
+.pj.p1{--c:#00734A}
+.pj.p2{--c:#5B3FA8}
+.pj.p3{--c:#9C4C17}
+.pj .dgenre{align-self:flex-start;margin-bottom:1.8vmin}
+.pj h3{margin:0 0 1.4vmin;font:600 clamp(15px,2.4vmin,28px)/1.25 var(--sans)}
+.pj p{margin:0;flex:1;font:400 clamp(13px,2vmin,24px)/1.4 var(--serif);color:var(--encre-2)}
+.pjv{margin-top:2.4vmin;padding-top:2vmin;border-top:1px solid var(--trait);display:flex;
+  align-items:baseline;gap:1.4vmin}
+.pjv b{font:600 clamp(30px,6.4vmin,78px)/.95 var(--sans);letter-spacing:-.04em;color:var(--c)}
+.pjv span{font:600 clamp(12px,1.75vmin,21px)/1.25 var(--sans);color:var(--encre-3)}
+
+/* les sept reflexes en une grille */
+.dcartes{margin:4vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2.2vmin}
+.dcartes li{padding:2.4vmin 2.6vmin;border-radius:1.4vmin;background:var(--vert-c);
+  border-top:.5vmin solid var(--vert)}
+.dcartes .cn{display:block;font:700 clamp(22px,4.4vmin,52px)/1 var(--sans);letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:.2vmin var(--vert)}
+.dcartes b{display:block;margin:1.2vmin 0 .9vmin;font:600 clamp(14px,2.15vmin,25px)/1.25 var(--sans);
+  color:var(--encre)}
+.dcartes span:not(.cn){display:block;font:400 clamp(12px,1.8vmin,21px)/1.4 var(--sans);
+  color:var(--encre-2)}
+
+/* blocs sur fond sombre */
+.sombre .b-cite{background:rgba(255,255,255,.08)}
+.sombre .bcite{color:#fff}
+.sombre .b-cite .bp{color:rgba(255,255,255,.7)}
+.sombre .dstatuts .st{background:rgba(255,255,255,.08)}
+.sombre .st b{color:#fff}
+.sombre .st span{color:rgba(255,255,255,.72)}
+.sombre .st.ok{background:rgba(63,201,138,.16)}
+.b-statuts .dstatuts{grid-template-columns:1fr 1fr;gap:1.2vmin;margin:0}
+.b-statuts .st{padding:1.3vmin 1.8vmin}
+.b-statuts .st span{margin-top:.3vmin}
+.b-bornes .dbornes{margin:0;gap:3vmin}
+.b-bornes .dbornes li{padding:1.1vmin 0}
+.b-deux .d2{margin:0;gap:3vmin}
+.b-deux .d2 li{font-size:clamp(13px,2vmin,24px)}
+/* echelle suivie d'un bloc (onboarding) : l'escalier se resserre, le « plutot que / dites » vient dessous */
+.dech.serre{margin-top:2.6vmin;gap:.8vmin}
+.dech.serre li{padding:1vmin 2.4vmin}
+.dechfin.serre{margin-top:1.4vmin}
+.dechfin.serre div{padding:1.5vmin 2.4vmin}
+.dechfin.serre .q{margin-bottom:.6vmin}
+.ddessous{margin:2.2vmin 0 0;padding-top:2vmin;border-top:1px solid var(--trait)}
+.ddessous .bt{margin-bottom:1.2vmin}
+.ddessous .d2 h3{margin-bottom:1.2vmin}
+.ddessous .d2 li{padding:1vmin 0}
+.ddessous .bp{margin-top:1.4vmin}
+
+/* notes de l'orateur : cachees, la touche N les montre */
+.dnotes{display:none;position:absolute;left:4vmin;right:4vmin;bottom:10vmin;z-index:5;max-height:62%;
+  overflow:auto;padding:3vmin 3.4vmin;border-radius:1.4vmin;background:#00190F;color:#fff;
+  box-shadow:0 2vmin 6vmin rgba(0,0,0,.35)}
+body.notes .dnotes{display:block}
+.dnotes .nk{margin:0 0 1vmin;font:700 1.4vmin/1 var(--sans);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--vert-v)}
+.dnotes h3{margin:0 0 2vmin;font:400 clamp(16px,2.6vmin,30px)/1.25 var(--serif)}
+.dnotes .dbornes{margin:0}
+.dnotes .dbornes li{color:rgba(255,255,255,.82);border-top-color:rgba(255,255,255,.18)}
+.dnotes .dbornes h3{font-family:var(--sans)}
+
+@media (max-aspect-ratio:1/1){
+  .ddouble,.dprojets{grid-template-columns:1fr;gap:4vmin}
+  .dcartes{grid-template-columns:1fr 1fr}
+  .anneau{height:44vmin}
+  .anneau::before{inset:5vmin 12vmin}
+  .f1,.f4{top:7vmin}
+  .f2,.f3{bottom:7vmin}
+  /* au telephone, les petites capitales descendent sous le lisible : plancher a 11px */
+  .dk,.dp,.dsur,.bk,.nk,.dgenre,.dmes h3,.d3 h3,.d3 .q,.dtab thead th,.mt,.avant .at,
+  .rgd h3,.dech .q,.dechfin .q,.fici{font-size:11px}
+  .anneau .f{font-size:14px}
+  .anneau .n{white-space:normal;max-width:32%;text-align:center;border-radius:2vmin}
+  .anneau .centre{white-space:normal;max-width:30%;text-align:center}
+  .empile .mfs,.empile .betapes{grid-template-columns:1fr}
+}
+
+/* chrome */
+.barre{position:fixed;left:0;top:0;height:.45vmin;background:var(--vert-v);z-index:40;
+  transition:width .32s ease}
+.chrome{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;
+  gap:1.6vmin;padding:2vmin 3vmin;font-size:1.7vmin}
+.chrome .creux{flex:1}
+.cbtn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:.9vmin;padding:1vmin 1.8vmin;font:600 1.6vmin/1 var(--sans)}
+.cbtn:hover{background:rgba(255,255,255,.18)}
+.cbtn.on{background:var(--vert);border-color:var(--vert)}
+.clairfond .cbtn{border-color:var(--trait);background:#fff;color:var(--encre-2)}
+.clairfond .cbtn:hover{background:var(--vert-c)}
+.clairfond .cbtn.on{background:var(--vert);border-color:var(--vert);color:#fff}
+.clairfond .compte{color:var(--encre-3)}
+.compte{font:600 1.7vmin/1 var(--sans);color:rgba(255,255,255,.65);min-width:8vmin;
+  text-align:center;font-variant-numeric:tabular-nums}
+.groupe{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:.9vmin;overflow:hidden}
+.clairfond .groupe{border-color:var(--trait)}
+.groupe .cbtn{border:0;border-radius:0}
+
+/* sommaire */
+.somm{position:fixed;inset:0;z-index:50;background:#00190F;display:none;
+  padding:8vmin;overflow:auto}
+.somm.on{display:block}
+.somm h2{margin:0 0 4vmin;font:400 4vmin/1.2 var(--serif);color:#fff}
+.somm ol{margin:0;padding:0;list-style:none;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(38vmin,1fr));gap:1.2vmin;counter-reset:s}
+.somm button{counter-increment:s;width:100%;text-align:left;display:flex;gap:2vmin;
+  padding:1.8vmin 2.4vmin;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;
+  border-radius:1vmin;font:400 2.1vmin/1.3 var(--sans)}
+.somm button::before{content:counter(s);font-weight:600;color:var(--vert-v);min-width:3vmin}
+.somm button:hover{background:rgba(255,255,255,.12);border-color:var(--vert-v)}
+
+@media (max-aspect-ratio:1/1){
+  .dch{grid-template-columns:repeat(2,1fr)}
+  .d2,.d3{grid-template-columns:1fr;gap:3vmin}
+  .dcq div{grid-template-columns:1fr;gap:.8vmin}
+  .diapo{padding:10vmin 7vmin 14vmin}
+}
+@media (prefers-reduced-motion:reduce){
+  .diapo.on{animation:none}
+  .barre{transition:none}
+}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .barre,.chrome,.somm,.dnotes{display:none!important}
+  .diapo{position:static;display:flex!important;animation:none;height:100vh;
+    break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style>
+.s-fig{margin:3vmin 0 0;width:100%}
+.s-fig svg{display:block;width:100%;height:auto;max-height:48vh;font-family:var(--sans)}
+.s-o svg{max-height:34vh}
+.s-rang-s{font:700 20px var(--sans);fill:rgba(255,255,255,.55);letter-spacing:.14em;text-transform:uppercase}
+.s-vert-s{fill:#3FC98A}
+.s-note-s{font:600 19px var(--sans);fill:#9FE3C1}
+.s-b-on-s{font:700 20px var(--sans);fill:#fff}
+.s-b-off-s{font:500 20px var(--sans);fill:rgba(255,255,255,.4)}
+.s-socle-s{font:600 20px var(--sans);fill:#C7F0DC}
+
+.s-o{margin-top:3.4vmin}
+.s-ia{font:700 22px var(--sans);fill:#3FC98A;letter-spacing:.2em}
+.s-rang{font:700 20px var(--sans);fill:#6F7F76;letter-spacing:.14em;text-transform:uppercase}
+.s-vert{fill:#00623D}
+.s-note{font:600 19px var(--sans);fill:#00623D}
+.s-b-on{font:700 20px var(--sans);fill:#00623D}
+.s-b-off{font:500 20px var(--sans);fill:#A3B0A9}
+.s-b-plein{font:700 20px var(--sans);fill:#fff}
+.s-socle{font:600 20px var(--sans);fill:#00623D}
+.s-c svg{max-height:40vh}
+.s-2col{display:grid;grid-template-columns:1fr 1fr;gap:4vmin;margin-top:2.6vmin}
+.s-2col p{margin:0;font:400 clamp(13px,2vmin,23px)/1.4 var(--sans);color:var(--encre);padding-left:2vmin;
+  border-left:.5vmin solid var(--vert)}
+.s-2col p.pale{color:var(--encre-3);border-left-color:var(--trait)}
+.s-ic{width:4.6vmin;height:4.6vmin;display:block}
+.s-rond{display:inline-flex;align-items:center;justify-content:center;width:8vmin;height:8vmin;
+  border-radius:50%;background:rgba(63,201,138,.16);color:#3FC98A;flex:none;position:relative}
+.clair .s-rond{background:var(--vert-c);color:var(--vert-f)}
+.s-partis{margin:4.5vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2.6vmin}
+.s-partis li{padding:3vmin 2.6vmin;border-radius:1.6vmin;background:rgba(255,255,255,.06);
+  border:1px solid rgba(63,201,138,.35)}
+.s-partis .s-rond{width:10vmin;height:10vmin}
+.s-partis .s-ic{width:6vmin;height:6vmin}
+.s-partis b{display:block;margin:2.4vmin 0 1.2vmin;font:400 clamp(24px,4.4vmin,52px)/1 var(--serif)}
+.s-partis span:not(.s-rond){display:block;font:400 clamp(13px,1.95vmin,22px)/1.45 var(--sans);
+  color:rgba(255,255,255,.78)}
+.s-e svg{max-height:40vh}
+.s-e-qui{font:600 18px var(--sans);fill:#48584F}
+.s-e-t{font:700 23px var(--sans);fill:#00623D}
+.s-e-t-b{font:700 23px var(--sans);fill:#fff}
+.s-e-l{font:500 18px var(--sans);fill:#15211B}
+.s-e-l-b{font:500 18px var(--sans);fill:rgba(255,255,255,.9)}
+.s-e-or{font:600 16px var(--sans);fill:#9C4C17}
+.s-e-usine{font:400 30px var(--serif);fill:#fff}
+.s-e-sortie{font:700 18px var(--sans);fill:#00623D}
+.s-f svg{max-height:44vh}
+.s-f-k{font:700 17px var(--sans);fill:#3FC98A;letter-spacing:.12em;text-transform:uppercase}
+.s-f-cl{font:600 19px var(--sans);fill:#fff}
+.s-f-com{font:500 17px var(--sans);fill:#9FE3C1;font-style:italic}
+.s-f-fde{font:700 20px var(--sans);fill:#fff;letter-spacing:.1em}
+.s-f-et{font:500 18px var(--sans);fill:rgba(255,255,255,.85)}
+.s-f-et-t{font:400 30px var(--serif);fill:#fff}
+.s-f-ray{font:600 15px var(--sans);fill:#fff}
+.s-3col{margin:3vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:3vmin}
+.s-3col li{padding-left:2vmin;border-left:.5vmin solid var(--vert)}
+.s-3col b{display:block;font:700 clamp(14px,2.2vmin,25px)/1.2 var(--sans);color:var(--encre);
+  margin-bottom:.6vmin}
+.s-3col span{display:block;font:400 clamp(12px,1.85vmin,21px)/1.4 var(--sans);color:var(--encre-2)}
+.sombre .s-3col li{border-left-color:var(--vert-v)}
+.sombre .s-3col b{color:#fff}
+.sombre .s-3col span{color:rgba(255,255,255,.78)}
+.s-outils{display:flex;align-items:center;gap:1.4vmin;margin-top:3vmin;padding:1.6vmin 2.4vmin;
+  border-radius:1.4vmin;background:linear-gradient(120deg,#00623D,#00432A);color:#fff}
+.s-outils b{font:600 clamp(12px,1.8vmin,20px)/1.3 var(--sans);margin-right:3vmin}
+.s-chaine{margin:3.6vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,1fr);
+  gap:1.6vmin;position:relative}
+.s-chaine::before{content:"";position:absolute;left:4vmin;right:4vmin;top:4vmin;height:.4vmin;
+  background:var(--vert-t)}
+.s-chaine li{position:relative}
+.s-chaine .s-rond{background:#fff;border:.35vmin solid var(--vert);color:var(--vert-f)}
+.s-boucle-ic{position:absolute;right:-1.4vmin;top:-1.2vmin;width:3.6vmin;height:3.6vmin;border-radius:50%;
+  background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center}
+.s-boucle-ic .s-ic{width:2.4vmin;height:2.4vmin}
+.s-chaine b{display:block;margin:1.6vmin 0 1vmin;font:700 clamp(12px,1.85vmin,21px)/1.2 var(--sans);
+  color:var(--encre)}
+.s-chaine .s-ia{display:inline-block;font:700 1.25vmin/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--vert);margin-bottom:.8vmin}
+.s-chaine p{margin:0;font:400 clamp(11px,1.6vmin,18px)/1.4 var(--sans);color:var(--encre-2)}
+.s-mini{width:2.8vmin;height:2.8vmin;color:#3FC98A;flex:none}
+.s-pied{margin:3.4vmin 0 0;font:500 clamp(13px,2vmin,23px)/1.4 var(--sans);color:var(--vert-v)}
+.clair .s-pied{color:var(--vert-f)}
+.s-p svg{max-height:46vh}
+.s-p-et{font:600 18px var(--sans);fill:#fff}
+.s-p-role{font:700 19px var(--sans);fill:#15211B}
+.s-p-usine{font:600 19px var(--sans);fill:#fff}
+.s-m svg{max-height:55vh}
+.s-m-orig{font:700 14px var(--sans);fill:#00915A;letter-spacing:.1em;text-transform:uppercase}
+.s-m-orig2{font:700 14px var(--sans);fill:#6F7F76;letter-spacing:.1em;text-transform:uppercase}
+.s-m-genre{font:500 14px var(--sans);fill:#6F7F76}
+.s-m-out{font:500 15px var(--sans);fill:rgba(255,255,255,.85)}
+.s-m-out-v{font:700 16px var(--sans);fill:#fff}
+.s-legende{display:flex;gap:4vmin;margin:2vmin 0 0;padding:0;list-style:none;
+  font:500 clamp(12px,1.7vmin,19px)/1 var(--sans);color:var(--encre-2)}
+.s-legende li{display:flex;align-items:center;gap:1vmin}
+.s-legende i{width:1.8vmin;height:1.8vmin;border-radius:50%;display:inline-block}
+.s-a-app{font:700 16px var(--sans);fill:#15211B}
+.s-a-t{font:700 16px var(--sans);fill:#00623D;letter-spacing:.04em;text-transform:uppercase}
+.s-a-s{font:600 16px var(--sans);fill:#15211B}
+.s-a-k{font:700 15px var(--sans);fill:#6F7F76;letter-spacing:.14em;text-transform:uppercase}
+.s-a-src{font:600 16px var(--sans);fill:#48584F}
+.s-a-blanc2{font:500 16px var(--sans);fill:rgba(255,255,255,.88)}
+.s-a-grand{font:400 30px var(--serif);fill:#fff}
+.s-cote{display:grid;grid-template-columns:1fr 1.15fr;gap:5vmin;align-items:center;margin-top:2vmin}
+.s-cote .s-fig{margin:0}
+.s-cote-h{grid-template-columns:.8fr 1.6fr;margin-top:1vmin}
+.s-h svg{max-height:40vh}
+.s-h-nom{font:400 30px var(--serif);fill:#fff}
+.s-lignes{margin:0;padding:0;list-style:none}
+.s-lignes li{display:flex;gap:2.2vmin;align-items:center;padding:1.6vmin 0;
+  border-top:1px solid var(--trait)}
+.s-lignes li:first-child{border-top:0}
+.s-lignes .s-rond{width:6.4vmin;height:6.4vmin}
+.s-lignes .s-rond .s-ic{width:3.6vmin;height:3.6vmin}
+.s-lignes b{display:block;font:700 clamp(14px,2.1vmin,24px)/1.2 var(--sans);color:var(--encre);
+  margin-bottom:.5vmin}
+.s-lignes span:not(.s-rond){display:block;font:400 clamp(12px,1.75vmin,20px)/1.4 var(--sans);
+  color:var(--encre-2)}
+.sombre .s-lignes li{border-top-color:rgba(255,255,255,.16)}
+.sombre .s-lignes b{color:#fff}
+.sombre .s-lignes span:not(.s-rond){color:rgba(255,255,255,.75)}
+.s-lignes-2{display:grid;grid-template-columns:1fr 1fr;column-gap:4vmin}
+.s-lignes-2 li:nth-child(2){border-top:0}
+.s-bouton{display:flex;align-items:center;gap:2.4vmin;margin-top:2.6vmin;padding:1.8vmin 2.4vmin;
+  border-radius:1.4vmin;border:1px solid rgba(63,201,138,.5);background:rgba(63,201,138,.10)}
+.s-bouton b{flex:none;font:700 1.5vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:#3FC98A}
+.s-bouton ol{display:flex;flex-wrap:wrap;gap:1vmin 0;margin:0;padding:0;list-style:none}
+.s-bouton li{font:600 clamp(12px,1.75vmin,20px)/1 var(--sans);color:#fff;padding:1vmin 1.6vmin;
+  border-radius:99px;background:#00432A;border:1px solid rgba(63,201,138,.5)}
+.s-bouton li+li::before{content:"\2192";color:#3FC98A;margin:0 1.2vmin 0 -.4vmin}
+.s-d svg{max-height:52vh}
+.s-regle{display:flex;gap:2vmin;align-items:center;margin-top:2vmin;padding:2vmin 2.4vmin;
+  border-radius:1.4vmin;background:var(--vert-f);color:#fff}
+.s-regle .s-ic{flex:none;width:5vmin;height:5vmin;color:#3FC98A}
+.s-regle b{display:block;font:700 1.4vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:#3FC98A;margin-bottom:.8vmin}
+.s-regle span{display:block;font:500 clamp(13px,1.9vmin,22px)/1.35 var(--sans)}
+.s-parts{display:grid;grid-template-columns:1.2fr 1fr;gap:3vmin;margin-top:4vmin}
+.s-part{padding:3vmin;border-radius:1.8vmin;background:rgba(63,201,138,.10);
+  border:1px solid rgba(63,201,138,.4)}
+.s-part-aps{background:rgba(185,166,240,.10);border-color:rgba(185,166,240,.45)}
+.s-part-qui{display:inline-block;padding:.7vmin 1.4vmin;border-radius:99px;background:rgba(63,201,138,.2);
+  color:#3FC98A;font:700 1.3vmin/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.s-part-aps .s-part-qui{background:rgba(185,166,240,.2);color:#B9A6F0}
+.s-part>b{display:block;margin:2vmin 0 2.4vmin;font:400 clamp(20px,3.4vmin,40px)/1.1 var(--serif)}
+.s-part ul{margin:0;padding:0;list-style:none}
+.s-part li{display:flex;gap:1.6vmin;align-items:center;padding:1.2vmin 0;
+  font:500 clamp(13px,2vmin,23px)/1.3 var(--sans);border-top:1px solid rgba(255,255,255,.12)}
+.s-part li:first-child{border-top:0}
+.s-part-aps .s-mini{color:#B9A6F0}
+.s-part-dim{margin:2.4vmin 0 0;font:500 clamp(12px,1.7vmin,19px)/1.3 var(--sans);font-style:italic;
+  color:rgba(255,255,255,.6)}
+.s-g svg{max-height:50vh}
+.s-o-cl{font:600 17px var(--sans);fill:#15211B}
+.s-o-k{font:700 14px var(--sans);fill:#6F7F76;letter-spacing:.12em;text-transform:uppercase}
+.s-o-g{font:600 18px var(--sans);fill:#15211B}
+.s-o-tr{font:500 16px var(--sans);fill:#6F7F76;font-style:italic}
+.s-chantiers{margin:3.4vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2.6vmin}
+.s-chantiers>li{padding:2.6vmin;border-radius:1.6vmin;background:var(--vert-c);
+  border:1px solid var(--vert-t)}
+.s-chantiers b{display:block;margin:1.6vmin 0 1.4vmin;font:400 clamp(20px,3.2vmin,38px)/1.1 var(--serif);
+  color:var(--vert-f)}
+.s-chantiers ul{margin:0;padding:0 0 0 2.2vmin}
+.s-chantiers ul li{margin:.8vmin 0;font:400 clamp(12px,1.8vmin,20px)/1.35 var(--sans);color:var(--encre)}
+.s-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:4.6vmin;height:4.6vmin;
+  border-radius:50%;border:.3vmin solid var(--vert);color:var(--vert-f);font:700 2vmin/1 var(--sans)}
+.s-invest{display:flex;align-items:center;gap:4vmin;margin-top:3vmin;padding:2vmin 3vmin;
+  border-radius:1.6vmin;border:1px solid var(--trait)}
+.s-invest svg{flex:none;width:18vmin;height:auto}
+.s-invest b{display:block;font:700 1.5vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vert)}
+.s-invest p{margin:1vmin 0;font:500 clamp(13px,2vmin,23px)/1.35 var(--sans);color:var(--encre)}
+.s-invest span{font:400 clamp(11px,1.6vmin,18px)/1 var(--sans);color:var(--encre-3)}
+.s-i-an{font:700 20px var(--sans);fill:#48584F}
+.s-t svg{max-height:38vh}
+.s-t-h{font:700 19px var(--sans);fill:#00623D;letter-spacing:.06em;text-transform:uppercase}
+.s-t-h-b{font:700 19px var(--sans);fill:#fff;letter-spacing:.06em;text-transform:uppercase}
+.s-t-cap{font:500 18px var(--sans);fill:#48584F}
+.s-t-sm{font:600 14px var(--sans);fill:#6F7F76}
+.s-t-bar{font:600 15px var(--sans);fill:#00623D}
+.s-t-bar-b{font:700 18px var(--sans);fill:#fff}
+.s-pc{display:grid;grid-template-columns:1fr 1fr;gap:5vmin;margin-top:3.4vmin}
+.s-pc b{display:block;margin-bottom:1vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.16em;
+  text-transform:uppercase;color:#3FC98A}
+.s-pc p{margin:0;padding-left:2vmin;border-left:.5vmin solid #3FC98A;
+  font:400 clamp(13px,2vmin,23px)/1.45 var(--sans);color:rgba(255,255,255,.85)}
+.s-i svg{max-height:44vh}
+.s-i-lab{font:400 23px var(--serif);fill:#fff}
+.s-i-lab2{font:700 17px var(--sans);fill:#C7F0DC;letter-spacing:.08em}
+.s-i-l{font:500 17px var(--sans);fill:#fff}
+.s-i-expo{font:600 17px var(--sans);fill:#fff}
+.s-i-env{font:400 26px var(--serif);fill:#fff}
+.s-i-qui{font:700 13px var(--sans);fill:#3FC98A;letter-spacing:.12em;text-transform:uppercase}
+.s-i-qui-a{font:700 13px var(--sans);fill:#B9A6F0;letter-spacing:.12em;text-transform:uppercase}
+.s-i-piece{font:600 16px var(--sans);fill:#fff}
+.s-i-auj{font:600 17px var(--sans);fill:rgba(255,255,255,.85)}
+.s-i-cible{font:700 19px var(--sans);fill:#fff}
+.s-x svg{max-height:36vh}
+.s-x-cl{font:600 18px var(--sans);fill:#fff}
+.s-x-t{font:500 16px var(--sans);fill:rgba(255,255,255,.7)}
+.s-x-note{font:500 17px var(--sans);fill:#9FE3C1;font-style:italic}
+.s-x-k{font:700 15px var(--sans);fill:#C7F0DC;letter-spacing:.14em;text-transform:uppercase}
+.s-x-u{font:400 30px var(--serif);fill:#fff}
+.s-x-l{font:600 18px var(--sans);fill:#fff}
+.s-prom{margin-top:3vmin}
+.s-prom-k{margin:0 0 1.6vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:#3FC98A}
+.s-prom ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2vmin}
+.s-prom li{display:flex;gap:1.8vmin;align-items:center;padding:1.6vmin 2vmin;border-radius:1.4vmin;
+  background:rgba(255,255,255,.06);border:1px solid rgba(63,201,138,.35)}
+.s-prom .s-rond{width:6.4vmin;height:6.4vmin}
+.s-prom .s-ic{width:3.8vmin;height:3.8vmin}
+.s-prom b{display:block;font:400 clamp(18px,3vmin,34px)/1 var(--serif);color:#fff;margin-bottom:.6vmin}
+.s-prom span:not(.s-rond){display:block;font:400 clamp(12px,1.7vmin,19px)/1.35 var(--sans);
+  color:rgba(255,255,255,.78)}
+.s-n svg{max-height:30vh}
+.s-n-k{font:700 17px var(--sans);fill:#3FC98A;letter-spacing:.14em;text-transform:uppercase}
+.s-n-k-o{font:700 17px var(--sans);fill:#E08A1E;letter-spacing:.14em;text-transform:uppercase}
+.s-n-v{font:400 44px var(--serif);fill:#fff}
+.s-n-l{font:500 18px var(--sans);fill:rgba(255,255,255,.82)}
+.s-n-titre{margin-top:4vmin}
+.s-3col-2{row-gap:2.6vmin;margin-top:1vmin}
+.s-q svg{max-height:50vh}
+.s-q-role{font:400 27px var(--serif);fill:#fff}
+.s-q-nom{font:700 20px var(--sans);fill:#15211B}
+.s-q-tbd{font:600 17px var(--sans);fill:#6F7F76;font-style:italic}
+.s-q-eq{font:700 22px var(--sans);fill:#5B3FA8}
+.s-q-l{font:600 18px var(--sans);fill:#00623D}
+.s-q-l2{font:600 18px var(--sans);fill:#5B3FA8}
+.s-briques{margin-top:2.4vmin}
+.clair .s-prom-k{color:var(--vert-f)}
+.s-briques ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1.6vmin}
+.s-briques li{display:flex;gap:1.4vmin;align-items:center;padding:1.4vmin 1.6vmin;border-radius:1.4vmin;
+  background:#fff;border:1px solid var(--vert-t)}
+.s-briques .s-rond{width:5.6vmin;height:5.6vmin}
+.s-briques .s-ic{width:3.2vmin;height:3.2vmin}
+.s-briques b{display:block;font:700 clamp(13px,1.9vmin,22px)/1.2 var(--sans);color:var(--encre)}
+.s-briques span:not(.s-rond){display:block;font:400 clamp(11px,1.5vmin,17px)/1.3 var(--sans);
+  color:var(--encre-2)}
+.s-suite{margin-top:4vmin}
+.s-suite>li{padding:4vmin 3vmin}
+.s-suite p{margin:0;font:400 clamp(13px,2vmin,23px)/1.4 var(--sans);color:var(--encre)}
+.s-o-futur{fill:#6F7F76;font-style:italic}
+.s-boucle{display:flex;align-items:center;gap:3vmin;margin-top:3.4vmin;padding:1.8vmin 2.6vmin;
+  border-radius:1.6vmin;background:var(--vert-c);border:1px solid var(--vert-t)}
+.s-boucle svg{flex:none;width:24vmin;height:auto}
+.s-boucle b{display:block;font:700 clamp(14px,2.2vmin,25px)/1.2 var(--sans);color:var(--vert-f);
+  margin-bottom:.8vmin}
+.s-boucle span{display:block;font:400 clamp(12px,1.85vmin,21px)/1.4 var(--sans);color:var(--encre)}
+.s-inf{font:700 17px var(--sans);fill:#00623D}
+.s-n-titre0{margin-top:3vmin}
+.s-i .s-fig,.s-n{margin-top:3.6vmin}
+.s-q-desc{font:500 17px var(--sans);fill:#48584F}
+.s-q-u{font:400 30px var(--serif);fill:#00623D}
+@media print{.s-fig svg{max-height:none}}
+/* Retouches du 07/12/2026 (version retouchée à la main, retours de Jean-Fred) */
+.s-raison-k{margin:2.4vmin 0 1vmin}
+.s-raison{margin:0;padding-left:2.4vmin;font:400 clamp(13px,2vmin,23px)/1.4 var(--sans);color:#fff}
+.s-raison li{margin:.4vmin 0}
+.s-cadre-gouv{margin-top:2.4vmin;padding:1.6vmin 2vmin 1.4vmin;border:.3vmin dashed var(--orange,#E08A1E);
+  border-radius:1.6vmin}
+.s-gouv{display:flex;align-items:center;gap:1.2vmin;color:#9C4C17}
+.s-gouv b{font:600 clamp(12px,1.7vmin,19px)/1.3 var(--sans)}
+.s-cadre-gouv .s-chaine{margin-top:2.2vmin}
+.s-chaine li.s-porte::after{content:"";position:absolute;right:-1.85vmin;top:2.95vmin;width:2.1vmin;
+  height:2.1vmin;background:#E08A1E;transform:rotate(45deg);border:.3vmin solid #fff;z-index:1}
+.s-losange{flex:none;width:1.8vmin;height:1.8vmin;margin-top:.5vmin;background:#E08A1E;transform:rotate(45deg)}
+.s-portes{margin:1.8vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3vmin}
+.s-portes li{display:flex;gap:1.4vmin;align-items:flex-start}
+.s-portes b{display:block;font:700 clamp(12px,1.7vmin,19px)/1.25 var(--sans);color:#9C4C17}
+.s-portes span{display:block;font:400 clamp(11px,1.55vmin,17px)/1.35 var(--sans);color:var(--encre-2)}
+.s-chaine + .s-portes{margin-top:2vmin}
+.s-cadre-gouv ~ .s-boucle{margin-top:1.8vmin;padding:1vmin 2.6vmin}
+.s-cadre-gouv ~ .s-boucle svg{width:16vmin}
+.s-cadre-gouv ~ .s-outils{margin-top:1.2vmin;padding:1.1vmin 2.4vmin}
+.s-note-fde{margin:1.4vmin 0 0;font:400 clamp(11px,1.5vmin,16px)/1.3 var(--sans);color:var(--encre-3)}
+.s-n .s-n-v{font-size:32px}
+.s-n .s-n-l{font-size:16px}
+.s-n-env{font:700 15px var(--sans);fill:#fff;letter-spacing:.08em}
+.s-n-vm{font:600 12px var(--sans);fill:#fff}
+.s-n-bes{font:700 14px var(--sans);fill:#C7F0DC}
+.s-n-note{margin:1.6vmin 0 0;font:400 clamp(12px,1.7vmin,19px)/1.35 var(--sans);color:rgba(255,255,255,.82)}
+.s-legende i.s-triangle{width:0;height:0;border-radius:0;background:none;border-left:1vmin solid transparent;
+  border-right:1vmin solid transparent;border-bottom:1.7vmin solid #9C4C17}
+.s-frise{margin:6vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2vmin;
+  position:relative}
+.s-frise::before{content:"";position:absolute;left:0;right:0;top:1.1vmin;height:.4vmin;background:var(--vert-t)}
+.s-frise>li{position:relative;padding-top:4.4vmin}
+.s-frise>li>i{position:absolute;left:0;top:0;width:2.6vmin;height:2.6vmin;border-radius:50%;background:#fff;
+  border:.5vmin solid var(--vert);box-sizing:border-box}
+.s-frise b{display:block;font:400 clamp(18px,2.8vmin,32px)/1.1 var(--serif);color:var(--vert-f)}
+.s-frise ul{margin:1.6vmin 0 0;padding:0 0 0 2.2vmin}
+.s-frise ul li{margin:.7vmin 0;font:400 clamp(12px,1.8vmin,20px)/1.35 var(--sans);color:var(--encre)}
+.s-rythme{margin-top:6vmin}
+
+</style>
+</head>
+<body>
+<section class="diapo sombre"><div class="dw"><p class="dsur" data-i18n="t35">Stratégie 2027</p><h1 class="dh" data-i18n="t36">Outiller le CTO Office, ensemble</h1><p class="s-prom-k s-raison-k" data-i18n="t37">Notre raison d'être</p><ul class="s-raison"><li data-i18n="t38">Concevoir, faire adopter ou améliorer les processus du CTO Office (qu'ils soient établis, définis en partie ou encore en attente d'outillage) et en rationaliser l'application.</li><li data-i18n="t39">Apporter des solutions rapides et efficaces aux problèmes et répondre aux besoins des cas d'usage par des propositions très automatisées et de qualité.</li></ul><figure class="s-fig s-x"><svg viewBox="0 0 1400 352" role="img" preserveAspectRatio="xMidYMid meet"><text class="s-rang-s" data-i18n="t1" x="0" y="26" text-anchor="start">Aujourd'hui  ·  chacun dans son coin</text><rect x="0" y="54" width="220" height="40" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)"/><text class="s-x-cl" data-i18n="t2" x="110" y="80" text-anchor="middle">Finance</text><path d="M220 74H250" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="4 4"/><rect x="0" y="106" width="220" height="40" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)"/><text class="s-x-cl" data-i18n="t3" x="110" y="132" text-anchor="middle">SAM</text><path d="M220 126H250" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="4 4"/><rect x="0" y="158" width="220" height="40" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)"/><text class="s-x-cl" data-i18n="t4" x="110" y="184" text-anchor="middle">Projet</text><path d="M220 178H250" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="4 4"/><rect x="0" y="210" width="220" height="40" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)"/><text class="s-x-cl" data-i18n="t5" x="110" y="236" text-anchor="middle">Gouvernance et sourcing</text><path d="M220 230H250" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="4 4"/><rect x="0" y="262" width="220" height="40" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)"/><text class="s-x-cl" data-i18n="t6" x="110" y="288" text-anchor="middle">Conformité et risques</text><path d="M220 282H250" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="4 4"/><rect x="250" y="48" width="400" height="264" rx="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.3)" stroke-dasharray="6 6"/><rect x="282" y="83" width="77" height="34" rx="17" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-dasharray="5 5"/><text class="s-x-t" data-i18n="t7" x="320" y="106" text-anchor="middle">Excel</text><rect x="427" y="75" width="86" height="34" rx="17" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-dasharray="5 5"/><text class="s-x-t" data-i18n="t8" x="470" y="98" text-anchor="middle">Mails</text><rect x="541" y="107" width="86" height="34" rx="17" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-dasharray="5 5"/><text class="s-x-t" data-i18n="t9" x="584" y="130" text-anchor="middle">Macros</text><rect x="285" y="149" width="190" height="34" rx="17" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-dasharray="5 5"/><text class="s-x-t" data-i18n="t10" x="380" y="172" text-anchor="middle">Fichiers partagés</text><rect x="486" y="175" width="152" height="34" rx="17" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-dasharray="5 5"/><text class="s-x-t" data-i18n="t11" x="562" y="198" text-anchor="middle">Outils locaux</text><rect x="265" y="223" width="115" height="34" rx="17" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-dasharray="5 5"/><text class="s-x-t" data-i18n="t12" x="322" y="246" text-anchor="middle">À la main</text><rect x="395" y="241" width="162" height="34" rx="17" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-dasharray="5 5"/><text class="s-x-t" data-i18n="t13" x="476" y="264" text-anchor="middle">Outils à part</text><text class="s-x-t" data-i18n="t14" x="634" y="300" text-anchor="end">Exemples d'outils, les mêmes partout</text><text class="s-x-note" data-i18n="t15" x="0" y="344" text-anchor="start">Chacun s'outille selon ses capacités et son budget</text><path d="M680 180L760 180" stroke="#3FC98A" stroke-width="4"/><path d="M750.7 185.9L760 180L750.7 174.1" fill="none" stroke="#3FC98A" stroke-width="4" stroke-linejoin="round"/><text class="s-rang-s s-vert-s" data-i18n="t16" x="790" y="26" text-anchor="start">Demain  ·  une usine commune</text><rect x="790" y="54" width="260" height="40" rx="10" fill="rgba(63,201,138,.14)" stroke="#3FC98A" stroke-width="1.5"/><text class="s-x-cl" data-i18n="t17" x="920" y="80" text-anchor="middle">Finance</text><path d="M1050 74H1110" stroke="#3FC98A" stroke-width="2.5"/><rect x="790" y="106" width="260" height="40" rx="10" fill="rgba(63,201,138,.14)" stroke="#3FC98A" stroke-width="1.5"/><text class="s-x-cl" data-i18n="t18" x="920" y="132" text-anchor="middle">SAM</text><path d="M1050 126H1110" stroke="#3FC98A" stroke-width="2.5"/><rect x="790" y="158" width="260" height="40" rx="10" fill="rgba(63,201,138,.14)" stroke="#3FC98A" stroke-width="1.5"/><text class="s-x-cl" data-i18n="t19" x="920" y="184" text-anchor="middle">Projet</text><path d="M1050 178H1110" stroke="#3FC98A" stroke-width="2.5"/><rect x="790" y="210" width="260" height="40" rx="10" fill="rgba(63,201,138,.14)" stroke="#3FC98A" stroke-width="1.5"/><text class="s-x-cl" data-i18n="t20" x="920" y="236" text-anchor="middle">Gouvernance et sourcing</text><path d="M1050 230H1110" stroke="#3FC98A" stroke-width="2.5"/><rect x="790" y="262" width="260" height="40" rx="10" fill="rgba(63,201,138,.14)" stroke="#3FC98A" stroke-width="1.5"/><text class="s-x-cl" data-i18n="t21" x="920" y="288" text-anchor="middle">Conformité et risques</text><path d="M1050 282H1110" stroke="#3FC98A" stroke-width="2.5"/><rect x="1110" y="48" width="288" height="264" rx="16" fill="#00915A" stroke="#3FC98A" stroke-width="2"/><g transform="translate(1160 100) scale(1.1)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 18V-4l11 7V-4l11 7V-4l11 7v-19h8v27z"/><path d="M-14 11h4M-3 11h4M8 11h4"/></g><text class="s-x-k" data-i18n="t22" x="1196" y="92" text-anchor="start">CTO Office</text><text class="s-x-u" data-i18n="t23" x="1196" y="122" text-anchor="start">IA Factory</text><circle cx="1142" cy="180" r="5" fill="#C7F0DC"/><text class="s-x-l" data-i18n="t24" x="1160" y="186" text-anchor="start">Une seule chaîne</text><circle cx="1142" cy="220" r="5" fill="#C7F0DC"/><text class="s-x-l" data-i18n="t25" x="1160" y="226" text-anchor="start">Des briques communes</text><circle cx="1142" cy="260" r="5" fill="#C7F0DC"/><text class="s-x-l" data-i18n="t26" x="1160" y="266" text-anchor="start">Une donnée partagée</text></svg></figure><div class="s-prom"><p class="s-prom-k" data-i18n="t40">Notre promesse</p><ol><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="18"/><ellipse rx="8" ry="18"/><path d="M-18 0h36M-15-9h30M-15 9h30"/></svg></span><div><b data-i18n="t27">Large</b><span data-i18n="t28">Toute la chaîne, tout le CTO Office.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-18" width="16" height="16" rx="3"/><rect x="2" y="-18" width="16" height="16" rx="3"/><rect x="-18" y="2" width="16" height="16" rx="3"/><rect x="2" y="2" width="16" height="16" rx="3"/></svg></span><div><b data-i18n="t29">Modulaire</b><span data-i18n="t30">Des briques que chaque projet reprend.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-19-12l10 12-10 12M-5-12l10 12-10 12M9-12l10 12-10 12"/></svg></span><div><b data-i18n="t31">Rapide</b><span data-i18n="t32">Un prototype en jours, pas en mois.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-20l4.5 11.5L16-5 4.5-.5 0 11-4.5-.5-16-5l11.5-4.5z"/><path d="M13 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><div><b data-i18n="t33">Utile</b><span data-i18n="t34">L'IA là où elle aide à décider.</span></div></li></ol></div></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t73">Les lignes de production</p><h2 class="dh" data-i18n="t74">Du besoin au run, l'IA à chaque poste</h2><div class="s-cadre-gouv"><div class="s-gouv"><svg class="s-ic s-mini" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-19l15 6v9c0 10-7 17-15 20-8-3-15-10-15-20v-9z"/><path d="M-6 1l4 5 8-9"/></svg><b data-i18n="t66">Gouvernance du CTO Office : auditable dès la conception ; 100 % du code assisté par l'IA, contrôlé selon un protocole à caler avec l'architecture</b></div><ol class="s-chaine"><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-17-15h34a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H-1l-10 9v-9h-6a5 5 0 0 1-5-5v-15a5 5 0 0 1 5-5z"/><path d="M-9-3h0M0-3h0M9-3h0" stroke-width="4" stroke-linecap="round"/></svg><span class="s-boucle-ic"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></svg></span></span><b data-i18n="t41">Captation du besoin</b><span class="s-ia"><span data-i18n="t42">Ce que fait l'IA</span></span><p data-i18n="t43">L'atelier est enregistré ; l'IA en tire le compte rendu et le besoin.</p></li><li class=s-porte><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-20" y="-16" width="40" height="27" rx="3"/><path d="M-7 18h14M0 11v7"/><path d="M-2-8l9 6-4 1 2 5-2 1-2-5-3 3z"/></svg><span class="s-boucle-ic"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></svg></span></span><b data-i18n="t44">Prototype</b><span class="s-ia"><span data-i18n="t45">Ce que fait l'IA</span></span><p data-i18n="t46">Dès le besoin capté : cliquable en jours, corrigé devant le métier.</p></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-18" width="28" height="36" rx="3"/><path d="M-8-9h16M-8-2h16M-8 5h10"/></svg><span class="s-boucle-ic"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></svg></span></span><b data-i18n="t47">Exigences</b><span class="s-ia"><span data-i18n="t48">Ce que fait l'IA</span></span><p data-i18n="t49">Tirées du prototype, écrites « En tant que... », challengées : doublon, opposition, question.</p></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-11l-11 11 11 11M9-11l11 11-11 11M4-15l-8 30"/></svg><span class="s-boucle-ic"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></svg></span></span><b data-i18n="t50">Développement</b><span class="s-ia"><span data-i18n="t51">Ce que fait l'IA</span></span><p data-i18n="t52">Le code, les tests et la revue, sur le socle et le kit communs.</p></li><li class=s-porte><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="17"/><path d="M-8 0l5 6 11-12"/></svg><span class="s-boucle-ic"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></svg></span></span><b data-i18n="t53">Recette</b><span class="s-ia"><span data-i18n="t54">Ce que fait l'IA</span></span><p data-i18n="t55">Chaque exigence prouvée par un test ; le PO valide sur les captures avant / après.</p></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-17" width="34" height="34" rx="7"/><path d="M0 9v-17M-7-1l7-7 7 7"/></svg><span class="s-boucle-ic"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></svg></span></span><b data-i18n="t56">Mise en production</b><span class="s-ia"><span data-i18n="t57">Ce que fait l'IA</span></span><p data-i18n="t58">Une release demandée, livrée par la chaîne de la banque, tracée de bout en bout.</p></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 2h9l5-13 7 24 6-17 3 6h12"/></svg><span class="s-boucle-ic"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></svg></span></span><b data-i18n="t59">Run</b><span class="s-ia"><span data-i18n="t60">Ce que fait l'IA</span></span><p data-i18n="t61">Toute la flotte suivie d'un écran, une panne vue avant les utilisateurs.</p></li></ol><ul class="s-portes"><li><i class="s-losange"></i><div><b data-i18n="t62">Après le prototype</b><span data-i18n="t63">Le comité dit go, assez tôt pour savoir si c'est déjà fait ailleurs ; avec de l'IA embarquée, un passage par l'Innovation Lab.</span></div></li><li><i class="s-losange"></i><div><b data-i18n="t64">Avant la mise en production</b><span data-i18n="t65">Une factory de dev par défaut : l'ITVC d'une application du CTO Office, en delta ; avec de l'IA embarquée, la gouvernance IA en plus.</span></div></li></ul></div><div class="s-boucle"><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M150 60C190 8 272 8 272 60C272 112 190 112 150 60C110 8 28 8 28 60C28 112 110 112 150 60Z" fill="none" stroke="#00915A" stroke-width="9" stroke-linejoin="round"/><path d="M214 21L232 17" stroke="#00623D" stroke-width="3"/><path d="M224.2 24.8L232 17L221.7 13.3" fill="none" stroke="#00623D" stroke-width="3" stroke-linejoin="round"/><path d="M86 99L68 103" stroke="#00623D" stroke-width="3"/><path d="M75.8 95.2L68 103L78.3 106.7" fill="none" stroke="#00623D" stroke-width="3" stroke-linejoin="round"/><text class="s-inf" data-i18n="t69" x="92" y="66" text-anchor="middle">Faire</text><text class="s-inf" data-i18n="t70" x="208" y="66" text-anchor="middle">Vérifier</text></svg><div><b data-i18n="t71">Chaque poste boucle, comme le DevOps</b><span data-i18n="t72">On fait, on vérifie, on corrige là où on est.</span></div></div><div class="s-outils"><svg class="s-ic s-mini" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-19-12l10 12-10 12M-5-12l10 12-10 12M9-12l10 12-10 12"/></svg><b data-i18n="t67">Chaque passage d'une ligne à l'autre, automatisé autant que possible, avec l'automatisation complète pour but</b></div><div class="s-outils"><svg class="s-ic s-mini" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="7"/><path d="M0-19v7M0 12v7M-19 0h7M12 0h7M-13.5-13.5l5 5M8.5 8.5l5 5M-13.5 13.5l5-5M8.5-8.5l5-5"/></svg><b data-i18n="t68">Appuyé sur les lignes d'assemblage et les machines-outils de l'usine (faites maison ou prises à l'Innovation Lab ou dans d'autres factories)</b></div></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t93">L'entrée de l'usine</p><h2 class="dh" data-i18n="t94">Comment la Factory sert-elle ses clients ?</h2><figure class="s-fig s-e"><svg viewBox="0 0 1400 392" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(100 222) scale(1.6)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00623D" stroke="none"/></g><text class="s-e-qui" data-i18n="t75" x="100" y="300" text-anchor="middle">Une personne</text><text class="s-e-qui" data-i18n="t76" x="100" y="324" text-anchor="middle">du CTO Office</text><path d="M170 200L352 110" stroke="#00915A" stroke-width="3"/><path d="M346.3 119.4L352 110L341.1 108.8" fill="none" stroke="#00915A" stroke-width="3" stroke-linejoin="round"/><path d="M170 240L352 320" stroke="#00915A" stroke-width="3"/><path d="M341.1 321.7L352 320L345.9 310.9" fill="none" stroke="#00915A" stroke-width="3" stroke-linejoin="round"/><rect x="360" y="30" width="540" height="150" rx="16" fill="#EDF6F1" stroke="#00915A" stroke-width="2"/><g transform="translate(410 76) scale(1)" fill="none" stroke="#00623D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0-20l4.5 11.5L16-5 4.5-.5 0 11-4.5-.5-16-5l11.5-4.5z"/><path d="M13 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><text class="s-e-t" data-i18n="t77" x="450" y="84" text-anchor="start">En autonomie, avec un assistant IA</text><text class="s-e-l" data-i18n="t78" x="400" y="126" text-anchor="start">Il apprend à la connaître, qualifie la demande</text><text class="s-e-l" data-i18n="t79" x="400" y="154" text-anchor="start">et mène seul la chaîne, prototype compris</text><path d="M906 105L976 105" stroke="#00915A" stroke-width="3"/><path d="M966.7 110.9L976 105L966.7 99.1" fill="none" stroke="#00915A" stroke-width="3" stroke-linejoin="round"/><rect x="360" y="240" width="540" height="150" rx="16" fill="#00915A" stroke="#00915A" stroke-width="2"/><g transform="translate(410 286) scale(1)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-13" y="-19" width="26" height="38" rx="2"/><circle cx="6" cy="1" r="2"/></g><text class="s-e-t-b" data-i18n="t80" x="450" y="294" text-anchor="start">Avec un Forward Deployed Engineer (FDE)*</text><text class="s-e-l-b" data-i18n="t81" x="400" y="336" text-anchor="start">Une demande complexe, aux impacts collatéraux,</text><text class="s-e-l-b" data-i18n="t82" x="400" y="364" text-anchor="start">ou l'envie d'avoir quelqu'un en face</text><path d="M906 315L976 315" stroke="#00915A" stroke-width="3"/><path d="M966.7 320.9L976 315L966.7 309.1" fill="none" stroke="#00915A" stroke-width="3" stroke-linejoin="round"/><path d="M420 184L420 236" stroke="#E08A1E" stroke-width="3" stroke-dasharray="6 5"/><path d="M414.1 226.7L420 236L425.9 226.7" fill="none" stroke="#E08A1E" stroke-width="3" stroke-linejoin="round"/><text class="s-e-or" data-i18n="t83" x="438" y="217" text-anchor="start">L'assistant IA oriente vers un FDE quand c'est tendu</text><rect x="984" y="30" width="190" height="360" rx="18" fill="#00623D"/><g transform="translate(1079 170) scale(1.6)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 18V-4l11 7V-4l11 7V-4l11 7v-19h8v27z"/><path d="M-14 11h4M-3 11h4M8 11h4"/></g><text class="s-e-usine" data-i18n="t84" x="1079" y="240" text-anchor="middle">La Factory</text><path d="M1180 210L1222 210" stroke="#00915A" stroke-width="3"/><path d="M1212.7 215.9L1222 210L1212.7 204.1" fill="none" stroke="#00915A" stroke-width="3" stroke-linejoin="round"/><rect x="1230" y="130" width="170" height="160" rx="16" fill="#fff" stroke="#00915A" stroke-width="2.5"/><g transform="translate(1315 180) scale(1)" fill="none" stroke="#00623D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-17" width="34" height="34" rx="7"/><path d="M0 9v-17M-7-1l7-7 7 7"/></g><text class="s-e-sortie" data-i18n="t85" x="1315" y="236" text-anchor="middle">Une nouvelle application</text><text class="s-e-sortie" data-i18n="t86" x="1315" y="262" text-anchor="middle">ou un nouveau module</text></svg></figure><ul class="s-3col"><li><b data-i18n="t87">Ce qui entre</b><span data-i18n="t88">Un besoin, qualifié dès la porte : qui, pour quoi, avec quelles données.</span></li><li><b data-i18n="t89">Ce qui sort</b><span data-i18n="t90">Une application, ou un module de plus dans un outil existant, avec ses exigences, ses tests et son suivi dans IA Project Hub.</span></li><li><b data-i18n="t91">Ce qui s'arrête</b><span data-i18n="t92">Une demande démesurée est dite tout de suite, plutôt qu'à la recette.</span></li></ul><p class="s-pied" data-i18n="t95">La cible fin 2027 : la plupart des demandes servies en autonomie (assistant IA).</p><p class="s-note-fde" data-i18n="t96">* FDE, Forward Deployed Engineer : un analyste métier de l'usine, placé auprès d'un cluster.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t126">L'équipe de l'usine</p><h2 class="dh" data-i18n="t127">Comment fonctionne la Factory ?</h2><figure class="s-fig s-g"><svg viewBox="0 0 1400 436" role="img" preserveAspectRatio="xMidYMid meet"><text class="s-a-k" data-i18n="t97" x="0" y="18" text-anchor="start">Les clusters du CTO Office</text><rect x="0" y="30" width="204" height="54" rx="10" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-o-cl" data-i18n="t98" x="102" y="63" text-anchor="middle">Finance</text><path d="M102 88L102 126" stroke="#C7E3D7" stroke-width="3"/><path d="M96.1 116.7L102 126L107.9 116.7" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="220" y="30" width="204" height="54" rx="10" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-o-cl" data-i18n="t99" x="322" y="63" text-anchor="middle">SAM</text><path d="M322 88L322 126" stroke="#C7E3D7" stroke-width="3"/><path d="M316.1 116.7L322 126L327.9 116.7" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="440" y="30" width="204" height="54" rx="10" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-o-cl" data-i18n="t100" x="542" y="63" text-anchor="middle">Projet</text><path d="M542 88L542 126" stroke="#C7E3D7" stroke-width="3"/><path d="M536.1 116.7L542 126L547.9 116.7" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="660" y="30" width="204" height="54" rx="10" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-o-cl" data-i18n="t101" x="762" y="63" text-anchor="middle">Gouvernance et sourcing</text><path d="M762 88L762 126" stroke="#C7E3D7" stroke-width="3"/><path d="M756.1 116.7L762 126L767.9 116.7" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="880" y="30" width="204" height="54" rx="10" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-o-cl" data-i18n="t102" x="982" y="63" text-anchor="middle">Conformité et risques</text><path d="M982 88L982 126" stroke="#C7E3D7" stroke-width="3"/><path d="M976.1 116.7L982 126L987.9 116.7" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="130" width="1140" height="304" rx="18" fill="#EDF6F1" stroke="#C7E3D7" stroke-width="1.5"/><g transform="translate(36 166) scale(0.7)" fill="none" stroke="#00623D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 18V-4l11 7V-4l11 7V-4l11 7v-19h8v27z"/><path d="M-14 11h4M-3 11h4M8 11h4"/></g><text class="s-a-t" data-i18n="t103" x="62" y="173" text-anchor="start">La Factory</text><text class="s-o-k" data-i18n="t104" x="1116" y="173" text-anchor="end">Les points d'entrée</text><rect x="24" y="192" width="320" height="100" rx="14" fill="#fff" stroke="#00915A" stroke-width="2"/><g transform="translate(74 242) scale(1)" fill="none" stroke="#00915A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0-20l4.5 11.5L16-5 4.5-.5 0 11-4.5-.5-16-5l11.5-4.5z"/><path d="M13 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><text class="s-o-g" data-i18n="t105" x="116" y="236" text-anchor="start">Assistant IA,</text><text class="s-o-g" data-i18n="t106" x="116" y="262" text-anchor="start">en autonomie</text><rect x="364" y="192" width="752" height="100" rx="14" fill="#fff" stroke="#00915A" stroke-width="2"/><g transform="translate(440 262) scale(0.8)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(530 262) scale(0.8)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(620 262) scale(0.8)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(710 262) scale(0.8)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><text class="s-o-g" data-i18n="t107" x="810" y="236" text-anchor="start">Forward Deployed Engineer (FDE)*</text><text class="s-o-g" data-i18n="t108" x="810" y="262" text-anchor="start">à affinités</text><rect x="24" y="310" width="356" height="104" rx="14" fill="#fff" stroke="#C7E3D7"/><g transform="translate(64.0 380) scale(0.58)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00623D" stroke="none"/></g><g transform="translate(112.0 380) scale(0.58)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00623D" stroke="none"/></g><text class="s-o-g" data-i18n="t109" x="146.0" y="341" text-anchor="start">Platform</text><text class="s-o-g" data-i18n="t110" x="146.0" y="367" text-anchor="start">engineers</text><rect x="392" y="310" width="356" height="104" rx="14" fill="#fff" stroke="#C7E3D7"/><g transform="translate(432.0 380) scale(0.58)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00623D" stroke="none"/></g><g transform="translate(480.0 380) scale(0.58)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00623D" stroke="none"/></g><g transform="translate(528.0 380) scale(0.58)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00623D" stroke="none"/></g><text class="s-o-g" data-i18n="t111" x="562.0" y="341" text-anchor="start">Développeurs</text><text class="s-o-g" data-i18n="t112" x="562.0" y="367" text-anchor="start">de la Factory</text><rect x="760" y="310" width="356" height="104" rx="14" fill="#F4F6F5" stroke="#A3B0A9" stroke-dasharray="6 5"/><g transform="translate(800.0 380) scale(0.58)"><circle cy="-22" r="16" fill="#E3E9E5" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#A3B0A9" stroke="none"/></g><text class="s-o-g s-o-futur" data-i18n="t113" x="834.0" y="328" text-anchor="start">UX engineer,</text><text class="s-o-g s-o-futur" data-i18n="t114" x="834.0" y="354" text-anchor="start">change manager</text><text class="s-o-g s-o-futur" data-i18n="t115" x="834.0" y="380" text-anchor="start">À intégrer en 2027 ?</text><rect x="1160" y="130" width="240" height="304" rx="18" fill="#F4F2FB" stroke="#B9A6F0" stroke-width="1.5"/><text class="s-a-t" data-i18n="t116" x="1184" y="173" text-anchor="start">Production</text><g transform="translate(1230 280) scale(0.9)"><circle cy="-22" r="16" fill="#B9A6F0" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#5B3FA8" stroke="none"/></g><g transform="translate(1330 280) scale(0.9)"><circle cy="-22" r="16" fill="#B9A6F0" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#5B3FA8" stroke="none"/></g><text class="s-o-g" data-i18n="t117" x="1280" y="372" text-anchor="middle">APS</text></svg></figure><div class="s-briques"><p class="s-prom-k" data-i18n="t128">Les briques sur lesquelles on s'appuie</p><ol><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="7"/><path d="M0-19v7M0 12v7M-19 0h7M12 0h7M-13.5-13.5l5 5M8.5 8.5l5 5M-13.5 13.5l5-5M8.5-8.5l5-5"/></svg></span><div><b data-i18n="t118">Innovation Lab</b><span data-i18n="t119">CI/CD et DevOps</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-20l4.5 11.5L16-5 4.5-.5 0 11-4.5-.5-16-5l11.5-4.5z"/><path d="M13 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><div><b data-i18n="t120">LLM@CIB</b></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 10l20 9 20-9M-20 1l20 9 20-9M0-19l20 9-20 9-20-9z"/></svg></span><div><b data-i18n="t121">Twin</b></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="6"/><circle cx="-16" cy="-14" r="3"/><circle cx="16" cy="-14" r="3"/><circle cx="-16" cy="14" r="3"/><circle cx="16" cy="14" r="3"/><path d="M-13-12l8 7M13-12l-8 7M-13 12l8-7M13 12l-8-7"/></svg></span><div><b data-i18n="t122">MCP</b><span data-i18n="t123">Les outils des agents IA</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-12" rx="16" ry="6"/><path d="M-16-12v24c0 3.3 7.2 6 16 6s16-2.7 16-6v-24M-16 0c0 3.3 7.2 6 16 6s16-2.7 16-6"/></svg></span><div><b data-i18n="t124">Connecteurs</b><span data-i18n="t125">Bases, fichiers, S3, mails</span></div></li></ol></div><p class="s-note-fde" data-i18n="t129">* FDE, Forward Deployed Engineer : un analyste métier de l'usine, placé auprès d'un cluster.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t146">2027</p><h2 class="dh" data-i18n="t147">Construire l'usine</h2><p class="dchapo" data-i18n="t148">Trois chantiers menés ensemble, pas l'un après l'autre.</p><ol class="s-chantiers"><li><span class="s-num">1</span><b data-i18n="t130">L'usinage</b><ul><li data-i18n="t131">IA Project Hub pour piloter les projets</li><li data-i18n="t132">Les connecteurs, sans survendre</li><li data-i18n="t133">La Data Platform en service</li><li data-i18n="t134">L'assistant IA de bout en bout</li><li data-i18n="t135">Chaque passage automatisé, jusqu'au run</li><li data-i18n="t136">Une infrastructure de production propre</li></ul></li><li><span class="s-num">2</span><b data-i18n="t137">Les bonnes personnes</b><ul><li data-i18n="t138">Des FDE à affinités auprès de chaque cluster</li><li data-i18n="t139">Mutualiser les personnes qui travaillent sur la partie technique</li><li data-i18n="t140">Les APS embarqués dès le développement</li></ul></li><li><span class="s-num">3</span><b data-i18n="t141">Les premiers lots</b><ul><li data-i18n="t142">Un ROI démontré sur TPRM et HC Monitoring</li><li data-i18n="t143">Deux cas d'usage tous les deux mois</li><li data-i18n="t144">Une vélocité de livraison qui accélère à chaque lot</li><li data-i18n="t145">Des résultats et un ROI extrêmement rapides</li></ul></li></ol></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t168">Le poste de pilotage</p><h2 class="dh" data-i18n="t169">IA Project Hub, le cœur de la Factory</h2><p class="dchapo" data-i18n="t170">Un seul endroit pour tout ce que l'usine sait de ses projets : si le cœur va, on regarde le reste.</p><div class="s-cote s-cote-h"><figure class="s-fig s-h"><svg viewBox="0 0 520 460" role="img" preserveAspectRatio="xMidYMid meet"><path d="M260 230L260 40" stroke="#3FC98A" stroke-width="2" opacity=".6"/><circle cx="260" cy="40" r="40" fill="#00432A" stroke="#3FC98A" stroke-width="2"/><g transform="translate(260 40) scale(0.95)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-18" width="28" height="36" rx="3"/><path d="M-8-9h16M-8-2h16M-8 5h10"/></g><path d="M260 230L425 135" stroke="#3FC98A" stroke-width="2" opacity=".6"/><circle cx="425" cy="135" r="40" fill="#00432A" stroke="#3FC98A" stroke-width="2"/><g transform="translate(425 135) scale(0.95)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-17-15h34a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H-1l-10 9v-9h-6a5 5 0 0 1-5-5v-15a5 5 0 0 1 5-5z"/><path d="M-9-3h0M0-3h0M9-3h0" stroke-width="4" stroke-linecap="round"/></g><path d="M260 230L425 325" stroke="#3FC98A" stroke-width="2" opacity=".6"/><circle cx="425" cy="325" r="40" fill="#00432A" stroke="#3FC98A" stroke-width="2"/><g transform="translate(425 325) scale(0.95)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-15" width="36" height="33" rx="3"/><path d="M-18-5h36M-9-21v10M9-21v10"/></g><path d="M260 230L260 420" stroke="#3FC98A" stroke-width="2" opacity=".6"/><circle cx="260" cy="420" r="40" fill="#00432A" stroke="#3FC98A" stroke-width="2"/><g transform="translate(260 420) scale(0.95)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="18"/><path d="M8-9a10 10 0 1 0 0 18M-12-3h14M-12 4h14"/></g><path d="M260 230L95 325" stroke="#3FC98A" stroke-width="2" opacity=".6"/><circle cx="95" cy="325" r="40" fill="#00432A" stroke="#3FC98A" stroke-width="2"/><g transform="translate(95 325) scale(0.95)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-19l15 6v9c0 10-7 17-15 20-8-3-15-10-15-20v-9z"/><path d="M-6 1l4 5 8-9"/></g><path d="M260 230L95 135" stroke="#3FC98A" stroke-width="2" opacity=".6"/><circle cx="95" cy="135" r="40" fill="#00432A" stroke="#3FC98A" stroke-width="2"/><g transform="translate(95 135) scale(0.95)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 2h9l5-13 7 24 6-17 3 6h12"/></g><circle cx="260" cy="230" r="96" fill="#00915A" stroke="#3FC98A" stroke-width="3"/><text class="s-h-nom" data-i18n="t149" x="260" y="226" text-anchor="middle">IA Project</text><text class="s-h-nom" data-i18n="t150" x="260" y="258" text-anchor="middle">Hub</text></svg></figure><ul class="s-lignes s-lignes-2"><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-18" width="28" height="36" rx="3"/><path d="M-8-9h16M-8-2h16M-8 5h10"/></svg></span><div><b data-i18n="t151">Les exigences</b><span data-i18n="t152">Passées, actuelles et futures : ce qu'on a déjà fait se retrouve et se reprend.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-17-15h34a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H-1l-10 9v-9h-6a5 5 0 0 1-5-5v-15a5 5 0 0 1 5-5z"/><path d="M-9-3h0M0-3h0M9-3h0" stroke-width="4" stroke-linecap="round"/></svg></span><div><b data-i18n="t153">Les specs et les ateliers</b><span data-i18n="t154">Le besoin, les comptes rendus, les transcripts.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-15" width="36" height="33" rx="3"/><path d="M-18-5h36M-9-21v10M9-21v10"/></svg></span><div><b data-i18n="t155">Le suivi</b><span data-i18n="t156">Planning, livraisons, releases, de dev à prod.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="18"/><path d="M8-9a10 10 0 1 0 0 18M-12-3h14M-12 4h14"/></svg></span><div><b data-i18n="t157">Les coûts IA</b><span data-i18n="t158">Par projet et par livraison.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-19l15 6v9c0 10-7 17-15 20-8-3-15-10-15-20v-9z"/><path d="M-6 1l4 5 8-9"/></svg></span><div><b data-i18n="t159">Les rôles</b><span data-i18n="t160">Qui lit, qui valide, qui administre.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 2h9l5-13 7 24 6-17 3 6h12"/></svg></span><div><b data-i18n="t161">Le monitoring</b><span data-i18n="t162">Versions en service, incidents, logs.</span></div></li></ul></div><div class="s-bouton"><b data-i18n="t171">La cible : automatisé</b><ol><li><span data-i18n="t163">Exigence validée</span></li><li><span data-i18n="t164">Développement</span></li><li><span data-i18n="t165">Tests</span></li><li><span data-i18n="t166">Captures avant / après</span></li><li><span data-i18n="t167">Recette</span></li></ol></div></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t205">Les bâtiments et l'énergie</p><h2 class="dh" data-i18n="t206">L'infrastructure cible de la Factory</h2><p class="s-prom-k s-n-titre0" data-i18n="t207">Nos principes d'infrastructure</p><ul class="s-3col s-3col-2"><li><b data-i18n="t193">Frugalité</b><span data-i18n="t194">Le juste nécessaire, rien qui tourne pour rien.</span></li><li><b data-i18n="t195">Scalabilité</b><span data-i18n="t196">Monter en charge sans tout redessiner.</span></li><li><b data-i18n="t197">Agilité</b><span data-i18n="t198">Un environnement qui se monte et se démonte vite.</span></li><li><b data-i18n="t199">Monitoring des ressources</b><span data-i18n="t200">Processeur, mémoire, disque et bases suivis en continu.</span></li><li><b data-i18n="t201">Usage optimisé de la marketplace</b><span data-i18n="t202">Prendre sur la marketplace ce qui existe déjà, au juste niveau.</span></li><li><b data-i18n="t203">Réutiliser les ressources libérées</b><span data-i18n="t204">Reprendre ce que les nouveaux outils permettent de libérer.</span></li></ul><figure class="s-fig s-n"><svg viewBox="0 0 1400 232" role="img" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="270" height="230" rx="18" fill="rgba(224,138,30,.12)" stroke="#E08A1E" stroke-width="1.5"/><text class="s-n-k-o" data-i18n="t172" x="22" y="40" text-anchor="start">Aujourd'hui</text><text class="s-n-v" data-i18n="t173" x="22" y="96" text-anchor="start">2 VM</text><text class="s-n-l" data-i18n="t174" x="22" y="146" text-anchor="start">Elles servent de dev</text><text class="s-n-l" data-i18n="t175" x="22" y="172" text-anchor="start">et de production</text><path d="M274 115L302 115" stroke="#3FC98A" stroke-width="3"/><path d="M292.7 120.9L302 115L292.7 109.1" fill="none" stroke="#3FC98A" stroke-width="3" stroke-linejoin="round"/><rect x="306" y="0" width="270" height="230" rx="18" fill="rgba(224,138,30,.12)" stroke="#E08A1E" stroke-width="1.5"/><text class="s-n-k-o" data-i18n="t176" x="328" y="40" text-anchor="start">Court terme</text><text class="s-n-v" data-i18n="t177" x="328" y="96" text-anchor="start">Sécuriser l'infra</text><text class="s-n-l" data-i18n="t178" x="328" y="146" text-anchor="start">Au moins un environnement</text><text class="s-n-l" data-i18n="t179" x="328" y="172" text-anchor="start">à part du dev</text><path d="M580 115L608 115" stroke="#3FC98A" stroke-width="3"/><path d="M598.7 120.9L608 115L598.7 109.1" fill="none" stroke="#3FC98A" stroke-width="3" stroke-linejoin="round"/><rect x="612" y="0" width="270" height="230" rx="18" fill="rgba(63,201,138,.10)" stroke="#3FC98A" stroke-width="1.5"/><text class="s-n-k" data-i18n="t180" x="634" y="40" text-anchor="start">Fin du T1 2027</text><text class="s-n-v" data-i18n="t181" x="634" y="96" text-anchor="start">Une prod propre</text><text class="s-n-l" data-i18n="t182" x="634" y="146" text-anchor="start">Un environnement de production</text><text class="s-n-l" data-i18n="t183" x="634" y="172" text-anchor="start">sur l'infrastructure cible</text><path d="M886 115L914 115" stroke="#3FC98A" stroke-width="3"/><path d="M904.7 120.9L914 115L904.7 109.1" fill="none" stroke="#3FC98A" stroke-width="3" stroke-linejoin="round"/><rect x="918" y="0" width="482" height="230" rx="18" fill="rgba(63,201,138,.10)" stroke="#3FC98A" stroke-width="1.5"/><text class="s-n-k" data-i18n="t184" x="940" y="40" text-anchor="start">Fin 2027</text><text class="s-n-v" data-i18n="t185" x="940" y="86" text-anchor="start">Cible : 27 VM</text><rect x="932" y="104" width="146" height="86" rx="10" fill="#00915A" stroke="#3FC98A"/><text x="944" y="126" class="s-n-env">DEV</text><rect x="942" y="136" width="126" height="20" rx="5" fill="#00623D"/><text class="s-n-vm" data-i18n="t186" x="1005" y="151" text-anchor="middle">8 VM K8s</text><rect x="942" y="160" width="126" height="20" rx="5" fill="#00623D"/><text class="s-n-vm" data-i18n="t187" x="1005" y="175" text-anchor="middle">1 VM BD</text><rect x="1086" y="104" width="146" height="86" rx="10" fill="#00915A" stroke="#3FC98A"/><text x="1098" y="126" class="s-n-env">STAGING</text><rect x="1096" y="136" width="126" height="20" rx="5" fill="#00623D"/><text class="s-n-vm" data-i18n="t188" x="1159" y="151" text-anchor="middle">8 VM K8s</text><rect x="1096" y="160" width="126" height="20" rx="5" fill="#00623D"/><text class="s-n-vm" data-i18n="t189" x="1159" y="175" text-anchor="middle">1 VM BD</text><rect x="1240" y="104" width="146" height="86" rx="10" fill="#00915A" stroke="#3FC98A"/><text x="1252" y="126" class="s-n-env">PROD</text><rect x="1250" y="136" width="126" height="20" rx="5" fill="#00623D"/><text class="s-n-vm" data-i18n="t190" x="1313" y="151" text-anchor="middle">8 VM K8s</text><rect x="1250" y="160" width="126" height="20" rx="5" fill="#00623D"/><text class="s-n-vm" data-i18n="t191" x="1313" y="175" text-anchor="middle">1 VM BD</text><path d="M932 198v10h300v-10" fill="none" stroke="#3FC98A" stroke-width="2"/><text class="s-n-bes" data-i18n="t192" x="1082" y="226" text-anchor="middle">Le besoin initial (18 VM)</text></svg></figure><p class="s-n-note" data-i18n="t208">Le besoin initial ne coûte rien en net : des VM reprises du décommissionnement de ServiceNow, autant rendues en échange. La prod vise l'IBX dès qu'il est disponible.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t234">Les personnes</p><h2 class="dh" data-i18n="t235">L'équipe de la Factory</h2><figure class="s-fig s-q"><svg viewBox="0 0 1400 492" role="img" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="440" height="300" rx="18" fill="#fff" stroke="#C7E3D7" stroke-width="1.5"/><path d="M0 64V18a18 18 0 0 1 18-18h404a18 18 0 0 1 18 18V64z" fill="#00915A"/><text class="s-q-role" data-i18n="t209" x="220" y="42" text-anchor="middle">Factory Lead</text><text class="s-q-desc" data-i18n="t210" x="220" y="98" text-anchor="middle">Porte la stratégie, priorise</text><text class="s-q-desc" data-i18n="t211" x="220" y="122" text-anchor="middle">le portefeuille, tient l'usine</text><g transform="translate(220.0 214) scale(1.0)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><text class="s-q-nom" data-i18n="t212" x="220.0" y="280" text-anchor="middle">Bruno</text><rect x="470" y="0" width="440" height="300" rx="18" fill="#fff" stroke="#C7E3D7" stroke-width="1.5"/><path d="M470 64V18a18 18 0 0 1 18-18h404a18 18 0 0 1 18 18V64z" fill="#00915A"/><text class="s-q-role" data-i18n="t213" x="690" y="42" text-anchor="middle">Forward Deployed Engineer</text><text class="s-q-desc" data-i18n="t214" x="690" y="98" text-anchor="middle">Auprès des clusters, du besoin</text><text class="s-q-desc" data-i18n="t215" x="690" y="122" text-anchor="middle">à l'application en service</text><g transform="translate(543.3333333333334 214) scale(1.0)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><text class="s-q-nom" data-i18n="t216" x="543.3333333333334" y="280" text-anchor="middle">Baptiste</text><g transform="translate(690.0 214) scale(1.0)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><text class="s-q-nom" data-i18n="t217" x="690.0" y="280" text-anchor="middle">Kenza</text><g stroke-dasharray="5 4"><g transform="translate(836.6666666666666 214) scale(1.0)"><circle cy="-22" r="16" fill="#fff" stroke="#A3B0A9"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="#A3B0A9"/></g></g><text class="s-q-tbd" data-i18n="t218" x="836.6666666666666" y="280" text-anchor="middle">À pourvoir 2027</text><rect x="940" y="0" width="440" height="300" rx="18" fill="#fff" stroke="#C7E3D7" stroke-width="1.5"/><path d="M940 64V18a18 18 0 0 1 18-18h404a18 18 0 0 1 18 18V64z" fill="#00915A"/><text class="s-q-role" data-i18n="t219" x="1160" y="42" text-anchor="middle">Platform engineer</text><text class="s-q-desc" data-i18n="t220" x="1160" y="98" text-anchor="middle">Tient les machines-outils : socle,</text><text class="s-q-desc" data-i18n="t221" x="1160" y="122" text-anchor="middle">données, infrastructure, livraison</text><g transform="translate(1050.0 214) scale(1.0)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><text class="s-q-nom" data-i18n="t222" x="1050.0" y="280" text-anchor="middle">Marc</text><g stroke-dasharray="5 4"><g transform="translate(1270.0 214) scale(1.0)"><circle cy="-22" r="16" fill="#fff" stroke="#A3B0A9"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="#A3B0A9"/></g></g><text class="s-q-tbd" data-i18n="t223" x="1270.0" y="280" text-anchor="middle">À pourvoir 2027</text><text class="s-o-k" data-i18n="t224" x="0" y="352" text-anchor="start">Aujourd'hui</text><rect x="0" y="368" width="300" height="122" rx="14" fill="#F4F2FB" stroke="#B9A6F0"/><g transform="translate(44 416) scale(0.55)"><circle cy="-22" r="16" fill="#B9A6F0" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#5B3FA8" stroke="none"/></g><g transform="translate(88 416) scale(0.55)"><circle cy="-22" r="16" fill="#B9A6F0" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#5B3FA8" stroke="none"/></g><text class="s-q-eq" data-i18n="t225" x="130" y="418" text-anchor="start">PPM</text><g transform="translate(34 458) scale(0.5)" fill="none" stroke="#5B3FA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></g><text class="s-q-l2" data-i18n="t226" x="56" y="456" text-anchor="start">Sert toujours les cas</text><text class="s-q-l2" data-i18n="t227" x="56" y="478" text-anchor="start">d'usage PPM</text><rect x="330" y="368" width="300" height="122" rx="14" fill="#F4F2FB" stroke="#B9A6F0"/><g transform="translate(374 416) scale(0.55)"><circle cy="-22" r="16" fill="#B9A6F0" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#5B3FA8" stroke="none"/></g><g transform="translate(418 416) scale(0.55)"><circle cy="-22" r="16" fill="#B9A6F0" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#5B3FA8" stroke="none"/></g><text class="s-q-eq" data-i18n="t228" x="460" y="418" text-anchor="start">SAM</text><g transform="translate(364 458) scale(0.5)" fill="none" stroke="#5B3FA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13-9a16 16 0 1 0 3 11"/><path d="M15-19v10H5"/></g><text class="s-q-l2" data-i18n="t229" x="386" y="456" text-anchor="start">Sert toujours les cas</text><text class="s-q-l2" data-i18n="t230" x="386" y="478" text-anchor="start">d'usage SAM</text><text class="s-q-l" data-i18n="t231" x="720" y="418" text-anchor="middle">Se rattachent</text><path d="M672 432L768 432" stroke="#00915A" stroke-width="3"/><path d="M758.7 437.9L768 432L758.7 426.1" fill="none" stroke="#00915A" stroke-width="3" stroke-linejoin="round"/><rect x="790" y="368" width="610" height="122" rx="14" fill="#EDF6F1" stroke="#C7E3D7"/><g transform="translate(846 430) scale(1.1)" fill="none" stroke="#00623D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 18V-4l11 7V-4l11 7V-4l11 7v-19h8v27z"/><path d="M-14 11h4M-3 11h4M8 11h4"/></g><text class="s-q-u" data-i18n="t232" x="896" y="424" text-anchor="start">La Factory</text><text class="s-q-l" data-i18n="t233" x="896" y="458" text-anchor="start">Les compétences mises en commun</text></svg></figure></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t242">Le modèle d'intégration</p><h2 class="dh" data-i18n="t243">PPM et SAM dans la Factory</h2><p class="dchapo" data-i18n="t244">Trois façons de rejoindre l'usine, à trancher avec les responsables de PPM et de SAM.</p><ol class="s-chantiers s-suite"><li><span class="s-num">1</span><b data-i18n="t236">Rattachement direct</b><p><span data-i18n="t237">Les ressources passent dans la Factory : une seule équipe, une seule méthode.</span></p></li><li><span class="s-num">2</span><b data-i18n="t238">Reporting fonctionnel croisé</b><p><span data-i18n="t239">Le rattachement managérial ne change pas ; la Factory porte la méthode, les briques et le planning.</span></p></li><li><span class="s-num">3</span><b data-i18n="t240">Un mélange</b><p><span data-i18n="t241">Direct pour les uns, fonctionnel pour les autres, selon les projets et leurs échéances.</span></p></li></ol><p class="s-pied" data-i18n="t245">Dans tous les cas : la même méthode, les mêmes briques, et chacun continue de servir ses cas d'usage.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t274">Le chemin</p><h2 class="dh" data-i18n="t275">La transition, vague par vague</h2><p class="dchapo" data-i18n="t276">On ne redessine pas tout d'un coup : l'usine se monte sur des projets réels, pendant que l'existant continue de tourner.</p><figure class="s-fig s-t"><svg viewBox="0 0 1400 336" role="img" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="320" height="56" rx="12" fill="#F4F6F5"/><text class="s-t-h" data-i18n="t246" x="160" y="36" text-anchor="middle">Aujourd'hui</text><text class="s-t-cap" data-i18n="t247" x="160" y="304" text-anchor="middle">Des silos qui se passent</text><text class="s-t-cap" data-i18n="t248" x="160" y="328" text-anchor="middle">le projet de main en main</text><path d="M326 172h26" stroke="#00915A" stroke-width="3"/><path d="M344 164l9 8-9 8" fill="none" stroke="#00915A" stroke-width="3"/><rect x="360" y="0" width="320" height="56" rx="12" fill="#EDF6F1"/><text class="s-t-h" data-i18n="t249" x="520" y="36" text-anchor="middle">Vague 1 : pilotes</text><text class="s-t-cap" data-i18n="t250" x="520" y="304" text-anchor="middle">Des pilotes</text><text class="s-t-cap" data-i18n="t251" x="520" y="328" text-anchor="middle">sur les premières briques</text><path d="M686 172h26" stroke="#00915A" stroke-width="3"/><path d="M704 164l9 8-9 8" fill="none" stroke="#00915A" stroke-width="3"/><rect x="720" y="0" width="320" height="56" rx="12" fill="#EDF6F1"/><text class="s-t-h" data-i18n="t252" x="880" y="36" text-anchor="middle">Vague 2 : extension</text><text class="s-t-cap" data-i18n="t253" x="880" y="304" text-anchor="middle">Des affinités par domaine,</text><text class="s-t-cap" data-i18n="t254" x="880" y="328" text-anchor="middle">la donnée intégrée et partagée</text><path d="M1046 172h26" stroke="#00915A" stroke-width="3"/><path d="M1064 164l9 8-9 8" fill="none" stroke="#00915A" stroke-width="3"/><rect x="1080" y="0" width="320" height="56" rx="12" fill="#00915A"/><text class="s-t-h-b" data-i18n="t255" x="1240" y="36" text-anchor="middle">Cible</text><text class="s-t-cap" data-i18n="t256" x="1240" y="304" text-anchor="middle">Des FDE et une usine</text><text class="s-t-cap" data-i18n="t257" x="1240" y="328" text-anchor="middle">sur des briques communes</text><rect x="16" y="80" width="64" height="184" rx="8" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-t-sm" data-i18n="t258" x="48" y="104" text-anchor="middle">Études</text><rect x="92" y="80" width="64" height="184" rx="8" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-t-sm" data-i18n="t259" x="124" y="104" text-anchor="middle">Dév.</text><rect x="168" y="80" width="64" height="184" rx="8" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-t-sm" data-i18n="t260" x="200" y="104" text-anchor="middle">Prod.</text><rect x="244" y="80" width="64" height="184" rx="8" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-t-sm" data-i18n="t261" x="276" y="104" text-anchor="middle">Données</text><path d="M48 150L124 210L200 150L276 210" fill="none" stroke="#E08A1E" stroke-width="3" stroke-dasharray="6 6"/><circle cx="48" cy="150" r="7" fill="#E08A1E"/><circle cx="124" cy="210" r="7" fill="#E08A1E"/><circle cx="200" cy="150" r="7" fill="#E08A1E"/><circle cx="276" cy="210" r="7" fill="#E08A1E"/><rect x="368" y="86" width="96" height="76" rx="12" fill="#fff" stroke="#00915A" stroke-width="2"/><g transform="translate(392.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(416.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(440.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><rect x="474" y="86" width="96" height="76" rx="12" fill="#fff" stroke="#00915A" stroke-width="2"/><g transform="translate(498.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(522.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(546.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><rect x="582" y="86" width="96" height="76" rx="8" fill="#F4F6F5" stroke="#6F7F76" stroke-width="1.5" stroke-dasharray="5 5"/><text class="s-t-sm" data-i18n="t262" x="630.0" y="130" text-anchor="middle">Existant</text><rect x="360" y="196" width="320" height="56" rx="10" fill="#EDF6F1" stroke="#C7E3D7"/><text class="s-t-bar" data-i18n="t263" x="520" y="230.0" text-anchor="middle">Socle · kit · IA Project Hub</text><rect x="720" y="86" width="72" height="76" rx="12" fill="#fff" stroke="#00915A" stroke-width="2"/><g transform="translate(738.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(756.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(774.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><rect x="800" y="86" width="72" height="76" rx="12" fill="#fff" stroke="#00915A" stroke-width="2"/><g transform="translate(818.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(836.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(854.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><rect x="880" y="86" width="72" height="76" rx="12" fill="#fff" stroke="#00915A" stroke-width="2"/><g transform="translate(898.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(916.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><g transform="translate(934.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#9FE3C1" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#00915A" stroke="none"/></g><rect x="964" y="86" width="76" height="76" rx="8" fill="#F4F6F5" stroke="#6F7F76" stroke-width="1.5" stroke-dasharray="5 5"/><text class="s-t-sm" data-i18n="t264" x="1002.0" y="130" text-anchor="middle">Existant</text><rect x="720" y="178" width="320" height="38" rx="10" fill="#EDF6F1" stroke="#C7E3D7"/><text class="s-t-bar" data-i18n="t265" x="880" y="203.0" text-anchor="middle">Socle · kit · IA Project Hub</text><rect x="720" y="224" width="320" height="38" rx="10" fill="#EDF6F1" stroke="#C7E3D7"/><text class="s-t-bar" data-i18n="t266" x="880" y="249.0" text-anchor="middle">Données intégrées et partagées</text><rect x="1082" y="86" width="72" height="76" rx="12" fill="#00623D" stroke="#00623D" stroke-width="2"/><g transform="translate(1100.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1118.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1136.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><rect x="1162" y="86" width="72" height="76" rx="12" fill="#00623D" stroke="#00623D" stroke-width="2"/><g transform="translate(1180.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1198.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1216.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><rect x="1242" y="86" width="72" height="76" rx="12" fill="#00623D" stroke="#00623D" stroke-width="2"/><g transform="translate(1260.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1278.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1296.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><rect x="1322" y="86" width="72" height="76" rx="12" fill="#00623D" stroke="#00623D" stroke-width="2"/><g transform="translate(1340.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1358.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><g transform="translate(1376.0 136) scale(0.3)"><circle cy="-22" r="16" fill="#3FC98A" stroke="none"/><path d="M-30 30c0-22 13-34 30-34s30 12 30 34z" fill="#fff" stroke="none"/></g><rect x="1080" y="186" width="320" height="76" rx="10" fill="#00915A" stroke="#C7E3D7"/><text class="s-t-bar-b" data-i18n="t267" x="1240" y="230.0" text-anchor="middle">Briques communes</text></svg></figure><ul class="s-3col"><li><b data-i18n="t268">Sans big bang</b><span data-i18n="t269">L'existant continue de tourner ; un projet bascule quand il le permet.</span></li><li><b data-i18n="t270">Avec les équipes en place</b><span data-i18n="t271">Les personnes basculent avec leur projet : on part des équipes actuelles, pas d'un organigramme vide.</span></li><li><b data-i18n="t272">Vague par vague</b><span data-i18n="t273">Chaque vague se décide sur le bilan de la précédente : ce qui a marché, ce qu'on corrige.</span></li></ul></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t320">Les machines-outils</p><h2 class="dh" data-i18n="t321">Ce qu'on fabrique, ce qu'on prend ailleurs</h2><figure class="s-fig s-m"><svg viewBox="0 0 1400 536" role="img" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="216" height="48" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="0" y="0" width="7" height="48" rx="3" fill="#00915A"/><text class="s-a-app" data-i18n="t277" x="110" y="31" text-anchor="middle">TPRM</text><path d="M108 72V54" stroke="#C7E3D7" stroke-width="3"/><rect x="236" y="0" width="216" height="48" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="236" y="0" width="7" height="48" rx="3" fill="#00915A"/><text class="s-a-app" data-i18n="t278" x="346" y="31" text-anchor="middle">GovCo</text><path d="M344 72V54" stroke="#C7E3D7" stroke-width="3"/><rect x="472" y="0" width="216" height="48" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="472" y="0" width="7" height="48" rx="3" fill="#00915A"/><text class="s-a-app" data-i18n="t279" x="582" y="31" text-anchor="middle">HC Monitoring</text><path d="M580 72V54" stroke="#C7E3D7" stroke-width="3"/><rect x="708" y="0" width="216" height="48" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="708" y="0" width="7" height="48" rx="3" fill="#00915A"/><text class="s-a-app" data-i18n="t280" x="818" y="31" text-anchor="middle">Snow Certif</text><path d="M816 72V54" stroke="#C7E3D7" stroke-width="3"/><rect x="944" y="0" width="216" height="48" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="944" y="0" width="7" height="48" rx="3" fill="#00915A"/><text class="s-a-app" data-i18n="t281" x="1054" y="31" text-anchor="middle">Workforce Report</text><path d="M1052 72V54" stroke="#C7E3D7" stroke-width="3"/><rect x="1180" y="0" width="216" height="48" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="1180" y="0" width="7" height="48" rx="3" fill="#00915A"/><text class="s-a-app" data-i18n="t282" x="1290" y="31" text-anchor="middle">Portail Manager</text><path d="M1288 72V54" stroke="#C7E3D7" stroke-width="3"/><rect x="0" y="72" width="1400" height="118" rx="16" fill="#00915A"/><g transform="translate(44 100) scale(0.8)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-12" rx="16" ry="6"/><path d="M-16-12v24c0 3.3 7.2 6 16 6s16-2.7 16-6v-24M-16 0c0 3.3 7.2 6 16 6s16-2.7 16-6"/></g><text class="s-a-grand" data-i18n="t283" x="78" y="110" text-anchor="start">Data Platform</text><circle cx="1370" cy="100" r="7" fill="#E08A1E" stroke="#E08A1E" stroke-width="2.5"/><circle cx="1370" cy="100" r="11" fill="none" stroke="#fff" stroke-width="2"/><rect x="24" y="126" width="252" height="54" rx="12" fill="#00623D"/><text class="s-m-out-v" data-i18n="t284" x="42" y="148" text-anchor="start">Intégrer</text><text class="s-m-out" data-i18n="t285" x="42" y="170" text-anchor="start">chaque source, une fois</text><rect x="296" y="126" width="252" height="54" rx="12" fill="#00623D"/><text class="s-m-out-v" data-i18n="t286" x="314" y="148" text-anchor="start">Modéliser</text><text class="s-m-out" data-i18n="t287" x="314" y="170" text-anchor="start">objets, liens, référentiels</text><path d="M288 153l-6-6M288 153l-6 6" stroke="#9FE3C1" stroke-width="2"/><rect x="568" y="126" width="252" height="54" rx="12" fill="#00623D"/><text class="s-m-out-v" data-i18n="t288" x="586" y="148" text-anchor="start">Contrôler</text><text class="s-m-out" data-i18n="t289" x="586" y="170" text-anchor="start">qualité, certification</text><path d="M560 153l-6-6M560 153l-6 6" stroke="#9FE3C1" stroke-width="2"/><rect x="840" y="126" width="252" height="54" rx="12" fill="#00623D"/><text class="s-m-out-v" data-i18n="t290" x="858" y="148" text-anchor="start">Publier</text><text class="s-m-out" data-i18n="t291" x="858" y="170" text-anchor="start">aux applications abonnées</text><path d="M832 153l-6-6M832 153l-6 6" stroke="#9FE3C1" stroke-width="2"/><rect x="1112" y="126" width="252" height="54" rx="12" fill="#00623D"/><text class="s-m-out-v" data-i18n="t292" x="1130" y="148" text-anchor="start">Gouverner</text><text class="s-m-out" data-i18n="t293" x="1130" y="170" text-anchor="start">qui lit quel champ</text><path d="M1104 153l-6-6M1104 153l-6 6" stroke="#9FE3C1" stroke-width="2"/><text class="s-a-k" data-i18n="t294" x="0" y="222" text-anchor="start">Sources de données</text><path d="M338 210L338 196" stroke="#C7E3D7" stroke-width="3"/><path d="M343.9 205.3L338 196L332.1 205.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="230" y="212" width="216" height="52" rx="12" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><circle cx="252" cy="238" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text x="270" y="244" class="s-a-app">ServiceNow</text><text class="s-m-genre" data-i18n="t295" x="430" y="244" text-anchor="end">SQL</text><path d="M574 210L574 196" stroke="#C7E3D7" stroke-width="3"/><path d="M579.9 205.3L574 196L568.1 205.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="466" y="212" width="216" height="52" rx="12" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><circle cx="488" cy="238" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text x="506" y="244" class="s-a-app">PWise</text><text class="s-m-genre" data-i18n="t296" x="666" y="244" text-anchor="end">Fichier Excel</text><path d="M810 210L810 196" stroke="#C7E3D7" stroke-width="3"/><path d="M815.9 205.3L810 196L804.1 205.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="702" y="212" width="216" height="52" rx="12" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><circle cx="724" cy="238" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text x="742" y="244" class="s-a-app">Clarity</text><text class="s-m-genre" data-i18n="t297" x="902" y="244" text-anchor="end">Fichier Excel</text><path d="M1046 210L1046 196" stroke="#C7E3D7" stroke-width="3"/><path d="M1051.9 205.3L1046 196L1040.1 205.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="938" y="212" width="216" height="52" rx="12" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><circle cx="960" cy="238" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text x="978" y="244" class="s-a-app">MS List</text><text class="s-m-genre" data-i18n="t298" x="1138" y="244" text-anchor="end">Export</text><path d="M1282 210L1282 196" stroke="#C7E3D7" stroke-width="3"/><path d="M1287.9 205.3L1282 196L1276.1 205.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="1174" y="212" width="216" height="52" rx="12" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><circle cx="1196" cy="238" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text x="1214" y="244" class="s-a-app">OSR</text><text class="s-m-genre" data-i18n="t299" x="1374" y="244" text-anchor="end">Fichier</text><rect x="0" y="290" width="332" height="244" rx="16" fill="#EDF6F1" stroke="#C7E3D7" stroke-width="1.5"/><text class="s-a-t" data-i18n="t300" x="20" y="322" text-anchor="start">CTO Office</text><text class="s-m-orig" data-i18n="t301" x="20" y="344" text-anchor="start">Fait maison</text><path d="M300 312l12 20h-24z" fill="#9C4C17"/><rect x="16" y="356" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="38" cy="374" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text class="s-a-s" data-i18n="t302" x="56" y="380" text-anchor="start">Kit UI</text><rect x="16" y="400" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="38" cy="418" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text class="s-a-s" data-i18n="t303" x="56" y="424" text-anchor="start">bnp-shared</text><rect x="16" y="444" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="38" cy="462" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text class="s-a-s" data-i18n="t304" x="56" y="468" text-anchor="start">IA Project Hub</text><rect x="356" y="290" width="332" height="244" rx="16" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-a-t" data-i18n="t305" x="376" y="322" text-anchor="start">CIB</text><text class="s-m-orig2" data-i18n="t306" x="376" y="344" text-anchor="start">Pris à la CIB</text><rect x="372" y="356" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="394" cy="374" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text class="s-a-s" data-i18n="t307" x="412" y="380" text-anchor="start">SSO de la banque</text><rect x="372" y="400" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="394" cy="418" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text class="s-a-s" data-i18n="t308" x="412" y="424" text-anchor="start">LLM@CIB</text><rect x="712" y="290" width="332" height="244" rx="16" fill="#F4F6F5" stroke="#E3E9E5" stroke-width="1.5"/><text class="s-a-t" data-i18n="t309" x="732" y="322" text-anchor="start">Groupe</text><text class="s-m-orig2" data-i18n="t310" x="732" y="344" text-anchor="start">Pris au Groupe</text><rect x="728" y="356" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="750" cy="374" r="7" fill="none" stroke="#A3B0A9" stroke-width="2.5"/><text class="s-a-s" data-i18n="t311" x="768" y="380" text-anchor="start">Twin</text><rect x="728" y="400" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="750" cy="418" r="7" fill="none" stroke="#A3B0A9" stroke-width="2.5"/><text class="s-a-s" data-i18n="t312" x="768" y="424" text-anchor="start">OCR</text><rect x="1068" y="290" width="332" height="244" rx="16" fill="#EDF6F1" stroke="#C7E3D7" stroke-width="1.5"/><text class="s-a-t" data-i18n="t313" x="1088" y="322" text-anchor="start">Connecteurs techniques</text><text class="s-m-orig" data-i18n="t314" x="1088" y="344" text-anchor="start">Fait maison</text><path d="M1368 312l12 20h-24z" fill="#9C4C17"/><rect x="1084" y="356" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="1106" cy="374" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text class="s-a-s" data-i18n="t315" x="1124" y="380" text-anchor="start">Bases de données</text><rect x="1084" y="400" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="1106" cy="418" r="7" fill="#00915A" stroke="#00915A" stroke-width="2.5"/><text class="s-a-s" data-i18n="t316" x="1124" y="424" text-anchor="start">Files (NFS)</text><rect x="1084" y="444" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="1106" cy="462" r="7" fill="none" stroke="#A3B0A9" stroke-width="2.5"/><text class="s-a-s" data-i18n="t317" x="1124" y="468" text-anchor="start">S3</text><rect x="1084" y="488" width="300" height="36" rx="10" fill="#fff" stroke="#E3E9E5"/><circle cx="1106" cy="506" r="7" fill="none" stroke="#A3B0A9" stroke-width="2.5"/><text class="s-a-s" data-i18n="t318" x="1124" y="512" text-anchor="start">Mails</text></svg></figure><ul class="s-legende"><li><i style="background:#00915A"></i><span data-i18n="t322">Fait, en service</span></li><li><i style="background:#E08A1E"></i><span data-i18n="t323">En cours</span></li><li><i style="background:#A3B0A9"></i><span data-i18n="t324">À venir</span></li><li><i class="s-triangle"></i><span data-i18n="t319">Fait pour être partagé : avec qui (la prod, la CIB, Twin), à décider brique par brique</span></li></ul></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t340">La matière première partagée</p><h2 class="dh" data-i18n="t341">Une donnée chargée une fois, partagée par toutes les applications</h2><div class="s-cote"><figure class="s-fig s-d"><svg viewBox="0 0 562 458" role="img" preserveAspectRatio="xMidYMid meet"><text class="s-a-k" data-i18n="t325" x="280" y="18" text-anchor="middle">Les applications</text><rect x="30" y="32" width="160" height="50" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="30" y="32" width="7" height="50" rx="3" fill="#00915A"/><text x="114" y="63" text-anchor="middle" class="s-a-app">TPRM</text><path d="M110 122L110 90" stroke="#C7E3D7" stroke-width="3"/><path d="M115.9 99.3L110 90L104.1 99.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="210" y="32" width="160" height="50" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="210" y="32" width="7" height="50" rx="3" fill="#00915A"/><text x="294" y="63" text-anchor="middle" class="s-a-app">HC Monitoring</text><path d="M290 122L290 90" stroke="#C7E3D7" stroke-width="3"/><path d="M295.9 99.3L290 90L284.1 99.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="390" y="32" width="160" height="50" rx="10" fill="#fff" stroke="#C7E3D7" stroke-width="2"/><rect x="390" y="32" width="7" height="50" rx="3" fill="#00915A"/><text x="474" y="63" text-anchor="middle" class="s-a-app">Snow Certif</text><path d="M470 122L470 90" stroke="#C7E3D7" stroke-width="3"/><path d="M475.9 99.3L470 90L464.1 99.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="130" width="560" height="232" rx="18" fill="#00915A"/><g transform="translate(46 172) scale(1)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-12" rx="16" ry="6"/><path d="M-16-12v24c0 3.3 7.2 6 16 6s16-2.7 16-6v-24M-16 0c0 3.3 7.2 6 16 6s16-2.7 16-6"/></g><text class="s-a-grand" data-i18n="t326" x="84" y="182" text-anchor="start">Data Platform</text><circle cx="54" cy="208" r="5" fill="#3FC98A"/><text class="s-a-blanc2" data-i18n="t327" x="72" y="214" text-anchor="start">Univers de données</text><circle cx="54" cy="244" r="5" fill="#3FC98A"/><text class="s-a-blanc2" data-i18n="t328" x="72" y="250" text-anchor="start">Qualité et certification</text><circle cx="54" cy="280" r="5" fill="#3FC98A"/><text class="s-a-blanc2" data-i18n="t329" x="72" y="286" text-anchor="start">Qui lit quel champ</text><circle cx="54" cy="316" r="5" fill="#3FC98A"/><text class="s-a-blanc2" data-i18n="t330" x="72" y="322" text-anchor="start">Ce qui ne sert pas</text><path d="M64 410L64 370" stroke="#C7E3D7" stroke-width="3"/><path d="M69.9 379.3L64 370L58.1 379.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="412" width="128" height="44" rx="22" fill="#F4F6F5" stroke="#E3E9E5"/><text x="64" y="440" text-anchor="middle" class="s-a-src">ServiceNow</text><path d="M206 410L206 370" stroke="#C7E3D7" stroke-width="3"/><path d="M211.9 379.3L206 370L200.1 379.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="142" y="412" width="128" height="44" rx="22" fill="#F4F6F5" stroke="#E3E9E5"/><text x="206" y="440" text-anchor="middle" class="s-a-src">PWise</text><path d="M348 410L348 370" stroke="#C7E3D7" stroke-width="3"/><path d="M353.9 379.3L348 370L342.1 379.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="284" y="412" width="128" height="44" rx="22" fill="#F4F6F5" stroke="#E3E9E5"/><text x="348" y="440" text-anchor="middle" class="s-a-src">Clarity</text><path d="M490 410L490 370" stroke="#C7E3D7" stroke-width="3"/><path d="M495.9 379.3L490 370L484.1 379.3" fill="none" stroke="#C7E3D7" stroke-width="3" stroke-linejoin="round"/><rect x="426" y="412" width="128" height="44" rx="22" fill="#F4F6F5" stroke="#E3E9E5"/><text class="s-a-src" data-i18n="t331" x="490" y="440" text-anchor="middle">Fichiers</text></svg></figure><div><ul class="s-lignes"><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-12" rx="16" ry="6"/><path d="M-16-12v24c0 3.3 7.2 6 16 6s16-2.7 16-6v-24M-16 0c0 3.3 7.2 6 16 6s16-2.7 16-6"/></svg></span><div><b data-i18n="t332">Chargée une seule fois</b><span data-i18n="t333">Chaque source entre une fois ; chaque application s'abonne aux champs et aux lignes qu'il lui faut.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-20l4.5 11.5L16-5 4.5-.5 0 11-4.5-.5-16-5l11.5-4.5z"/><path d="M13 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><div><b data-i18n="t334">L'assistant IA propose les données</b><span data-i18n="t335">Pour un nouveau cas, il dit ce qui existe déjà et qui le tient.</span></div></li><li><span class="s-rond"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-21 2h9l5-13 7 24 6-17 3 6h12"/></svg></span><div><b data-i18n="t336">On voit ce qui ne sert pas</b><span data-i18n="t337">Un indicateur calculé que personne ne lit se voit, et se retire.</span></div></li></ul><div class="s-regle"><svg class="s-ic" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-19l15 6v9c0 10-7 17-15 20-8-3-15-10-15-20v-9z"/><path d="M-6 1l4 5 8-9"/></svg><div><b data-i18n="t338">La règle de la Factory</b><span data-i18n="t339">Une donnée qui n'est pas en libre-service passe par un FDE : droits par personne, données sensibles.</span></div></div></div></div></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t355">Le calendrier</p><h2 class="dh" data-i18n="t356">De décembre 2026 à 2028</h2><ol class="s-frise"><li><i></i><b data-i18n="t342">Décembre 2026</b><ul><li data-i18n="t343">2 VM, 4 applications en production</li><li data-i18n="t344">IA Project Hub en service</li></ul></li><li><i></i><b data-i18n="t345">4 janvier 2027</b><ul><li data-i18n="t346">Le second platform engineer en poste</li></ul></li><li><i></i><b data-i18n="t347">Fin du T1 2027</b><ul><li data-i18n="t348">Une prod propre, sur l'infrastructure cible</li></ul></li><li><i></i><b data-i18n="t349">Fin 2027</b><ul><li data-i18n="t350">27 VM</li><li data-i18n="t351">La plupart des demandes servies en autonomie</li><li data-i18n="t352">Un FDE de plus</li></ul></li><li><i></i><b data-i18n="t353">2028</b><ul><li data-i18n="t354">L'effort baisse : l'usine tourne, on l'entretient</li></ul></li></ol><div class="s-outils s-rythme"><svg class="s-ic s-mini" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-15" width="36" height="33" rx="3"/><path d="M-18-5h36M-9-21v10M9-21v10"/></svg><b data-i18n="t357">Tout au long de 2027 : deux cas d'usage tous les deux mois, PPM et SAM rattachés à la Factory</b></div></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t367">La suite</p><h2 class="dh" data-i18n="t368">Ce qui vient</h2><ol class="s-chantiers s-suite"><li><span class="s-num">1</span><b data-i18n="t361">L'infrastructure de production</b><p><span data-i18n="t362">Un environnement de production propre, à part du dev.</span></p></li><li><span class="s-num">2</span><b data-i18n="t363">IT SVC</b><p><span data-i18n="t364">Le comité d'architecture : la validation de la plateforme, qui permet une production cible.</span></p></li><li><span class="s-num">3</span><b data-i18n="t365">Le rattachement des ressources</b><p><span data-i18n="t366">Les ressources de PPM et de SAM rattachées à la Factory.</span></p></li></ol><div class="s-invest"><svg viewBox="0 0 260 200" aria-hidden="true"><rect x="20" y="20" width="90" height="140" rx="8" fill="#00915A"/><rect x="150" y="80" width="90" height="80" rx="8" fill="#C7E3D7"/><path d="M0 162H260" stroke="#E3E9E5" stroke-width="2"/><text x="65" y="190" text-anchor="middle" class="s-i-an">2027</text><text x="195" y="190" text-anchor="middle" class="s-i-an">2028</text></svg><div><b data-i18n="t358">L'investissement</b><p data-i18n="t359">Un effort fort en 2027 sur les machines, qui baisse en 2028 : l'usine tourne, on l'entretient.</p><span data-i18n="t360">Développeurs de la Factory</span></div></div></div></section>
+<div class="barre"></div>
+<div class="chrome">
+  <div class="groupe">
+    <button class="cbtn" type="button" data-langue="fr">FR</button>
+    <button class="cbtn" type="button" data-langue="en">EN</button>
+  </div>
+  <button class="cbtn" type="button" data-action="sommaire"><span data-i18n="t383">Sommaire</span></button>
+  <button class="cbtn" type="button" data-action="plein"><span data-i18n="t384">Plein écran</span></button>
+  <div class="creux"></div>
+  <a class="cbtn" href="strategie.pptx" data-powerpoint onclick="this.href=this.href.split('?')[0]+'?lang='+document.documentElement.lang">PowerPoint</a>
+  <a class="cbtn" href="../methodologie.html"><span data-i18n="t385">La méthodologie</span></a>
+  <div class="groupe">
+    <button class="cbtn" type="button" data-action="precedent" aria-label="Precedent">&lsaquo;</button>
+    <button class="cbtn" type="button" data-action="suivant" aria-label="Suivant">&rsaquo;</button>
+  </div>
+  <span class="compte">1 / 14</span>
+</div>
+<div class="somm"><h2 data-i18n="t386">Sommaire</h2><ol><li><button type="button" data-va="0"><span data-i18n="t369">Contexte et raison d'être</span></button></li><li><button type="button" data-va="1"><span data-i18n="t370">Du besoin au run</span></button></li><li><button type="button" data-va="2"><span data-i18n="t371">Comment la Factory sert ses clients</span></button></li><li><button type="button" data-va="3"><span data-i18n="t372">Comment fonctionne la Factory</span></button></li><li><button type="button" data-va="4"><span data-i18n="t373">Construire l'usine</span></button></li><li><button type="button" data-va="5"><span data-i18n="t374">IA Project Hub</span></button></li><li><button type="button" data-va="6"><span data-i18n="t375">L'infrastructure cible</span></button></li><li><button type="button" data-va="7"><span data-i18n="t376">Les personnes</span></button></li><li><button type="button" data-va="8"><span data-i18n="t377">Le modèle d'intégration</span></button></li><li><button type="button" data-va="9"><span data-i18n="t378">La transition, vague par vague</span></button></li><li><button type="button" data-va="10"><span data-i18n="t379">Ce qu'on fabrique</span></button></li><li><button type="button" data-va="11"><span data-i18n="t380">Une donnée chargée une fois</span></button></li><li><button type="button" data-va="12"><span data-i18n="t381">Le calendrier</span></button></li><li><button type="button" data-va="13"><span data-i18n="t382">Ce qui vient</span></button></li></ol></div>
+<script>
+(function(){
+  var EN = {"t1": "Today  ·  everyone on their own", "t2": "Finance", "t3": "SAM", "t4": "Project", "t5": "Governance and sourcing", "t6": "Compliance and risk", "t7": "Excel", "t8": "Emails", "t9": "Macros", "t10": "Shared files", "t11": "Local tools", "t12": "By hand", "t13": "Separate tools", "t14": "Example tools, the same everywhere", "t15": "Everyone tools up according to their skills and budget", "t16": "Tomorrow  ·  one shared factory", "t17": "Finance", "t18": "SAM", "t19": "Project", "t20": "Governance and sourcing", "t21": "Compliance and risk", "t22": "CTO Office", "t23": "AI Factory", "t24": "One line", "t25": "Shared building blocks", "t26": "Shared data", "t27": "Wide", "t28": "The whole line, the whole CTO Office.", "t29": "Modular", "t30": "Building blocks every project reuses.", "t31": "Fast", "t32": "A prototype in days, not months.", "t33": "Useful", "t34": "AI where it helps decide.", "t35": "Strategy 2027", "t36": "Tooling the CTO Office, together", "t37": "Our purpose", "t38": "Design, adopt or enhance the CTO Office's processes (whether they are fully established, partially defined or still awaiting tooling) and streamline their application.", "t39": "Deliver rapid, effective solutions to challenges and address use-case requirements with highly automated, high-quality proposals.", "t40": "Our promise", "t41": "Capturing the need", "t42": "What AI does", "t43": "The workshop is recorded; AI turns it into minutes and a need.", "t44": "Prototype", "t45": "What AI does", "t46": "As soon as the need is captured: clickable in days, corrected in front of the business.", "t47": "Requirements", "t48": "What AI does", "t49": "Drawn from the prototype, written “As a...”, challenged: duplicate, conflict, question.", "t50": "Development", "t51": "What AI does", "t52": "The code, the tests and the review, on the shared foundation and kit.", "t53": "Acceptance", "t54": "What AI does", "t55": "Each requirement proven by a test; the PO signs off on before / after screenshots.", "t56": "Release", "t57": "What AI does", "t58": "A release requested, delivered by the bank's pipeline, traced end to end.", "t59": "Run", "t60": "What AI does", "t61": "The whole fleet watched from one screen, an outage seen before the users.", "t62": "After the prototype", "t63": "The committee says go, early enough to know whether it is already done elsewhere; with embedded AI, a pass through the Innovation Lab.", "t64": "Before the release", "t65": "A dev factory by default: the ITVC of a CTO Office application, in delta; with embedded AI, AI governance on top.", "t66": "CTO Office governance: auditable by design; 100% of the code AI-assisted, checked against a protocol to agree with Architecture", "t67": "Every hand-over between lines, automated as much as possible, aiming at full automation ultimately", "t68": "Supported by the factory assembly lines and manufacturing tools (whether they are home-made or taken from the Innovation Lab or other factories)", "t69": "Do", "t70": "Check", "t71": "Every station loops, like DevOps", "t72": "We do, we check, we correct where we are.", "t73": "The production lines", "t74": "From the need to the run, AI at every station", "t75": "Someone from", "t76": "the CTO Office", "t77": "On their own, with an AI assistant", "t78": "It gets to know them, qualifies the request", "t79": "and runs the line alone, prototype included", "t80": "With a Forward Deployed Engineer (FDE)*", "t81": "A complex request, with side effects,", "t82": "or the wish to have someone across the table", "t83": "The AI assistant hands over to an FDE when it gets tricky", "t84": "The Factory", "t85": "A new application", "t86": "or a new module", "t87": "What goes in", "t88": "A need, qualified at the door: who, what for, with which data.", "t89": "What comes out", "t90": "An application, or a new module in an existing tool, with its requirements, its tests and its follow-up in IA Project Hub.", "t91": "What stops", "t92": "An oversized request is said so straight away, rather than at acceptance.", "t93": "The factory gate", "t94": "How does the Factory serve its customers?", "t95": "The target for end 2027: most requests are served through self-service (AI assistant).", "t96": "* FDE, Forward Deployed Engineer: a factory business analyst, placed next to a cluster.", "t97": "The CTO Office clusters", "t98": "Finance", "t99": "SAM", "t100": "Project", "t101": "Governance and sourcing", "t102": "Compliance and risk", "t103": "The Factory", "t104": "The entry points", "t105": "AI assistant,", "t106": "self-service", "t107": "Forward Deployed Engineer (FDE)*", "t108": "with affinities", "t109": "Platform", "t110": "engineers", "t111": "Factory", "t112": "developers", "t113": "UX engineer,", "t114": "change manager", "t115": "To bring in as of 2027?", "t116": "Production", "t117": "APS", "t118": "Innovation Lab", "t119": "CI/CD and DevOps", "t120": "LLM@CIB", "t121": "Twin", "t122": "MCP", "t123": "Tools for AI agents", "t124": "Connectors", "t125": "Databases, files, S3, mail", "t126": "The factory crew", "t127": "How is the Factory working?", "t128": "The building blocks we rely on", "t129": "* FDE, Forward Deployed Engineer: a factory business analyst, placed next to a cluster.", "t130": "The tooling", "t131": "IA Project Hub driving projects", "t132": "The connectors, without overselling", "t133": "The Data Platform in service", "t134": "The AI assistant end to end", "t135": "Every hand-over automated, up to the run", "t136": "A clean production infrastructure", "t137": "The right people", "t138": "FDEs with affinities next to every cluster", "t139": "Pool the people working on the technical side", "t140": "APS on board from development onwards", "t141": "The first batches", "t142": "ROI proven on TPRM and HC Monitoring", "t143": "Two use cases every two months", "t144": "Delivery velocity that speeds up with every batch", "t145": "Extremely fast results and ROI", "t146": "2027", "t147": "Building the Factory", "t148": "Three workstreams run together, not one after the other.", "t149": "IA Project", "t150": "Hub", "t151": "Requirements", "t152": "Past, present and future: what has been done can be found and reused.", "t153": "Specs and workshops", "t154": "The need, the minutes, the transcripts.", "t155": "Follow-up", "t156": "Planning, deliveries, releases, from dev to prod.", "t157": "AI costs", "t158": "Per project and per delivery.", "t159": "Roles", "t160": "Who reads, who signs off, who administers.", "t161": "Monitoring", "t162": "Versions in service, incidents, logs.", "t163": "Requirement approved", "t164": "Development", "t165": "Tests", "t166": "Before / after screenshots", "t167": "Acceptance", "t168": "The control room", "t169": "IA Project Hub, the heart of the Factory", "t170": "One place for everything the factory knows about its projects: if the heart is fine, we look at the rest.", "t171": "The target: automated", "t172": "Today", "t173": "2 VMs", "t174": "They serve as dev", "t175": "and production", "t176": "Short term", "t177": "Secure the infra", "t178": "At least one environment", "t179": "apart from dev", "t180": "End of Q1 2027", "t181": "A clean prod", "t182": "A production environment", "t183": "at target infrastructure", "t184": "End of 2027", "t185": "Target: 27 VMs", "t186": "8 VM K8s", "t187": "1 VM DB", "t188": "8 VM K8s", "t189": "1 VM DB", "t190": "8 VM K8s", "t191": "1 VM DB", "t192": "The initial need (18 VMs)", "t193": "Frugality", "t194": "Just what is needed, nothing running for nothing.", "t195": "Scalability", "t196": "Scale up without redrawing everything.", "t197": "Agility", "t198": "Environments set up and torn down fast.", "t199": "Resource monitoring", "t200": "Processor, memory, disk and databases watched continuously.", "t201": "Optimised use of the marketplace", "t202": "Take from the marketplace what already exists, at the right size.", "t203": "Reuse freed resources", "t204": "Take over what the new tools allow us to free.", "t205": "The buildings and the power", "t206": "The target factory infrastructure", "t207": "Our infrastructure principles", "t208": "The initial need costs nothing net: VMs taken over from the ServiceNow decommissioning, as many handed back in exchange. Production aims at IBX as soon as it is available.", "t209": "Factory Lead", "t210": "Carries the strategy, prioritises", "t211": "the portfolio, runs the factory", "t212": "Bruno", "t213": "Forward Deployed Engineer", "t214": "Next to the clusters, from the need", "t215": "to the application in service", "t216": "Baptiste", "t217": "Kenza", "t218": "TBD 2027", "t219": "Platform engineer", "t220": "Keeps the manufacturing tools: foundation,", "t221": "data, infrastructure, delivery", "t222": "Marc", "t223": "TBD 2027", "t224": "Today", "t225": "PPM", "t226": "Still serves the", "t227": "PPM use cases", "t228": "SAM", "t229": "Still serves the", "t230": "SAM use cases", "t231": "Join", "t232": "The Factory", "t233": "Skills pooled together", "t234": "People", "t235": "The factory team", "t236": "Direct reporting", "t237": "The resources move into the Factory: one team, one method.", "t238": "Cross functional reporting", "t239": "Management reporting does not change; the Factory carries the method, the building blocks and the planning.", "t240": "A mix", "t241": "Direct for some, functional for others, depending on the projects and their deadlines.", "t242": "The integration model", "t243": "PPM and SAM in the Factory", "t244": "Three ways to join the factory, to decide with the heads of PPM and SAM.", "t245": "Either way: the same method, the same building blocks, and everyone keeps serving their use cases.", "t246": "Today", "t247": "Silos handing over", "t248": "the project hand to hand", "t249": "Wave 1: pilots", "t250": "Pilots", "t251": "on the first building blocks", "t252": "Wave 2: roll-out", "t253": "Affinities per domain,", "t254": "data integrated and shared", "t255": "Target", "t256": "FDEs and one factory", "t257": "on shared building blocks", "t258": "Design", "t259": "Dev", "t260": "Ops", "t261": "Data", "t262": "Existing", "t263": "Foundation · kit · IA Project Hub", "t264": "Existing", "t265": "Foundation · kit · IA Project Hub", "t266": "Integrated, shared data", "t267": "Shared building blocks", "t268": "No big bang", "t269": "The existing set-up keeps running; a project switches over when it allows it.", "t270": "With the teams in place", "t271": "People switch over with their project: we start from today's teams, not from an empty org chart.", "t272": "Wave by wave", "t273": "Each wave is decided on the review of the previous one: what worked, what we correct.", "t274": "The path", "t275": "The transition, wave by wave", "t276": "We do not redraw everything in one go: the factory is built on real projects, while the existing set-up keeps running.", "t277": "TPRM", "t278": "GovCo", "t279": "HC Monitoring", "t280": "Snow Certif", "t281": "Workforce Report", "t282": "Manager Portal", "t283": "Data Platform", "t284": "Integrate", "t285": "each source, once", "t286": "Model", "t287": "objects, links, reference data", "t288": "Check", "t289": "quality, certification", "t290": "Publish", "t291": "to subscribed applications", "t292": "Govern", "t293": "who reads which field", "t294": "Data sources", "t295": "SQL", "t296": "Excel file", "t297": "Excel file", "t298": "Export", "t299": "File", "t300": "CTO Office", "t301": "Home-made", "t302": "UI kit", "t303": "bnp-shared", "t304": "IA Project Hub", "t305": "CIB", "t306": "Taken from CIB", "t307": "Bank SSO", "t308": "LLM@CIB", "t309": "Group", "t310": "Taken from the Group", "t311": "Twin", "t312": "OCR", "t313": "Technical connectors", "t314": "Home-made", "t315": "Database", "t316": "Files (NFS)", "t317": "S3", "t318": "Mails", "t319": "Built to be shared: with whom (production, CIB, Twin), to decide block by block", "t320": "The machine tools", "t321": "What we build, what we take from elsewhere", "t322": "Done, in service", "t323": "In progress", "t324": "To come", "t325": "The applications", "t326": "Data Platform", "t327": "Data universes", "t328": "Quality and certification", "t329": "Who reads which field", "t330": "What is not used", "t331": "Files", "t332": "Loaded only once", "t333": "Each source comes in once; each application subscribes to the fields and rows it needs.", "t334": "The AI assistant suggests the data", "t335": "For a new case, it says what already exists and who holds it.", "t336": "We see what is not used", "t337": "An indicator computed that nobody reads shows up, and is retired.", "t338": "The Factory rule", "t339": "Data that is not self-service goes through an FDE: rights per person, sensitive data.", "t340": "The shared raw material", "t341": "Data loaded once, shared by every application", "t342": "December 2026", "t343": "2 VMs, 4 applications in production", "t344": "IA Project Hub in service", "t345": "4 January 2027", "t346": "The second platform engineer on board", "t347": "End of Q1 2027", "t348": "A clean prod, at target infrastructure", "t349": "End of 2027", "t350": "27 VMs", "t351": "Most requests served through self-service", "t352": "One more FDE", "t353": "2028", "t354": "The effort goes down: the factory runs, we maintain it", "t355": "The timeline", "t356": "From December 2026 to 2028", "t357": "All through 2027: two use cases every two months, PPM and SAM joined to the Factory", "t358": "The investment", "t359": "A strong effort in 2027 on the machines, going down in 2028: the factory runs, we maintain it.", "t360": "Factory developers", "t361": "The production infrastructure", "t362": "A clean production environment, apart from dev.", "t363": "IT SVC", "t364": "The architecture committee: validating the platform allowing a target production setup.", "t365": "Bringing resources on board", "t366": "PPM and SAM resources joined to the Factory.", "t367": "Coming next", "t368": "Coming next", "t369": "Context and purpose", "t370": "From the need to the run", "t371": "How the Factory serves its customers", "t372": "How the Factory works", "t373": "Building the Factory", "t374": "IA Project Hub", "t375": "The target infrastructure", "t376": "People", "t377": "The integration model", "t378": "The transition, wave by wave", "t379": "What we build", "t380": "Data loaded once", "t381": "The timeline", "t382": "Coming next", "t383": "Contents", "t384": "Full screen", "t385": "The methodology", "t386": "Contents"};
+  var diapos = Array.prototype.slice.call(document.querySelectorAll('.diapo'));
+  var barre = document.querySelector('.barre');
+  var compte = document.querySelector('.compte');
+  var somm = document.querySelector('.somm');
+  var corps = document.body;
+  var i = 0;
+
+  function montre(n){
+    n = Math.max(0, Math.min(diapos.length - 1, n));
+    diapos[i].classList.remove('on');
+    i = n;
+    diapos[i].classList.add('on');
+    corps.classList.toggle('clairfond', diapos[i].classList.contains('clair'));
+    barre.style.width = ((i + 1) / diapos.length * 100) + '%';
+    compte.textContent = (i + 1) + ' / ' + diapos.length;
+    if (history.replaceState) { history.replaceState(null, '', '#' + (i + 1)); }
+  }
+  function suivant(){ montre(i + 1); }
+  function precedent(){ montre(i - 1); }
+  function sommaire(ouvre){
+    somm.classList.toggle('on', ouvre === undefined ? !somm.classList.contains('on') : ouvre);
+  }
+  function plein(){
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    var k = e.key;
+    if (somm.classList.contains('on') && (k === 'Escape' || k === 's' || k === 'S')) {
+      sommaire(false); e.preventDefault(); return;
+    }
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') {
+      suivant(); e.preventDefault();
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') {
+      precedent(); e.preventDefault();
+    } else if (k === 'Home') { montre(0); e.preventDefault(); }
+    else if (k === 'End') { montre(diapos.length - 1); e.preventDefault(); }
+    else if (k === 'f' || k === 'F') { plein(); e.preventDefault(); }
+    else if (k === 's' || k === 'S') { sommaire(); e.preventDefault(); }
+    else if (k === 'n' || k === 'N') { corps.classList.toggle('notes'); e.preventDefault(); }
+  });
+
+  /* un clic sur la diapositive avance, sauf sur un lien ou un bouton */
+  document.addEventListener('click', function(e){
+    if (e.target.closest('a, button, .somm, .chrome, .dnotes')) { return; }
+    suivant();
+  });
+
+  var depart = null;
+  document.addEventListener('touchstart', function(e){ depart = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (depart === null) { return; }
+    var d = e.changedTouches[0].clientX - depart;
+    if (Math.abs(d) > 50) { if (d < 0) { suivant(); } else { precedent(); } }
+    depart = null;
+  }, {passive:true});
+
+  document.querySelector('[data-action="suivant"]').addEventListener('click', suivant);
+  document.querySelector('[data-action="precedent"]').addEventListener('click', precedent);
+  document.querySelector('[data-action="plein"]').addEventListener('click', plein);
+  document.querySelector('[data-action="sommaire"]').addEventListener('click', function(){ sommaire(); });
+  Array.prototype.forEach.call(somm.querySelectorAll('button[data-va]'), function(b){
+    b.addEventListener('click', function(){ montre(parseInt(b.getAttribute('data-va'), 10)); sommaire(false); });
+  });
+
+  /* langue : meme mecanique que le site */
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-langue]'));
+  function pose(l){
+    document.documentElement.lang = l;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(e){
+      var k = e.getAttribute('data-i18n');
+      if (e.dataset.fr === undefined) { e.dataset.fr = e.innerHTML; }
+      e.innerHTML = (l === 'en' && EN[k] !== undefined) ? EN[k] : e.dataset.fr;
+    });
+    btns.forEach(function(b){
+      var on = b.getAttribute('data-langue') === l;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem('showcase.langue', l); } catch (e) {}
+  }
+  var demande = null, memoire = null;
+  try { demande = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { memoire = localStorage.getItem('showcase.langue'); } catch (e) {}
+  pose(demande === 'en' || demande === 'fr' ? demande : (memoire === 'en' ? 'en' : 'fr'));
+  btns.forEach(function(b){
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); pose(b.getAttribute('data-langue')); });
+  });
+
+  var depuis = parseInt((location.hash || '').replace('#', ''), 10);
+  montre(isNaN(depuis) ? 0 : depuis - 1);
+})();
+</script>
+<style>
+dialog.video{width:min(92vw,163vh);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent}
+dialog.video::backdrop{background:rgba(0,0,0,.82)}
+dialog.video video{display:block;width:100%;border-radius:12px;background:#000}
+dialog.video p{padding:24px;border-radius:12px;background:#fff;color:#15211B;font-size:18px}
+</style>
+<script>
+(function(){
+  var d = null, v = null;
+  function ferme(){ if (d && d.open) { d.close(); } }
+  function ouvre(){
+    if (!d) {
+      d = document.createElement('dialog');
+      d.className = 'video';
+      d.setAttribute('aria-label', 'IA Factory');
+      document.body.appendChild(d);
+      d.addEventListener('close', function(){ if (v) { v.pause(); } });
+      d.addEventListener('click', function(e){ e.stopPropagation(); if (e.target === d) { ferme(); } });
+    }
+    d.textContent = '';
+    v = document.createElement('video');
+    v.controls = true;
+    v.playsInline = true;
+    v.src = 'strategie.mp4';
+    v.addEventListener('ended', ferme);
+    v.addEventListener('error', function(){
+      var p = document.createElement('p');
+      p.textContent = document.documentElement.lang === 'en' ? 'The video is not on this server.' : "La vidéo n'est pas sur ce serveur.";
+      d.replaceChildren(p);
+    });
+    d.appendChild(v);
+    d.showModal();
+    v.focus();
+    var lecture = v.play();
+    if (lecture) { lecture.catch(function(){}); }
+  }
+  window.addEventListener('keydown', function(e){
+    if (e.ctrlKey && e.shiftKey && !e.altKey && (e.code === 'KeyB' || e.key === 'B' || e.key === 'b')) {
+      e.preventDefault(); e.stopPropagation();
+      if (e.repeat) { return; }
+      if (d && d.open) { ferme(); } else { ouvre(); }
+    } else if (d && d.open) {
+      e.stopPropagation();
+      if (e.key === ' ') { e.preventDefault(); if (v.paused) { v.play(); } else { v.pause(); } }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); v.currentTime += e.key === 'ArrowRight' ? 5 : -5;
+      }
+    }
+  }, true);
+  window.addEventListener('touchend', function(e){ if (d && d.open) { e.stopPropagation(); } }, true);
+})();
+</script>
+</body>
+</html>

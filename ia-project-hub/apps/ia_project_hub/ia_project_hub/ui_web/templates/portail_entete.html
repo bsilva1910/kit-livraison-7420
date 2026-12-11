@@ -1,0 +1,53 @@
+{#- L'en-tête du CTO Office Portal, de sa page Météo et de la page de chaque application (actif : applications ou
+   meteo ; retour : la page après la langue). À droite, le menu du compte du hub (badge, thème, langue, rôle ;
+   Bruno, 02/12/2026), compte et admin posés par portal_menu de app.py. bascule (tech admin, tant qu'une chose est cachée aux utilisateurs en
+   production) : l'interrupteur entre l'aperçu et la vue des utilisateurs (Bruno, 01/12/2026). -#}
+<header class="appbar">
+  <a class="appbar-brand" href="{{ base }}/portal">
+    <img src="{{ base }}/assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='{{ base }}/assets/logo.svg'">
+    <img src="{{ base }}/assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='{{ base }}/assets/logo-dark.svg'">
+    <span class="appbar-name">CTO Office Portal</span>
+  </a>
+  <nav class="appbar-nav" aria-label="{{ t(langue, 'Menu') }}">
+    <a href="{{ base }}/portal"{% if actif == 'applications' %} aria-current="page"{% endif %}>{{ t(langue, 'Applications') }}</a>
+    {% if meteo %}<a href="{{ base }}/portal/meteo"{% if actif == 'meteo' %} aria-current="page"{% endif %}>{{ t(langue, 'Météo') }}</a>{% endif %}
+    {% if boite %}<a href="{{ base }}/portal/idees"{% if actif == 'idees' %} aria-current="page"{% endif %}>{{ t(langue, 'Boîte à idées') }}</a>{% endif %}
+    {% if usage %}<a href="{{ base }}/portal/usage"{% if actif == 'usage' %} aria-current="page"{% endif %}>{{ t(langue, 'Usage') }}</a>{% endif %}
+    {% if pages_portail.nouveautes %}<a href="{{ base }}/portal/nouveautes"{% if actif == 'nouveautes' %} aria-current="page"{% endif %}>{{ t(langue, 'Quoi de neuf ?') }}</a>{% endif %}
+    {% if pages_portail.ia %}<a href="{{ base }}/portal/ia"{% if actif == 'ia' %} aria-current="page"{% endif %}>{{ t(langue, "L'IA à la banque") }}</a>{% endif %}
+    {% if calendrier %}<a href="{{ calendrier }}">{{ t(langue, "Calendrier de l'avent") }}</a>{% endif %}
+    <a href="{{ hub }}">IA Project Hub</a>
+    {{ admin }}
+    <details class="appbar-more" hidden><summary>{{ t(langue, 'Plus') }}</summary><div class="appbar-menu"></div></details>
+  </nav>
+  {% if bascule is not none %}<form method="post" action="{{ base }}/portal/vue" class="segmented portail-bascule" role="radiogroup" aria-label="{{ t(langue, 'Vue du portail') }}">
+    <input type="hidden" name="retour" value="{{ base ~ '/portal' if actif in ('meteo', 'idees', 'nouveautes', 'ia') else retour }}">
+    <button type="submit" name="vue" value="" role="radio" aria-checked="{{ 'false' if bascule else 'true' }}">{{ t(langue, 'Aperçu') }}</button>
+    <button type="submit" name="vue" value="utilisateurs" role="radio" aria-checked="{{ 'true' if bascule else 'false' }}">{{ t(langue, 'Vue des utilisateurs') }}</button>
+  </form>{% endif %}
+  {% if compte %}{{ compte }}{% else %}{#- personne de connecté (le portail est ouvert à tous) : le même badge, avec le thème et la langue -#}
+  <div class="appbar-user">
+    {% if connexion %}<a class="btn btn-secondary btn-sm" href="{{ connexion }}">{{ t(langue, 'Voir mes accès') }}</a>{% endif %}
+    {% if env_mark and env_mark.label %}<span class="env-badge {{ env_mark.css }}">{{ env_mark.label }}</span>{% endif %}
+    <details class="user-menu">
+      <summary aria-label="{{ t(langue, 'Thème') }}, {{ t(langue, 'Langue') }} - {{ t(langue, 'menu du compte') }}" aria-haspopup="menu"><span class="avatar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span></summary>
+      <div class="appbar-menu" role="menu">
+        <div class="user-menu-section"><span class="user-menu-label">{{ t(langue, 'Thème') }}</span>
+          <div class="segmented" role="radiogroup" aria-label="{{ t(langue, 'Thème') }}">
+            <button type="button" role="radio" data-theme-value="light">{{ t(langue, 'Clair') }}</button>
+            <button type="button" role="radio" data-theme-value="dark">{{ t(langue, 'Sombre') }}</button>
+            <button type="button" role="radio" data-theme-value="seasonal">{{ t(langue, 'Saison') }}</button></div></div>
+        <div class="user-menu-section">
+          <form method="post" action="{{ base }}/langue">
+            <input type="hidden" name="retour" value="{{ retour }}">
+            <span class="user-menu-label">{{ t(langue, 'Langue') }}</span>
+            <div class="segmented" role="radiogroup" aria-label="{{ t(langue, 'Langue') }}">
+              {% for valeur, libelle in langues.items() %}<button type="submit" name="langue" value="{{ valeur }}" role="radio" lang="{{ valeur }}" aria-checked="{{ 'true' if valeur == langue else 'false' }}"{% if valeur == langue %} class="active"{% endif %}>{{ libelle }}</button>
+              {% endfor %}</div>
+          </form>
+        </div>
+      </div>
+    </details>
+  </div>
+  {% endif %}
+</header>

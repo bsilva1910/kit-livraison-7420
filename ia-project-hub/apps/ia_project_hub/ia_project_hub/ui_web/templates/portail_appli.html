@@ -1,0 +1,59 @@
+{#- La page d'une application du CTO Office Portal (Bruno, 01/12/2026 : « les documents directement sur la boîte c'est
+   too much, c'est sur le détail de l'appli qu'il faut les mettre ») : son en-tête, ce qu'elle fait, pour qui, sa visite
+   guidée et ses documents, chacun avec son public, son résumé et sa version. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% import "portail_meteo.html" as meteo_ui with context %}
+{% import "portail_demandes.html" as demandes_ui with context %}
+{% set actif, retour = 'applications', base ~ '/portal/' ~ app.cle %}{% include "portail_entete.html" %}
+<main class="page portail-page">
+  <p class="small"><a href="{{ base }}/portal">{{ t(langue, 'Retour aux applications') }}</a></p>
+  <article class="portail-carte portail-detail">
+    <div class="portail-carte-tete portail-teinte-{{ app.cle }}">
+      <img src="{{ base }}/{{ app.icone }}" alt="" class="portail-icone">
+      <div>
+        <h1>{{ app.nom }}</h1>
+        {% if app.accroche %}<p class="portail-accroche">{{ app.accroche }}</p>{% endif %}
+        <p class="portail-badges">{% if app.meteo %}{{ meteo_ui.badge(app.meteo) }}{% endif %}<span class="badge badge-success">{{ t(langue, 'En production') }}</span>
+          {% if app.version %}<span class="badge badge-neutral">{{ app.version }}</span>{% endif %}</p>
+      </div>
+    </div>
+    <div class="portail-carte-corps">
+      {% if app.acces %}<p class="portail-acces">{{ t(langue, 'Vous y avez accès en tant que %s')|format(app.acces) }}</p>
+      {% elif app.sans_acces %}<p class="portail-acces portail-sans-acces">{{ t(langue, "Vous n'y avez pas encore accès.") }}</p>{% endif %}
+      {% if app.meteo and (app.meteo.incident or app.meteo.maintenance) %}<div class="portail-meteo portail-meteo-{{ app.meteo.etat }}">{{ meteo_ui.notes(app.meteo) }}</div>{% endif %}
+      <p class="portail-phrase">{{ app.phrase }}</p>
+      {% if app.publics %}
+      <div class="portail-bloc"><p class="portail-bloc-titre">{{ t(langue, 'Pour qui') }}</p>
+        <p class="chips">{% for public in app.publics %}<span class="chip">{{ public }}</span>{% endfor %}</p></div>
+      {% endif %}
+      <div class="portail-actions">
+        <a class="btn" href="{{ app.url }}" target="_blank" rel="noopener">{{ t(langue, 'Ouvrir %s')|format(app.nom) }} <span aria-hidden="true">&#8599;</span><span class="sr-only"> {{ t(langue, '(nouvel onglet)') }}</span></a>
+        {% if app.visite %}<button type="button" class="btn btn-secondary" data-dialog-open="visite-{{ app.cle }}">{{ t(langue, 'Visite guidée') }}</button>{% endif %}
+      </div>
+      {% if demandes %}{{ demandes_ui.ligne(app, demandes) }}{% endif %}
+    </div>
+  </article>
+
+  <h2>{{ t(langue, 'À lire') }}</h2>
+  {% if app.documents %}
+  <div class="portail-documents">
+    {% for doc in app.documents %}
+    <div class="card portail-document">
+      <h3>{{ doc.titre }}</h3>
+      <p class="portail-badges">{% if doc.public %}<span class="badge badge-info">{{ doc.public }}</span>{% endif %}{% if doc.version %}<span class="badge badge-neutral">{{ doc.version }}</span>{% endif %}</p>
+      {% if doc.resume %}<p>{{ doc.resume }}</p>{% endif %}
+      <p class="portail-document-actions"><a class="btn btn-secondary btn-sm" href="{{ base }}/{{ doc.page }}" target="_blank" rel="noopener">{{ t(langue, 'Lire') }} <span aria-hidden="true">&#8599;</span><span class="sr-only"> {{ t(langue, '(nouvel onglet)') }}</span></a></p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<p class="card muted">{{ t(langue, 'Bientôt') }}</p>{% endif %}
+
+  {% if app.visite %}{% include "portail_visite.html" %}{% endif %}
+  {% if demandes %}{{ demandes_ui.fenetre(app, demandes) }}{% endif %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>CTO Office Portal</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+</body>
+</html>

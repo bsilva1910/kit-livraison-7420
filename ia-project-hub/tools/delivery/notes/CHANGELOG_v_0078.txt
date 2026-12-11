@@ -1,0 +1,6 @@
+Onglet Infos : des liens nommés, plus aucune adresse affichée
+- Prototype : « Lien », vers l'adresse réglée dans l'onglet Réglages.
+- Implémentation : « Lien de dev », et « Lien de prod » dès que l'adresse de prod est réglée ; « Pas encore implémentée » quand il n'y a pas d'implémentation.
+- Plus aucune adresse localhost écrite dans la page.
+> Ouvrir un projet, onglet Summary : Prototype Link, Implementation Dev Link.
+> Onglet Settings : régler une adresse de prod, revenir sur Summary : Prod Link apparaît.

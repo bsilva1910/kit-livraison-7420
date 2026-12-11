@@ -1,0 +1,8 @@
+Pages plus rapides sur le réseau de la banque (audit de performance du 26/11/2026)
+- Les pages partent compressées : l'onglet Exigences de TPRM pèse 67 Ko au lieu de 778 Ko, Mes exigences à valider 126 Ko au lieu de 954 Ko.
+- Les exigences relevées (1,6 Mo) sont lues une fois, puis relues seulement quand une livraison les change : Mes exigences à valider ne les relit plus pour chaque projet.
+- Le Résumé, l'Architecture et l'onglet Release interrogent les applications en une seule fois : une prod qui ne répond pas fait attendre le Résumé 3 s au lieu de 6.
+- Déposer un zip (page Release, onglet Release, Cockpit) ne fige plus le reste du portail.
+> Ouvrir l'onglet Exigences d'un projet : dans l'onglet Réseau du navigateur, la page arrive en gzip.
+> Ouvrir Mes exigences à valider deux fois : la seconde est plus rapide, la liste est la même.
+> Déposer un zip pendant qu'une autre personne navigue : ses pages continuent de répondre.

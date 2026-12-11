@@ -1,0 +1,6 @@
+Python 3.14
+- L'application tourne en Python 3.14 partout : la banque ne supporte plus le 3.13. Rien ne change à l'écran.
+- Poste : le lanceur demande Python 3.14 ou plus récent et refait seul l'environnement d'un poste installé avant.
+- Serveur : l'image se construit sur python:3.14-slim ; le zip corrige seul une image 3.13 déjà écrite dans deploiement-bnp.psd1.
+> Installer Python 3.14 sur le poste (catalogue logiciel), relancer l'application : elle refait son environnement et démarre comme avant.
+> Vérifier que l'Artifactory sert les images python:3.14-slim et python:3.14 avant d'envoyer le zip.

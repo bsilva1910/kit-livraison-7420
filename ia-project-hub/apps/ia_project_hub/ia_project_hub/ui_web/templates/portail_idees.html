@@ -1,0 +1,166 @@
+{#- La boîte à idées en mode sapin, porte 7 du calendrier de l'avent (7 décembre 2026, Bruno ; idees.py, idees_page.py) :
+   les idées à gauche, en colonne ; à droite, sur la moitié de l'écran, un sapin illuminé où chaque idée est une boule de la
+   couleur de son application. Cliquer une idée balance sa boule, cliquer une boule mène à son idée (idees.js ; au clavier,
+   la phrase de l'idée est le bouton). Fenêtres, filtres et confirmations : ceux du kit. Style : idees.css. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% set actif, retour = 'idees', lien %}{% include "portail_entete.html" %}
+{% macro champs(fenetre, idee, valeurs) %}
+  <label class="field"><span class="field-required">{{ t(langue, 'Votre idée, en une phrase') }}</span>
+    <input class="input{% if valeurs.erreur %} input-error{% endif %}" name="phrase" required maxlength="{{ maxi.phrase }}" value="{{ valeurs.phrase or '' }}" autocomplete="off">
+    <span class="field-help">{{ t(langue, '%d caractères au plus.')|format(maxi.phrase) }}</span></label>
+  <label class="field"><span>{{ t(langue, "Un mot d'explication (facultatif)") }}</span>
+    <textarea class="input" name="pourquoi" rows="4" maxlength="{{ maxi.pourquoi }}">{{ valeurs.pourquoi or '' }}</textarea>
+    <span class="field-help">{{ t(langue, '%d caractères au plus.')|format(maxi.pourquoi) }}</span></label>
+  <label class="field"><span class="field-required">{{ t(langue, 'Application concernée') }}</span>
+    <select class="input" name="appli" required>
+      <option value="">{{ t(langue, 'Choisir') }}</option>
+      {% if idee and idee.appli not in (nouvelle, transverse) and idee.appli not in applis %}<option value="{{ idee.appli }}"{% if valeurs.appli == idee.appli %} selected{% endif %}>{{ idee.appli_nom }}</option>{% endif %}
+      {% for cle, nom in applis.items() %}<option value="{{ cle }}"{% if valeurs.appli == cle %} selected{% endif %}>{{ nom }}</option>{% endfor %}
+      <option value="{{ transverse }}"{% if valeurs.appli == transverse %} selected{% endif %}>{{ t(langue, 'Toutes les applications') }}</option>
+      <option value="{{ nouvelle }}"{% if valeurs.appli == nouvelle %} selected{% endif %}>{{ t(langue, 'Nouvelle application') }}</option>
+    </select>
+    {% if idee and idee.etat %}<span class="field-help">{{ t(langue, 'Cette idée a reçu sa réponse : son application ne change plus.') }}</span>{% endif %}</label>
+  {% if valeurs.erreur %}<p class="field-error" role="alert">{{ valeurs.erreur }}</p>{% endif %}
+{% endmacro %}
+{% macro tete(id, titre) %}<div class="drawer-head"><h2 id="{{ id }}-titre">{{ titre }}</h2>
+  <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>{% endmacro %}
+{% macro caches() %}<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="retour" value="{{ requete }}">{% endmacro %}
+<main class="page portail-page idees-page">
+ <div class="idees-gauche">
+  <section class="idees-tete" aria-labelledby="idees-titre">
+    <div>
+      <h1 id="idees-titre">{{ t(langue, 'La boîte à idées') }}</h1>
+      <p class="idees-invite">{{ t(langue, 'Pour décorer le sapin, ajoutez vos idées : chacune y accroche une boule.') }}</p>
+      {% if not connecte %}<p>{{ t(langue, 'Connectez-vous pour lire, déposer et soutenir les idées.') }}</p>{% endif %}
+      {% if apercu %}<p><span class="badge badge-info">{{ t(langue, "Aperçu : la boîte à idées s'ouvre à tous le %s")|format(ouverture) }}</span></p>{% endif %}
+    </div>
+    {% if connecte %}<button type="button" class="btn idees-deposer" data-dialog-open="idee-deposer">{{ t(langue, 'Déposer une idée') }}</button>
+    {% else %}<a class="btn idees-deposer" href="{{ se_connecter }}">{{ t(langue, 'Se connecter') }}</a>{% endif %}
+  </section>
+
+  {% if message %}<p class="alert alert-success" role="status">{{ message }}</p>{% endif %}
+  {% if saisie.erreur and not saisie.fenetre %}<p class="alert alert-danger" role="alert">{{ saisie.erreur }}</p>{% endif %}
+
+  {% if connecte and total %}
+  <div class="idees-barre">
+    <nav class="segmented" aria-label="{{ t(langue, 'Trier les idées') }}">
+      <a href="{{ adresse(tri='soutiens') }}"{% if vu.sort == 'soutiens' %} class="active" aria-current="true"{% endif %}>{{ t(langue, 'Les plus soutenues') }}</a>
+      <a href="{{ adresse(tri='date') }}"{% if vu.sort == 'date' %} class="active" aria-current="true"{% endif %}>{{ t(langue, 'Les plus récentes') }}</a>
+    </nav>
+    <form method="get" action="{{ lien }}" class="filters" data-autosubmit>
+      {% if vu.sort == 'date' %}<input type="hidden" name="tri" value="date">{% endif %}
+      <input class="input input-search" type="search" name="q" value="{{ vu.words }}" maxlength="100" placeholder="{{ t(langue, 'Chercher une idée') }}" aria-label="{{ t(langue, 'Chercher une idée ou une personne') }}">
+      <select class="input" name="appli" aria-label="{{ t(langue, 'Application') }}"><option value="">{{ t(langue, 'Application') }}</option>
+        {% for cle, nom in filtres_applis.items() %}<option value="{{ cle }}"{% if vu.app == cle %} selected{% endif %}>{{ nom }}</option>{% endfor %}
+        <option value="{{ transverse }}"{% if vu.app == transverse %} selected{% endif %}>{{ t(langue, 'Toutes les applications') }}</option>
+        <option value="{{ nouvelle }}"{% if vu.app == nouvelle %} selected{% endif %}>{{ t(langue, 'Nouvelle application') }}</option></select>
+      <select class="input" name="etat" aria-label="{{ t(langue, 'Réponse') }}"><option value="">{{ t(langue, 'Réponse') }}</option>
+        <option value="{{ attente }}"{% if vu.state == attente %} selected{% endif %}>{{ t(langue, 'Sans réponse') }}</option>
+        {% for cle, (nom, ton) in etats.items() %}<option value="{{ cle }}"{% if vu.state == cle %} selected{% endif %}>{{ t(langue, nom) }}</option>{% endfor %}</select>
+      <button class="btn btn-secondary">{{ t(langue, 'Chercher') }}</button>
+      {% if vu.filtered %}<a class="btn btn-ghost" href="{{ lien }}{% if vu.sort == 'date' %}?tri=date{% endif %}">{{ t(langue, 'Effacer les filtres') }}</a>{% endif %}
+    </form>
+  </div>
+  {% if vu.filtered %}<p class="idees-trouvees" role="status">{{ tn(langue, '%d idée(s) trouvée(s)', trouvees) }}</p>{% endif %}
+  {% if not idees %}<p class="card muted">{{ t(langue, 'Aucune idée ne correspond.') }}</p>{% endif %}
+  <div class="idees-liste">
+    {% for i in idees %}
+    <article data-idee="{{ i.id }}" class="idee idee-teinte-{{ i.teinte }}{% if i.id == visee %} idee-visee{% endif %}" id="idee-{{ i.id }}" aria-labelledby="idee-{{ i.id }}-phrase">
+      <div class="idee-corps">
+        <p class="idee-appli"><span class="idee-pastille" aria-hidden="true"></span>{{ i.appli_nom }}</p>
+        <h2 class="idee-phrase"><button type="button" id="idee-{{ i.id }}-phrase" data-boule="{{ i.id }}" title="{{ t(langue, 'Montrer sa boule sur le sapin') }}">{{ i.phrase }}</button></h2>
+        {% if i.pourquoi %}<p class="idee-pourquoi">{{ i.pourquoi }}</p>{% endif %}
+        <p class="idee-qui">{{ i.auteur }}, {{ i.le }}{% if i.modifiee %} ({{ t(langue, 'modifiée le %s')|format(i.modifiee) }}){% endif %}</p>
+        <div class="idee-reponse"><span class="badge badge-{{ i.etat_ton }}">{{ i.etat_nom }}</span>
+          {% if i.etat %}<p>{{ i.reponse }}</p><p class="idee-qui">{{ i.repondu_par }}, {{ i.repondu_le }}</p>{% endif %}</div>
+        <div class="idee-actions">
+          {% if i.mienne %}<span class="idee-soutiens">{{ tn(langue, '%d soutien(s)', i.soutiens) }}</span>
+          {% else %}<form method="post" action="{{ lien }}/{{ i.id }}/soutenir">{{ caches() }}
+            <button class="btn {{ '' if i.soutenue else 'btn-secondary ' }}btn-sm" aria-pressed="{{ 'true' if i.soutenue else 'false' }}" aria-describedby="idee-{{ i.id }}-phrase">{{ t(langue, 'Moi aussi') }} <span class="idee-nombre">{{ i.soutiens }}<span class="sr-only"> {{ t(langue, 'soutiens') }}</span></span></button></form>{% endif %}
+          <span class="idee-gestes">
+          {% if i.repond %}<button type="button" class="btn btn-ghost btn-sm" data-dialog-open="idee-repondre-{{ i.id }}" aria-describedby="idee-{{ i.id }}-phrase">{{ t(langue, 'Changer la réponse') if i.etat else t(langue, 'Répondre') }}</button>{% endif %}
+          {% if i.mienne %}<button type="button" class="btn btn-ghost btn-sm" data-dialog-open="idee-modifier-{{ i.id }}" aria-describedby="idee-{{ i.id }}-phrase">{{ t(langue, 'Modifier') }}</button>{% endif %}
+          {% if i.retirable %}<form method="post" action="{{ lien }}/{{ i.id }}/retirer">{{ caches() }}
+            <button class="btn btn-ghost btn-sm" aria-describedby="idee-{{ i.id }}-phrase" data-confirm-title="{{ t(langue, 'Retirer cette idée ?') }}" data-confirm="{{ t(langue, 'Sa boule quitte le sapin, avec ses soutiens et sa réponse.') }}" data-confirm-ok="{{ t(langue, 'Retirer') }}">{{ t(langue, 'Retirer') }}</button></form>{% endif %}
+          </span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% if pages > 1 %}<nav class="pager" aria-label="{{ t(langue, 'Pages') }}"><span class="muted">{{ t(langue, 'Page %d sur %d')|format(page, pages) }}</span>
+    {% if page > 1 %}<a class="btn" href="{{ adresse(page=page - 1) }}">{{ t(langue, 'Précédente') }}</a>{% endif %}
+    {% if page < pages %}<a class="btn" href="{{ adresse(page=page + 1) }}">{{ t(langue, 'Suivante') }}</a>{% endif %}</nav>{% endif %}
+
+  {% for i in idees %}
+  {% set ici = saisie if saisie.idee == i.id|string else {} %}
+  {% if i.mienne %}{% set v = ici if ici.fenetre == 'modifier' else {'phrase': i.phrase, 'pourquoi': i.pourquoi, 'appli': i.appli} %}
+  <dialog class="modal" id="idee-modifier-{{ i.id }}" aria-labelledby="idee-modifier-{{ i.id }}-titre"{% if ici.fenetre == 'modifier' %} data-open-on-load{% endif %}>
+    {{ tete('idee-modifier-' ~ i.id, t(langue, 'Modifier mon idée')) }}
+    <form method="post" action="{{ lien }}/{{ i.id }}/modifier" class="drawer-body idees-forme">{{ caches() }}{{ champs('modifier', i, v) }}
+      <div class="form-actions"><button class="btn">{{ t(langue, 'Enregistrer') }}</button></div></form>
+  </dialog>{% endif %}
+  {% if i.repond %}{% set v = ici if ici.fenetre == 'repondre' else {'etat': i.etat, 'reponse': i.reponse} %}
+  <dialog class="modal" id="idee-repondre-{{ i.id }}" aria-labelledby="idee-repondre-{{ i.id }}-titre"{% if ici.fenetre == 'repondre' %} data-open-on-load{% endif %}>
+    {{ tete('idee-repondre-' ~ i.id, t(langue, "Répondre à l'idée de %s")|format(i.auteur)) }}
+    <form method="post" action="{{ lien }}/{{ i.id }}/repondre" class="drawer-body idees-forme">{{ caches() }}
+      <p class="idee-citation">{{ i.phrase }}</p>
+      <div class="checks" role="radiogroup" aria-label="{{ t(langue, 'Réponse') }}">{% for cle, (nom, ton) in etats.items() %}<label><input type="radio" name="etat" value="{{ cle }}" required{% if v.etat == cle %} checked{% endif %}> {{ t(langue, nom) }}</label>{% endfor %}</div>
+      <label class="field"><span class="field-required">{{ t(langue, 'Votre mot') }}</span>
+        <textarea class="input" name="reponse" rows="3" required maxlength="{{ maxi.reponse }}">{{ v.reponse or '' }}</textarea>
+        <span class="field-help">{{ t(langue, '%d caractères au plus.')|format(maxi.reponse) }}</span></label>
+      {% if v.erreur %}<p class="field-error" role="alert">{{ v.erreur }}</p>{% endif %}
+      <div class="form-actions"><button class="btn">{{ t(langue, 'Enregistrer') }}</button></div></form>
+  </dialog>{% endif %}
+  {% endfor %}
+  {% endif %}
+
+  {% if connecte %}{% set v = saisie if saisie.fenetre == 'deposer' else {} %}
+  <dialog class="modal" id="idee-deposer" aria-labelledby="idee-deposer-titre"{% if v %} data-open-on-load{% endif %}>
+    {{ tete('idee-deposer', t(langue, 'Déposer une idée')) }}
+    <form method="post" action="{{ lien }}" class="drawer-body idees-forme">{{ caches() }}{{ champs('deposer', none, v) }}
+      <p class="field-help">{{ t(langue, 'Signée de votre nom, lue par toutes les personnes connectées.') }}</p>
+      <div class="form-actions"><button class="btn">{{ t(langue, 'Déposer') }}</button></div></form>
+  </dialog>{% endif %}
+ </div>
+ <aside class="idees-decor" aria-label="{{ t(langue, 'Les couleurs des boules') }}">
+  <svg class="idees-arbre" viewBox="0 0 600 760" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="idees-feuille" x1="0" y1="0" x2="1" y2=".6"><stop class="idees-c-clair" offset="0"/><stop class="idees-c-moyen" offset=".5"/><stop class="idees-c-sombre" offset="1"/></linearGradient>
+      <linearGradient id="idees-bois" x1="0" x2="1"><stop class="idees-c-bois" offset="0"/><stop class="idees-c-bois" offset=".4"/><stop class="idees-c-nuit" offset="1"/></linearGradient>
+      <radialGradient id="idees-halo"><stop class="idees-c-or" offset="0" stop-opacity=".75"/><stop class="idees-c-or" offset="1" stop-opacity="0"/></radialGradient>
+      {% for n in range(4) %}<radialGradient id="idees-lueur-{{ n }}"><stop class="idees-c-blanc" offset="0"/><stop class="idees-c-lueur-{{ n }}" offset=".28"/><stop class="idees-c-lueur-{{ n }}" offset="1" stop-opacity="0"/></radialGradient>{% endfor %}
+      <radialGradient id="idees-reflet" cx=".34" cy=".28" r=".8"><stop class="idees-c-blanc" offset="0" stop-opacity=".85"/><stop class="idees-c-blanc" offset=".25" stop-opacity=".15"/><stop class="idees-c-nuit" offset=".55" stop-opacity="0"/><stop class="idees-c-nuit" offset="1" stop-opacity=".55"/></radialGradient>
+    </defs>
+    <circle class="idees-aura" cx="300" cy="420" r="400" fill="url(#idees-halo)"/>
+    <ellipse class="idees-sol" cx="300" cy="742" rx="560" ry="46"/>
+    <ellipse class="idees-pied-ombre" cx="300" cy="722" rx="210" ry="16"/>
+    <rect x="276" y="620" width="48" height="102" rx="6" fill="url(#idees-bois)"/>
+    {% for e in arbre.layers %}
+    <g class="idees-etage"><path class="idees-dessous" d="{{ e.outline }}" transform="translate(0 9)"/><path d="{{ e.outline }}" fill="url(#idees-feuille)"/>
+      <path class="idees-aiguilles-claires" d="{{ e.light }}"/><path class="idees-aiguilles-sombres" d="{{ e.dark }}"/><path class="idees-neige" d="{{ e.snow }}"/></g>
+    {% endfor %}
+    {% for g in arbre.garlands %}<path class="idees-fil" d="{{ g }}"/>{% endfor %}
+    {% for x, y, n in arbre.lights %}<circle class="idees-lumiere idees-lumiere-{{ loop.index0 % 5 }}" cx="{{ x }}" cy="{{ y }}" r="13" fill="url(#idees-lueur-{{ n }})"/>{% endfor %}
+    <circle class="idees-lumiere" cx="300" cy="56" r="76" fill="url(#idees-halo)"/>
+    <path class="idees-etoile" d="M300 12 L312 43 L345 45 L319 66 L328 98 L300 80 L272 98 L281 66 L255 45 L288 43 Z"/>
+    <path class="idees-etoile-ombre" d="M300 12 L312 43 L345 45 L300 58 Z M319 66 L328 98 L300 80 L300 58 Z"/>
+    <g class="idees-cadeaux">{% for x, l, h, n in [(128, 84, 58, 1), (398, 72, 72, 3), (214, 50, 40, 0), (462, 54, 38, 4)] %}
+      <g class="idee-teinte-{{ n }}" transform="translate({{ x }} {{ 732 - h }})"><rect class="idees-papier" width="{{ l }}" height="{{ h }}" rx="3"/><rect class="idees-ruban" x="{{ l * 0.43 }}" width="{{ l * 0.14 }}" height="{{ h }}"/><rect class="idees-couvercle" x="-3" width="{{ l + 6 }}" height="{{ h * 0.24 }}" rx="2"/><path class="idees-ruban" transform="translate({{ l / 2 }} 1)" d="M0 0 C-6 -16 -22 -16 -20 -4 C-19 4 -6 3 0 0 C6 3 19 4 20 -4 C22 -16 6 -16 0 0 Z"/></g>{% endfor %}</g>
+    {#- une boule par idée, à sa place à elle #}
+    {% for b in boules %}
+    <a href="{{ adresse(idee=b.id) }}#idee-{{ b.id }}" tabindex="-1" data-vers="{{ b.id }}" class="idee-accroche{% if b.cachee %} idee-cachee{% endif %}"><g transform="translate({{ b.x }} {{ b.y }}) scale({{ (b.r / 20)|round(3) }})"><g class="idee-boule idee-teinte-{{ b.teinte }}{% if b.id == posee %} idee-posee{% elif b.id == visee %} idee-balance{% endif %}" id="boule-{{ b.id }}"><title>{{ b.phrase }} ({{ b.auteur }})</title>
+      <circle class="idee-anneau" r="30"/><path class="idee-crochet" d="M0 -25 V-33"/><rect class="idee-capsule" x="-6" y="-26" width="12" height="8" rx="2"/><circle class="idee-verre" r="20"/><circle r="20" fill="url(#idees-reflet)"/></g></g></a>
+    {% endfor %}
+  </svg>
+  <div class="idees-flocons" aria-hidden="true">{% for n in range(26) %}<i style="left: {{ (n * 37) % 100 }}%; animation-delay: -{{ n * 1.7 }}s; animation-duration: {{ 11 + n % 6 * 2 }}s; opacity: {{ 0.35 + n % 4 * 0.15 }}"></i>{% endfor %}</div>
+  {% if connecte %}<p class="idees-compte">{% if total == 0 %}{{ t(langue, 'Le sapin attend sa première boule.') }}{% else %}{{ tn(langue, '%d idée(s) sur le sapin', total) }}{% endif %}</p>{% endif %}
+  {% if legende %}<ul class="idees-legende">{% for nom, teinte, cle in legende %}<li><a class="idee-teinte-{{ teinte }}" href="{{ adresse(appli=cle) }}"{% if vu.app == cle %} aria-current="true"{% endif %}><span class="idee-pastille" aria-hidden="true"></span>{{ nom }}</a></li>{% endfor %}</ul>{% endif %}
+ </aside>
+</main>
+<footer class="foot"><div class="foot-inner"><span>CTO Office Portal</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+</body>
+</html>

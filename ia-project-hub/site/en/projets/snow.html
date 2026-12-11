@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Snow Certif</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Home</a><!--hub:projets--><details><summary class="active">Projects</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html" class="active">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Reference</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Method</div><a href="../methodologie.html">The methodology</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">AI usage</a><div class="appbar-menu-group">Data</div><a href="../donnees.html">Data architecture</a><a href="../donnees-sources.html">Declared sources</a><div class="appbar-menu-group">Presentations</div><a href="../presentation/strategie.html?lang=en">Strategy 2027</a><a href="../presentation/presentation.html?lang=en">Methodology presentation</a><a href="../presentation/onboarding.html?lang=en">PO onboarding</a><a href="../presentation/donnees.html?lang=en">Data presentation</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>More</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>Snow Certif</h1><!--statut:snow--><span class="badge badge-info statut">In development</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8800" data-adresse="snow-certif-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" href="http://localhost:8799" data-adresse="snow-certif" data-env="dev" data-garder-texte target="_blank" rel="noopener">Development <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="snow-certif" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="snow-certif" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Edit the links" aria-label="Edit the links">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/snow">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Address"><input type="url" class="input" name="proto:snow-certif-proto" data-adresse="snow-certif-proto" data-env="proto" value="http://localhost:8800" data-defaut="http://localhost:8800" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:snow-certif-proto" data-depot="snow-certif-proto" data-env-actif="proto" checked> Active</label></td></tr><tr><td class="nowrap">Development</td><td data-titre="Address"><input type="url" class="input" name="dev:snow-certif" data-adresse="snow-certif" data-env="dev" value="http://localhost:8799" data-defaut="http://localhost:8799" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:snow-certif" data-depot="snow-certif" data-env-actif="dev" checked> Active</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Address"><input type="url" class="input" name="uat:snow-certif" data-adresse="snow-certif" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:snow-certif" data-depot="snow-certif" data-env-actif="uat" checked> Active</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Address"><input type="url" class="input" name="prod:snow-certif" data-adresse="snow-certif" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:snow-certif" data-depot="snow-certif" data-env-actif="prod" checked> Active</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Save</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">Annual recertification of the ServiceNow service catalog.</p><nav class="tabs" aria-label="Snow Certif"><a href="snow.html" class="active">Summary</a><details class="menu-local onglets-groupe"><summary>Specifications</summary><div class="menu-local-liste" role="menu"><a href="snow-besoin.html">Need</a><a href="snow-ksi.html">Key Success Indicators</a><a href="snow-changement.html">Change Management</a></div></details><a href="snow-exigences.html">Requirements</a><a href="snow-livraisons.html">Deliveries</a><a href="snow-architecture.html">Architecture</a><!--hub:reserve--><a href="snow-usage.html">AI usage</a><!--/hub:reserve--><!--hub:release-tab--><a href="snow-release.html">Release</a><!--/hub:release-tab--></nav><p>Web applications that complement the ServiceNow Power BI reports: where the report shows the situation, the application lets people act (answer, validate, send reminders) and keeps a record of everything.</p><div class="grid grid-1-1 resume"><div class="card"><table class="bref"><tr><td class="nowrap"><strong>Started</strong></td><td>24 September 2026</td></tr><tr><td class="nowrap"><strong>PO</strong></td><td><!--hub:po:snow--><span class="muted">Not yet appointed</span><!--/hub:po--></td></tr><tr><td class="nowrap"><strong>Connectors</strong></td><td><!--hub:nb-connecteurs:snow--><a href="snow-architecture.html">See the architecture</a><!--/hub:nb-connecteurs--></td></tr></table></div><div class="card"><table class="builds"><tr><th>Environment</th><th>First build</th><th>Last build</th></tr><tr><td>Prototype</td><td class="nowrap">17 September 2026</td><td class="nowrap">30 November 2026</td></tr><tr><td>Development</td><td class="nowrap">25 September 2026<br><span class="small muted">8 days after the prototype</span></td><td class="nowrap">7 December 2026</td></tr><tr><td>Production</td><!--hub:prod:snow:2026-09-17--><td class="nowrap">-</td><td class="nowrap">-</td><!--/hub:prod--></tr></table></div></div><h2>Requirements</h2><!--hub:kpi:snow--><div class="tiles kpi-exigences"><a class="tile" href="snow-exigences.html"><span class="tile-label">Requirements</span><span class="tile-value">101</span></a><a class="tile" href="snow-exigences.html"><span class="tile-label">Of which business</span><span class="tile-value">67</span></a><a class="tile" href="snow-exigences.html"><span class="tile-label">To implement</span><span class="tile-value">0</span></a><a class="tile tile-warning" href="snow-exigences.html"><span class="tile-label">In dev, to validate</span><span class="tile-value">101</span></a><a class="tile" href="snow-exigences.html"><span class="tile-label">Validated</span><span class="tile-value">0</span></a><a class="tile" href="snow-exigences.html"><span class="tile-label">In production</span><span class="tile-value">0</span></a></div><!--/hub:kpi--><figure class="card courbe-exigences"><figcaption class="courbe-titre">Number of requirements over time</figcaption><div class="courbe-zone"><div class="courbe-y" aria-hidden="true"><span class="courbe-y-largeur">150</span><span style="bottom:0.0%">0</span><span style="bottom:33.3%">50</span><span style="bottom:66.7%">100</span><span style="bottom:100.0%">150</span></div><svg viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="101 requirements, from 25 September 2026 to 3 December 2026"><g class="courbe-grille"><line x1="0" y1="160.0" x2="600.0" y2="160.0" /><line x1="0" y1="106.7" x2="600.0" y2="106.7" /><line x1="0" y1="53.3" x2="600.0" y2="53.3" /><line x1="0" y1="0.0" x2="600.0" y2="0.0" /></g><polygon points="0,160.0 0.0,80.0 52.2,80.0 52.2,71.5 130.4,71.5 130.4,70.4 287.0,70.4 287.0,69.3 304.3,69.3 304.3,67.2 339.1,67.2 339.1,65.1 347.8,65.1 347.8,60.8 417.4,60.8 417.4,59.7 487.0,59.7 487.0,61.9 539.1,61.9 539.1,58.7 547.8,58.7 547.8,57.6 573.9,57.6 573.9,55.5 582.6,55.5 582.6,54.4 600.0,54.4 600.0,52.3 600.0,160.0" /><polyline points="0,160.0 0.0,80.0 52.2,80.0 52.2,71.5 130.4,71.5 130.4,70.4 287.0,70.4 287.0,69.3 304.3,69.3 304.3,67.2 339.1,67.2 339.1,65.1 347.8,65.1 347.8,60.8 417.4,60.8 417.4,59.7 487.0,59.7 487.0,61.9 539.1,61.9 539.1,58.7 547.8,58.7 547.8,57.6 573.9,57.6 573.9,55.5 582.6,55.5 582.6,54.4 600.0,54.4 600.0,52.3" /></svg><div class="courbe-x" aria-hidden="true"><span style="left:0.0%">Sep 25</span><span style="left:24.6%">Oct 12</span><span style="left:49.3%">Oct 29</span><span style="left:75.4%">Nov 16</span><span style="left:100.0%">Dec 3</span></div></div></figure><!--hub:usage-app:snow--><!--/hub:usage-app--><!--hub:avis:snow--><!--/hub:avis--><!--hub:incidents:snow--><!--/hub:incidents--><h2>Health</h2><div class="etapes"><article class="etape sante prototype">
+  <div class="etape-head">
+    <span class="etape-role">Prototype</span>
+    <span class="etape-nom">Snow Certif Proto</span>
+  </div>
+  <dl class="reperes">
+    <dt>UI kit</dt><dd>0.20.0 <span class="badge badge-warning">behind, 0.24.0 available</span></dd>
+    <dt>Style audit</dt><dd>0 errors, 0 warnings</dd>
+    <dt>Screens checked</dt><dd>84 pages at 3 widths (1440 to 1024 px), 0 deviations</dd>
+    <dt>Tests</dt><dd>122 passed, 1 skipped</dd>
+    <dt>Coverage</dt><dd>99.0%</dd>
+    <dt>Latest delivery</dt><dd>no. 43, 30 November 2026</dd>
+  </dl>
+</article><article class="etape sante">
+  <div class="etape-head">
+    <span class="etape-role">Implementation</span>
+    <span class="etape-nom">Snow Certif</span>
+  </div>
+  <dl class="reperes">
+    <dt>UI kit</dt><dd>0.23.0 <span class="badge badge-warning">behind, 0.24.0 available</span></dd>
+    <dt>Style audit</dt><dd>0 errors, 0 warnings</dd>
+    <dt>Screens checked</dt><dd>39 pages at 3 widths (1440 to 1024 px), 0 deviations</dd>
+    <dt>Tests</dt><dd>262 passed</dd>
+    <dt>Coverage</dt><dd>98.0%</dd>
+    <dt>Latest delivery</dt><dd>no. 58, 7 December 2026</dd>
+  </dl>
+</article></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Surveyed from the repositories on 11 December 2026</span>
+</div></footer>
+</body>
+</html>

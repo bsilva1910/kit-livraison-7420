@@ -1,0 +1,35 @@
+{#- Le sondage du mois (sondage.py ; Bruno, 03/12/2026) : trois questions en étoiles et un champ libre, dans une fenêtre
+   qui s'ouvre d'elle-même pour une personne connectée qui n'a pas répondu. Merci une fois la réponse enregistrée. -#}
+{% macro etoile() %}<svg class="etoile-dessin" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>{% endmacro %}
+{% if merci %}
+<dialog class="modal" id="sondage" aria-labelledby="sondage-titre" data-open-on-load data-close-url="{{ retour }}">
+  <div class="drawer-head"><h2 id="sondage-titre">{{ t(langue, 'Votre avis du mois') }}</h2></div>
+  <div class="drawer-body"><p>{{ t(langue, 'Merci, votre avis du mois est enregistré.') }}</p>
+    <div class="form-actions"><button type="button" class="btn" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div></div>
+</dialog>
+{% else %}
+<dialog class="modal" id="sondage" aria-labelledby="sondage-titre" data-open-on-load data-sondage="{{ base }}/sondage/choix"{% if a_fermer %} data-close-url="{{ retour }}"{% endif %}>
+  <div class="drawer-head">
+    <h2 id="sondage-titre">{{ t(langue, 'Votre avis du mois') }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button>
+  </div>
+  <form method="post" action="{{ base }}/sondage" class="drawer-body">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="retour" value="{{ retour }}">
+    {% if essai %}<p><span class="badge badge-info">{{ t(langue, 'Essai : cette réponse ne comptera pas.') }}</span></p>{% endif %}
+    {% if erreur %}<div class="alert alert-danger" role="alert">{{ erreur }}</div>{% endif %}
+    {% for cle, question, court in questions %}
+    <fieldset class="etoiles">
+      <legend>{{ t(langue, question) }}</legend>
+      <div class="etoiles-choix">
+      {% for n in range(1, etoiles + 1) %}<label class="etoile" title="{{ tn(langue, '%d étoile(s)', n) }}"><input class="sr-only" type="radio" name="{{ cle }}" value="{{ n }}" required>{{ etoile() }}<span class="sr-only">{{ tn(langue, '%d étoile(s)', n) }}</span></label>{% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <label class="field"><span>{{ t(langue, 'Quelque chose à ajouter ? (facultatif)') }}</span>
+      <textarea class="input" name="mot" rows="3" maxlength="{{ mot_max }}"></textarea>
+      <span class="field-help">{{ t(langue, '%d caractères au plus.')|format(mot_max) }} {{ t(langue, 'Lu par le tech admin, avec votre nom.') }}</span></label>
+    <div class="form-actions"><button type="button" class="btn btn-ghost" data-dialog-close data-plus-tard>{{ t(langue, 'Répondre plus tard') }}</button><button class="btn">{{ t(langue, 'Envoyer') }}</button></div>
+  </form>
+</dialog>
+{% endif %}

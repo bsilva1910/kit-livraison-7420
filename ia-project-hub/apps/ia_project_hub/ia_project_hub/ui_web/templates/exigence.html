@@ -1,0 +1,161 @@
+<div class="page-head"><h1 class="page-title">{{ titre }}</h1></div>
+{# Bruno, 12/11/2026 : seul le hub de production fait foi ; ailleurs, la saisie le dit avant qu'on écrive. #}
+{% if hors_prod %}<div class="alert alert-warning" role="alert">{{ t(langue, "Attention : vous êtes sur le hub de %s. Ce que vous saisissez ici ne sera pas pris en compte : seules les exigences du hub de production font foi.")|format(hors_prod) }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+{% if verif %}
+{% if verif.echec %}
+<div class="alert alert-warning">{{ verif.echec }}</div>
+{% else %}
+{% if not (verif.doublons or verif.conflits or verif.questions) %}
+<div class="alert alert-success">{{ t(langue, "Rien à redire : ni doublon, ni opposition, et assez précise pour être développée.") }}</div>
+{% endif %}
+<p class="small muted">{{ t(langue, "Relue avec %s et %s.")|format(tn(langue, "%d document(s) de spécification", verif.documents), tn(langue, "%d exigence(s) active(s)", verif.nombre)) }}{% if verif.laisses %}
+  {{ t(langue, "Laissés de côté, trop longs : %s.")|format(verif.laisses|join(", ")) }}{% endif %}</p>
+{% for titre, liste in ((tn(langue, "Existe déjà : %d exigence(s)", verif.doublons|length), verif.doublons),
+                         (tn(langue, "En opposition avec %d exigence(s) existante(s)", verif.conflits|length), verif.conflits)) if liste %}
+<div class="card">
+  <h2 class="card-title">{{ titre }}</h2>
+  {% for c in liste %}
+  <p><strong>{{ c.numero }}</strong> {{ c.phrase }}{% if c.raison %}<br><span class="small muted">{{ c.raison }}</span>{% endif %}
+    {# « ou tu modifies celui d'origine » (atelier du 21/10/2026, 00:36:06) : dans un autre onglet, la proposition reste là #}
+    <br><a class="btn btn-secondary btn-sm" href="{{ c.modifier }}" target="_blank" rel="noopener">{{ t(langue, "Modifier %s")|format(c.numero) }}</a></p>
+  {% endfor %}
+</div>
+{% endfor %}
+{% if verif.liees %}
+<div class="card">
+  <h2 class="card-title">{{ tn(langue, "Liées : %d exigence(s) que la nouvelle complète ou met à jour", verif.liees|length) }}</h2>
+  {% for c in verif.liees %}
+  <p><a href="{{ c.modifier }}"><strong>{{ c.numero }}</strong></a> {{ c.phrase }}{% if c.raison %}<br><span class="small muted">{{ c.raison }}</span>{% endif %}</p>
+  {% endfor %}
+</div>
+{% endif %}
+{% if verif.questions %}
+<div class="card">
+  <h2 class="card-title">{{ tn(langue, "À compléter : %d question(s)", verif.questions|length) }}</h2>
+  <ol>{% for q in verif.questions %}<li>{{ q }}</li>{% endfor %}</ol>
+</div>
+{% endif %}
+{# Garder la nouvelle : les opposées cochées sont annulées, les doublons cochés remplacés, les liées cochées notées sur
+   elle (atelier du 21/10/2026, 00:36 : on confirme celles qui sont en rapport, puis elle est postée). #}
+{% if verif.doublons or verif.conflits or verif.liees %}
+{% set garder = t(langue, "Garder la nouvelle") if verif.doublons or verif.conflits else t(langue, "Enregistrer la nouvelle") %}
+<div class="card-grid">
+  <div class="card">
+    <h2 class="card-title">{{ garder }}</h2>
+    {% if verif.liees %}<p class="small muted">{{ t(langue, "Les exigences liées cochées sont notées sur la nouvelle.") }}</p>{% endif %}
+    <form method="post" action="{{ action }}/garder"{% if (verif.conflits + verif.doublons)|selectattr('ajoutee_ici')|list %}
+      data-confirm="{{ t(langue, 'Les exigences cochées ajoutées sur ce portail sont retirées de la liste.') }}" data-confirm-danger
+      data-confirm-title="{{ t(langue, 'Garder la nouvelle') }}" data-confirm-ok="{{ t(langue, 'Garder la nouvelle') }}"
+      data-confirm-warning="{{ t(langue, 'Attention : cette action ne se défait pas.') }}"
+      data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}"{% endif %}>
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% for champ, valeur in verif.nouvelle.items() %}<input type="hidden" name="{{ champ }}" value="{{ valeur }}">{% endfor %}
+      <div class="checks">
+        {% for c in verif.conflits %}
+        <label><input type="checkbox" name="annuler" value="{{ c.numero }}" checked>
+          {{ (t(langue, "Supprimer %s") if c.ajoutee_ici else t(langue, "Annuler %s"))|format(c.numero) }}</label>
+        {% endfor %}
+        {% for c in verif.doublons %}
+        <label><input type="checkbox" name="remplacer" value="{{ c.numero }}">
+          {{ (t(langue, "Supprimer %s") if c.ajoutee_ici else t(langue, "Remplacer %s"))|format(c.numero) }}</label>
+        {% endfor %}
+        {% for c in verif.liees %}
+        <label><input type="checkbox" name="lier" value="{{ c.numero }}" checked> {{ t(langue, "Liée à %s")|format(c.numero) }}</label>
+        {% endfor %}
+      </div>
+      <div class="form-actions"><button class="btn">{{ garder }}</button></div>
+    </form>
+  </div>
+  {% if verif.doublons or verif.conflits %}
+  <div class="card">
+    <h2 class="card-title">{{ t(langue, "Garder l'existante") }}</h2>
+    <p class="small muted">{{ t(langue, "La nouvelle exigence n'est pas enregistrée.") }}</p>
+    <div class="form-actions"><a class="btn btn-secondary" href="{{ verif.existante }}">{{ t(langue, "Garder l'existante") }}</a></div>
+  </div>
+  {% endif %}
+  {% if verif.conflits or verif.questions %}
+  <div class="card">
+    <h2 class="card-title">{{ t(langue, "Réécrire") if verif.conflits else t(langue, "Compléter") }}</h2>
+    <p class="small muted">{% if verif.proposition %}{{ t(langue, "La proposition de l'IA est dans le formulaire.") }}{% elif verif.questions %}{{ t(langue, "Répondre aux questions dans le formulaire.") }}{% else %}{{ t(langue, "Réécrire la nouvelle exigence dans le formulaire.") }}{% endif %}</p>
+    <div class="form-actions"><a class="btn btn-secondary" href="#formulaire">{{ t(langue, "Réécrire") if verif.conflits else t(langue, "Compléter") }}</a></div>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}
+{% endif %}
+{# Le mini-éditeur (Bruno, 03/11/2026) : la zone est dessinée depuis le texte par le serveur, comme à l'affichage ; hub.js
+   (editeurs) la montre et écrit à chaque frappe le Markdown léger dans le textarea, qui reste ce qui part. Sans script, le
+   textarea seul. #}
+{% macro champ(nom, titre, valeur, lignes, requis=false, aide='') %}
+      <div class="field wide" data-editeur>
+        <span id="titre-{{ nom }}"{% if requis %} class="field-required"{% endif %}>{{ titre }}</span>
+        <div class="editeur" hidden>
+          <div class="editeur-barre" role="toolbar" aria-label="{{ t(langue, 'Mise en forme') }}">
+            <button type="button" class="btn btn-ghost btn-sm" data-format="bold" aria-pressed="false" title="{{ t(langue, 'Gras (Ctrl+B)') }}"><strong>B</strong><span class="sr-only"> {{ t(langue, 'Gras (Ctrl+B)') }}</span></button>
+            <button type="button" class="btn btn-ghost btn-sm" data-format="italic" aria-pressed="false" title="{{ t(langue, 'Italique (Ctrl+I)') }}"><em>I</em><span class="sr-only"> {{ t(langue, 'Italique (Ctrl+I)') }}</span></button>
+            <button type="button" class="btn btn-ghost btn-sm" data-format="insertUnorderedList" aria-pressed="false" title="{{ t(langue, 'Liste à puces') }}" aria-label="{{ t(langue, 'Liste à puces') }}">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="2.5" cy="4" r="1.3"/><circle cx="2.5" cy="8" r="1.3"/><circle cx="2.5" cy="12" r="1.3"/><rect x="6" y="3.2" width="9" height="1.6"/><rect x="6" y="7.2" width="9" height="1.6"/><rect x="6" y="11.2" width="9" height="1.6"/></svg></button>
+            <button type="button" class="btn btn-ghost btn-sm" data-format="insertOrderedList" aria-pressed="false" title="{{ t(langue, 'Liste numérotée') }}">1.<span class="sr-only"> {{ t(langue, 'Liste numérotée') }}</span></button>
+          </div>
+          <div class="input editeur-zone" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="titre-{{ nom }}"{% if requis %} aria-required="true"{% endif %} data-aide="{{ aide }}" data-lignes="{{ lignes }}">{{ valeur|mise_en_forme }}</div>
+        </div>
+        <textarea class="input" name="{{ nom }}" aria-labelledby="titre-{{ nom }}" rows="{{ lignes }}"{% if aide %} placeholder="{{ aide }}"{% endif %}{% if requis %} required{% endif %}>{{ valeur }}</textarea>
+      </div>
+{% endmacro %}
+{# La saisie (atelier du 21/10/2026) : des listes seulement (un nouveau persona se décide en atelier) : un persona ou
+   plusieurs, l'écran (ceux des personas cochés), des sous-écrans (ceux de l'écran choisi), « je
+   veux » obligatoire, « pour » et le résultat attendu facultatifs ; à droite, les exigences du même persona et du même
+   écran (hub.js). « Proposer » fait d'abord vérifier la demande par l'IA quand elle est allumée. #}
+<div class="grid grid-2-1 exig-saisie">
+<div class="card" id="formulaire">
+  {% if verif and verif.proposition %}<h2 class="card-title">{{ t(langue, "Proposition de l'IA") }}</h2>{% endif %}
+  <form method="post" action="{{ action }}" class="exig-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if numero and not x.ajoutee_ici %}<input type="hidden" name="role" value="{{ x.role }}">{% endif %}
+    <div class="form-section">
+      <h3 class="form-section-title field-required">{{ t(langue, 'Persona') }}</h3>
+      <div class="checks exig-personas">
+        {% for p in choix.personas %}<label><input type="checkbox" name="persona" value="{{ p }}"{% if p in choisis %} checked{% endif %}> {{ p }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="form-section">
+      <label class="field"><span class="field-required">{{ t(langue, 'Écran') }}</span>
+        <select class="input" name="fonction" required>
+          <option value="">{{ t(langue, 'Choisir un écran') }}</option>
+          {% for e in ecrans %}<option value="{{ e }}"{% if e == x.fonction %} selected{% endif %}>{{ e }}</option>{% endfor %}
+        </select></label>
+      <div class="field"><span>{{ t(langue, 'Sous-écrans') }}</span>
+        <div class="checks exig-sous-ecrans" data-sous-ecrans>
+          {% for e in sous_ecrans %}<label><input type="checkbox" name="ecran" value="{{ e }}"{% if e in coches %} checked{% endif %}> {{ e }}</label>{% endfor %}
+        </div>
+        <p class="small muted" data-sous-ecrans-vide{% if sous_ecrans %} hidden{% endif %}>{{ t(langue, "Aucun sous-écran connu pour cet écran.") }}</p>
+      </div>
+    </div>
+    <div class="form-section">
+      {{ champ('veux', t(langue, 'Je veux'), x.veux, [3, (x.veux|length) // 60 + 2]|max, true) }}
+      {{ champ('pour', t(langue, 'Pour'), x.pour, [2, (x.pour|length) // 60 + 1]|max) }}
+      {{ champ('attendu', t(langue, 'Résultat attendu (cas de test)'), x.attendu or '', [3, ((x.attendu or '')|length) // 60 + 2]|max, false, t(langue, 'Étant donné ..., quand ..., alors ...')) }}
+    </div>
+    <script type="application/json" id="exig-ecrans-json">{{ ecrans_json|safe }}</script>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="{{ retour }}">{{ t(langue, 'Annuler') }}</a>
+      {% if ia and not numero %}
+      <button class="btn btn-secondary" formnovalidate>{{ t(langue, 'Enregistrer sans vérifier') }}</button>
+      <button class="btn" formaction="{{ action }}/verifier" data-attente="{{ t(langue, 'Vérification en cours...') }}">{{ t(langue, 'Proposer') }}</button>
+      {% else %}
+      <button class="btn">{{ t(langue, 'Enregistrer') }}</button>
+      {% endif %}
+    </div>
+  </form>
+</div>
+<div class="card exig-voisines">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Du même persona, du même écran et de ses sous-écrans') }}</h2></div>
+  <p class="small muted" data-voisines-vide>{{ t(langue, 'Choisir un persona et un écran pour voir leurs exigences.') }}</p>
+  <ul class="exig-voisines-liste" data-voisines>
+    {% for v in voisines %}<li data-persona="{{ v.persona }}" data-ecran="{{ v.ecran }}" data-sous="{{ v.sous }}" hidden><span class="code small">{{ v.numero }}</span> {{ v.phrase }} <span class="small muted">{{ v.etat }}</span></li>{% endfor %}
+  </ul>
+  <a class="small" href="{{ retour }}">{{ t(langue, 'Voir toute la liste') }}</a>
+</div>
+</div>

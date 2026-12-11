@@ -1,0 +1,6 @@
+Release : chaque version garde celle qui l'a remplacée, et un prototype a le même statut qu'une implémentation
+- Une release précédente garde la version qui lui a succédé : une livraison suivante ne la réécrit plus. Une demande en échec ou pas livrée ne remplace rien.
+- Une release d'un prototype dit En service, Remplacée par ou Forcer la relivraison comme une implémentation, d'après ce que le prototype répond à son lien Proto.
+- L'onglet Release d'un projet dit aussi la version en service de son prototype.
+> Livrer trois versions de suite : la première dit Remplacée par la deuxième, la deuxième Remplacée par la troisième.
+> Livrer un prototype qui sert /health/info : sa release passe En service.

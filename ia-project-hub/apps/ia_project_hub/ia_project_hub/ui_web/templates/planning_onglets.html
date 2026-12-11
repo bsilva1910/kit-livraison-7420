@@ -1,0 +1,6 @@
+{# Planning et demandes de projet sous une seule entrée de la console (07/12/2026, Bruno : « merger certains écrans ») :
+   onglet ouvert = ici. #}
+<nav class="tabs" aria-label="{{ t(langue, 'Planning') }}">
+  <a href="{{ base }}/admin/planning"{% if ici == 'planning' %} class="active" aria-current="page"{% endif %}>{{ t(langue, 'Projets') }}</a>
+  <a href="{{ base }}/admin/demandes"{% if ici == 'demandes' %} class="active" aria-current="page"{% endif %}>{{ t(langue, 'Demandes de projet') }}</a>
+</nav>

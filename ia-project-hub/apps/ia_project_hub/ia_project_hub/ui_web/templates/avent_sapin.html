@@ -1,0 +1,122 @@
+{#- Le sapin de l'IA Factory, la porte 5 du calendrier (Bruno, 30/11/2026 : « le sapin c'est canon », « finalement une
+   boîte à idées / vœux ») : montré à partir du 5 décembre (sapin.py). Chacun, connecté, y accroche une boule : une
+   couleur, son prénom et un vœu ou une idée de 80 caractères ; une boule par personne. Au survol ou au clavier, le vœu
+   et qui l'a écrit ; la liste des vœux à côté, d'où le tech admin retire une boule. -#}
+<section class="avent-sapin" id="sapin" aria-labelledby="sapin-titre">
+  <div class="sapin-scene">
+    <div class="sapin-arbre" data-sapin>
+      <svg class="sapin-dessin" viewBox="0 0 600 700" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sapin-branches" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2F7A5A"/><stop offset=".55" stop-color="#1D5C43"/><stop offset="1" stop-color="#0E3B2A"/>
+          </linearGradient>
+          <linearGradient id="sapin-ombre" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/>
+          </linearGradient>
+          <linearGradient id="sapin-tronc" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5A3A22"/><stop offset=".5" stop-color="#7A5233"/><stop offset="1" stop-color="#3E2716"/>
+          </linearGradient>
+          <radialGradient id="sapin-etoile-halo"><stop offset="0" stop-color="#F3D48C" stop-opacity=".9"/><stop offset="1" stop-color="#F3D48C" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sapin-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D48C"/><stop offset=".55" stop-color="#E0B04F"/><stop offset="1" stop-color="#9A6E1C"/></linearGradient>
+        </defs>
+        <ellipse class="sapin-sol" cx="300" cy="668" rx="250" ry="22"/>
+        <rect x="276" y="590" width="48" height="74" rx="6" fill="url(#sapin-tronc)"/>
+        {#- trois étages de branches, festonnés en bas, ombrés à droite #}
+        <path fill="url(#sapin-branches)" d="M300 300 L565 600 Q 520 586 485 604 Q 450 584 410 606 Q 370 586 330 608 Q 300 590 270 608 Q 230 586 190 606 Q 150 584 115 604 Q 80 586 35 600 Z"/>
+        <path fill="url(#sapin-ombre)" d="M300 300 L565 600 Q 520 586 485 604 Q 450 584 410 606 Q 370 586 330 608 Q 300 590 270 608 Q 230 586 190 606 Q 150 584 115 604 Q 80 586 35 600 Z"/>
+        <path fill="url(#sapin-branches)" d="M300 160 L495 420 Q 455 408 420 426 Q 385 406 345 428 Q 300 410 255 428 Q 215 406 180 426 Q 145 408 105 420 Z"/>
+        <path fill="url(#sapin-ombre)" d="M300 160 L495 420 Q 455 408 420 426 Q 385 406 345 428 Q 300 410 255 428 Q 215 406 180 426 Q 145 408 105 420 Z"/>
+        <path fill="url(#sapin-branches)" d="M300 70 L425 250 Q 392 240 362 256 Q 330 238 300 258 Q 270 238 238 256 Q 208 240 175 250 Z"/>
+        <path fill="url(#sapin-ombre)" d="M300 70 L425 250 Q 392 240 362 256 Q 330 238 300 258 Q 270 238 238 256 Q 208 240 175 250 Z"/>
+        {#- la neige posée sur le bord de chaque étage #}
+        <path class="sapin-neige" d="M175 250 Q 208 240 238 256 Q 270 238 300 258 Q 330 238 362 256 Q 392 240 425 250 Q 392 248 362 263 Q 330 247 300 266 Q 270 247 238 263 Q 208 248 175 250 Z"/>
+        <path class="sapin-neige" d="M105 420 Q 145 408 180 426 Q 215 406 255 428 Q 300 410 345 428 Q 385 406 420 426 Q 455 408 495 420 Q 455 416 420 434 Q 385 415 345 436 Q 300 419 255 436 Q 215 415 180 434 Q 145 416 105 420 Z"/>
+        <path class="sapin-neige" d="M35 600 Q 80 586 115 604 Q 150 584 190 606 Q 230 586 270 608 Q 300 590 330 608 Q 370 586 410 606 Q 450 584 485 604 Q 520 586 565 600 Q 520 594 485 612 Q 450 593 410 614 Q 370 595 330 616 Q 300 599 270 616 Q 230 595 190 614 Q 150 593 115 612 Q 80 594 35 600 Z"/>
+        {#- deux guirlandes d'or en travers #}
+        <path class="sapin-guirlande" d="M214 196 Q 300 236 380 186"/>
+        <path class="sapin-guirlande" d="M168 330 Q 300 392 440 318"/>
+        <path class="sapin-guirlande" d="M104 488 Q 300 566 500 474"/>
+        {#- l'étoile #}
+        <circle class="sapin-etoile-halo" cx="300" cy="52" r="58" fill="url(#sapin-etoile-halo)"/>
+        <path class="sapin-etoile" fill="url(#sapin-or)" d="M300 14 L311 42 L341 43 L317 61 L326 90 L300 73 L274 90 L283 61 L259 43 L289 42 Z"/>
+        {#- des cadeaux au pied #}
+        <g class="sapin-cadeaux">
+          <rect x="150" y="618" width="78" height="54" rx="5" fill="#B01E32"/><rect x="183" y="618" width="12" height="54" fill="url(#sapin-or)"/><rect x="150" y="638" width="78" height="10" fill="url(#sapin-or)"/>
+          <rect x="372" y="628" width="64" height="44" rx="5" fill="#E0B04F"/><rect x="398" y="628" width="11" height="44" fill="#7E1222"/><rect x="372" y="645" width="64" height="9" fill="#7E1222"/>
+          <rect x="436" y="644" width="44" height="28" rx="4" fill="#FBF7EF"/><rect x="453" y="644" width="9" height="28" fill="#B01E32"/>
+        </g>
+      </svg>
+      {% for boule in boules %}
+      <button type="button" class="sapin-boule sapin-{{ boule.couleur }}{% if boule.mienne %} sapin-mienne{% endif %}"
+              style="left: {{ boule.gauche }}%; top: {{ boule.haut }}%; --teinte: {{ boule.teinte }}; --ordre: {{ boule.ordre }}"
+              aria-describedby="sapin-voeu-{{ boule.id }}">
+        <span class="sr-only">{{ t(langue, 'Boule de %s')|format(boule.prenom) }}</span>
+        <span class="sapin-bulle" role="tooltip" id="sapin-voeu-{{ boule.id }}"><q>{{ boule.voeu }}</q> <span class="sapin-qui">{{ boule.prenom }}</span></span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="sapin-cote">
+    <p class="sapin-jour">{{ t(langue, 'Porte 5') }}</p>
+    <h2 id="sapin-titre">{{ t(langue, "Le sapin de l'IA Factory") }}</h2>
+    <p class="sapin-promesse">{{ t(langue, "Accrochez votre boule : un vœu ou une idée pour l'IA Factory.") }}</p>
+    <p class="sapin-compte">{% if boules|length == 0 %}{{ t(langue, 'Le sapin attend sa première boule.') }}{% elif boules|length == 1 %}{{ t(langue, 'Une boule sur le sapin.') }}{% else %}{{ t(langue, '%d boules sur le sapin.')|format(boules|length) }}{% endif %}</p>
+
+    {% if sapin_erreur %}<p class="sapin-etat sapin-refus" role="alert">{{ sapin_erreur }}</p>
+    {% elif sapin_message %}<p class="sapin-etat" role="status">{{ t(langue, 'Votre boule est accrochée. Merci !') }}</p>{% endif %}
+
+    {% if connecte %}
+    <form class="sapin-forme" method="post" action="{{ base }}/adventcalendar/sapin">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if apercu %}<input type="hidden" name="apercu" value="1">{% endif %}
+      <fieldset class="sapin-couleurs">
+        <legend>{{ t(langue, 'Sa couleur') }}</legend>
+        {% for cle, couleur in couleurs.items() %}
+        <label class="sapin-pastille" style="--teinte: {{ couleur.teinte }}">
+          <input type="radio" name="couleur" value="{{ cle }}" required{% if (ma_boule and ma_boule.colour == cle) or (not ma_boule and loop.first) %} checked{% endif %}>
+          <span class="sapin-pastille-rond" aria-hidden="true"></span><span class="sr-only">{{ t(langue, couleur.libelle) }}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+      <label class="sapin-champ"><span>{{ t(langue, 'Votre prénom') }}</span>
+        <input class="input" name="prenom" required maxlength="{{ prenom_max }}" value="{{ prenom }}" autocomplete="given-name"></label>
+      <label class="sapin-champ"><span>{{ t(langue, 'Votre vœu ou votre idée') }} <span class="sapin-reste" data-sapin-reste aria-live="polite"></span></span>
+        <input class="input" name="voeu" required maxlength="{{ voeu_max }}" value="{{ ma_boule.wish if ma_boule else '' }}"
+               placeholder="{{ t(langue, 'Que la prod tienne jusqu’en janvier') }}" data-sapin-voeu></label>
+      <div class="form-actions"><button type="submit" class="btn">{{ t(langue, 'Modifier ma boule') if ma_boule else t(langue, 'Accrocher ma boule') }}</button></div>
+    </form>
+    {% else %}
+    <p class="sapin-connexion">{{ t(langue, 'Connectez-vous pour accrocher votre boule.') }}</p>
+    <a class="btn sapin-se-connecter" href="{{ se_connecter }}">{{ t(langue, 'Se connecter') }}</a>
+    {% endif %}
+
+    {% if boules %}
+    <h3 class="sapin-liste-titre">{{ t(langue, 'Les vœux accrochés') }}</h3>
+    {% if tech and essais %}<form class="sapin-essais" method="post" action="{{ base }}/adventcalendar/sapin/essais/retirer">
+      <input type="hidden" name="csrf" value="{{ csrf }}">{% if apercu %}<input type="hidden" name="apercu" value="1">{% endif %}
+      <button type="submit" class="btn btn-ghost btn-sm sapin-retirer"
+        data-confirm-title="{{ t(langue, 'Retirer les boules d’essai ?') }}"
+        data-confirm="{{ t(langue, 'Les boules accrochées avant le 5 décembre quittent le sapin ; leurs lignes restent en base.') }}"
+        data-confirm-ok="{{ t(langue, 'Retirer') }}"
+        data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}">{{ t(langue, 'Retirer les boules d’essai') }}</button>
+    </form>{% endif %}
+    <ul class="sapin-liste">
+      {% for boule in boules|reverse %}
+      <li style="--teinte: {{ boule.teinte }}"><span class="sapin-liste-rond" aria-hidden="true"></span>
+        <span class="sapin-liste-texte"><q>{{ boule.voeu }}</q> <span class="sapin-qui">{{ boule.prenom }}{% if boule.essai %} <span class="badge badge-warning">{{ t(langue, 'Essai') }}</span>{% endif %}</span></span>
+        {% if tech %}<form method="post" action="{{ base }}/adventcalendar/sapin/retirer">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="boule" value="{{ boule.id }}">
+          {% if apercu %}<input type="hidden" name="apercu" value="1">{% endif %}
+          <button type="submit" class="btn btn-ghost btn-sm sapin-retirer"
+            data-confirm-title="{{ t(langue, 'Retirer la boule de %s ?')|format(boule.prenom) }}"
+            data-confirm="{{ t(langue, 'Elle quitte le sapin ; la ligne reste en base, avec qui l’a retirée et quand.') }}"
+            data-confirm-ok="{{ t(langue, 'Retirer') }}"
+            data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}">{{ t(langue, 'Retirer') }}</button>
+        </form>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>

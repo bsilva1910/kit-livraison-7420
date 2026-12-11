@@ -1,0 +1,6 @@
+/* Le sapin de l'IA Factory sur sa page (porte 5, 07/12/2026) : le sapin est dessiné par avent.css, ici le fil seul. */
+.sapin-fil { margin-top: 0; margin-bottom: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: var(--fs-14);
+  color: color-mix(in srgb, var(--neige) 85%, var(--nuit)); }
+.sapin-fil a { color: var(--or-pale); text-underline-offset: 3px; text-decoration: underline; }
+.sapin-fil span:not(.badge)::before { content: "\203A"; margin-right: var(--space-3); color: var(--or); }
+.sapin-fil .badge { background: var(--or); color: var(--encre); border-color: transparent; }

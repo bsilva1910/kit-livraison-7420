@@ -1,0 +1,4 @@
+Version en ligne : ni onglet Réglages ni lien de prod
+- Sur la version servie par caravelio, l'onglet Réglages et le lien de prod ne s'affichent plus : ils ne servent que sur le poste.
+- Sur le poste et le serveur de la banque, rien ne change.
+> Ouvrir un projet sur le poste : l'onglet Settings est toujours là.

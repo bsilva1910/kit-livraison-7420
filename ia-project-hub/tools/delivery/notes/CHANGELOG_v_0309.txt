@@ -1,0 +1,8 @@
+Données : les sources déclarées rangées par source, avec la correspondance sous chaque application
+- Sources déclarées se lit par système source (ServiceNow, PWise, OSR, MS List, OPAL...) : ses univers de données (catalogue, demandes, incidents, changements, personnes...) avec leur domaine métier, et sous chaque univers les applications qui le lisent.
+- Sous chaque application, ses champs et, quand elle lit la source par une requête, la colonne « Lu dans » et la requête dépliable ; une correspondance tenue sur le poste de la banque est signalée comme telle.
+- Un univers qu'aucune application ne lit encore est montré quand même : c'est ce que le système offre.
+- Les deux nouveaux catalogues de Snow Certif (End-user catalogue et IT catalogue) sont rangés sous ServiceNow, Catalogue de services.
+> Menu Données > Sources déclarées : ServiceNow montre Catalogue de services avec Snow Certif et ses trois sources, puis Demandes, Incidents, Changements, Personnes.
+> Déplier la requête d'une source de Snow Certif : la colonne « Lu dans » donne l'expression de chaque champ.
+> Passer le portail en anglais : systèmes, univers et domaines sont traduits.

@@ -1,0 +1,84 @@
+{# La page d'une exigence (Bruno, 30/10/2026) : en lecture, jamais un formulaire. Son PO la modifie (le formulaire),
+   la supprime (fenêtre, avec la raison), la valide (fenêtre : qui signe et quand, la justification, une capture
+   d'écran comme justificatif) ou la renvoie à revoir (fenêtre, avec sa raison : une à la fois). « Voir la
+   fonctionnalité » ouvre l'écran qu'elle touche, sur le lien Dev du projet (sinon Proto). #}
+<div class="page-head"><h1 class="page-title">{{ titre }}</h1></div>
+{% if notice %}<div class="alert alert-success">{{ notice }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+<div class="form-actions exig-vue-actions">{# 03/12/2026 : valider d'abord, supprimer à part, au bout #}
+  {% if peut and x.etat in ('a-valider', 'a-revoir') %}
+  <button type="button" class="btn" data-dialog-open="exig-valider">{{ t(langue, 'Valider') }}</button>
+  {% endif %}
+  {% if peut and x.etat == 'a-valider' %}
+  <button type="button" class="btn btn-secondary" data-dialog-open="exig-revoir">{{ t(langue, 'Renvoyer à revoir') }}</button>
+  {% endif %}
+  {% if peut and x.etat != 'annulee' %}
+  <a class="btn btn-secondary" href="{{ base }}/exigences/{{ cle }}/{{ numero }}/modifier">{{ t(langue, 'Modifier') }}</a>
+  {% endif %}
+  {% if peut and x.annulee_ici %}
+  <form method="post" action="{{ base }}/exigences/{{ cle }}/{{ numero }}/retablir" class="inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-secondary">{{ t(langue, 'Rétablir') }}</button></form>
+  {% endif %}
+  {% if fonctionnalite %}<a class="btn btn-secondary" href="{{ fonctionnalite }}" target="_blank" rel="noopener">{{ t(langue, 'Voir la fonctionnalité') }}</a>{% endif %}
+  <a class="btn btn-secondary" href="{{ liste }}">{{ t(langue, 'Retour à la liste') }}</a>
+  {% if peut and x.etat != 'annulee' %}
+  {% if x.ajoutee_ici %}{# ajoutée ici : supprimée pour de bon, après la fenêtre de confirmation du kit #}
+  <form method="post" action="{{ base }}/exigences/{{ cle }}/{{ numero }}/supprimer" class="inline exig-supprimer">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="btn btn-danger" data-confirm-title="{{ t(langue, 'Supprimer %s ?')|format(numero) }}"
+      data-confirm="{{ t(langue, '%s, ajoutée sur ce portail, est retirée de la liste.')|format(numero) }}"
+      data-confirm-ok="{{ t(langue, 'Supprimer définitivement') }}"
+      data-confirm-warning="{{ t(langue, 'Attention : cette action ne se défait pas.') }}"
+      data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}">{{ t(langue, 'Supprimer') }}</button></form>
+  {% else %}
+  <button type="button" class="btn btn-danger exig-supprimer" data-dialog-open="exig-supprimer">{{ t(langue, 'Supprimer') }}</button>
+  {% endif %}
+  {% endif %}
+</div>
+{% include "exigence_fiche.html" %}
+{% if peut %}
+{% if x.etat != 'annulee' and not x.ajoutee_ici %}
+<dialog class="modal" id="exig-supprimer" aria-labelledby="exig-supprimer-titre">
+  <div class="drawer-head"><h2 id="exig-supprimer-titre">{{ t(langue, 'Supprimer %s ?')|format(numero) }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form class="drawer-body" method="post" action="{{ base }}/exigences/{{ cle }}/{{ numero }}/supprimer">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p>{{ t(langue, "%s reste dans la liste, barrée, hors du total.")|format(numero) }}</p>
+    <label class="field wide"><span class="field-required">{{ t(langue, 'Raison') }}</span>
+      <textarea class="input" name="raison" rows="3" required></textarea></label>
+    <div class="form-actions"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+      <button class="btn btn-danger">{{ t(langue, 'Supprimer') }}</button></div>
+  </form>
+</dialog>
+{% endif %}
+{% if x.etat == 'a-valider' %}
+<dialog class="modal" id="exig-revoir" aria-labelledby="exig-revoir-titre">
+  <div class="drawer-head"><h2 id="exig-revoir-titre">{{ t(langue, 'Renvoyer %s à revoir')|format(numero) }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form class="drawer-body" method="post" action="{{ base }}/exigences/{{ cle }}/{{ numero }}/revoir">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field wide"><span class="field-required">{{ t(langue, 'Ce qui ne va pas') }}</span>
+      <textarea class="input" name="raison" rows="3" required></textarea></label>
+    <div class="form-actions"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+      <button class="btn">{{ t(langue, 'Renvoyer à revoir') }}</button></div>
+  </form>
+</dialog>
+{% endif %}
+{% if x.etat in ('a-valider', 'a-revoir') %}
+<dialog class="modal" id="exig-valider" aria-labelledby="exig-valider-titre">
+  <div class="drawer-head"><h2 id="exig-valider-titre">{{ t(langue, 'Valider %s')|format(numero) }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form class="drawer-body" method="post" action="{{ base }}/exigences/{{ cle }}/{{ numero }}/valider" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p class="small">{{ signoff }}</p>
+    <label class="field wide"><span class="field-required">{{ t(langue, 'Justification') }}</span>
+      <textarea class="input" name="justification" rows="3" required
+        placeholder="{{ t(langue, 'Ce que vous avez essayé et constaté') }}"></textarea></label>
+    <label class="field wide"><span>{{ t(langue, 'Justificatif (capture d’écran, facultatif)') }}</span>
+      <input class="input" type="file" name="justificatif" accept=".png,.jpg,.jpeg,.webp,.gif"></label>
+    <div class="form-actions"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+      <button class="btn">{{ t(langue, 'Valider') }}</button></div>
+  </form>
+</dialog>
+{% endif %}
+{% endif %}

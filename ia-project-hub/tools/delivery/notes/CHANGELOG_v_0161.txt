@@ -1,0 +1,8 @@
+Les adresses des livrables gardées par le portail, les mêmes pour tout le monde
+- Onglet Réglages d'un projet : les adresses de dev et de prod de chaque livrable sont enregistrées dans la base du portail, plus dans le navigateur. Réglées une fois, elles valent pour tout le monde sur ce serveur, quel que soit le navigateur ou le poste ; elles ne reviennent plus à localhost.
+- Les liens Prototype / Implémentation de l'accueil et de l'onglet Infos partent vers les adresses réglées ; le « Lien de prod » apparaît dès qu'une adresse de prod est réglée.
+- « Adresses par défaut » retire les adresses du projet (retour à localhost:<port>). Une adresse doit commencer par http:// ou https://.
+- Base du portail : table hub_addresses (migration 0004), créée par init-db au démarrage, comme les autres.
+> Régler l'adresse de dev d'un livrable dans l'onglet Réglages de son projet, enregistrer, puis ouvrir le portail dans un autre navigateur ou depuis un autre poste : le lien de l'accueil et de l'onglet Infos va à l'adresse réglée.
+> Régler une adresse de prod : « Lien de prod » apparaît dans l'onglet Infos.
+> « Adresses par défaut » : les liens reviennent à localhost.

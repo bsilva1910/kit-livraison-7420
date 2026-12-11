@@ -1,0 +1,86 @@
+{# Un projet en cadrage, créé par le bonhomme (Ctrl+Shift+B, Bruno 18/11/2026) : son besoin, ses transcripts
+   d'atelier et le prompt pour le développeur (le prompt prêt du kit, avec le besoin et les transcripts). Validé,
+   tout le monde le lit ; avant, son créateur et le tech admin seuls. Son créateur et le tech admin le modifient. #}
+<div class="page-head"><div><h1 class="page-title">{{ projet.name }}</h1>
+  {% if en_attente %}<span class="badge badge-warning">{{ t(langue, "À valider par l'équipe") }}</span>{% else %}<span class="badge badge-neutral">{{ t(langue, 'En cadrage') }}</span>{% endif %}</div>
+  {% if validable %}<form method="post" action="{{ base }}/cadrage/{{ projet.key }}/valider">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="btn" data-confirm="{{ t(langue, 'Tout le monde verra ce projet sur l\'accueil.') }}"
+            data-confirm-title="{{ t(langue, 'Valider la demande ?') }}" data-confirm-ok="{{ t(langue, 'Valider') }}">{{ t(langue, 'Valider la demande') }}</button></form>{% endif %}</div>
+{% if projet.subject %}<p class="lead">{{ projet.subject }}</p>{% endif %}
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-warning">{{ erreur }}</div>{% endif %}
+<p class="small muted">{{ t(langue, 'Proposé par %s le %s.') % (projet.created_by, cree_le) }}
+  {% if projet.personas %}{% for p in projet.personas %}<span class="chip">{{ p }}</span> {% endfor %}{% endif %}</p>
+
+<section class="card cadrage-bloc">
+  <h2>{{ t(langue, 'Le besoin') }}</h2>
+  {% if besoin %}{{ besoin }}{% else %}<p class="muted">{{ t(langue, 'Pas encore écrit.') }}</p>{% endif %}
+  {% if modifiable %}
+  <details class="cadrage-modifier"><summary class="btn btn-secondary btn-sm">{{ t(langue, 'Modifier') }}</summary>
+    <form method="post" action="{{ base }}/cadrage/{{ projet.key }}" class="form-section">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="field"><span>{{ t(langue, 'Nom') }}</span>
+      <input class="input" id="cadrage-nom" name="nom" value="{{ projet.name }}" maxlength="120" required></label>
+      <label class="field"><span>{{ t(langue, 'Sujet') }}</span>
+      <input class="input" id="cadrage-sujet" name="sujet" value="{{ projet.subject }}" maxlength="300"></label>
+      <label class="field"><span>{{ t(langue, 'Le besoin') }}</span>
+      <textarea class="input" id="cadrage-besoin" name="besoin" rows="14">{{ projet.need }}</textarea></label>
+      <div class="form-actions"><button type="submit" class="btn">{{ t(langue, 'Enregistrer') }}</button></div>
+    </form>
+  </details>
+  {% endif %}
+</section>
+
+<section class="card cadrage-bloc">
+  <h2>{{ t(langue, 'Transcripts d\'atelier') }}</h2>
+  {% if transcripts %}
+  <table class="table">
+    <thead><tr><th>{{ t(langue, 'Transcript') }}</th><th>{{ t(langue, 'Ajouté par') }}</th><th>{{ t(langue, 'Taille') }}</th>{% if modifiable %}<th></th>{% endif %}</tr></thead>
+    <tbody>{% for x in transcripts %}<tr><td>{{ x.name }}</td><td>{{ x.by }}, {{ x.le }}</td><td>{{ tn(langue, '%d caractère(s)', x.taille) }}</td>
+      {% if modifiable %}<td><form method="post" action="{{ base }}/cadrage/{{ projet.key }}/transcripts/{{ x.id }}/retirer">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="btn btn-danger btn-sm" data-confirm="{{ t(langue, 'Retirer ce transcript ?') }}"
+                data-confirm-title="{{ t(langue, 'Retirer le transcript') }}" data-confirm-ok="{{ t(langue, 'Retirer') }}">{{ t(langue, 'Retirer') }}</button></form></td>{% endif %}</tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="muted">{{ t(langue, 'Aucun transcript pour l\'instant.') }}</p>{% endif %}
+  {% if modifiable %}
+  <form method="post" action="{{ base }}/cadrage/{{ projet.key }}/transcripts" enctype="multipart/form-data" class="form-section">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field"><span>{{ t(langue, 'Nom de l\'atelier') }}</span>
+      <input class="input" id="transcript-nom" name="nom" maxlength="200" placeholder="{{ t(langue, 'Atelier 1') }}"></label>
+    <label class="field"><span>{{ t(langue, 'Coller le transcript') }}</span>
+      <textarea class="input" id="transcript-texte" name="texte" rows="6" placeholder="00:01:06 Speaker 1"></textarea></label>
+    <label class="field"><span>{{ t(langue, 'Ou déposer un fichier (.txt, .md)') }}</span>
+      <input class="input" type="file" id="transcript-fichier" name="fichier" accept=".txt,.md"></label>
+    <div class="form-actions"><button type="submit" class="btn">{{ t(langue, 'Ajouter le transcript') }}</button></div>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card cadrage-bloc">
+  <h2>{{ t(langue, 'Le prompt pour le prototype') }}</h2>
+  {% if prompt %}
+  <p class="small muted">{{ t(langue, 'Le prompt prêt du kit, avec le besoin et les transcripts : à coller dans une session vierge pour produire le compte rendu, la spec, le prototype et ses exigences.') }}</p>
+  {% if not transcripts %}<div class="alert alert-info">{{ t(langue, 'Sans transcript, le prompt n\'a que le besoin : ajoute celui du premier atelier.') }}</div>{% endif %}
+  <textarea class="input cadrage-prompt" id="cadrage-prompt" rows="12" readonly spellcheck="false">{{ prompt }}</textarea>
+  <div class="form-actions">
+    <button type="button" class="btn" data-copier="cadrage-prompt" data-copie="{{ t(langue, 'Copié') }}">{{ t(langue, 'Copier') }}</button>
+    <a class="btn btn-secondary" href="{{ base }}/cadrage/{{ projet.key }}/prompt.md" download data-no-busy>{{ t(langue, 'Télécharger') }}</a>
+  </div>
+  {% else %}<p class="muted">{{ t(langue, 'Le prompt prêt du kit n\'est pas dans cette livraison du portail.') }}</p>{% endif %}
+</section>
+
+{% if fil %}
+<details class="card cadrage-bloc"><summary>{{ t(langue, 'L\'entretien avec Bruno') }}</summary>
+  <div class="agent-fil">{% for m in fil %}<p class="agent-bulle agent-{{ m.qui }}">{{ m.texte }}</p>{% endfor %}</div>
+</details>
+{% endif %}
+{% if modifiable %}
+<form method="post" action="{{ base }}/cadrage/{{ projet.key }}/supprimer" class="form-actions">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <button type="submit" class="btn btn-danger" data-confirm="{{ t(langue, 'Supprimer ce projet en cadrage ? Il disparaît de l\'accueil.') }}"
+          data-confirm-title="{{ t(langue, 'Supprimer le projet') }}" data-confirm-ok="{{ t(langue, 'Supprimer') }}">{{ t(langue, 'Supprimer le projet') }}</button>
+</form>
+{% endif %}
+<p><a href="{{ base }}/index.html">{{ t(langue, "Retour à l'accueil") }}</a></p>

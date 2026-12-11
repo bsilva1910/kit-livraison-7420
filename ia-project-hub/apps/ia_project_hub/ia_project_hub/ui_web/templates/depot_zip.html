@@ -1,0 +1,18 @@
+{# Déposer un zip (22/10/2026, Bruno : le champ du navigateur était « extrêmement moche », dans la langue du navigateur et
+   non celle du portail, et l'explorateur de Windows long à s'ouvrir) : le bouton .file-pick du kit (choisir le zip
+   l'envoie), ou le zip glissé sur la zone (hub.js, data-depot-zip). accept=".zip" seul : un type MIME dans accept fait
+   chercher à Windows toutes les extensions qui lui répondent. plusieurs : la page Release du menu, où un même geste dépose
+   les zips de plusieurs projets (03/11/2026). #}
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{% if plusieurs %}{{ t(langue, 'Déposer des zips') }}{% else %}{{ t(langue, 'Déposer un zip') }}{% endif %}</h2></div>
+  <form method="post" action="{{ action }}" enctype="multipart/form-data" class="depot-zip" data-depot-zip
+        data-envoi="{{ t(langue, 'Envoi de %s...') }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="depot-zone">
+      <label class="btn file-pick">{% if plusieurs %}{{ t(langue, 'Choisir des zips') }}{% else %}{{ t(langue, 'Choisir un zip') }}{% endif %}<input type="file" name="zip" accept=".zip" required{% if plusieurs %} multiple{% endif %}></label>
+      <span class="small muted">{% if plusieurs %}{{ t(langue, 'ou les glisser ici') }}{% else %}{{ t(langue, 'ou le glisser ici') }}{% endif %}</span>
+      <span class="file-pick-name" aria-live="polite"></span>
+    </div>
+    <p class="small muted">{% if plusieurs %}{{ t(langue, 'Le projet et la version sont lus dans le pyproject.toml de chaque zip.') }}{% else %}{{ t(langue, 'Le projet et la version sont lus dans le pyproject.toml du zip.') }}{% endif %}</p>
+  </form>
+</div>

@@ -1,0 +1,141 @@
+{#- La météo des applications (porte 3 du calendrier de l'avent) : ce que le CTO Office Portal et sa page Météo
+   partagent. Importé « with context » (t, langue, heure, jour_mois, aujourd_hui). Les tons sont ceux du kit. -#}
+{% set TONS = {'disponible': 'success', 'eclaircies': 'success', 'perturbee': 'warning', 'indisponible': 'danger', 'inconnu': 'neutral'} %}
+
+{% macro etat(m) -%}
+{%- if m.etat in ('disponible', 'eclaircies') %}{{ t(langue, 'Disponible') }}{% elif m.etat == 'perturbee' %}{{ t(langue, 'Perturbée') }}{% elif m.etat == 'indisponible' %}{{ t(langue, 'Indisponible') }}{% else %}{{ t(langue, 'État inconnu') }}{% endif %}
+{%- if m.depuis %} {% if m.depuis.date() == aujourd_hui %}{{ t(langue, 'depuis %s')|format(heure(m.depuis)) }}{% else %}{{ t(langue, 'depuis le %s à %s')|format(jour_mois(m.depuis), heure(m.depuis)) }}{% endif %}{% endif %}
+{%- endmacro %}
+
+{% macro badge(m) -%}
+<span class="badge badge-{{ TONS.get(m.etat, 'neutral') }}" data-meteo="{{ m.etat }}">{{ etat(m) }}</span>
+{%- endmacro %}
+
+{% macro notes(m) -%}
+{% if m.incident %}<p class="portail-meteo-note">{{ t(langue, 'Incident en cours : nous y travaillons.') }}</p>{% endif %}
+{% if m.maintenance %}{% set w = m.maintenance %}<p class="portail-meteo-note">{% if m.maintenance_en_cours %}{{ t(langue, "Maintenance en cours jusqu'à %s")|format(heure(w.ends_at) if w.ends_at.date() == aujourd_hui else jour_mois(w.ends_at) ~ ' ' ~ heure(w.ends_at)) }}
+  {%- elif w.starts_at.date() == w.ends_at.date() %}{{ t(langue, 'Maintenance prévue le %s de %s à %s')|format(jour_mois(w.starts_at), heure(w.starts_at), heure(w.ends_at)) }}
+  {%- else %}{{ t(langue, 'Maintenance prévue du %s %s au %s %s')|format(jour_mois(w.starts_at), heure(w.starts_at), jour_mois(w.ends_at), heure(w.ends_at)) }}{% endif %}</p>{% endif %}
+{%- endmacro %}
+
+{#- Pourquoi une application n'est pas au grand soleil (vitrine.judged), en mots simples et sans le texte d'aucune erreur. -#}
+{% macro raisons(m) -%}
+{% for nom, n in m.raisons %}<p class="portail-meteo-note">
+  {%- if nom == 'erreurs' %}{% if n == 1 %}{{ t(langue, 'Une erreur ces dernières 24 heures') }}{% else %}{{ t(langue, '%d erreurs ces dernières 24 heures')|format(n) }}{% endif %}
+  {%- elif nom == 'connecteurs' %}{% if n == 1 %}{{ t(langue, 'Une connexion à une source en échec') }}{% else %}{{ t(langue, '%d connexions à des sources en échec')|format(n) }}{% endif %}
+  {%- elif nom == 'echecs' %}{{ t(langue, 'Une source a échoué ces dernières 24 heures, rétablie depuis') }}
+  {%- elif nom == 'donnees' %}{% if n == 1 %}{{ t(langue, 'Une source de données en retard') }}{% else %}{{ t(langue, '%d sources de données en retard')|format(n) }}{% endif %}
+  {%- elif nom == 'lente' %}{{ t(langue, 'Elle répond lentement') }}
+  {%- elif nom == 'modele' %}{% if n == 1 %}{{ t(langue, 'Le modèle IA ne répond plus') }}{% else %}{{ t(langue, '%d modèles IA ne répondent plus')|format(n) }}{% endif %}
+  {%- else %}{{ t(langue, 'Elle répond mal') }}{% endif %}</p>{% endfor %}
+{%- endmacro %}
+
+{% macro synthese(meteo, apercu, lien='') -%}
+{% set bonnes = meteo.disponible + meteo.eclaircies %}
+{% set mauvaises = meteo.perturbee + meteo.indisponible %}
+<p class="portail-meteo-synthese" data-meteo-synthese>
+  {%- if not mauvaises and not meteo.inconnu %}<span class="badge badge-success">{{ t(langue, 'Toutes les applications sont disponibles') }}</span>{% endif %}
+  {%- if meteo.indisponible %}<span class="badge badge-danger">{% if meteo.indisponible == 1 %}{{ t(langue, 'Une application indisponible') }}{% else %}{{ t(langue, '%d applications indisponibles')|format(meteo.indisponible) }}{% endif %}</span>{% endif %}
+  {%- if meteo.perturbee %}<span class="badge badge-warning">{% if meteo.perturbee == 1 %}{{ t(langue, 'Une application perturbée') }}{% else %}{{ t(langue, '%d applications perturbées')|format(meteo.perturbee) }}{% endif %}</span>{% endif %}
+  {%- if meteo.inconnu %}<span class="badge badge-neutral">{% if meteo.inconnu == 1 %}{{ t(langue, 'État inconnu pour une application') }}{% else %}{{ t(langue, 'État inconnu pour %d applications')|format(meteo.inconnu) }}{% endif %}</span>{% endif %}
+  {%- if (mauvaises or meteo.inconnu) and bonnes %}<span class="badge badge-success">{{ t(langue, 'Les autres sont disponibles') }}</span>{% endif %}
+  {%- if apercu %}<span class="badge badge-info" data-meteo-apercu>{{ t(langue, 'Aperçu : caché aux utilisateurs en production') }}</span>{% endif %}
+  {%- if lien %}<a class="portail-meteo-lien" href="{{ lien }}">{{ t(langue, 'Voir la météo') }}</a>{% endif %}</p>
+{%- endmacro %}
+
+{#- Le pictogramme du temps qu'il fait (01/12/2026, Bruno : « si on a dit météo, il faut que ça ressemble à une météo ») :
+   soleil = disponible, léger nuage = quelques erreurs, gros nuages = perturbée, orage = indisponible, brouillard = état inconnu. Dessiné en SVG, aux
+   couleurs du kit (aucune couleur écrite ici : les classes .ciel-* de hub.css). -#}
+{% macro picto(etat, classe='') -%}
+<svg class="picto picto-{{ etat }} {{ classe }}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+{%- if etat == 'disponible' %}
+  <g class="picto-rayons">{% for a in range(0, 360, 45) %}<line x1="32" y1="6" x2="32" y2="13" transform="rotate({{ a }} 32 32)"/>{% endfor %}</g>
+  <circle class="picto-soleil" cx="32" cy="32" r="13"/>
+{%- elif etat == 'eclaircies' %}
+  <g class="picto-rayons">{% for a in range(-90, 91, 45) %}<line x1="40" y1="5" x2="40" y2="11" transform="rotate({{ a }} 40 24)"/>{% endfor %}</g>
+  <circle class="picto-soleil" cx="40" cy="24" r="10"/>
+  <path class="picto-nuage" d="M17 50h28a9 9 0 0 0 0-18 12 12 0 0 0-23-3 10 10 0 0 0-5 21z"/>
+{%- elif etat == 'perturbee' %}
+  <path class="picto-nuage picto-nuage-sombre" d="M26 34h24a8 8 0 0 0 0-16 11 11 0 0 0-21-3 9 9 0 0 0-3 19z"/>
+  <path class="picto-nuage" d="M15 52h32a10 10 0 0 0 0-20 14 14 0 0 0-27-3 11 11 0 0 0-5 23z"/>
+{%- elif etat == 'indisponible' %}
+  <path class="picto-nuage picto-nuage-sombre" d="M15 40h34a10 10 0 0 0 0-20 14 14 0 0 0-27-3 11 11 0 0 0-7 23z"/>
+  <path class="picto-eclair" d="M34 38l-8 13h7l-4 10 12-15h-7l5-8z"/>
+  <g class="picto-pluie"><line x1="20" y1="45" x2="17" y2="52"/><line x1="46" y1="45" x2="43" y2="52"/></g>
+{%- else %}
+  <path class="picto-nuage" d="M18 34h28a9 9 0 0 0 0-18 12 12 0 0 0-23-3 10 10 0 0 0-5 21z"/>
+  <g class="picto-brume"><line x1="10" y1="42" x2="50" y2="42"/><line x1="16" y1="49" x2="56" y2="49"/><line x1="10" y1="56" x2="44" y2="56"/></g>
+{%- endif %}
+</svg>
+{%- endmacro %}
+
+{#- modeles : combien de modèles IA dans chaque état (la page Météo) ; le ciel vient d'eux quand aucune application n'est à ce temps. -#}
+{% macro ciel_titre(ciel, meteo, modeles=none) -%}
+{%- set n = (modeles or {}).get(ciel, 0) %}
+{%- if ciel in ('eclaircies', 'indisponible') and not meteo[ciel] and n %}
+  {%- if ciel == 'eclaircies' %}{% if n == 1 %}{{ t(langue, 'Léger nuage sur un modèle IA') }}{% else %}{{ t(langue, 'Légers nuages sur %d modèles IA')|format(n) }}{% endif %}
+  {%- else %}{% if n == 1 %}{{ t(langue, 'Orage sur un modèle IA') }}{% else %}{{ t(langue, 'Orage sur %d modèles IA')|format(n) }}{% endif %}{% endif %}
+{%- elif ciel == 'disponible' %}{{ t(langue, 'Grand soleil sur nos applications') }}
+{%- elif ciel == 'eclaircies' %}{% if meteo.eclaircies == 1 %}{{ t(langue, 'Léger nuage sur une application') }}{% else %}{{ t(langue, 'Légers nuages sur %d applications')|format(meteo.eclaircies) }}{% endif %}
+{%- elif ciel == 'perturbee' %}{% if meteo.perturbee == 1 %}{{ t(langue, 'Gros nuages sur une application') }}{% else %}{{ t(langue, 'Gros nuages sur %d applications')|format(meteo.perturbee) }}{% endif %}
+{%- elif ciel == 'indisponible' %}{% if meteo.indisponible == 1 %}{{ t(langue, 'Orage sur une application') }}{% else %}{{ t(langue, 'Orage sur %d applications')|format(meteo.indisponible) }}{% endif %}
+{%- else %}{{ t(langue, 'Brouillard : nos applications ne répondent pas assez vite') }}{% endif %}
+{%- endmacro %}
+
+{#- Les instruments de la station du serveur (Bruno, 02/12/2026 : « le monitoring server pourrait être mieux designé
+   version météo ») : le processeur en thermomètre, la mémoire en baromètre, le disque en pluviomètre. p : 0 à 100. -#}
+{% macro instrument(nom, p) -%}
+{%- set p = [[p or 0, 0]|max, 100]|min %}
+{%- if nom == 'processeur' %}
+<svg class="instr instr-thermometre" viewBox="0 0 44 124" aria-hidden="true" focusable="false">
+  {% for n in range(5) %}<line class="instr-graduation" x1="30" x2="36" y1="{{ 92 - n * 20 }}" y2="{{ 92 - n * 20 }}"/>{% endfor %}
+  <line class="instr-seuil" x1="28" x2="38" y1="{{ 92 - 80 * 0.9 }}" y2="{{ 92 - 80 * 0.9 }}"/>
+  <rect class="instr-verre" x="13" y="6" width="14" height="94" rx="7"/>
+  <circle class="instr-verre" cx="20" cy="106" r="14"/>
+  <rect class="instr-liquide" x="16.5" y="{{ 92 - 80 * p / 100 }}" width="7" height="{{ 80 * p / 100 + 14 }}" rx="3.5"/>
+  <circle class="instr-liquide" cx="20" cy="106" r="10"/>
+</svg>
+{%- elif nom == 'memoire' %}
+<svg class="instr instr-barometre" viewBox="0 0 132 78" aria-hidden="true" focusable="false">
+  <path class="instr-cadran" d="M12 70 A54 54 0 0 1 120 70"/>
+  <path class="instr-arc instr-arc-calme" d="M12 70 A54 54 0 0 1 120 70" pathLength="100" stroke-dasharray="70 100"/>
+  <path class="instr-arc instr-arc-charge" d="M12 70 A54 54 0 0 1 120 70" pathLength="100" stroke-dasharray="0 70 20 100"/>
+  <path class="instr-arc instr-arc-tendu" d="M12 70 A54 54 0 0 1 120 70" pathLength="100" stroke-dasharray="0 90 10 100"/>
+  <g transform="rotate({{ p * 1.8 - 90 }} 66 70)"><path class="instr-aiguille" d="M63.5 70 L66 24 L68.5 70 Z"/></g>
+  <circle class="instr-pivot" cx="66" cy="70" r="6"/>
+</svg>
+{%- else %}
+<svg class="instr instr-pluviometre" viewBox="0 0 64 124" aria-hidden="true" focusable="false">
+  <path class="instr-verre" d="M6 4 H58 L46 18 H18 Z"/>
+  <rect class="instr-verre" x="16" y="18" width="32" height="100" rx="4"/>
+  <rect class="instr-eau" x="18" y="{{ 116 - 96 * p / 100 }}" width="28" height="{{ 96 * p / 100 }}" rx="2.5"/>
+  {% for n in range(1, 5) %}<line class="instr-graduation" x1="40" x2="48" y1="{{ 116 - n * 24 }}" y2="{{ 116 - n * 24 }}"/>{% endfor %}
+  <line class="instr-seuil" x1="12" x2="52" y1="{{ 116 - 96 * 0.9 }}" y2="{{ 116 - 96 * 0.9 }}"/>
+</svg>
+{%- endif %}
+{%- endmacro %}
+
+{% macro station(nom) -%}
+<svg class="instr instr-base" viewBox="0 0 64 124" aria-hidden="true" focusable="false">
+  <ellipse class="instr-verre" cx="32" cy="22" rx="24" ry="9"/>
+  <path class="instr-verre" d="M8 22 V102 A24 9 0 0 0 56 102 V22"/>
+  <path class="instr-eau" d="M10 62 A22 8 0 0 0 54 62 V101 A22 8 0 0 1 10 101 Z"/>
+  <path class="instr-graduation" d="M8 48 A24 9 0 0 0 56 48 M8 75 A24 9 0 0 0 56 75"/>
+</svg>
+{%- endmacro %}
+
+{#- La météo sous l'en-tête du portail (Bruno, 02/12/2026 : « le bouton View status sur la page du portal est moche,
+   faudrait une meilleure intégration », puis « ça fait un peu bizarre le bandeau dans le hero ») : une bande sur toute la
+   largeur, du dessin de la station du serveur de la page Météo : le ciel, la phrase du bulletin, les badges de la
+   synthèse et le bouton « Voir la météo ». -#}
+{% macro vignette(meteo, apercu, lien) -%}
+{%- set ciel = 'indisponible' if meteo.indisponible else 'perturbee' if meteo.perturbee else 'eclaircies' if meteo.eclaircies else 'inconnu' if meteo.inconnu and not meteo.disponible else 'disponible' %}
+<section class="meteo-station portail-meteo-bande ciel-{{ ciel }}" aria-labelledby="portail-meteo-titre" data-meteo-vignette>
+  {{ picto(ciel, 'picto-moyen') }}
+  <div class="portail-meteo-bande-texte">
+    <h2 class="meteo-station-titre" id="portail-meteo-titre">{{ ciel_titre(ciel, meteo) }}</h2>
+    {{ synthese(meteo, apercu) }}
+  </div>
+  <a class="btn btn-secondary" href="{{ lien }}">{{ t(langue, 'Voir la météo') }}</a>
+</section>
+{%- endmacro %}

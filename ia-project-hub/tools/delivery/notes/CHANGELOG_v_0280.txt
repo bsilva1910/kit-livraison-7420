@@ -1,0 +1,3 @@
+Nouveau numéro de version, pour redéposer le zip de déploiement
+- Aucun changement dans l'application : seul le numéro de version change, le précédent étant déjà livré.
+> Le numéro de version affiché par l'application passe à 280.

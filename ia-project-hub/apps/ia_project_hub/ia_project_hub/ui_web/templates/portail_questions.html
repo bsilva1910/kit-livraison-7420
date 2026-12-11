@@ -1,0 +1,59 @@
+{#- Les questions d'une application du CTO Office Portal (porte 10 du calendrier de l'avent ; questions.py) : poser la
+   sienne (les questions déjà répondues qui lui ressemblent d'abord), lire les réponses, puis les questions fréquentes
+   que le PO a publiées, sans leur auteur. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% set actif, retour = 'applications', base ~ '/portal/' ~ app.cle ~ '/questions' %}{% include "portail_entete.html" %}
+<main class="page portail-page">
+  <p class="small"><a href="{{ base }}/portal#demandes-{{ app.cle }}">{{ t(langue, 'Retour aux applications') }}</a></p>
+  <div class="page-head"><h1 class="page-title">{{ t(langue, 'Questions sur %s')|format(app.nom) }}</h1></div>
+  {% if apercu %}<p><span class="badge badge-info">{{ t(langue, 'Aperçu : les questions au PO seront visibles de tous le %s')|format(apercu) }}</span></p>{% endif %}
+  {% if message %}<div class="alert alert-success" role="status">{{ message }}</div>{% endif %}
+  <div class="grid grid-2-1">
+    <div>
+      {% if proches %}
+      <section class="card" aria-labelledby="proches">
+        <h2 class="card-title" id="proches">{{ t(langue, 'Ces questions ont déjà leur réponse') }}</h2>
+        {% for q in proches %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ texte_de(q) }}</summary><p class="texte-lignes">{{ q.answer }}</p></details>{% endfor %}
+        <p><a class="btn btn-secondary btn-sm" href="{{ base }}/portal/{{ app.cle }}/questions">{{ t(langue, "J'ai ma réponse") }}</a></p>
+      </section>
+      {% endif %}
+      <section class="card" aria-labelledby="poser">
+        <h2 class="card-title" id="poser">{{ t(langue, 'Poser une question au PO') }}</h2>
+        {% if jeton %}
+        <form method="post" action="{{ base }}/portal/{{ app.cle }}/questions">
+          <input type="hidden" name="csrf" value="{{ jeton }}">
+          {% if proches %}<input type="hidden" name="confirme" value="1">{% endif %}
+          <label class="field"><span class="field-required">{{ t(langue, 'Votre question') }}</span>
+            <textarea class="input" name="texte" rows="4" maxlength="{{ texte_max }}" required{% if erreur %} aria-invalid="true" aria-describedby="texte-erreur"{% endif %}>{{ texte }}</textarea>
+            {% if erreur %}<span class="field-error" id="texte-erreur" role="alert">{{ erreur }}</span>{% endif %}
+            <span class="field-help">{{ t(langue, "Lue par le PO de l'application et le tech admin, avec votre nom. Le PO peut publier la question et sa réponse, sans votre nom.") }}</span></label>
+          <div class="form-actions"><button class="btn">{{ t(langue, 'Envoyer quand même') if proches else t(langue, 'Envoyer') }}</button></div>
+        </form>
+        {% else %}<p><a href="{{ se_connecter }}">{{ t(langue, 'Connectez-vous pour poser une question.') }}</a></p>{% endif %}
+      </section>
+      <section class="card" aria-labelledby="miennes">
+        <h2 class="card-title" id="miennes">{{ t(langue, 'Mes questions') }}</h2>
+        {% for q in questions %}
+        <article class="question">
+          <p class="texte-lignes"><strong>{{ q.text }}</strong></p>
+          <p class="small muted">{{ t(langue, 'Posée le %s')|format(jour(q.asked_at)) }}
+            {% if q.id in neuves %}<span class="badge badge-info">{{ t(langue, 'Nouvelle réponse') }}</span>{% elif not q.answered_at %}<span class="badge badge-neutral">{{ t(langue, 'En attente du PO') }}</span>{% endif %}</p>
+          {% if q.answered_at %}<div class="question-reponse"><p class="texte-lignes">{{ q.answer }}</p>
+          <p class="small muted">{{ t(langue, 'Réponse de %s le %s')|format(q.answered_by, jour(q.answered_at)) }}</p></div>{% endif %}
+        </article>
+        {% else %}<p class="muted">{{ t(langue, "Vous n'avez posé aucune question sur cette application.") }}</p>{% endfor %}
+      </section>
+    </div>
+    <section class="card" aria-labelledby="faq">
+      <h2 class="card-title" id="faq">{{ t(langue, 'Questions fréquentes') }}</h2>
+      {% for q in faq %}<details class="faq"><summary>{{ q.public_text }}</summary><p class="texte-lignes">{{ q.answer }}</p></details>
+      {% else %}<p class="muted">{{ t(langue, "Aucune question publiée pour l'instant.") }}</p>{% endfor %}
+    </section>
+  </div>
+</main>
+<footer class="foot"><div class="foot-inner"><span>CTO Office Portal</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+</body>
+</html>

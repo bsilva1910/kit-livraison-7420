@@ -1,0 +1,38 @@
+{# La fiche d'un modèle, fenêtre du kit du tech admin (passerelle.save_card) : type, cas d'usage, contexte, note,
+   commentaire. Refusée, elle se rouvre avec ce qui a été saisi et la raison. #}
+{% set e = edition if edition.nom == x.nom else {} %}
+{% set kind = e.kind if e else x.fiche.type %}
+{% set choisis = e.uses if e else x.fiche.usages %}
+{% set modes = e.modalities if e else x.fiche.modalites %}
+{% set p = x.propose %}
+<dialog class="modal modal-wide" id="fiche-{{ n }}" aria-labelledby="fiche-{{ n }}-titre"{% if e %} data-open-on-load{% endif %}>
+  <div class="drawer-head"><h2 id="fiche-{{ n }}-titre">{{ t(langue, 'Fiche de %s')|format(x.nom) }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form method="post" action="{{ base }}/passerelle/{{ x.nom|urlencode }}" class="drawer-body">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if e and erreur %}<div class="alert alert-danger" role="alert">{{ erreur }}</div>{% endif %}
+    <div class="form-grid">
+      <label class="field"><span>{{ t(langue, 'Type') }}</span><select class="input" name="kind">
+        <option value="">{% if p.type %}{{ t(langue, 'Proposé : %s')|format(t(langue, libelles.get(p.type, p.type))) }}{% else %}{{ t(langue, 'non renseigné') }}{% endif %}</option>
+        {% for k in kinds %}<option value="{{ k }}"{% if k == kind %} selected{% endif %}>{{ t(langue, libelles.get(k, k)) }}</option>{% endfor %}</select></label>
+      <label class="field"><span>{{ t(langue, 'Contexte (tokens)') }}</span>
+        <input class="input" name="context" inputmode="numeric" value="{{ e.context if e else (x.fiche.contexte if x.fiche.contexte is not none else '') }}"{% if p.contexte is not none %} placeholder="{{ p.contexte }}"{% endif %} autocomplete="off"></label>
+      <label class="field"><span>{{ t(langue, 'Taille (milliards de paramètres)') }}</span>
+        <input class="input" name="size" inputmode="decimal" value="{{ e.size if e else (nombre(x.fiche.taille) if x.fiche.taille is not none else '') }}"{% if p.taille is not none %} placeholder="{{ nombre(p.taille) }}"{% endif %} autocomplete="off"></label>
+      <label class="field"><span>{{ t(langue, 'Cut-off (AAAA-MM)') }}</span>
+        <input class="input" name="cutoff" value="{{ e.cutoff if e else x.fiche.cutoff }}"{% if p.cutoff %} placeholder="{{ p.cutoff }}"{% endif %} maxlength="7" autocomplete="off"></label>
+      <label class="field"><span>{{ t(langue, 'Score IA (0 à 100)') }}</span>
+        <input class="input" name="score" inputmode="decimal" value="{{ e.score if e else (nombre(x.fiche.note) if x.fiche.note is not none else '') }}"{% if p.note is not none %} placeholder="{{ nombre(p.note) }}"{% endif %} autocomplete="off"></label>
+      <fieldset class="ia-large"><legend>{{ t(langue, 'Modalités') }}{% if p.modalites and not x.fiche.modalites %} <span class="small muted">({{ t(langue, 'proposé :') }} {% for m in p.modalites %}{{ t(langue, modalites_libelles[m]) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</legend><div class="checks">
+        {% for m in modalites %}<label><input type="checkbox" name="modalities" value="{{ m }}"{% if m in modes %} checked{% endif %}> {{ t(langue, modalites_libelles[m]) }}</label>{% endfor %}</div></fieldset>
+      <fieldset class="ia-large"><legend>{{ t(langue, "Cas d'usage") }}{% if p.usages and not x.fiche.usages %} <span class="small muted">({{ t(langue, 'proposé :') }} {% for u in p.usages %}{{ t(langue, libelles[u]) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</legend><div class="checks">
+        {% for u in usages %}<label><input type="checkbox" name="uses" value="{{ u }}"{% if u in choisis %} checked{% endif %}> {{ t(langue, libelles[u]) }}</label>{% endfor %}</div></fieldset>
+      <label class="field ia-large"><span>{{ t(langue, 'Commentaire') }}</span>
+        <textarea class="input" name="note" rows="3" maxlength="{{ note_max }}"{% if p.commentaire %} placeholder="{{ p.commentaire }}"{% endif %}>{{ e.note if e else x.fiche.commentaire }}</textarea></label>
+      {% if x.source %}<p class="small muted ia-large">{{ t(langue, 'Un champ laissé vide garde la valeur proposée (sources publiques, lues le %s).')|format(reference_le) }} <a href="{{ x.source }}" rel="noopener noreferrer" target="_blank">{{ t(langue, 'Source') }}</a></p>{% endif %}
+    </div>
+    {% if x.modifiee_par %}<p class="small muted">{{ t(langue, 'Modifiée le %s par %s')|format(jour(x.modifiee_le), x.modifiee_par) }}</p>{% endif %}
+    <div class="form-actions"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+      <button class="btn">{{ t(langue, 'Enregistrer') }}</button></div>
+  </form>
+</dialog>

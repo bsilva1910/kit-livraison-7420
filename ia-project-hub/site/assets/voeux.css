@@ -1,0 +1,79 @@
+/* La carte de vœux de l'IA Factory (porte 24 du calendrier de l'avent, /adventcalendar/voeux) : le monde d'avent.css,
+   dont elle prend les couleurs et la police. Fermée, deux volets de papier cadeau se rejoignent sous un sceau de cire ;
+   ouverte, ils se rabattent de part et d'autre, le mot sur leur dos, et le paysage se lève plan par plan. */
+.voeux-vue { margin: 0 calc(-1 * var(--space-3)); padding: var(--space-4) var(--space-3) var(--space-6); }
+.voeux-tete { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: 44px; }
+.voeux-tete h1 { margin: 0; font-family: var(--titre); font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--neige); }
+.voeux-gestes { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.voeux-gestes [hidden] { display: none; }
+.voeux-gestes .btn { border-radius: 999px; background: var(--houx); border-color: var(--houx); color: var(--neige); }
+.voeux-gestes .btn:hover { background: var(--houx-fonce); border-color: var(--houx-fonce); color: var(--neige); }
+.voeux-gestes .btn-secondary { background: transparent; border-color: color-mix(in srgb, var(--neige) 55%, transparent); }
+.voeux-gestes .btn-secondary:hover { background: color-mix(in srgb, var(--neige) 16%, transparent); border-color: var(--neige); }
+.voeux-gestes .btn:focus-visible, .voeux-sceau:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+.voeux-etat { min-height: 0; margin: 0; color: var(--or-pale); }
+.voeux-etat:not(:empty) { margin-top: var(--space-2); }
+
+/* 1600 x 860 : le milieu fait la moitié, chaque volet un quart */
+.voeux-cadre { margin: var(--space-4) auto 0; width: min(100%, max(880px, (100dvh - 210px) * 1.86)); }
+.voeux-carte { position: relative; aspect-ratio: 1600 / 860; container-type: inline-size; perspective: 2600px; }
+.voeux-milieu { position: absolute; inset: 0 25%; overflow: hidden; background: #113C44; box-shadow: 0 30px 70px -20px #000; outline: 3px solid var(--or); outline-offset: -3px; }
+.voeux-paysage { display: block; width: 100%; height: 100%; }
+.voeux-volet { position: absolute; z-index: 2; top: 0; bottom: 0; width: 25%; transform-style: preserve-3d; transition: transform 1.7s var(--sortie); }
+.voeux-gauche { left: 0; transform-origin: right center; }
+.voeux-droite { right: 0; transform-origin: left center; transition-delay: .18s; }
+.voeux-papier, .voeux-couverture { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.voeux-papier { display: flex; flex-direction: column; justify-content: center; gap: .85em; padding: 2.1cqw 1.9cqw; color: var(--encre);
+  font-family: var(--titre); font-size: clamp(14px, 1.5cqw, 24px); line-height: 1.42; box-shadow: 0 30px 60px -24px #000; }
+.voeux-gauche .voeux-papier { background: linear-gradient(90deg, var(--neige) 72%, var(--carton)); }
+.voeux-droite .voeux-papier { background: linear-gradient(270deg, var(--neige) 72%, var(--carton)); }
+.voeux-papier::before { content: ""; position: absolute; inset: .7cqw; border: 1px solid color-mix(in srgb, var(--or-fonce) 60%, transparent); pointer-events: none; }
+.voeux-papier p { margin: 0; text-wrap: pretty; }
+.voeux-papier h2 { margin: 0 0 .1em; font-family: var(--titre); font-weight: 850; font-size: clamp(27px, 3.3cqw, 56px); line-height: 1.02; letter-spacing: -0.02em; color: var(--houx); text-wrap: balance; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.voeux-papier .voeux-signature { margin-top: .4em; font-style: italic; font-weight: 600; font-size: 1.15em; line-height: 1.25; color: var(--houx); }
+.voeux-brin { width: 38%; margin: .6em auto 0; }
+.voeux-couverture { transform: rotateY(180deg); display: flex; align-items: flex-start; overflow: hidden; box-shadow: inset 0 0 0 3px var(--or);
+  background: repeating-linear-gradient(135deg, var(--houx) 0 22px, color-mix(in srgb, var(--houx) 82%, var(--houx-fonce)) 22px 44px); }
+.voeux-couverture::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1.5cqw; background: linear-gradient(90deg, var(--or-fonce), var(--or-pale) 45%, var(--or)); }
+/* le dos est retourné : le bord qui touche l'autre volet est celui du pli opposé */
+.voeux-gauche .voeux-couverture::after { right: 0; }
+.voeux-droite .voeux-couverture::after { left: 0; }
+.voeux-couverture span { width: 100%; padding: 9cqw 2.4cqw 0; text-align: center; font-family: var(--titre); font-weight: 900; font-size: 4.5cqw; line-height: 1; letter-spacing: -0.03em; color: var(--or-pale);
+  text-shadow: 0 3px 0 color-mix(in srgb, #000 22%, transparent); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.voeux-carte.est-fermee .voeux-gauche { transform: rotateY(180deg); }
+.voeux-carte.est-fermee .voeux-droite { transform: rotateY(-180deg); }
+
+.voeux-sceau { position: absolute; z-index: 4; left: 50%; top: 57%; width: 15cqw; min-width: 128px; padding: 0; translate: -50% -50%; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  transition: opacity .4s var(--sortie), transform .5s var(--sortie), visibility .4s; }
+.voeux-sceau svg { display: block; width: 100%; filter: drop-shadow(0 10px 14px #0008); }
+.voeux-sceau span { position: absolute; left: 50%; top: calc(100% + 12px); translate: -50% 0; padding: 6px 18px; white-space: nowrap; border-radius: 999px; font: 600 16px/1.3 var(--titre); color: var(--encre); background: var(--or-pale); }
+.voeux-sceau:hover { transform: scale(1.05) rotate(-4deg); }
+.voeux-carte:not(.est-fermee) .voeux-sceau { opacity: 0; visibility: hidden; transform: scale(1.5) rotate(-18deg); }
+
+/* Le paysage se lève, du plus loin au plus près, puis vit doucement */
+.voeux-plan { transition: transform 1.3s var(--sortie), opacity .7s; transition-delay: calc(.5s + var(--p) * .14s); }
+.voeux-carte.est-fermee .voeux-plan { transform: translateY(150px); opacity: 0; }
+.voeux-lumiere { animation: voeux-allume .7s both; animation-delay: calc(1.5s + var(--i) * 70ms); }
+.voeux-carte.est-fermee .voeux-lumiere, .voeux-carte.est-fermee .voeux-tete-une { animation: none; opacity: 0; }
+.voeux-tete-une { animation: voeux-monte .9s var(--sortie) both; animation-delay: calc(1.6s + var(--i) * 80ms); }
+.voeux-etoile, .voeux-boule { animation: voeux-brille 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.53s); }
+.voeux-boule { animation-name: voeux-luit; }
+.voeux-halo, .voeux-lueur, .voeux-reflet, .voeux-aurore { animation: voeux-brille 5s ease-in-out infinite; }
+.voeux-aurore { animation-duration: 9s; }
+.voeux-cime { transform-box: fill-box; transform-origin: center; animation: voeux-cime 4s ease-in-out infinite; }
+.voeux-flocon { animation: voeux-tombe calc(9s + mod(var(--i), 5) * 2s) linear infinite; animation-delay: calc(var(--i) * -1.7s); }
+@keyframes voeux-allume { from { opacity: 0; } 60% { opacity: 1; } 75% { opacity: .3; } to { opacity: 1; } }
+@keyframes voeux-monte { from { opacity: 0; transform: translateY(60px); } }
+@keyframes voeux-brille { 50% { opacity: .5; } }
+@keyframes voeux-luit { 50% { opacity: .8; } }
+@keyframes voeux-cime { 50% { transform: scale(1.1) rotate(5deg); } }
+@keyframes voeux-tombe { from { transform: translate(0, -800px); } 50% { transform: translate(22px, 0); } to { transform: translate(-8px, 800px); } }
+.voeux-carte.est-fermee .voeux-flocon { animation-play-state: paused; }
+
+.voeux-vue:fullscreen { margin: 0; padding: var(--space-4) var(--space-5); overflow: auto; background: linear-gradient(180deg, var(--nuit-haute), var(--nuit)); }
+.voeux-vue:fullscreen .voeux-cadre { width: min(100%, (100dvh - 130px) * 1.86); }
+
+@media (prefers-reduced-motion: reduce) {
+  .voeux-volet, .voeux-sceau, .voeux-plan { transition: none; }
+  .voeux-carte .voeux-lumiere, .voeux-carte .voeux-tete-une, .voeux-etoile, .voeux-boule, .voeux-halo, .voeux-lueur, .voeux-reflet, .voeux-aurore, .voeux-cime, .voeux-flocon { animation: none; }
+}

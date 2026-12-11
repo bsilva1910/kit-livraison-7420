@@ -1,0 +1,14 @@
+{# Les variables à reporter d'une release (Bruno, 28/10/2026 : la prod tournait en DEV, les variables mises dans .env) :
+   VARIABLES-A-REPORTER.txt de son zip, écrit pour être collé tel quel dans le fichier que nomme env_file du compose
+   (releases.variables). Un bouton par release ; la fenêtre s'ouvre d'elle-même juste après le dépôt du zip. #}
+{% if x.variables %}
+<button type="button" class="btn btn-secondary btn-sm" data-dialog-open="variables-{{ x.id }}">{{ t(langue, 'Variables à reporter') }}</button>
+<dialog class="modal modal-wide" id="variables-{{ x.id }}" aria-labelledby="variables-{{ x.id }}-title"{% if x.ouvrir %} data-open-on-load data-close-url="{{ x.ouvrir }}"{% endif %}>
+  <div class="drawer-head"><h2 id="variables-{{ x.id }}-title">{{ t(langue, 'Variables à reporter') }} <span class="code">{{ x.depot }} {{ x.version }}</span></h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <div class="drawer-body">
+    <textarea class="input variables-env" id="variables-{{ x.id }}-texte" rows="18" wrap="off" readonly spellcheck="false">{{ x.variables }}</textarea>
+    <div class="form-actions"><button type="button" class="btn" data-copier="variables-{{ x.id }}-texte" data-copie="{{ t(langue, 'Copié') }}">{{ t(langue, 'Copier') }}</button></div>
+  </div>
+</dialog>
+{% endif %}

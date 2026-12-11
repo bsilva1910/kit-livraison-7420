@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Com&#x27;it - Deliveries</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Home</a><!--hub:projets--><details><summary class="active">Projects</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html" class="active">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Reference</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Method</div><a href="../methodologie.html">The methodology</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">AI usage</a><div class="appbar-menu-group">Data</div><a href="../donnees.html">Data architecture</a><a href="../donnees-sources.html">Declared sources</a><div class="appbar-menu-group">Presentations</div><a href="../presentation/strategie.html?lang=en">Strategy 2027</a><a href="../presentation/presentation.html?lang=en">Methodology presentation</a><a href="../presentation/onboarding.html?lang=en">PO onboarding</a><a href="../presentation/donnees.html?lang=en">Data presentation</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>More</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>Com&#x27;it</h1><!--statut:comit--><span class="badge badge-neutral statut">In prototyping</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8806" data-adresse="com-it-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="com-it-proto" data-env="dev" data-garder-texte hidden target="_blank" rel="noopener">Development <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="com-it-proto" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="com-it-proto" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Edit the links" aria-label="Edit the links">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/comit">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Address"><input type="url" class="input" name="proto:com-it-proto" data-adresse="com-it-proto" data-env="proto" value="http://localhost:8806" data-defaut="http://localhost:8806" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:com-it-proto" data-depot="com-it-proto" data-env-actif="proto" checked> Active</label></td></tr><tr><td class="nowrap">Development</td><td data-titre="Address"><input type="url" class="input" name="dev:com-it-proto" data-adresse="com-it-proto" data-env="dev" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:com-it-proto" data-depot="com-it-proto" data-env-actif="dev" checked> Active</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Address"><input type="url" class="input" name="uat:com-it-proto" data-adresse="com-it-proto" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:com-it-proto" data-depot="com-it-proto" data-env-actif="uat" checked> Active</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Address"><input type="url" class="input" name="prod:com-it-proto" data-adresse="com-it-proto" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:com-it-proto" data-depot="com-it-proto" data-env-actif="prod" checked> Active</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Save</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">COM&#x27;IT, the application where each team writes and sends its communication campaigns, revisited with a writing assistant: drafting from the template fields, reviewing the text, translation, reading in one&#x27;s own language.</p><nav class="tabs" aria-label="Com&#x27;it"><a href="comit.html">Summary</a><details class="menu-local onglets-groupe"><summary>Specifications</summary><div class="menu-local-liste" role="menu"><a href="comit-besoin.html">Need</a><a href="comit-ateliers.html">Workshops</a><a href="comit-specs.html">Functional specs</a><a href="comit-ksi.html">Key Success Indicators</a><a href="comit-changement.html">Change Management</a></div></details><a href="comit-exigences.html">Requirements</a><a href="comit-livraisons.html" class="active">Deliveries</a><!--hub:reserve--><a href="comit-usage.html">AI usage</a><!--/hub:reserve--><!--hub:release-tab--><a href="comit-release.html">Release</a><!--/hub:release-tab--></nav><h2>Com&#x27;it Proto</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-com-it-proto" id="filtre-com-it-proto-metier" checked><label for="filtre-com-it-proto-metier">Business <span class="nombre">2</span></label><input type="radio" class="filtre-technique" name="filtre-com-it-proto" id="filtre-com-it-proto-technique"><label for="filtre-com-it-proto-technique">Technical <span class="nombre">10</span></label><input type="radio" class="filtre-tout" name="filtre-com-it-proto" id="filtre-com-it-proto-tout"><label for="filtre-com-it-proto-tout">All <span class="nombre">12</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 12</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 11</span>27 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <p class="chrono-exig small">2 requirements delivered : <a href="comit-exigences.html#EX-050" title="for each page to answer as fast with hundreds of campaigns and the whole bank directory as with the demonstration, and for the assistant to ask the model for all the languages or all the sections at once, without blocking the other authors while it answers">EX-050</a>, <a href="comit-exigences.html#EX-051" title="to browse my current campaigns and their history in pages of fifty, the most recently modified first">EX-051</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 10</span>25 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 9</span>3 November 2026</div>
+  <div>
+    <div class="chrono-titre">The health card IA Project Hub reads</div>
+    <ul><li>/health/info answers the version, the environment and the start time: IA Project Hub sees this prototype In service, like an implementation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 8</span>2 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 7</span>30 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <p class="chrono-exig small">1 requirement delivered : <a href="comit-exigences.html#EX-049" title="to see the application&#x27;s dates and times in Paris time on the bank&#x27;s server, summer time included, with nothing to set at the integrator&#x27;s">EX-049</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 6</span>28 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 5</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 4</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 3</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 2</span>22 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 1</span>13 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <p class="chrono-exig small">47 requirements delivered : <a href="comit-exigences.html#EX-001" title="to enter COM&#x27;IT through the bank&#x27;s single sign-on and see only the products and campaigns of my role">EX-001</a>, <a href="comit-exigences.html#EX-002" title="to switch from one fictive person to another from the account menu (View as)">EX-002</a>, <a href="comit-exigences.html#EX-003" title="to see on the home page my campaigns being written, awaiting approval, scheduled and sent, and resume a campaign at the step where I left it">EX-003</a>, <a href="comit-exigences.html#EX-005" title="to see in the Actions menu the number of things waiting for me to act (approval to give, campaign sent back, assistant texts to reread) and open them">EX-005</a>, <a href="comit-exigences.html#EX-006" title="to describe in one sentence what I want to communicate and receive the campaign type proposed by the assistant, with the reason">EX-006</a>, <a href="comit-exigences.html#EX-007" title="to create the campaign on a product I manage, with its name, its campaign type and its communication type">EX-007</a>, <a href="comit-exigences.html#EX-008" title="to be warned when the content no longer matches the chosen campaign type, and change type in one move">EX-008</a>, <a href="comit-exigences.html#EX-009" title="to go through the six steps of a campaign (Definition, Content, Audience, Scheduler, Approval, Summary) and go back to a step already done">EX-009</a>, <a href="comit-exigences.html#EX-010" title="to ask the assistant to write the whole message from the template fields (date, what changes, what it brings, the limits) and the product&#x27;s writing context">EX-010</a>, <a href="comit-exigences.html#EX-011" title="to see each proposal of the assistant next to the text, and accept it, refuse it or modify it before accepting it">EX-011</a>, <a href="comit-exigences.html#EX-012" title="to ask for the review of a section or of the whole text: jargon explained for my readers, words to avoid replaced, vague wording made precise, long sentences cut, before and after side by side">EX-012</a>, <a href="comit-exigences.html#EX-013" title="to see how a reader outside the team will read my message (what they may not understand)">EX-013</a>, <a href="comit-exigences.html#EX-014" title="to see where each text comes from (written by me, drafted, reviewed or translated by the assistant) and what I have already reread">EX-014</a>, <a href="comit-exigences.html#EX-015" title="to choose the languages of the message, its reference language and their order, the group&#x27;s four working languages being flagged">EX-015</a>, <a href="comit-exigences.html#EX-016" title="to write in the reference language and have the assistant translate all the sections into the other languages">EX-016</a>, <a href="comit-exigences.html#EX-017" title="to mark as read the translated texts of a language, sending remaining blocked until they are">EX-017</a>, <a href="comit-exigences.html#EX-018" title="to be warned when a language is no longer up to date because the reference text has changed since its translation, and translate it again">EX-018</a>, <a href="comit-exigences.html#EX-019" title="the product&#x27;s proper names (application, team) never to be translated">EX-019</a>, <a href="comit-exigences.html#EX-020" title="to search for a validated banner by keywords and choose it in the public gallery or my product&#x27;s gallery">EX-020</a>, <a href="comit-exigences.html#EX-021" title="to describe in sentences the desired layout (banner, two columns of text and image, box, button) and receive a layout made of the product&#x27;s validated components">EX-021</a> and 27 others</p>
+  </div>
+</li></ul></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Surveyed from the repositories on 11 December 2026</span>
+</div></footer>
+</body>
+</html>

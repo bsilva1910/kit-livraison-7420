@@ -1,0 +1,119 @@
+{# L'onglet Release d'un projet, pour le tech admin (atelier du 21/10/2026) : la version de chaque environnement lue par
+   le monitoring, déposer un zip, le demander en dev puis en prod (le job Jenkins de l'intégrateur va chercher les liens
+   normalisés), l'audit. Écrit dans <!--hub:release:<projet>--> de la page de build.py. Depuis le 22/10/2026 : dates à la
+   minute, pas de demande vers un environnement qui a déjà la version, et ce que lit Jenkins (a-livrer.json). Depuis le
+   26/10/2026 : Jenkins lit le dossier releases du serveur, plus aucune adresse /jenkins ; un sous-dossier par dépôt, et
+   l'implémentation puis le prototype, chacun ses releases de la plus récente à la plus ancienne (deux projets
+   techniques à part, Bruno). #}
+{% from "etat_detail.html" import etat with context %}
+{% from "release_synchro.html" import synchro with context %}
+{% from "variables_controle.html" import controle with context %}
+{% set ton = {'ok': 'success', 'warning': 'warning', 'error': 'danger', 'unknown': 'neutral'} %}
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+<div class="grid grid-2-1 release">
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Versions en service') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Environnement') }}</th><th>Version</th><th>{{ t(langue, 'État') }}</th></tr></thead>
+    <tbody>{% for env, nom in envs %}{% set r = lus.get(env) %}
+      <tr><td class="nowrap">{{ nom }}</td>
+        {% if r is none %}<td colspan="2" class="muted small">{{ t(langue, 'Pas de lien réglé.') }}</td>
+        {% elif r.report %}<td class="nowrap"><span class="code">{{ r.report.version }}</span></td>
+          <td>{{ etat(lu(r, env, projet), 'etat-' ~ env, projet|urlencode, env) }}
+            {%- set faux = mal_place(env, r) %}{% if faux %} <span class="badge badge-danger" title="{{ t(langue, "Cette application ne tourne pas dans l'environnement de ce lien : ENVIRONMENT n'arrive pas dans son conteneur (il se règle dans le fichier que nomme env_file du compose, jamais dans .env).") }}">ENVIRONMENT={{ faux }}</span>{% endif %}</td>
+        {% else %}<td colspan="2" class="muted small" title="{{ r.problem }}">{{ probleme(langue, r.problem) }}</td>{% endif %}</tr>
+    {% endfor %}</tbody></table></div>
+</div>
+{% with action = base ~ '/releases/' ~ projet ~ '/deposer' %}{% include "depot_zip.html" %}{% endwith %}
+</div>
+
+{% for partie in parties %}{% set liste = partie.liste %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ partie.titre }} <span class="code">{{ partie.depot }}</span></h2>
+    <div class="table-bar-end small muted">{{ synchro(partie.synchro, projet) }}{{ tn(langue, '%d release(s)', liste|length) }}</div></div>
+  {# 29/10/2026 (Bruno : « le tableau est vraiment moche ») : les mêmes colonnes d'un tableau à l'autre, l'état puis
+     son bouton dans chaque environnement, les variables à part ; le dépôt est dans le titre #}
+  <div class="table-scroll"><table class="table releases-table">
+    <colgroup><col class="rel-version"><col class="rel-deposee"><col><col><col class="rel-zip"></colgroup>
+    <thead><tr><th>Version</th><th>{{ t(langue, 'Déposée') }}</th><th>Dev</th><th>Prod</th><th><span class="sr-only">{{ t(langue, 'Variables à reporter') }}</span></th></tr></thead>
+    <tbody>{% for x in liste %}
+      <tr><td><span class="code">{{ x.version }}</span>{% if x.purgee %}<br><span class="badge badge-neutral">{{ t(langue, 'Zip purgé') }}</span>{% endif %}</td>
+        <td class="small">{{ x.deposee }}<br><span class="muted">{{ x.par }}</span></td>
+        {% for env in ('dev', 'prod') %}{% set s = x[env] %}
+        <td class="small"><div class="rel-etape">
+          {%- if s.etat %}<span class="badge badge-{{ s.ton }}">{{ s.etat }}</span>{{ controle(s.controle, 'variables-' ~ x.id ~ '-' ~ env) }}{% else %}<span class="muted">{{ t(langue, 'Pas demandée') }}</span>{% endif %}
+          {% if s.livree %}<span class="muted">{{ s.livree }}</span>{% endif %}
+          {% if s.note %}<span class="muted">{{ s.note }}</span>{% endif %}
+          {# 29/10/2026 (Bruno) : forcer le dev déjà livré, et la prod après avoir dit que le dev est validé, chacun
+             dans sa fenêtre ; a-livrer.json le dit à Jenkins (forcee, dev_valide). 30/10/2026 : la fenêtre dit aussi
+             un retour en arrière, une version qui ne connaît pas toutes les migrations de celle en service #}
+          {% if s.peut %}<form method="post" action="{{ base }}/releases/{{ projet }}/{{ x.id }}/{{ env }}"
+            {% if s.fenetre %}data-confirm-title="{{ s.fenetre.titre }}" data-confirm="{{ s.fenetre.texte }}"
+            data-confirm-ok="{{ s.fenetre.ok }}" data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}"{% endif %}>
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            {% if s.forcer %}<input type="hidden" name="forcer" value="1">{% endif %}
+            {% if env == 'prod' %}<input type="hidden" name="dev_valide" value="1">{% endif %}
+            <button class="btn btn-secondary btn-sm">{{ s.bouton }}</button></form>{% endif %}
+          {# 30/10/2026 (Bruno) : une livraison ratée ou faite à la main se note sur la demande, qui sort de a-livrer.json #}
+          {% if s.noter %}<button type="button" class="btn btn-ghost btn-sm" data-dialog-open="intervention-{{ x.id }}-{{ env }}">{{ t(langue, 'Noter une intervention') }}</button>
+          <dialog class="modal" id="intervention-{{ x.id }}-{{ env }}" aria-labelledby="intervention-{{ x.id }}-{{ env }}-titre">
+            <div class="drawer-head"><h2 id="intervention-{{ x.id }}-{{ env }}-titre">{{ t(langue, 'Intervention sur la %s en %s')|format(x.version, env) }}</h2>
+              <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+            <form class="drawer-body" method="post" action="{{ base }}/releases/{{ projet }}/{{ x.id }}/{{ env }}/intervention">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <p class="small">{{ t(langue, "La dernière demande de cette version en %s sort de a-livrer.json ; l'audit et historique.json gardent ce que vous notez.")|format(env) }}</p>
+              <label class="field wide"><span class="field-required">{{ t(langue, 'Ce qui est arrivé') }}</span>
+                <select class="input" name="type" required>{% for cle, nom in interventions.items() %}<option value="{{ cle }}">{{ t(langue, nom) }}</option>{% endfor %}</select></label>
+              <label class="field wide"><span class="field-required">{{ t(langue, 'Quand') }}</span>
+                <input class="input" type="datetime-local" name="quand" value="{{ maintenant }}" max="{{ maintenant }}" required></label>
+              <label class="field wide"><span class="field-required">{{ t(langue, 'Ce qui s’est passé') }}</span>
+                <textarea class="input" name="note" rows="3" maxlength="500" required
+                  placeholder="{{ t(langue, 'Ce qui a été fait, par qui, et pourquoi') }}"></textarea></label>
+              <div class="form-actions"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+                <button class="btn">{{ t(langue, 'Noter') }}</button></div>
+            </form>
+          </dialog>{% endif %}</div></td>
+        {% endfor %}
+        <td class="right">{% include "variables.html" %}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">{{ t(langue, 'Aucune release déposée.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endfor %}
+
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Ce que lit Jenkins') }}</h2>
+    <div class="table-bar-end small muted">{{ t(langue, 'Jenkins lit %s')|format(a_livrer) }}<br>{{ t(langue, 'Zip : chemin depuis ce dossier.') }}</div></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Environnement') }}</th><th>Version</th><th>Zip</th><th>{{ t(langue, 'Demandée') }}</th></tr></thead>
+    <tbody>{% for j in a_livrer_projet %}
+      <tr><td class="nowrap">{{ j.env }}</td><td class="nowrap"><span class="code">{{ j.version }}</span></td>
+        <td class="small"><span class="code">{{ j.zip }}</span></td><td class="nowrap small">{{ j.demandee }}</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">{{ t(langue, 'Rien à livrer.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+
+{# 29/10/2026 (Bruno : « on historise les livraisons déjà passées ») : ce qui est sorti de a-livrer.json, tel que
+   historique.json le dit à côté de lui ; une version relivrée a une ligne par demande #}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Livraisons passées') }}</h2>
+    <div class="table-bar-end small muted">{{ t(langue, 'Aussi dans %s')|format(historique) }}</div></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Environnement') }}</th><th>Version</th><th>{{ t(langue, 'Demandée') }}</th><th>{{ t(langue, 'Livrée') }}</th><th>{{ t(langue, 'En service') }}</th><th>{{ t(langue, 'État') }}</th></tr></thead>
+    <tbody>{% for h in passees %}
+      <tr><td class="nowrap">{{ h.env }}</td><td class="nowrap"><span class="code">{{ h.version }}</span></td>
+        <td class="small">{{ h.demandee }}<br><span class="muted">{{ h.demandee_par }}</span>{% if h.forcee %} <span class="badge badge-warning">{{ t(langue, 'Forcée') }}</span>{% endif %}{% if h.dev_valide %} <span class="badge badge-neutral">{{ t(langue, 'Dev validé') }}</span>{% endif %}</td>
+        <td class="small">{% if h.livree %}{{ h.livree }}<br><span class="muted">{{ h.livree_par }}</span>{% if h.a_la_main %} <span class="badge badge-warning">{{ t(langue, 'À la main') }}</span>{% endif %}{% else %}<span class="muted">-</span>{% endif %}</td>
+        <td class="small">{% if h.en_service %}{{ h.en_service }}{% else %}<span class="muted">-</span>{% endif %}</td>
+        <td class="small"><span class="badge badge-{{ h.ton }}">{{ h.etat }}</span>{% if h.echec %}<br>{{ h.echec }} <span class="muted">{{ h.echec_par }}</span>{% endif %}
+          {%- if h.note %}<br><span class="muted">{{ h.note }}</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">{{ t(langue, 'Rien encore.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Audit') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Date') }}</th><th>Version</th><th>{{ t(langue, 'Action') }}</th><th>{{ t(langue, 'Par') }}</th><th>{{ t(langue, 'Détail') }}</th></tr></thead>
+    <tbody>{% for a in audit %}
+      <tr><td class="nowrap small">{{ a.quand }}</td><td class="nowrap"><span class="code">{{ a.version }}</span></td>
+        <td>{{ a.action }}</td><td class="nowrap">{{ a.par }}</td><td class="small muted">{{ a.detail }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">{{ t(langue, 'Rien encore.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>

@@ -1,0 +1,4 @@
+Exigences SSO : à faire
+- L'entrée par l'authentification unique de la banque (EX-001) repasse « À faire » dans TPRM, GovCo et Snow Certif : on entre aujourd'hui par View as, le SSO n'est pas branché.
+- Même chose pour l'écran qui montre l'identité transmise par le SSO (/whoami : EX-099 de TPRM, EX-003 de Snow Certif).
+> Ouvrir l'onglet Requirements de TPRM : EX-001 est dans « To do ».

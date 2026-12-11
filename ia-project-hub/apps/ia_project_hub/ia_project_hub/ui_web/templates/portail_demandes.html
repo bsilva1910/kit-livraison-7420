@@ -1,0 +1,43 @@
+{#- Une question au PO (porte 10 du calendrier de l'avent) et la demande d'accès (porte 19), sur la carte d'une
+   application du portail. demandes : ce que le portail en sait (ui_web/demandes.py), None quand rien ne se montre. -#}
+{% macro a_demander(app, demandes) -%}
+{% set mienne = demandes.miennes.get(app.cle) %}
+{{- demandes.acces and app.cle != 'hub' and (app.sans_acces or (demandes.libre and not app.acces)) and not (mienne and mienne.state in ('attente', 'acceptee')) }}
+{%- endmacro %}
+
+{% macro ligne(app, demandes) -%}
+{% set mienne = demandes.miennes.get(app.cle) %}
+{% set nouvelles = demandes.nouvelles.get(app.cle, 0) %}
+<div class="portail-demandes" id="demandes-{{ app.cle }}">
+  {% if demandes.acces and mienne and app.cle != 'hub' and not app.acces %}
+  <div class="portail-demande-etat"><span class="badge badge-{{ demandes.tons[mienne.state] }}">{{ t(langue, "Demande d'accès") }}{{ t(langue, ' : ') }}{{ t(langue, demandes.etats[mienne.state]) }}</span>
+    <span class="small muted">{{ t(langue, 'Demandée le %s')|format(demandes.jour(mienne.asked_at)) }}</span>
+    {% if mienne.word %}<p class="texte-lignes small">{{ mienne.decided_by }}{{ t(langue, ' : ') }}{{ mienne.word }}</p>{% endif %}</div>
+  {% endif %}
+  {% if demandes.appli == app.cle and demandes.message %}<p class="portail-avis-message" role="status">{{ demandes.message }}</p>{% endif %}
+  {% if demandes.questions %}<a class="btn btn-secondary btn-sm" href="{{ base }}/portal/{{ app.cle }}/questions">{{ t(langue, 'Une question au PO ?') }}<span class="sr-only"> {{ app.nom }}</span></a>
+  {% if nouvelles %}<span class="badge badge-info">{{ tn(langue, '%d réponse(s) à lire', nouvelles) }}</span>{% endif %}{% endif %}
+  {% if a_demander(app, demandes)|trim == 'True' %}
+  {% if demandes.jeton %}<button type="button" class="btn btn-secondary btn-sm" data-dialog-open="acces-{{ app.cle }}">{{ t(langue, "Demander l'accès") }}<span class="sr-only"> {{ app.nom }}</span></button>
+  {% else %}<a class="btn btn-secondary btn-sm" href="{{ demandes.connexion }}">{{ t(langue, "Connectez-vous pour demander l'accès") }}</a>{% endif %}
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro fenetre(app, demandes) -%}
+{% if demandes.jeton and a_demander(app, demandes)|trim == 'True' %}
+<dialog class="modal" id="acces-{{ app.cle }}" aria-labelledby="acces-{{ app.cle }}-titre">
+  <div class="drawer-head">
+    <h2 id="acces-{{ app.cle }}-titre">{{ t(langue, "Demander l'accès à %s")|format(app.nom) }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button>
+  </div>
+  <form method="post" action="{{ base }}/portal/{{ app.cle }}/acces" class="drawer-body">
+    <input type="hidden" name="csrf" value="{{ demandes.jeton }}">
+    <label class="field"><span class="field-required">{{ t(langue, 'Pourquoi en avez-vous besoin ?') }}</span>
+      <textarea class="input" name="motif" rows="3" maxlength="{{ demandes.motif_max }}" required></textarea>
+      <span class="field-help">{{ t(langue, "Lu par le PO de l'application et le tech admin, avec votre nom. Le PO décide, puis ouvre lui-même l'accès dans l'application.") }}</span></label>
+    <div class="form-actions"><button class="btn">{{ t(langue, 'Envoyer la demande') }}</button></div>
+  </form>
+</dialog>
+{% endif %}
+{%- endmacro %}

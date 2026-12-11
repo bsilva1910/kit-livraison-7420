@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#003924">
+  <title>Power BI - Mode opératoire</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+:root{
+  --vert-primaire:#00915A; --vert-fonce:#003924; --vert-moyen:#22BF84;
+  --vert-clair:#E8F4EF; --vert-survol:#025C39;
+  --ambre:#C77A0A; --rouge:#C0392B;
+  --encre:#393D40; --gris-2:#5C6166; --gris-3:#858D94;
+  --bordure:#DCDEE0; --fond-page:#F0F1F2; --fond-code:#FAFAFA; --blanc:#FFFFFF;
+  --ff-texte:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --ff-mono:ui-monospace,"Cascadia Code",Consolas,"Liberation Mono",monospace;
+  --toc-w:270px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--fond-page); color:var(--encre);
+  font-family:var(--ff-texte); font-size:15px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--vert-primaire)}
+a:visited{color:var(--vert-survol)}
+a:hover{color:var(--vert-survol)}
+:focus-visible{outline:2px solid var(--vert-primaire); outline-offset:2px}
+
+/* ---- En-tete ---- */
+.page-head{background:var(--vert-fonce); color:var(--blanc); padding:26px 32px}
+.page-head .wrap{max-width:1180px; margin:0 auto}
+.page-head h1{font-size:28px; font-weight:300; line-height:1.2; margin:0 0 6px; color:var(--blanc)}
+.page-head .ver{display:inline-block; font-size:12px; font-weight:600; letter-spacing:.04em; vertical-align:middle;
+  background:var(--vert-primaire); color:var(--blanc); padding:2px 8px; margin-left:8px}
+.page-head .fil{font-size:13px; color:#B7E9D3; margin:0 0 10px}
+.page-head .fil a{color:#B7E9D3; text-decoration:none} .page-head .fil a:hover{color:var(--blanc)}
+.page-head .fil span{margin:0 7px; opacity:.5}
+.page-head nav.sub{display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; border-bottom:1px solid rgba(255,255,255,.15)}
+.page-head nav.sub a{padding:8px 14px; color:#B7E9D3; text-decoration:none; font-size:14px; border-bottom:2px solid transparent}
+.page-head nav.sub a:hover{color:var(--blanc)}
+.page-head nav.sub a.on{color:var(--blanc); font-weight:600; border-bottom-color:var(--vert-moyen)}
+.page-head p{margin:0; font-size:14px; color:#B7E9D3; max-width:70ch}
+.page-head .note{margin-top:14px; font-size:13px; color:#cfe9dd; border-left:3px solid var(--vert-primaire);
+  padding:8px 12px; background:rgba(255,255,255,.05)}
+
+/* ---- Layout ---- */
+.shell{max-width:1180px; margin:0 auto; display:flex; gap:34px; align-items:flex-start;
+  padding:0 32px 80px}
+.toc{position:sticky; top:0; width:var(--toc-w); flex:0 0 var(--toc-w); align-self:flex-start;
+  max-height:100vh; overflow-y:auto; padding:22px 0; border-right:1px solid var(--bordure)}
+.toc summary{display:none}
+.toc-title{font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--gris-3); padding:0 12px 8px}
+.toc ol{list-style:none; margin:0; padding:0}
+.toc li{margin:0}
+.toc a{display:block; padding:5px 12px 5px 14px; font-size:13.5px; text-decoration:none;
+  color:var(--gris-2); border-left:3px solid transparent}
+.toc a:hover{background:var(--vert-clair); color:var(--vert-survol)}
+.toc a.active{color:var(--vert-fonce); font-weight:600; border-left-color:var(--vert-primaire);
+  background:var(--vert-clair)}
+.toc a.sub{padding-left:26px; font-size:12.5px; color:var(--gris-3)}
+
+main{flex:1 1 auto; min-width:0; padding:22px 0}
+section{margin-bottom:30px; scroll-margin-top:14px}
+section > h2{font-size:15px; font-weight:600; line-height:1.3; color:var(--vert-fonce);
+  border-left:3px solid var(--vert-primaire); padding-left:10px; margin:0 0 12px}
+.phase-band{background:var(--vert-fonce); color:var(--blanc); font-size:16px; font-weight:600;
+  line-height:1.3; padding:8px 12px; margin:0 0 14px}
+.phase-band small{display:block; font-weight:400; font-size:12px; color:#B7E9D3; margin-top:2px}
+h3{font-size:13.5px; font-weight:600; color:var(--vert-fonce); margin:18px 0 8px}
+p{margin:0 0 10px}
+ol.steps{padding-left:0; list-style:none; counter-reset:step; margin:0 0 12px}
+ol.steps > li{position:relative; padding-left:34px; margin-bottom:12px; counter-increment:step}
+ol.steps > li::before{content:counter(step); position:absolute; left:0; top:0;
+  width:24px; height:24px; background:var(--vert-clair); color:var(--vert-fonce);
+  font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center}
+ol.steps ul{margin:6px 0 0; padding-left:18px}
+ol.steps ul li{margin-bottom:3px}
+.sub-label{font-weight:600; color:var(--vert-fonce)}
+
+/* ---- Encarts ---- */
+.callout{padding:10px 14px; font-size:13.5px; margin:12px 0}
+.callout.info{background:var(--vert-clair); border-left:3px solid var(--vert-primaire)}
+.callout.warn{background:var(--fond-code); border:1px solid var(--bordure); border-left:3px solid var(--ambre)}
+.callout.trap{background:#fbeeec; border:1px solid #f0d5d0; border-left:3px solid var(--rouge)}
+.callout.see{background:#EAF7F0; border:1px solid #C4E6D5; border-left:3px solid var(--vert-primaire); font-size:13.5px}
+.callout.see strong{color:var(--vert-survol)}
+.callout strong{color:var(--vert-fonce)}
+
+/* ---- Repères "où cliquer" (mode débutant) ---- */
+.where{font-size:12.5px; line-height:1.5; color:var(--gris-2); margin:5px 0 2px;
+  padding:5px 10px; background:var(--vert-clair); border-left:3px solid var(--vert-moyen)}
+.where b{color:var(--vert-fonce); font-weight:600}
+.where .path{font-family:var(--ff-mono); font-size:12px; color:var(--vert-fonce)}
+.beginner-note{font-size:13px; color:var(--gris-2); font-style:italic; margin:0 0 12px}
+
+/* ---- Séparateur de partie (A / B) ---- */
+.part-divider{margin:36px 0 20px; padding:16px 18px; background:var(--vert-fonce); color:var(--blanc)}
+.part-divider:first-child{margin-top:0}
+.part-divider .lab{font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#B7E9D3}
+.part-divider h2{border:0; padding:0; margin:5px 0 0; color:var(--blanc); font-size:21px; font-weight:300}
+.part-divider p{margin:8px 0 0; font-size:13.5px; color:#cfe9dd; max-width:74ch}
+/* ---- Badges Generic / Example ---- */
+.tag{font-size:10.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+  padding:1px 7px; border:1px solid; white-space:nowrap}
+.tag-generic{color:var(--vert-survol); background:var(--vert-clair); border-color:var(--vert-moyen)}
+.tag-example{color:var(--ambre); background:#FBF1E3; border-color:#E4C48C}
+.sec-tag{margin-left:8px; vertical-align:middle}
+.toc-group{font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--vert-fonce); padding:12px 12px 4px; border-top:1px solid var(--bordure); margin-top:6px}
+.toc-group:first-of-type{border-top:0; margin-top:0}
+
+/* ---- Tables ---- */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--bordure); margin:12px 0}
+table.data{border-collapse:collapse; width:100%; font-size:13px; line-height:1.45; background:var(--blanc)}
+table.data th{background:var(--vert-fonce); color:var(--blanc); font-weight:600; font-size:12.5px;
+  text-align:left; padding:7px 10px; white-space:nowrap}
+table.data td{padding:6px 10px; border-top:1px solid var(--bordure); vertical-align:top}
+table.data tr:nth-child(even) td{background:#FAFAFA}
+table.data td code{font-family:var(--ff-mono); font-size:12px; color:var(--vert-fonce)}
+.mono{font-family:var(--ff-mono)}
+
+/* ---- Blocs de code ---- */
+details.pattern{border:1px solid var(--bordure); background:var(--blanc); margin:12px 0}
+details.pattern > summary{cursor:pointer; list-style:none; padding:9px 14px; font-size:13.5px;
+  font-weight:600; color:var(--vert-fonce); display:flex; align-items:center; gap:8px}
+details.pattern > summary::-webkit-details-marker{display:none}
+details.pattern > summary::before{content:"►"; font-size:10px; color:var(--vert-primaire)}
+details.pattern[open] > summary::before{content:"▼"}
+details.pattern > summary .hint{font-weight:400; color:var(--gris-3); font-size:12.5px}
+details.pattern .pattern-body{padding:0 14px 12px}
+
+.code{border:1px solid var(--bordure); background:var(--fond-code); margin:10px 0}
+.code-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px; row-gap:5px;
+  background:var(--vert-clair); border-bottom:1px solid var(--bordure); padding:5px 10px}
+.code-lang{font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--vert-fonce); background:var(--blanc); border:1px solid var(--bordure); padding:1px 7px}
+.code-title{font-size:12.5px; font-weight:600; color:var(--vert-fonce)}
+.code-anchor{margin-left:auto; text-decoration:none; color:var(--gris-3); font-weight:700;
+  font-size:14px; padding:0 4px}
+.code-anchor:hover{color:var(--vert-primaire)}
+.copy-btn{font-family:var(--ff-texte); font-size:12.5px; font-weight:600; cursor:pointer;
+  color:var(--blanc); background:var(--vert-primaire); border:1px solid var(--vert-primaire);
+  padding:4px 12px}
+.code-anchor + .copy-btn{margin-left:0}
+.copy-btn:hover{background:var(--vert-survol); border-color:var(--vert-survol)}
+.copy-btn.done{background:var(--vert-fonce); border-color:var(--vert-fonce)}
+pre.code-body{margin:0; padding:12px 14px; overflow-x:auto; border-left:3px solid var(--vert-primaire)}
+pre.code-body code{font-family:var(--ff-mono); font-size:12.5px; line-height:1.6;
+  color:var(--vert-fonce); white-space:pre; tab-size:2}
+
+/* ---- Geometrie / images ---- */
+/* Les PNG sont volontairement clairs (bandes blanches sur #F0F1F2) : on les pose sur un
+   passe-partout damier + bordure sombre pour qu'on distingue nettement le gabarit. */
+.tpl-figure{margin:10px 0 18px; border:1px solid var(--bordure); background:var(--blanc)}
+.tpl-mat{padding:16px; background-color:#c4c8cd;
+  background-image:
+    linear-gradient(45deg,#b0b5bb 25%,transparent 25%,transparent 75%,#b0b5bb 75%),
+    linear-gradient(45deg,#b0b5bb 25%,transparent 25%,transparent 75%,#b0b5bb 75%);
+  background-size:22px 22px; background-position:0 0,11px 11px}
+.tpl-mat img{display:block; width:100%; height:auto; border:1px solid #8b9198}
+.tpl-figure figcaption{font-size:12.5px; color:var(--encre); margin:0; padding:9px 12px;
+  border-top:1px solid var(--bordure)}
+.tpl-figure figcaption .mono{color:var(--vert-fonce)}
+
+/* ---- Checklist ---- */
+ul.checklist{list-style:none; margin:0; padding:0}
+ul.checklist li{border:1px solid var(--bordure); border-bottom:none; background:var(--blanc)}
+ul.checklist li:last-child{border-bottom:1px solid var(--bordure)}
+ul.checklist label{display:flex; gap:10px; align-items:flex-start; padding:8px 12px; cursor:pointer;
+  font-size:13.5px; line-height:1.5}
+ul.checklist input{margin-top:3px; width:16px; height:16px; accent-color:var(--vert-primaire); flex:0 0 auto}
+ul.checklist input:checked + span{color:var(--gris-3); text-decoration:line-through}
+.check-reset{font-family:var(--ff-texte); font-size:12.5px; cursor:pointer; margin-top:10px;
+  color:var(--vert-survol); background:none; border:1px solid var(--bordure); padding:4px 10px}
+.check-reset:hover{background:var(--vert-clair)}
+
+/* ---- Pied ---- */
+.page-foot{border-top:1px solid var(--bordure); padding:16px 32px; text-align:center;
+  font-size:12px; color:var(--gris-3); background:var(--blanc)}
+
+/* ---- Responsive ---- */
+@media (max-width:900px){
+  .shell{display:block; gap:0; padding:0 18px 60px}
+  .page-head{padding:20px 18px}
+  .toc{position:static; width:auto; flex:none; max-height:none; overflow:visible;
+    border-right:none; border-bottom:1px solid var(--bordure); padding:0; margin-bottom:8px}
+  .toc summary{display:block; cursor:pointer; list-style:none; padding:12px 4px;
+    font-size:13px; font-weight:600; color:var(--vert-fonce)}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::before{content:"☰ "; color:var(--vert-primaire)}
+  .toc-title{display:none}
+  main{padding:14px 0}
+}
+
+/* ---- Impression ---- */
+@media print{
+  body{background:#fff; font-size:11pt}
+  .toc,.page-foot .noprint,.copy-btn,.code-anchor,.check-reset{display:none !important}
+  .shell{display:block; padding:0; max-width:none}
+  .page-head{background:#fff; color:#000; padding:0 0 12px; border-bottom:2px solid var(--vert-fonce)}
+  .page-head h1,.page-head .ver{color:var(--vert-fonce); background:none}
+  .page-head p,.page-head .note{color:#333}
+  .phase-band{background:none; color:var(--vert-fonce); border:1px solid var(--vert-fonce)}
+  details.pattern{border:1px solid var(--bordure)}
+  details.pattern .pattern-body{display:block !important}
+  .code,pre.code-body{page-break-inside:avoid}
+  a[href^="#"]{color:inherit; text-decoration:none}
+}
+</style>
+</head>
+<body>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Power BI <span class="ver">v1.1</span></h1>
+      <p>Mode opératoire Report Server : thème, mesures DAX, groupe de calcul, visuels et filtres.</p>
+    </div>
+  </header>
+
+  <div class="shell">
+    <details class="toc" open>
+      <summary>Sommaire</summary>
+      <div class="toc-title">Sommaire</div>
+      <nav aria-label="Sommaire">
+        <ol>
+<li><a href="#demarrage">Avant de commencer</a></li>
+<li><a href="#vocabulaire">Si un mot te bloque</a></li>
+<li class="toc-group">Partie A · Monter le gabarit</li>
+<li><a href="#e1-fichier">1 · Créer le fichier</a></li>
+<li><a href="#e2-fond">2 · Le fond d'écran</a></li>
+<li><a href="#e3-theme">3 · Le thème (couleurs)</a></li>
+<li><a href="#e4-entete">4 · Titre, logo, menu</a></li>
+<li><a href="#e5-tiroir">5 · Le tiroir de filtres</a></li>
+<li><a href="#e6-definitions">6 · La table Definitions</a></li>
+<li><a href="#e7-panneau">7 · Le panneau (i)</a></li>
+<li><a href="#e8-calcul">8 · Le groupe de calcul</a></li>
+<li><a href="#e9-scope">9 · La barre de rappel</a></li>
+<li><a href="#e10-badges">10 · Les badges visuels</a></li>
+<li><a href="#e11-home">11 · La page d'accueil</a></li>
+<li><a href="#e12-aide">12 · Le menu d'aide</a></li>
+<li><a href="#e13-export">13 · Vérifier &amp; exporter</a></li>
+<li class="toc-group">Partie B · Exemple ITSM</li>
+<li><a href="#itsm-definitions">B1 · Definitions rempli</a></li>
+<li><a href="#itsm-measures">B2 · Mesures de base</a></li>
+<li><a href="#itsm-svg">B3 · Mesures SVG</a></li>
+<li><a href="#itsm-visuals">B4 · Poser les visuels</a></li>
+<li class="toc-group">Annexes (pour aller plus loin)</li>
+<li><a href="#ann-filtres">Bibliothèque de filtres</a></li>
+<li><a href="#ann-visuels">Bibliothèque de visuels</a></li>
+<li><a href="#ann-geometrie">Coordonnées &amp; grille</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <main>
+<section id="demarrage">
+  <h2>Avant de commencer — comment lire cette page</h2>
+  <p class="beginner-note">La <strong>Partie A</strong> est un mode d'emploi : <strong>13 étapes numérotées</strong>,
+  dans l'ordre. Tu fais l'étape 1, puis l'étape 2, et ainsi de suite — <strong>sans rien décider</strong>.
+  Tu fabriques ainsi le gabarit <span class="mono">.pbit</span> <strong>une seule fois</strong> ; ensuite tu le
+  réutilises pour n'importe quel rapport (la Partie B montre un exemple concret, l'ITSM).</p>
+  <div class="callout info"><strong>Comment fonctionne chaque étape.</strong> Un titre en français clair
+  (« Le fond d'écran »), une liste de <strong>clics à faire dans l'ordre</strong>, le code à copier
+  <strong>juste à côté</strong> (bouton <em>Copier</em>), et à la fin un encart vert
+  <strong>« Ce que tu dois voir »</strong> pour vérifier que c'est réussi avant de passer à la suite.</div>
+  <div class="callout warn"><strong>2 choses à savoir.</strong> (1) Les chemins de menu sont ceux de
+  <strong>Power BI Desktop may2025</strong> — si un libellé diffère légèrement chez toi, dis-le moi.
+  (2) Tout ce qui apparaît <strong>dans le rapport</strong> (titre « Report title », page « Home », libellés) est
+  <strong>en anglais</strong> ; cette notice reste en français. Un mot te bloque ?
+  &rarr; <a href="#vocabulaire">Si un mot te bloque</a>.</div>
+</section>
+
+<section id="vocabulaire">
+  <h2>Si un mot te bloque</h2>
+  <p class="beginner-note">Antisèche des mots Power BI employés dans les étapes, en clair, avec l'endroit où
+  les trouver à l'écran. <strong>Tu peux sauter et y revenir</strong> quand un terme t'arrête.</p>
+  <div class="tbl-wrap"><table class="data">
+    <thead><tr><th>Terme</th><th>C'est quoi</th><th>Où dans Power BI</th></tr></thead>
+    <tbody>
+<tr><td><strong>Gabarit (.pbit)</strong></td><td>Fichier de départ qui contient déjà le fond, le menu, le tiroir de filtres et les styles. On part toujours de lui.</td><td class="mono" style="white-space:normal">Double-clic sur le .pbit ; pour en créer un : Fichier &gt; Exporter &gt; Modèle Power BI.</td></tr>
+<tr><td><strong>Thème</strong></td><td>Fichier JSON qui impose couleurs, polices et styles à tout le rapport. Évite de saisir une couleur à la main.</td><td class="mono" style="white-space:normal">Ruban Affichage &gt; Thèmes &gt; Rechercher des thèmes.</td></tr>
+<tr><td><strong>Mesure</strong></td><td>Un calcul (formule DAX) réutilisable — la valeur d'un KPI. On écrit UNE mesure de base par KPI.</td><td class="mono" style="white-space:normal">Clic droit sur une table (volet Données) &gt; Nouvelle mesure.</td></tr>
+<tr><td><strong>Groupe de calcul</strong></td><td>Un seul objet qui fabrique automatiquement toutes les variantes d'un KPI (période préc., delta, delta %, % de la cible, statut).</td><td class="mono" style="white-space:normal">Vue Modèle &gt; bouton « Groupe de calcul » (100 % natif, aucun logiciel à installer).</td></tr>
+<tr><td><strong>Segment (slicer)</strong></td><td>Un filtre visible à l'écran. Ici on ne les laisse pas sur la page : on les range dans le tiroir.</td><td class="mono" style="white-space:normal">Volet Visualisations &gt; icône Segment.</td></tr>
+<tr><td><strong>Signet (bookmark)</strong></td><td>Mémorise un état d'affichage (visible/caché). Sert à ouvrir/fermer le tiroir et à basculer entre vues.</td><td class="mono" style="white-space:normal">Ruban Affichage &gt; Signets &gt; Ajouter.</td></tr>
+<tr><td><strong>Volet Sélection</strong></td><td>La liste de tous les objets d'une page : on y affiche/masque et on y groupe les éléments.</td><td class="mono" style="white-space:normal">Ruban Affichage &gt; Volet Sélection.</td></tr>
+<tr><td><strong>Navigateur de page</strong></td><td>Le menu d'onglets en haut du rapport, généré automatiquement à partir des pages.</td><td class="mono" style="white-space:normal">Ruban Insertion &gt; Boutons &gt; Navigateur &gt; Navigateur de page.</td></tr>
+<tr><td><strong>Zone de texte</strong></td><td>Un bloc de texte libre (ex. le titre du rapport).</td><td class="mono" style="white-space:normal">Ruban Insertion &gt; Zone de texte.</td></tr>
+<tr><td><strong>Tiroir de filtres</strong></td><td>Panneau de filtres caché qui s'ouvre par un bouton. Montage maison : un rectangle + 2 signets ouvert/fermé.</td><td class="mono" style="white-space:normal">Se construit dans le gabarit ; piloté par 2 signets.</td></tr>
+<tr><td><strong>Barre de scope</strong></td><td>La ligne de « chips » sous l'en-tête qui rappelle les filtres actifs quand le tiroir est fermé.</td><td class="mono" style="white-space:normal">Cartes affichant les mesures Scope_* (&rarr; Scope &amp; header).</td></tr>
+<tr><td><strong>Panneau de définition</strong></td><td>Panneau latéral qui explique le KPI sélectionné (définition, formule, source, cible), piloté par la table Definitions.</td><td class="mono" style="white-space:normal">Groupe grp_Definition + 1 signet par KPI.</td></tr>
+<tr><td><strong>Catégorie de données « URL de l'image »</strong></td><td>Réglage qui dit à Power BI d'afficher une mesure texte comme une image (visuels SVG).</td><td class="mono" style="white-space:normal">Sélectionner la mesure &gt; Ruban Outils de mesure &gt; Catégorie de données &gt; URL de l'image.</td></tr>
+<tr><td><strong>Carte / Carte KPI</strong></td><td>Le visuel qui affiche un grand chiffre. On copie-colle un modèle depuis la page Bibliothèque.</td><td class="mono" style="white-space:normal">Volet Visualisations &gt; Carte.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="part-divider" id="partie-a">
+  <div class="lab">Partie A · à faire une seule fois</div>
+  <h2>Monter le gabarit — 13 étapes dans l'ordre</h2>
+  <p>Suis les étapes <strong>de 1 à 13, l'une après l'autre</strong>. À la fin tu exportes un fichier
+  <span class="mono">.pbit</span> : c'est ton gabarit, réutilisable pour n'importe quel rapport, sans jamais
+  refaire ce travail. Il ne contient <strong>aucune donnée métier</strong> — juste la mise en page, les couleurs,
+  l'en-tête, le tiroir de filtres et les briques de calcul.</p>
+  <p style="margin-top:10px"><strong>Placer au pixel près ?</strong> Toutes les positions exactes (X, Y, largeur,
+  hauteur) de chaque objet sont dans l'annexe <a href="#ann-geometrie" style="color:#B7E9D3;text-decoration:underline">Coordonnées &amp; placement</a>,
+  à saisir dans <span class="mono">Format &gt; Général &gt; Propriétés</span>.</p>
+</div>
+
+<section id="e1-fichier">
+  <h2>1 · Créer le fichier et régler la taille de la page</h2>
+  <p class="beginner-note">Objectif de l'étape : un fichier vide au bon format (large, 1920 × 1080).</p>
+  <ol class="steps">
+    <li>Ouvre <strong>Power BI Desktop</strong> &gt; <span class="path">Fichier &gt; Nouveau</span>. Une grande page vide s'affiche.</li>
+    <li><strong>Clique une fois sur une zone vide de la page</strong> (le grand rectangle au centre). Il ne faut <strong>rien</strong> avoir de sélectionné — c'est la condition pour voir les réglages de la page.</li>
+    <li>Regarde à droite : volet <span class="path">Visualisations</span> &gt; clique l'onglet <span class="path">Format de la page</span> (l'icône <strong>pinceau</strong>).</li>
+    <li>Déplie <span class="path">Paramètres du canevas</span> &gt; mets <span class="path">Type = 16:9</span>, puis <span class="path">Taille = 1920 x 1080 (Full HD)</span>.</li>
+    <li>En haut, ruban <span class="path">Affichage &gt; Ajuster à la page</span> (pour voir toute la page à l'écran).</li>
+  </ol>
+  <div class="callout trap"><strong>Si tu ne vois pas ces réglages :</strong> c'est que quelque chose est sélectionné.
+  Clique dans le vide de la page et ils réapparaissent.</div>
+  <div class="callout see"><strong>Ce que tu dois voir :</strong> une page paysage large, vide, qui tient
+  entièrement à l'écran. On passe au fond.</div>
+</section>
+
+<section id="e2-fond">
+  <h2>2 · Mettre le fond d'écran</h2>
+  <p class="beginner-note">Objectif : coller l'image de cadre (les bandes blanches) en fond de page.
+  Deux temps : d'abord récupérer l'image, ensuite la poser.</p>
+  <h3>a. Récupère l'image</h3>
+  <p><strong>Clic droit</strong> sur l'image ci-dessous &gt; <em>Enregistrer l'image sous…</em> &gt; nomme-la
+  <span class="mono">BG-CADRE-1920x1080.png</span> (et retiens le dossier).</p>
+  <figure class="tpl-figure">
+    <div class="tpl-mat"><img loading="lazy" alt="BG-CADRE-1920x1080 — fond aux couleurs BNP : en-tête blanche avec le logo BNP Paribas et un filet vert, bande de scope vert clair, filet vert en pied, sur fond gris #F0F1F2" src="data:image/png;base64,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T568/fbb/93f/d2BBx5YrVaHttpyGN/5znd++MMf1mq1/v7+np6eNE3HjBmz7bbbvuMd7zjooIOmTJlSDqOcjHz//feffPLJSZKceuqps2bNKu9Q3nP16tUf+chHVq9enaZpT09Ps9ms1+tbbrnlDjvssPfee++7775pmpYjP++8837yk58kSbLHHnucffbZSZI88cQTxxxzTDmqlStXlpOXx44dO23atH322eeDH/xgR0fHOpU5y7Ijjzzy6aef3m233c4999yhr5YDvv7667/xjW/cc889fX197T+jWm3zzTefNWvWxRdfvLH+ogAAAACAv3TtzQA3yo0O/cnXbl72ZDtAt7cgbEfoWlrbcfzUGZtPO+itb/+7Sduuc35W5L9ZsvBnT/7mfz957yMrnq9Xa+0pt0V7CnV7SYg0zQcGVkmSRp7fePAXPnfHD+5funBUtbNIklZS7DRu8yO33P0f3nVwef7QO5cd9phjjrn00kuTJJk4ceJ73/vevr6+3//+9/fdd19ZS88///zjjz++nHy91VZbPfvss+Xc4bvvvnv33XcviqK3t3fKlCnLli17+9vfPm/evHJdi6lTpy5atChJkmnTpk2ePHnFihUPPvhg+QXuvvvuP/7xj6dOnVou8TE4jDPOOOOrX/1qkiRdXV277757s9l8/PHHlyxZkiTJ6NGjv/Wtbx1zzDF5nhdFUa1WjzjiiB/+8IdJkuy5555z584tU28Zf7u7uydPnrx69eokSbbffvtJkyYtW7Zs/vz55Ufeb7/9rrzyyjFjxtRqtZNOOuncc89NkuSAAw644YYbkiR55JFHpk+fXp45a9asiRMnLl68+N577122bFn5Xtdff/2mm25afgNlnv73f//3/fffv7xk/vz5O+64YznruWzil1122cc//vEkSUaOHDlt2rTu7u6nnnqqv79/6623fuKJJ/7Yv5xb596794x3/ql/dwAAAADAG9eGVnX4oxRJtbvR6Gn29TT7exr9axr9K/u773j6ga/fccXMH37hjucfK4qiP2smSbKoZ/nPfv/Ajx6/9/fdy3abPO30PT541A77dKa13v7eNc3+vmajp9Hf3ehb0+xf02w/aTabc194/JEVz+dZtnrg/o1Gb5GkHdUNTd8eN25cdcDHPvaxK6644uqrr7733nuvueaazs7OVqv1+c9/ftmyZeUqxhMmTKhWqx0d7QU9jj766N7e3qIoOjo6Jk6cWK1WJ0yYUC5DMXhmtVr9t3/7t1tuuWXevHmLFy8+5JBDarXaPffc8w//8A+vXshicBgf+tCHbr311jvvvPP555+/7LLLurq6Vq5c+YlPfOKRRx4ph7Fo0aJrr722Vqt1dHTcfffdc+fOLXNweZ9arTZ4qyuvvPKWW2558MEHFy1atN9++1Wr1V/96lennHJKrdb+QjbddNPytHLkSZIMHz58xIgR1Wp11KhR11xzzeWXX37jjTc+9dRTM2fOrNVqd91117/+678Ovle5gsd5551XqVSGDx+epun5559ffq7yS+jt7T3jjDPSNH3rW9+6cOHC+++//7e//e2CBQvOPffc/ffff3DAAAAAAAAbLUBXKu2CmWd5nrX/y7OsyPOOaj1Jat/Z/9P/ZfPtVjcb9Uqtkbfe+7/Oev9Vp3/s2rM+dM1X/v6qL33o+m9c+/g9fVnWysr/2tfmrVce0yS55vG7V/d2p3mSt7Iiy5Isq6WVjuqGBl9O1y01m81ypYj999+/rL15e5ivtN0sy7q6uqrV6sMPP3z66aeX+/J1dHRkWVaG6XKac3lmlmXlIhhr1qyZMGHCV77ylVarVa1W77vvvu7u7nLO8uAw6vV6eUmr1Wo2m2XdPuqoo3beeedyA8C5c+eW2ffiiy/u6ekpiqKcEH3uuecOzdnlkMpbNRqNVqu1Zs2aLbbY4rTTTitnJd92223NZrvvl8POsqxerw9+wHJVjTRNV65c2RowcuTIXXfdtZwD3mg0yjPLlUAWLFhw0003ldPAkyS56qqrnn/++cF1QlasWPHSSy+Vtypnjtfr9a233vqzn/3sRRddtOGFqgEAAACAN5WNlgvrAwtotJfeyNtrOSdFUU2qzdUrPr7ze4/b6T1n3//zvX/yL+1ljhf/fsELj9eGj67Vh9c6R1aHjUiT9KWVL67pXd3etbBot96BLQnX3iRJ0lae/WbR79pLe+T5wFu0X6ql1Q3PgC6ra5IknZ2dZZN98sknTzzxxN7e3jzPP/e5z02YMKHVapX9NEmSfffd96CDDkqS5Nxzz73zzjtrtVq5z1756mCALu85fPjwjo6O4cOHlytUlNG5q6trsPm+8rW8fKRer3d0dJSZu7u7e/HixdVqewPGcu2LlStXfv/730+S5PTTT99+++3TNP3pT3/6+OOPl9m3DNCD2xV2dnbWarXy3X/729+W54waNWrogIc+KZt7GeWHDRtWq9VWr1593XXXXXnllXmeT5069bjjjivXACmX+5g9e3ar1dp///0/85nPFEWxevXqSy65JE3bq7XkeT5x4sRyBe1Vq1bNmDHjn/7pnxYsWFC+Udm4N9ZfFAAAAADwl26jBehapZZk7aWdBx6TSp5mvWu2Hb/17P2O/cd///7nf3HRvIXzn1j90q+feyzt60+ytNXKs1aeNfOkHS072iNptS9Ms/Yaz+2DWZpkRdpK2j9Jpbxz+9UsTVpJLU1rGwzQg7l21KhRS5cunTp16jbbbHPZZZdNnDjxyiuvPPPMM8tpy4NnVqvV2bNnjxw5siiK4447LsuyESNGDEbnMkAP3vN3v/vdk08+effdd5911lmf/vSn8wEnnHBCOd95aIQtL0/TdPHixU888cT8+fPnzJmz//77L1y4sNVq7bLLLu95z3uSJPnxj3/87LPPjhkz5otf/OJhhx3WXq6kv3/27Nll9h0akcs5zi+88MJjjz02e/bs0047rZwxfdJJJ5UnDFbywdEOXlsUxejRo0888cTNNtvsAx/4wIsvvnjYYYc99NBDW2yxxeC7vPDCC1deeWWSJMcee+wXv/jFcuZ1OTu7LNTVavXSSy/dbrvtWq1WT0/PN7/5zd122+3ggw++6aabBt8RAAAAAGCjBuikkuTZwE/enrycFZ15cupehx35swtm3/7jYcNHp/3NHz9697wXfl/k+cAyGnkxMFd64Ne83ZfbF649OPAkT/Kk/Wp5wiuv5kme1dozgtuDf60Jt4MVuF6vP/LII9tvv/20adOSJFm+fPns2bNvuOGGWq1WTi4urVixYvPNNz/77LOLoliwYMFZZ5215ZZbDr3PoGq1euSRR26zzTZ77rnnqaeeunLlyh133PGiiy763Oc+V+7U9+phVKvVn//859tuu+0uu+xy+OGH33XXXZttttmxxx570003jRo1qtVqXXjhhWXzrdfrRx99dNm+r7jiimXLlpXZd+hIRo4c+cADD0ybNu0f//EfV61atccee/zoRz/62Mc+Vi7BsYE5yPV6ffny5StWrNh5551Hjx6dJMndd9/9pS99qaenJ03TVquVpun3vve95cuXb7vttgcffPBmm2120EEHFUWxaNGiOXPmDK4EvcMOO9xzzz1nnnnmVlttlSRJX1/f9ddfP2vWrKOOOqpctQMAAAAAYKMuwVGtpu3u3F6Co5IXeaNvyoQps+//xZz7b+wYMbbRaBa1ju/+5le3PP1QUq2XAbpsyq/7Z22Ybv9keSWt1MsZ0K+RWwcXYl6xYsVee+11xx13PPTQQ9dcc01XV9cdd9xx0EEH3XnnnYPzgsuJw0VRHH/88eVCHF//+tfnzZuXJEm5TMdgey0XSj7llFO++93vXnrppT//+c8XLFjw4IMPHn/88eUefesMo2zcWZbttddel1xyycUXX3zNNdf8+te/fvjhh7/73e9uttlmRVHccMMN8+fP7+rqOvjgg5ctWzZ69Oh3v/vdlUpl6dKll19+eZqm5RznwVy+fPnyWbNm/f3f/325YeD73ve+D3/4w81msxzk4GlD83opy7JKpXLFFVfcd999DzzwwMEHH/zMM8+cc845H//4x8vpz93d3RdffHGlUnn/+9/f3d29dOnSQw89tEzq3/72t8s1oNM0bTabY8aM+fKXvzx//vzLLrtszz33LL/AK6644qSTTtpYf1EAAAAAwF+6jRagO2rVgfUx2nU4z/IkqT6+ZNH9Cx+qdo5sNpt5liVpbeHip59Z+kKS1tq/DsyS/hN/Wnl1YAe/DYxncI/BVquV53lfX19RFIceeuiJJ55YLtlcLnAxtBGXqfc73/nOpptuunr16scee2wwQJfKM4ui+OAHP3jsscceffTRBx544PTp0yuVymstf1xeXhTFtGnTPvGJT3zyk5889NBDd99997Fjx5ZbBaZp+o1vfCNN097e3pkzZ44bN27s2LHXX399WXtnz57d399frvI8GJSzLCuK4vzzzx81alSSJF/+8pfnzp1brnM99IMPPin7dfmk3H2x0Wi85S1vufTSS0ePHl2tVufMmbNgwYJqtfqDH/zg6aefzvP8nHPOGTdu3Pjx44866qhyk8N58+bdfPPN5SctN2ZsNBqbbLLJUUcddfvtt3/lK18pV+e4+uqrN9ZfFAAAAADwl25Dyyj/UTqrtXKXurTS3i2wo1arV2u9edGO0QNhNi2KJH15xnE7hxbt4+1dBtf3mGzwpayoJmltgysOD+2wlUpl2LBh5a9r1qwpp/E2Go3ySLlyRVmKsyybPHnyBRdc8NGPfrSzs7O/v3/ouhbl8yRJlixZ0mq1siyr1Wrl3V5r+ePBS1avXl1eUq1W05frebVanTt37u23354kySGHHDJ16tTy1TzPr7rqqueee+7xxx//6U9/ethhh7Uj/pCpzWmaTpky5cwzzzz55JOLovjkJz95//33l2NY53MNdufBr6I6IEmScj/G8pxyselvf/vbaZrutNNOBx54YHlOlmXz5s375S9/mabpOeecs99++2VZdvnll8+cOXPbbbctr61Wq6eddto3v/nN7u7ucvEQAAAAAICNGaDrlWp75Y2iSLOkaDUmbDJu98nbXffgrZXOroEZuGtPK/+fvurJHzz4ijRtz7MuktoGZ0C3Wq1yO77ly5cvXbq0v79/2bJl11133QUXXFC26U996lPlmXme12q18mC1Wm21Wh/5yEeuvfbaq6++ularlT23DNBlcS7bbpme/+C2e/39/eUl5Xhefcl5551Xq9XGjRv3ox/9qF6vDx7fbLPNTjnllI6OjvPPP/+www4rw/3gu5c3POGEE773ve89+uijCxYsOOOMM77+9a+XAXroaYMtvvyM5QTn7u7uhx566Ktf/erq1auTJJk1a9YOO+xw/fXXP/roo0mSnHbaaYcffvjgSF544YWtt9662Wz+x3/8x8MPPzx9+vQzzzxz2bJl++2335577rnNNttkWXbNNdesXLkySZJPf/rTG/5CAAAAAIA3j40WoJOkmhZJ0sqTSpq0smGV2sFv2/3aebekSVJN0qydpl8pycU6TwYy84YPvhKj00qS581Ws/GqNY6Hevrpp8tJzd8fMHi8VqvNmDHj9NNP33fffYuiaLVaixYtarVazzzzTLkOcpmkL7zwwttuu+2FF15YtGhRebzZbD7zzDPlPRcvXjx0mekNePbZZ8tLnn766aE7BJZToX/961+Xa1a8+93vrtfrfX195daIlUrlwx/+8Oc///lms3n77bfffPPNM2fOXLhwYXntsmXLyjt0dnaeffbZ73vf+5IkOfvss//2b//28MMPH3zHZ599tjx/5cqV3d3dZbPeddddhw5v8uTJH/rQh/75n/+50Wh84QtfyPO8q6tr3333bbVaRVGkaZpl2aRJk/bZZ58bbrih1Wp96UtfmjNnzuabb75o0aLrBgzeatSoUSeffPKpp576B78TAAAAAOBNYqMF6DzJqkXSzLN2rU3TRrO537a7bj564vNLFiaVatLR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hBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIkSbnfTTmzgAAAAAAvKmZAQ0AAAAAQAgBGgAAAACAEAI0AAAAAAAh0qIoYu4MAAAAAMCbmhnQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABAEuH/B4BMpy1bbJWBAAAAAElFTkSuQmCC"></div>
+    <figcaption><span class="mono">BG-CADRE-1920x1080.png</span> — le fond à utiliser. Le <strong>logo BNP Paribas est déjà intégré</strong> dans la bande d'en-tête ; posé ici sur un damier juste pour qu'on distingue les bords.</figcaption>
+  </figure>
+  <h3>b. Pose-la en fond de page</h3>
+  <ol class="steps">
+    <li><strong>Clique dans le vide de la page</strong> (sinon les réglages n'apparaissent pas, comme à l'étape 1).</li>
+    <li>Volet <span class="path">Visualisations &gt; Format de la page</span> &gt; déplie <span class="path">Arrière-plan du canevas</span>.
+      <div class="where"><b>Attention :</b> bien « Arrière-plan du canevas », <strong>pas</strong> « Papier peint » (le papier peint, c'est la zone grise autour de la page).</div></li>
+    <li><span class="path">Ajouter une image &gt; Parcourir</span> &gt; choisis <span class="mono">BG-CADRE-1920x1080.png</span>.</li>
+    <li>Règle <span class="path">Ajustement = Ajuster</span>, puis <span class="path">Transparence = 0 %</span>.</li>
+  </ol>
+  <div class="callout trap"><strong>Le piège classique :</strong> la transparence est à <strong>100 %</strong> par
+  défaut → l'image reste invisible. Mets bien <strong>0 %</strong>.</div>
+  <div class="callout see"><strong>Ce que tu dois voir :</strong> en haut, une bande blanche avec le
+  <strong>logo BNP Paribas</strong> et un filet vert dessous ; une fine bande vert clair juste en dessous ;
+  et un filet vert en bas de page. C'est le décor du rapport.</div>
+</section>
+
+<section id="e3-theme">
+  <h2>3 · Appliquer le thème (couleurs et polices automatiques)</h2>
+  <p class="beginner-note">Objectif : importer un fichier qui impose d'un coup toutes les couleurs et les polices —
+  tu n'auras plus jamais à choisir une couleur à la main.</p>
+  <ol class="steps">
+    <li>Copie le bloc ci-dessous (bouton <span class="path">Copier</span>).</li>
+    <li>Ouvre le <strong>Bloc-notes</strong> (Notepad), colle, puis <span class="path">Fichier &gt; Enregistrer sous</span> &gt;
+      nom <span class="mono">Reporting_Theme_v1.1.json</span>, avec <span class="path">Encodage = UTF-8</span>.
+      <div class="where"><b>Important :</b> le Bloc-notes, <strong>pas</strong> Word (Word ajoute des caractères invisibles qui font échouer l'import).</div></li>
+    <li>Dans Power BI : ruban <span class="path">Affichage &gt; Thèmes</span> &gt; la petite flèche &gt;
+      <span class="path">Rechercher des thèmes</span> &gt; sélectionne ton fichier.</li>
+  </ol>
+  <div class="callout info">Ce thème est <strong>validé</strong> contre le schéma officiel Power BI (Desktop may2025) : il s'importe sans erreur.</div><div class="code" id="theme-json-code">
+  <div class="code-head">
+    <span class="code-lang">json</span><span class="tag tag-generic">Generic</span>
+    <a class="code-anchor" href="#theme-json-code" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc json">Copier</button>
+  </div>
+  <pre class="code-body"><code>{
+  "name": "Corporate Reporting Theme v1.1",
+  "dataColors": ["#00915A", "#003924", "#22BF84", "#5C6166", "#5DDEAD", "#858D94", "#025C39", "#B4BABF", "#E8F4EF", "#DCDEE0"],
+  "foreground": "#393D40",
+  "foregroundNeutralSecondary": "#5C6166",
+  "foregroundNeutralTertiary": "#858D94",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F0F1F2",
+  "backgroundNeutral": "#DCDEE0",
+  "tableAccent": "#00915A",
+  "good": "#025C39",
+  "neutral": "#C77A0A",
+  "bad": "#C0392B",
+  "maximum": "#003924",
+  "center": "#22BF84",
+  "minimum": "#E8F4EF",
+  "null": "#DCDEE0",
+  "hyperlink": "#00915A",
+  "visitedHyperlink": "#025C39",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#393D40" },
+    "largeTitle": { "fontFace": "Segoe UI Light", "fontSize": 20, "color": "#003924" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 10, "color": "#393D40" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 9, "color": "#393D40" },
+    "callout": { "fontFace": "Segoe UI Light", "fontSize": 30, "color": "#003924" },
+    "smallLabel": { "fontFace": "Segoe UI", "fontSize": 8, "color": "#5C6166" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#DCDEE0" } }, "radius": 0 }],
+        "visualHeader": [{ "show": false }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#393D40" } }, "background": { "solid": { "color": "#FFFFFF" } }, "alignment": "left", "fontSize": 11, "fontFamily": "Segoe UI Semibold" }],
+        "labels": [{ "fontFamily": "Segoe UI", "fontSize": 9, "color": { "solid": { "color": "#393D40" } } }],
+        "categoryAxis": [{ "showAxisTitle": false, "labelColor": { "solid": { "color": "#5C6166" } }, "fontSize": 9, "gridlineShow": false }],
+        "valueAxis": [{ "showAxisTitle": false, "labelColor": { "solid": { "color": "#5C6166" } }, "fontSize": 9, "gridlineColor": { "solid": { "color": "#F0F1F2" } }, "gridlineThickness": 1 }],
+        "legend": [{ "position": "TopLeft", "showTitle": false, "labelColor": { "solid": { "color": "#5C6166" } }, "fontSize": 9 }]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [{ "color": { "solid": { "color": "#F0F1F2" } } }],
+        "background": [{ "color": { "solid": { "color": "#F0F1F2" } }, "transparency": 0 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "fontFamily": "Segoe UI Light", "fontSize": 30, "color": { "solid": { "color": "#003924" } } }],
+        "categoryLabels": [{ "show": true, "fontFamily": "Segoe UI Semibold", "fontSize": 10, "color": { "solid": { "color": "#5C6166" } } }],
+        "title": [{ "show": false }]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "smartNarrative": [{ "show": false }],
+        "calloutValue": [{ "fontFamily": "Segoe UI Light", "fontSize": 30, "fontColor": { "solid": { "color": "#003924" } } }],
+        "referenceLabelTitle": [{ "fontFamily": "Segoe UI", "fontSize": 8, "fontColor": { "solid": { "color": "#5C6166" } } }],
+        "referenceLabelValue": [{ "fontFamily": "Segoe UI Semibold", "fontSize": 9, "fontColor": { "solid": { "color": "#393D40" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [{ "gridVertical": false, "gridHorizontal": true, "gridHorizontalColor": { "solid": { "color": "#F0F1F2" } }, "rowPadding": 3, "outlineColor": { "solid": { "color": "#DCDEE0" } } }],
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#003924" } }, "fontFamily": "Segoe UI Semibold", "fontSize": 9, "alignment": "Left" }],
+        "values": [{ "fontColor": { "solid": { "color": "#393D40" } }, "backColor": { "solid": { "color": "#FFFFFF" } }, "backColorSecondary": { "solid": { "color": "#FAFAFA" } }, "fontFamily": "Segoe UI", "fontSize": 9 }],
+        "total": [{ "fontColor": { "solid": { "color": "#003924" } }, "backColor": { "solid": { "color": "#F0F1F2" } }, "fontFamily": "Segoe UI Semibold", "fontSize": 9 }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#003924" } }, "fontFamily": "Segoe UI Semibold", "fontSize": 9 }],
+        "values": [{ "fontColor": { "solid": { "color": "#393D40" } }, "backColorSecondary": { "solid": { "color": "#FAFAFA" } }, "fontSize": 9 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#B4BABF" } } }],
+        "header": [{ "show": true, "fontColor": { "solid": { "color": "#5C6166" } }, "fontFamily": "Segoe UI Semibold", "fontSize": 8, "background": { "solid": { "color": "#FFFFFF" } } }],
+        "items": [{ "fontColor": { "solid": { "color": "#393D40" } }, "background": { "solid": { "color": "#FFFFFF" } }, "fontSize": 9 }],
+        "selection": [{ "strictSingleSelect": false }]
+      }
+    },
+    "actionButton": {
+      "*": {
+        "text": [{ "fontFamily": "Segoe UI Semibold", "fontSize": 9, "fontColor": { "solid": { "color": "#FFFFFF" } } }],
+        "fill": [{ "show": true, "fillColor": { "solid": { "color": "#00915A" } }, "transparency": 0 }],
+        "outline": [{ "show": false }]
+      }
+    },
+    "shape": {
+      "*": {
+        "fill": [{ "show": true, "fillColor": { "solid": { "color": "#FFFFFF" } } }],
+        "line": [{ "show": true, "lineColor": { "solid": { "color": "#DCDEE0" } }, "weight": 1, "roundEdge": 0 }]
+      }
+    },
+    "pageNavigator": {
+      "*": {
+        "fill": [
+          { "$id": "default", "show": true, "fillColor": { "solid": { "color": "#FFFFFF" } }, "transparency": 100 },
+          { "$id": "hover", "show": true, "fillColor": { "solid": { "color": "#E8F4EF" } }, "transparency": 0 },
+          { "$id": "selected", "show": true, "fillColor": { "solid": { "color": "#E8F4EF" } }, "transparency": 0 },
+          { "$id": "disabled", "show": true, "fillColor": { "solid": { "color": "#FFFFFF" } }, "transparency": 100 }
+        ],
+        "text": [
+          { "$id": "default", "fontFamily": "Segoe UI Semibold", "fontSize": 10, "fontColor": { "solid": { "color": "#5C6166" } }, "horizontalAlignment": "center" },
+          { "$id": "hover", "fontFamily": "Segoe UI Semibold", "fontSize": 10, "fontColor": { "solid": { "color": "#025C39" } } },
+          { "$id": "selected", "fontFamily": "Segoe UI Semibold", "fontSize": 10, "fontColor": { "solid": { "color": "#003924" } } },
+          { "$id": "disabled", "fontFamily": "Segoe UI", "fontSize": 10, "fontColor": { "solid": { "color": "#B4BABF" } } }
+        ],
+        "outline": [
+          { "$id": "default", "show": false },
+          { "$id": "selected", "show": true, "lineColor": { "solid": { "color": "#00915A" } }, "weight": 2, "position": "Bottom", "transparency": 0 }
+        ],
+        "border": [{ "show": false }],
+        "background": [{ "show": false }]
+      }
+    },
+    "bookmarkNavigator": {
+      "*": {
+        "fill": [
+          { "$id": "default", "show": true, "fillColor": { "solid": { "color": "#FFFFFF" } }, "transparency": 100 },
+          { "$id": "hover", "show": true, "fillColor": { "solid": { "color": "#E8F4EF" } }, "transparency": 0 },
+          { "$id": "selected", "show": true, "fillColor": { "solid": { "color": "#E8F4EF" } }, "transparency": 0 }
+        ],
+        "text": [
+          { "$id": "default", "fontFamily": "Segoe UI Semibold", "fontSize": 9.5, "fontColor": { "solid": { "color": "#5C6166" } }, "horizontalAlignment": "left" },
+          { "$id": "hover", "fontColor": { "solid": { "color": "#025C39" } } },
+          { "$id": "selected", "fontColor": { "solid": { "color": "#003924" } } }
+        ],
+        "outline": [
+          { "$id": "default", "show": false },
+          { "$id": "selected", "show": true, "lineColor": { "solid": { "color": "#00915A" } }, "weight": 3, "position": "Left", "transparency": 0 }
+        ],
+        "border": [{ "show": false }],
+        "background": [{ "show": false }]
+      }
+    },
+    "textbox": { "*": { "background": [{ "show": false }] } },
+    "lineChart": { "*": { "lineStyles": [{ "strokeWidth": 2, "showMarker": false }] } },
+    "columnChart": { "*": { "dataPoint": [{ "fill": { "solid": { "color": "#00915A" } } }] } },
+    "barChart": { "*": { "dataPoint": [{ "fill": { "solid": { "color": "#00915A" } } }] } },
+    "treemap": { "*": { "labels": [{ "fontSize": 9 }] } },
+    "kpi": { "*": { "trendline": [{ "show": false }] } }
+  }
+}</code></pre>
+</div><div class="callout warn"><strong>La règle d'or des couleurs.</strong> Le thème pose la palette, mais c'est
+  <strong>toi</strong> qui décides où la couleur va. La règle&nbsp;: le <strong>vert est la couleur de marque et de
+  structure</strong> (en-têtes, filets, valeurs neutres) — il ne signale <strong>jamais</strong> une alerte. On réserve
+  l'<span style="color:var(--ambre);font-weight:700">ambre</span> à « sous la cible / à surveiller » et le
+  <span style="color:var(--rouge);font-weight:700">rouge</span> à « seuil dépassé, action requise ». Une
+  <strong>flèche de tendance</strong> se colore selon le <strong>sens réel</strong>&nbsp;: un taux de dépassement de SLA
+  qui <em>monte</em> est <span style="color:var(--rouge);font-weight:700">rouge</span>, pas vert rassurant. Un tableau
+  de bord se lit d'abord à la couleur, ensuite au chiffre — si tout est vert, plus rien ne ressort.</div>
+  <div class="callout see"><strong>Ce que tu dois voir :</strong> un message « Thème importé ». À l'écran
+  rien ne change encore, mais désormais tes visuels sortiront aux bonnes couleurs tout seuls.</div>
+</section>
+
+<section id="e4-entete">
+  <h2>4 · Poser le titre, le logo et le menu</h2>
+  <p class="beginner-note">Objectif : remplir la bande blanche du haut. Tout se pose <strong>par-dessus</strong> le fond
+  (on ne touche jamais à l'image). Les textes sont <strong>en anglais</strong>.</p>
+  <ol class="steps">
+    <li><strong>Le logo est déjà là.</strong> Le logo BNP Paribas est <strong>intégré dans l'image de fond</strong> (étape 2) — tu n'as rien à poser, passe au titre.</li>
+    <li><strong>Le titre.</strong> Ruban <span class="path">Insertion &gt; Zone de texte</span> &gt; tape <span class="mono">Report title</span>.
+      Pour la police, passe par le <strong>volet de mise en forme</strong> (à droite), section <span class="path">Titre</span> : <span class="path">Segoe UI Semibold</span>, taille <span class="path">15</span>, couleur <span class="mono">#003924</span> (vert foncé). Place la zone <strong>à la même hauteur que le logo</strong> : <span class="mono">X=230, Y=11</span>, taille <span class="mono">620 × 38</span> (le logo fait aussi <span class="mono">Y=11, h=38</span>), puis règle <span class="path">Alignement vertical = Milieu</span>. Le titre se cale alors pile sur le logo. <em>Sinon, fais-le glisser : Power BI affiche un <strong>repère rouge</strong> quand son centre s'aligne sur celui du logo.</em>
+      <div class="where"><b>Astuce police :</b> la mini-barre qui flotte au-dessus de la zone de texte est <strong>limitée</strong> — c'est dans le <span class="path">volet de mise en forme &gt; Titre</span> que tu retrouves « Segoe UI Semibold » et la taille 15. Si une option manque vraiment : <span class="path">Segoe UI</span> + <span class="path">Gras</span>, taille <span class="path">16</span> (ou <span class="path">14</span>) — rendu quasi identique. Vaut pour tous les titres du kit.</div></li>
+    <li><strong>Le sous-titre (optionnel).</strong> Si tu en veux un : ramène d'abord le titre à <span class="mono">620 × 22</span> (garde <span class="mono">X=230, Y=11</span>), puis pose une 2e <span class="path">Zone de texte</span> en <span class="mono">X=230, Y=33</span>, taille <span class="mono">620 × 15</span>, police <span class="path">Segoe UI 10</span>, gris <span class="mono">#5C6166</span> (ex. <span class="mono">Monthly overview</span>). Les deux lignes remplissent alors la hauteur du logo (<span class="mono">11 → 48</span>). <strong>Sans sous-titre</strong>, laisse le titre en <span class="mono">620 × 38</span>.</li>
+    <li><strong>Le menu.</strong> Ruban <span class="path">Insertion &gt; Boutons &gt; Navigateur &gt; Navigateur de page</span>.
+      Une barre d'onglets apparaît &gt; place-la en <span class="mono">X=880, Y=14</span> (taille <span class="mono">560 × 32</span>). Elle se <strong>remplit toute seule</strong> à mesure que tu ajoutes des pages.
+      <div class="where"><b>Le rendre propre</b> (il est moche par défaut) : sélectionne le navigateur &gt; volet <span class="path">Format (mise en forme)</span> &gt; onglet <span class="path">Visuel</span>, puis :
+        <br>• <span class="path">Formes</span> : coins arrondis <span class="mono">0</span> (ou 4) ; <span class="path">Icônes</span> = <strong>désactivées</strong> (texte seul).
+        <br>• <span class="path">Disposition de la grille</span> : orientation <span class="path">Horizontale</span>, espacement <span class="mono">6</span>.
+        <br>• <span class="path">Style</span> : <strong>c'est ici que se règlent le survol et le sélectionné.</strong> Tout en haut de la carte Style, un <strong>menu déroulant</strong> <span class="path">Appliquer les paramètres à</span> (parfois nommé <span class="path">État</span>) permet de <strong>changer d'état</strong>. Choisis un état dans ce menu, PUIS règle <span class="path">Remplissage</span> et <span class="path">Texte</span> juste en dessous (ils ne valent que pour l'état choisi). Répète pour chacun :
+        <br>&nbsp;&nbsp;– <span class="path">Par défaut</span> : Remplissage <strong>désactivé</strong> ; Texte Segoe UI <span class="mono">12</span>, gris <span class="mono">#5C6166</span>.
+        <br>&nbsp;&nbsp;– <span class="path">Au survol</span> : Remplissage <strong>activé</strong> <span class="mono">#E8F4EF</span> ; Texte <span class="mono">#025C39</span>.
+        <br>&nbsp;&nbsp;– <span class="path">Sélectionné</span> : Remplissage <strong>activé</strong> <span class="mono">#003924</span> ; Texte <strong>blanc</strong>, gras (l'onglet actif devient un « plein » vert).</div></li>
+    <li><strong>Renomme la page.</strong> En bas, <strong>double-clic</strong> sur l'onglet de la page &gt; tape <span class="mono">Home</span>. Ce sera la page d'accueil (on la remplit à l'étape 11).</li>
+  </ol>
+  <div class="callout see"><strong>Ce que tu dois voir :</strong> en haut, le logo (déjà dans le fond) + « Report title »
+  + un petit sous-titre, et un menu d'onglets. En bas, l'onglet de page s'appelle « Home ».</div>
+</section>
+
+<section id="e5-tiroir">
+  <h2>5 · Créer le tiroir de filtres</h2>
+  <p class="beginner-note">C'est l'étape la plus longue — on la fait <strong>en entier ici</strong>, clic par clic.
+  <strong>L'idée en une phrase :</strong> un filtre visible mange de la place, donc on range les filtres dans un
+  <strong>panneau qui coulisse</strong>, caché par défaut, qu'on ouvre avec un bouton « Filters ». On le fabrique
+  <strong>une seule fois</strong> dans le gabarit.</p>
+  <p>On procède en 4 temps : <strong>(a)</strong> dessiner le panneau, <strong>(b)</strong> le grouper,
+  <strong>(c)</strong> prendre 2 « photos » (ouvert / fermé), <strong>(d)</strong> brancher les boutons.</p>
+
+  <h3>a. Dessiner le panneau et mettre les filtres dedans</h3>
+  <ol class="steps">
+    <li><strong>Le fond du panneau.</strong> Ruban <span class="path">Insertion &gt; Formes &gt; Rectangle</span> ;
+      place-le en <span class="mono">X=1600, Y=0</span>, taille <span class="mono">320 × 1080</span> (collé au bord droit,
+      pleine hauteur), remplissage <span class="mono">#F0F1F2</span>. <em>Coordonnées de tous les objets du tiroir
+      (bandeau, segments, boutons, voile) &rarr; <a href="#ann-geometrie">annexe Coordonnées</a>.</em></li>
+    <li><strong>Le bandeau titre.</strong> Un 2e rectangle en haut du panneau, hauteur <span class="mono">60</span>, remplissage <span class="mono">#003924</span> ; pose une zone de texte blanche <span class="mono">Filters</span> dessus.</li>
+    <li><strong>Les filtres.</strong> Volet <span class="path">Visualisations &gt; icône Segment</span> (Slicer). Pose un segment <em>dans</em> le panneau, puis fais glisser un champ dedans (commence par la date). Empile les segments les uns sous les autres.
+      <div class="where"><b>Quel type de segment choisir ?</b> &rarr; <a href="#ann-filtres">Annexe : Bibliothèque de filtres</a> (liste déroulante, recherche, multi-sélection…). Pour l'instant, une simple liste déroulante suffit.</div></li>
+    <li><strong>Deux boutons en bas du panneau.</strong> <span class="path">Insertion &gt; Boutons &gt; Bouton vierge</span> ; texte <span class="mono">Apply &amp; close</span> pour le premier, <span class="mono">Clear all</span> pour le second.</li>
+  </ol>
+
+  <h3>b. Tout regrouper en un seul bloc</h3>
+  <ol class="steps">
+    <li>Ouvre <span class="path">Affichage &gt; Volet Sélection</span> (la liste de tous les objets de la page, à droite).</li>
+    <li>Sélectionne <strong>tout le panneau</strong> (le fond + le bandeau + les segments + les 2 boutons) : clique-les l'un après l'autre en maintenant <span class="path">Ctrl</span>.</li>
+    <li><strong>Clic droit &gt; Grouper</strong>. Dans le Volet Sélection, <strong>double-clic sur le groupe</strong> pour le renommer <span class="mono">grp_Filters</span>.</li>
+  </ol>
+
+  <h3>c. Prendre 2 « photos » : panneau ouvert / panneau fermé</h3>
+  <p class="beginner-note">Un <strong>signet</strong> (bookmark) mémorise un état de l'écran. On en prend un « ouvert »
+  et un « fermé », et un bouton bascule de l'un à l'autre.</p>
+  <ol class="steps">
+    <li>Ouvre <span class="path">Affichage &gt; Signets</span>.</li>
+    <li><strong>Photo « ouvert ».</strong> Le panneau étant visible, dans le volet Signets clique <span class="path">Ajouter</span>, renomme le signet <span class="mono">Drawer open</span>.
+      <div class="where"><b>Réglage obligatoire :</b> clic droit sur ce signet &gt; <strong>décoche <span class="path">Données</span></strong>, garde <span class="path">Affichage</span> coché.</div></li>
+    <li><strong>Cacher le panneau.</strong> Dans le <span class="path">Volet Sélection</span>, clique l'<strong>œil</strong> à côté de <span class="mono">grp_Filters</span> pour le masquer. Le panneau disparaît de la page.</li>
+    <li><strong>Photo « fermé ».</strong> Dans Signets &gt; <span class="path">Ajouter</span> &gt; renomme <span class="mono">Drawer closed</span> &gt; clic droit &gt; <strong>décoche Données</strong>, garde Affichage coché.</li>
+  </ol>
+
+  <h3>d. Brancher les boutons</h3>
+  <ol class="steps">
+    <li><strong>Bouton d'ouverture.</strong> Pose un bouton <span class="mono">Filters</span> dans la bande du haut (à droite). Sélectionne-le &gt; volet <span class="path">Format &gt; Action</span> = <span class="path">Activé</span> &gt; <span class="path">Type = Signet</span> &gt; <span class="path">Signet = Drawer open</span>.</li>
+    <li><strong>Fermeture.</strong> Sélectionne le bouton <span class="mono">Apply &amp; close</span> (dans le panneau) &gt; <span class="path">Action</span> &gt; <span class="path">Type = Signet</span> &gt; <span class="path">Signet = Drawer closed</span>.</li>
+  </ol>
+  <div class="callout trap"><strong>Le piège n°1 des signets :</strong> si tu laisses <span class="path">Données</span>
+  <strong>coché</strong>, le signet remet aussi les filtres dans l'état du jour où tu l'as créé (« mes filtres
+  sautent tout seuls »). Toujours <strong>Données décoché, Affichage coché</strong> sur les 2 signets.</div>
+  <div class="callout see"><strong>Ce que tu dois voir :</strong> au départ le panneau est caché. Tu cliques
+  <span class="mono">Filters</span> &rarr; il apparaît. Tu cliques <span class="mono">Apply &amp; close</span> &rarr; il se
+  recache. C'était la partie la plus dure — la suite est plus rapide.</div>
+</section>
+
+<section id="e6-definitions">
+  <h2>6 · Créer la table Definitions</h2>
+  <p class="beginner-note">Objectif : une petite table qui décrit chaque KPI (nom, cible, sens…). C'est elle qui
+  pilotera le panneau (i), le « % de la cible » et le statut. Dans le gabarit, on crée seulement la
+  <strong>structure vide</strong> (les 11 colonnes) ; on la remplira rapport par rapport (voir la Partie B).</p>
+  <ol class="steps">
+    <li>Copie l'en-tête CSV ci-dessous, colle-le dans le <strong>Bloc-notes</strong> et enregistre en
+      <span class="mono">Definitions.csv</span>.</li>
+    <li>Dans Power BI : ruban <span class="path">Accueil &gt; Obtenir les données &gt; Texte/CSV</span> &gt; choisis le fichier &gt; <span class="path">Charger</span>.</li>
+    <li>Dans le volet <span class="path">Données</span>, renomme la table en <span class="mono">Definitions</span> si besoin.</li>
+  </ol>
+  <p>Rôle de chaque colonne :</p>
+  <div class="tbl-wrap"><table class="data">
+    <thead><tr><th>Colonne</th><th>Rôle</th></tr></thead>
+    <tbody>
+<tr><td class="mono">KPI_Id</td><td>Identifiant technique unique du KPI (clé).</td></tr>
+<tr><td class="mono">Measure</td><td>Nom EXACT de la mesure de base dans le modèle.</td></tr>
+<tr><td class="mono">KPI_Name</td><td>Libellé lisible affiché à l'écran.</td></tr>
+<tr><td class="mono">Family</td><td>Regroupement (onglet ou section).</td></tr>
+<tr><td class="mono">Definition</td><td>Phrase qui explique le KPI (panneau de définition).</td></tr>
+<tr><td class="mono">Formula</td><td>Formule lisible, à titre documentaire.</td></tr>
+<tr><td class="mono">Source</td><td>Origine de la donnée.</td></tr>
+<tr><td class="mono">Owner</td><td>Propriétaire métier.</td></tr>
+<tr><td class="mono">TargetValue</td><td>Valeur cible (nombre).</td></tr>
+<tr><td class="mono">Direction</td><td>Sens : min (plus bas = mieux) ou max (plus haut = mieux).</td></tr>
+<tr><td class="mono">Reviewed</td><td>Date de dernière revue (jj/mm/aaaa).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="code" id="definitions-schema">
+  <div class="code-head">
+    <span class="code-lang">csv</span><span class="tag tag-generic">Generic</span><span class="code-title">En-tête CSV (schéma)</span>
+    <a class="code-anchor" href="#definitions-schema" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc csv">Copier</button>
+  </div>
+  <pre class="code-body"><code>KPI_Id;Measure;KPI_Name;Family;Definition;Formula;Source;Owner;TargetValue;Direction;Reviewed</code></pre>
+</div>
+  <div class="callout see"><strong>Ce que tu dois voir :</strong> une table <span class="mono">Definitions</span>
+  à 11 colonnes dans le volet Données (vide de lignes pour l'instant, c'est normal).</div>
+</section>
+
+<section id="e7-panneau"><h2>7 · Le panneau qui explique chaque KPI (le « i »)</h2><p class="beginner-note">Objectif : créer les mesures qui alimenteront un petit panneau d'explication (titre, définition, formule, source, cible). Le KPI sélectionné remplit le panneau tout seul.</p><ol class="steps"><li>Dans le volet <span class="path">Données</span>, clic droit sur une table &gt; <span class="path">Nouvelle mesure</span>.</li><li>Colle <strong>une</strong> mesure du bloc ci-dessous, valide (Entrée), puis recommence pour chacune (range-les dans une table <span class="mono">_Measures</span>).</li></ol><div class="code" id="def-panel-code">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-generic">Generic</span>
+    <a class="code-anchor" href="#def-panel-code" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// DEFINITION PANEL — table _Measures
+// The selected KPI (via bookmark or slicer) drives the whole panel.
+
+Def_Selected_Id = SELECTEDVALUE( Definitions[KPI_Id], "kpi1" )
+
+Def_Title = LOOKUPVALUE( Definitions[KPI_Name], Definitions[KPI_Id], [Def_Selected_Id] )
+
+Def_Text = LOOKUPVALUE( Definitions[Definition], Definitions[KPI_Id], [Def_Selected_Id] )
+
+Def_Formula = LOOKUPVALUE( Definitions[Formula], Definitions[KPI_Id], [Def_Selected_Id] )
+
+Def_Meta =
+VAR d = [Def_Selected_Id]
+RETURN
+    "Source: "   &amp; LOOKUPVALUE( Definitions[Source], Definitions[KPI_Id], d ) &amp; UNICHAR(10) &amp;
+    "Owner: "    &amp; LOOKUPVALUE( Definitions[Owner],  Definitions[KPI_Id], d ) &amp; UNICHAR(10) &amp;
+    "Target: "   &amp; FORMAT( LOOKUPVALUE( Definitions[TargetValue], Definitions[KPI_Id], d ), "#,0.##" ) &amp; UNICHAR(10) &amp;
+    "Reviewed: " &amp; FORMAT( LOOKUPVALUE( Definitions[Reviewed], Definitions[KPI_Id], d ), "DD/MM/YYYY" )</code></pre>
+</div><div class="callout see"><strong>Ce que tu dois voir :</strong> 5 nouvelles mesures <span class="mono">Def_*</span> dans le volet Données. On les affichera plus tard dans des cartes texte à côté d'un bouton (i).</div></section>
+
+<section id="e8-calcul"><h2>8 · Le groupe de calcul (les 6 variantes automatiques)</h2><p class="beginner-note">Objectif : au lieu d'écrire 6 mesures par KPI (valeur, période précédente, delta, delta %, % de la cible, statut), <strong>un seul « groupe de calcul »</strong> les fabrique pour <em>tous</em> les KPI d'un coup. C'est le cœur de l'approche « par configuration ».</p><div class="callout info"><strong>Aucun logiciel à installer :</strong> tout se fait <strong>en natif dans Power BI Desktop</strong> (pas besoin de Tabular Editor).</div><ol class="steps"><li>En haut à gauche, passe en <span class="path">Vue Modèle</span> (l'icône avec des tables reliées).</li><li>Dans le ruban, clique le bouton <span class="path">Groupe de calcul</span>.</li><li>Si Power BI propose d'activer <span class="path">Décourager les mesures implicites</span>, réponds <span class="path">Oui</span> (c'est normal, et voulu : ça oblige à des mesures explicites).</li><li>Un groupe de calcul apparaît avec un 1er élément. Dans le volet <span class="path">Données</span> : <strong>double-clic</strong> sur le groupe &gt; renomme-le <span class="mono">KPI Variant</span> ; <strong>double-clic</strong> sur sa colonne &gt; renomme-la <span class="mono">Variant</span> (c'est elle qu'on posera sur les visuels et les segments).</li><li><strong>1er élément = Value.</strong> Renomme l'élément en <span class="mono">Value</span>, puis dans la <span class="path">barre de formule</span> tape <span class="mono">SELECTEDMEASURE()</span>.</li><li><strong>Les 5 autres.</strong> <span class="path">Clic droit</span> sur la section <span class="path">Éléments de calcul</span> &gt; <span class="path">Nouvel élément de calcul</span> ; renomme, colle la formule. Répète pour <span class="mono">Previous period</span>, <span class="mono">Delta</span>, <span class="mono">Delta %</span>, <span class="mono">% of target</span>, <span class="mono">Status</span> (formules ci-dessous).</li><li><strong>Format du « Delta % ».</strong> Sélectionne l'élément <span class="mono">Delta %</span> &gt; volet <span class="path">Propriétés</span> &gt; active <span class="path">Chaîne de format dynamique</span> &gt; entre <span class="mono">+0.0 %;-0.0 %;0 %</span>.</li></ol><div class="code" id="calc-group-code">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-generic">Generic</span><span class="code-title">Les 6 éléments (à coller un par un)</span>
+    <a class="code-anchor" href="#calc-group-code" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// CALCULATION GROUP "KPI Variant"
+// Model view &gt; new calculation group &gt; create the 6 items below.
+// Only ONE calculation group in the model: time intelligence lives here too.
+// A calculation group discourages implicit measures -&gt; every displayed value must be an explicit measure.
+
+// Item 1 — Value
+SELECTEDMEASURE()
+
+// Item 2 — Previous period
+CALCULATE( SELECTEDMEASURE(), DATEADD( 'Date'[Date], -1, QUARTER ) )
+
+// Item 3 — Delta
+SELECTEDMEASURE() - CALCULATE( SELECTEDMEASURE(), DATEADD( 'Date'[Date], -1, QUARTER ) )
+
+// Item 4 — Delta %   (Format string expression: "+0.0 %;-0.0 %;0 %")
+VAR pp = CALCULATE( SELECTEDMEASURE(), DATEADD( 'Date'[Date], -1, QUARTER ) )
+RETURN DIVIDE( SELECTEDMEASURE() - pp, pp )
+
+// Item 5 — % of target
+DIVIDE(
+    SELECTEDMEASURE(),
+    LOOKUPVALUE( Definitions[TargetValue], Definitions[Measure], SELECTEDMEASURENAME() )
+)
+
+// Item 6 — Status
+VAR v      = SELECTEDMEASURE()
+VAR target = LOOKUPVALUE( Definitions[TargetValue], Definitions[Measure], SELECTEDMEASURENAME() )
+VAR dir    = LOOKUPVALUE( Definitions[Direction],   Definitions[Measure], SELECTEDMEASURENAME() )
+VAR ok     = IF( dir = "min", v &lt;= target, v &gt;= target )
+VAR near   = IF( dir = "min", v &lt;= target * 1.1, v &gt;= target * 0.9 )
+RETURN IF( ok, "ON TARGET", IF( near, "WATCH", "BREACH" ) )</code></pre>
+</div><h3>Finitions (optionnel) — ce que le script faisait, à la main</h3><ul><li><strong>Format d'une mesure :</strong> sélectionne-la &gt; ruban <span class="path">Outils de mesure &gt; Format</span>.</li><li><strong>Ranger une mesure :</strong> volet <span class="path">Propriétés &gt; Dossier d'affichage</span> (ex. <span class="mono">01 Base KPIs</span>, <span class="mono">90 SVG visuals</span>).</li><li><strong>Masquer une colonne technique :</strong> clic droit sur la colonne &gt; <span class="path">Masquer dans la vue Rapport</span>.</li></ul><div class="callout see"><strong>Ce que tu dois voir :</strong> une table <span class="mono">KPI Variant</span> avec une colonne <span class="mono">Variant</span> à 6 valeurs : Value, Previous period, Delta, Delta %, % of target, Status.</div></section>
+
+<section id="e9-scope"><h2>9 · La barre de rappel des filtres actifs</h2><p class="beginner-note">Objectif : sous l'en-tête, une petite ligne de « pastilles » qui rappelle ce qui est filtré quand le tiroir (étape 5) est fermé — plus un compteur sur le bouton Filters.</p><ol class="steps"><li>Crée les mesures ci-dessous : volet <span class="path">Données</span> &gt; clic droit &gt; <span class="path">Nouvelle mesure</span>, colle, valide. Une par une.</li><li>Pose une <span class="path">Carte</span> par mesure <span class="mono">Scope_*</span>, sous la bande du haut, alignées horizontalement.</li><li><strong>La date de refresh (toujours visible).</strong> Pose une <span class="path">Carte</span> <span class="mono">[Header_Refresh]</span> à droite de la barre de rappel (<span class="mono">X=1560, Y=66</span>) : elle affiche la date du dernier rafraîchissement, <strong>en permanence</strong> en haut de page. Toutes les positions &rarr; <a href="#ann-geometrie">annexe Coordonnées</a>.</li><li>Le compteur : pose une <span class="path">Carte</span> <span class="mono">[Filters_Count]</span> par-dessus le bouton Filters, puis désactive son interaction (<span class="path">Format &gt; Général &gt; désactiver l'interaction</span> le cas échéant).</li></ol><div class="callout warn"><strong>À adapter :</strong> ces mesures utilisent des <strong>colonnes-repères</strong> (<span class="mono">Dim1[Value]</span>, <span class="mono">Fact[Category]</span>, <span class="mono">'Refresh'[LoadedAt]</span>…). Remplace-les par les colonnes réelles de ton modèle et renomme les libellés — c'est indiqué en commentaire dans le code.</div><div class="code" id="scope-header-code">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-generic">Generic</span>
+    <a class="code-anchor" href="#scope-header-code" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// SCOPE BAR &amp; HEADER — what the user sees when the drawer is closed.
+// GENERIC: replace the placeholder columns (Dim*[...], Fact[...], 'Refresh'[...])
+// with the real columns of your model. Keep the pattern, rename the labels.
+
+Scope_Period = "Period: " &amp; SELECTEDVALUE( 'Date'[Quarter], "All" )
+
+Scope_Dim1 = "Dimension 1: " &amp; SELECTEDVALUE( Dim1[Value], "All" )
+
+Scope_Dim2 = "Dimension 2: " &amp; SELECTEDVALUE( Dim2[Value], "All" )
+
+Scope_Category =
+"Category: " &amp;
+IF( ISFILTERED( Fact[Category] ),
+    CONCATENATEX( VALUES( Fact[Category] ), Fact[Category], " + " ),
+    "All" )
+
+Filters_Count =
+0 + ISFILTERED( 'Date'[Quarter] ) + ISFILTERED( Fact[Category] )
+  + ISFILTERED( Dim3[Code] )      + ISFILTERED( Dim2[Value] )
+  + ISFILTERED( Dim1[Value] )     + ISFILTERED( Fact[Type] )
+
+Header_Refresh = "DATA AS OF " &amp; FORMAT( MAX( 'Refresh'[LoadedAt] ), "DD/MM/YYYY HH:mm" ) &amp; " CET"
+
+Header_Perimeter =
+"Scope: " &amp; FORMAT( DISTINCTCOUNT( Dim3[Code] ), "#,0" ) &amp; " items · " &amp;
+FORMAT( DISTINCTCOUNT( Fact[Group] ), "#,0" ) &amp; " groups"</code></pre>
+</div><div class="callout see"><strong>Ce que tu dois voir :</strong> sous l'en-tête, une ligne du genre « Period: All · Dimension 1: All … », et un petit chiffre sur le bouton Filters.</div></section>
+
+<section id="e10-badges"><h2>10 · Les badges visuels (pastilles de statut)</h2><p class="beginner-note">Objectif : deux petites images dessinées par une mesure — une pastille de statut (ON TARGET / WATCH / BREACH) et une flèche de variation. Elles marchent pour <strong>n'importe quel KPI</strong> via les mesures-repères <span class="mono">[KPI_Value]</span>, <span class="mono">[KPI_Target]</span>, <span class="mono">[KPI_Direction]</span>.</p><ol class="steps"><li>Crée les 2 mesures ci-dessous (<span class="path">Nouvelle mesure</span>).</li><li>Sélectionne la mesure &gt; ruban <span class="path">Outils de mesure &gt; Catégorie de données &gt; URL de l'image</span>.</li><li>Pose un visuel <span class="path">Image</span> et fais glisser la mesure dans son champ.</li></ol><div class="callout warn">Rappel : dans ce code, le <code>#</code> d'une couleur s'écrit <span class="mono">%23</span> (c'est normal, ne le change pas).</div><div class="code" id="svg-statusbadge">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-generic">Generic</span><span class="code-title">Status badge</span>
+    <a class="code-anchor" href="#svg-statusbadge" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// STATUS BADGE (ON TARGET / WATCH / BREACH) — GENERIC.
+// Works for any KPI via the placeholder measures [KPI_Value], [KPI_Target], [KPI_Direction].
+SVG_StatusBadge =
+VAR v      = [KPI_Value]
+VAR target = [KPI_Target]
+VAR dir    = [KPI_Direction]
+VAR ok     = IF( dir = "min", v &lt;= target, v &gt;= target )
+VAR near   = IF( dir = "min", v &lt;= target * 1.1, v &gt;= target * 0.9 )
+VAR txt    = IF( ok, "ON TARGET", IF( near, "WATCH", "BREACH" ) )
+VAR c      = IF( ok, "%23025C39", IF( near, "%23C77A0A", "%23C0392B" ) )
+VAR w      = LEN( txt ) * 7 + 16
+RETURN
+    "data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='" &amp; w &amp; "' height='18'&gt;" &amp;
+    "&lt;rect width='" &amp; w &amp; "' height='18' fill='" &amp; c &amp; "'/&gt;" &amp;
+    "&lt;text x='" &amp; w / 2 &amp; "' y='13' text-anchor='middle' font-family='Segoe UI' font-size='10' font-weight='700' fill='white'&gt;" &amp; txt &amp; "&lt;/text&gt;&lt;/svg&gt;"</code></pre>
+</div><div class="code" id="svg-delta">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-generic">Generic</span><span class="code-title">Delta</span>
+    <a class="code-anchor" href="#svg-delta" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// DELTA: arrow + variation, colour = good/bad — GENERIC.
+SVG_Delta =
+VAR d    = [KPI_Value] - [KPI_Value PP]
+VAR dir  = [KPI_Direction]
+VAR good = IF( dir = "min", d &lt; 0, d &gt; 0 )
+VAR c    = IF( d = 0, "%235C6166", IF( good, "%23025C39", "%23C0392B" ) )
+VAR arr  = IF( d = 0, "=", IF( d &gt; 0, "▲", "▼" ) )
+RETURN
+    "data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='96' height='16'&gt;" &amp;
+    "&lt;text x='0' y='13' font-family='Segoe UI' font-size='12' font-weight='600' fill='" &amp; c &amp; "'&gt;" &amp; arr &amp; " " &amp; FORMAT( ABS( d ), "0.0" ) &amp; "&lt;/text&gt;&lt;/svg&gt;"</code></pre>
+</div><div class="callout see"><strong>Ce que tu dois voir :</strong> une petite pastille colorée affichant « ON TARGET », « WATCH » ou « BREACH » selon la valeur.</div></section>
+
+<section id="e11-home">
+  <h2>11 · La page d'accueil « Home »</h2>
+  <p class="beginner-note">Objectif : donner à la page « Home » (renommée à l'étape 4) un visage d'accueil : un
+  bandeau, un titre, et des boutons vers les autres pages. <strong>Aucun filtre</strong> ici.</p>
+  <ol class="steps">
+    <li><strong>Le bandeau.</strong> <span class="path">Insertion &gt; Formes &gt; Rectangle</span> vert foncé
+      <span class="mono">#003924</span> le long du bord gauche.</li>
+    <li><strong>Le titre.</strong> Une zone de texte par-dessus, blanche, en gros (via le
+      <span class="path">volet de mise en forme &gt; Titre</span> : <span class="path">Segoe UI Light</span>, taille
+      <span class="path">40</span> ; sinon <span class="path">Segoe UI</span> 40) + une phrase de promesse plus
+      petite en <span class="mono">#B7E9D3</span>.</li>
+    <li><strong>Les tuiles.</strong> Un <span class="path">Bouton vierge</span> par rapport &gt;
+      <span class="path">Action = Navigation de page</span> &gt; choisis la page de destination.
+      <div class="where"><b>Nomme tes pages par thème, pas par visuel.</b> Une page = une question métier. Trame de
+        départ éprouvée, à adapter&nbsp;: <span class="mono">Home</span> · <span class="mono">Vue d'ensemble</span> ·
+        <span class="mono">Performance &amp; délais</span> · <span class="mono">Anomalies</span> ·
+        <span class="mono">Ancienneté &amp; relances</span> · <span class="mono">Enquêtes &amp; satisfaction</span>.
+        Le menu (étape 4) affiche ces noms automatiquement — d'où l'intérêt qu'ils soient courts et parlants.</div></li>
+    <li><strong>Bande d'état en bas.</strong> Une <span class="path">Carte</span> liée à
+      <span class="mono">[Header_Refresh]</span> (date du dernier rafraîchissement).</li>
+  </ol>
+  <div class="callout see"><strong>Ce que tu dois voir :</strong> une page d'accueil avec un bandeau, un grand
+  titre, et des boutons qui mènent aux autres pages quand tu les cliques (en mode lecture).</div>
+</section>
+
+<section id="e12-aide"><h2>12 · Le menu d'aide (version, équipe, contact)</h2><p class="beginner-note">Objectif : un petit bouton <span class="mono">?</span> dans un coin qui ouvre une pop-up « À propos » — <strong>version</strong> du rapport, <strong>équipe</strong> en charge et un <strong>lien de contact</strong> (mailto). La <strong>date de refresh</strong>, elle, reste <strong>toujours affichée</strong> dans l'en-tête (étape 9) — pas dans la pop-up.</p><p>La pop-up se fabrique <strong>exactement comme le tiroir de l'étape 5</strong> : un petit panneau groupé + 2 signets (ouvert / fermé) + un bouton pour basculer.</p><ol class="steps"><li><strong>Les 3 textes.</strong> Crée 3 mesures (<span class="path">Nouvelle mesure</span>) — adapte le texte à ton rapport (code ci-dessous).</li><li><strong>Le bouton d'aide.</strong> <span class="path">Insertion &gt; Boutons &gt; Bouton vierge</span>, texte <span class="mono">?</span> ; place-le dans un coin (ex. à droite de l'en-tête, à côté du bouton Filters).</li><li><strong>Le panneau.</strong> Un petit rectangle en <span class="mono">X=780, Y=430</span> (taille <span class="mono">360 × 210</span>) avec : une carte <span class="mono">[About_Version]</span>, une carte <span class="mono">[About_Team]</span>, un bouton <span class="mono">Contact</span>, et une croix <span class="mono">×</span> en haut à droite. Sélectionne le tout &gt; clic droit &gt; <span class="path">Grouper</span> &gt; renomme <span class="mono">grp_About</span>. <em>Positions des cartes et boutons &rarr; <a href="#ann-geometrie">annexe Coordonnées</a>.</em></li><li><strong>Le mailto.</strong> Sélectionne le bouton <span class="mono">Contact</span> &gt; volet <span class="path">Format &gt; Action</span> &gt; <span class="path">Type = URL Web</span> &gt; colle <span class="mono">mailto:reporting-team@company.com?subject=Report%20question</span> (mets ton adresse).</li><li><strong>2 signets.</strong> Comme à l'étape 5 : panneau visible &rarr; signet <span class="mono">About open</span> ; panneau masqué (l'œil dans le Volet Sélection) &rarr; signet <span class="mono">About closed</span>. Sur les 2 : <strong>Données décoché, Affichage coché</strong>.</li><li><strong>Brancher.</strong> Bouton <span class="mono">?</span> &gt; Action = Signet = <span class="mono">About open</span> ; la croix <span class="mono">×</span> &gt; Action = Signet = <span class="mono">About closed</span>.</li></ol><div class="code" id="about-code">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-generic">Generic</span>
+    <a class="code-anchor" href="#about-code" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// ABOUT / HELP PANEL — table _Measures. Free text: edit to match your report.
+// The refresh date is NOT here: it stays permanently in the header (see step 9, [Header_Refresh]).
+
+About_Version = "Report v1.0"
+
+About_Team = "Owner: Data &amp; Reporting team"
+
+About_Contact = "reporting-team@company.com"</code></pre>
+</div><div class="callout see"><strong>Ce que tu dois voir :</strong> un clic sur <span class="mono">?</span> ouvre un petit panneau avec la version, l'équipe et un bouton Contact ; le bouton Contact ouvre un nouvel e-mail pré-adressé. La date de refresh reste, elle, visible dans l'en-tête.</div></section>
+
+<section id="e13-export">
+  <h2>13 · Vérifier et exporter le gabarit (.pbit)</h2>
+  <p class="beginner-note">Dernière étape : cocher la petite revue, puis enregistrer le gabarit. L'état des cases
+  est mémorisé dans ce navigateur.</p>
+  <h3>a. Passe la revue</h3>
+  <ul class="checklist">
+<li><label><input type="checkbox" data-ck="ck0"><span>Thème appliqué, zéro couleur saisie à la main</span></label></li>
+<li><label><input type="checkbox" data-ck="ck1"><span>Canevas 1920 × 1080, rien qui dépasse, pas de scroll horizontal</span></label></li>
+<li><label><input type="checkbox" data-ck="ck2"><span>Aucun segment visible en permanence sur la page</span></label></li>
+<li><label><input type="checkbox" data-ck="ck3"><span>Barre de rappel des filtres correcte tiroir fermé</span></label></li>
+<li><label><input type="checkbox" data-ck="ck4"><span>Un (i) par KPI, relié au panneau partagé</span></label></li>
+<li><label><input type="checkbox" data-ck="ck5"><span>Chaque pourcentage accompagné de son dénominateur</span></label></li>
+<li><label><input type="checkbox" data-ck="ck6"><span>Cible affichée ; ambre hors cible, rouge en dépassement</span></label></li>
+<li><label><input type="checkbox" data-ck="ck7"><span>Vert = une série ; rouge / ambre = statut uniquement</span></label></li>
+<li><label><input type="checkbox" data-ck="ck8"><span>Aucun texte sous 8 pt</span></label></li>
+<li><label><input type="checkbox" data-ck="ck9"><span>Menu = navigateur de page ; 6 onglets maximum</span></label></li>
+<li><label><input type="checkbox" data-ck="ck10"><span>Pages techniques masquées, drillthrough hors barre d'onglets</span></label></li>
+<li><label><input type="checkbox" data-ck="ck11"><span>Signets en Données décoché / Affichage coché</span></label></li>
+<li><label><input type="checkbox" data-ck="ck12"><span>Date de rafraîchissement visible dans l'en-tête</span></label></li>
+<li><label><input type="checkbox" data-ck="ck13"><span>Fond et bordure désactivés sur les visuels posés sur le fond</span></label></li>
+  </ul>
+  <button type="button" class="check-reset noprint">Tout décocher</button>
+  <h3>b. Exporte le .pbit</h3>
+  <ol class="steps">
+    <li><span class="path">Fichier &gt; Exporter &gt; Modèle Power BI</span> &gt; nomme-le
+      <span class="mono">Report_Template_v1.0.pbit</span> (dossier d'équipe, en lecture seule).</li>
+  </ol>
+  <div class="callout see"><strong>Fini !</strong> Le gabarit est terminé et réutilisable. La <strong>Partie B</strong>
+  ci-dessous montre comment s'en servir sur un sujet concret (l'ITSM) — c'est ça que tu testeras.</div>
+</section>
+
+<div class="part-divider" id="partie-b">
+  <div class="lab">Partie B</div>
+  <h2>An example — implémentation ITSM</h2>
+  <p>Un exemple concret construit <strong>à partir du gabarit</strong> : on ouvre le <span class="mono">.pbit</span>,
+  on remplit la table Definitions, on écrit les mesures de base, on pose les visuels. Ici le sujet est l'ITSM
+  (incidents, SLA, changements) — remplace-le par le tien. Tout ce qui suit porte le badge
+  <span class="tag tag-example">ITSM example</span>.</p>
+</div>
+
+<section id="itsm-definitions">
+  <h2>B1 · Table Definitions remplie (exemple)</h2>
+  <p>Le <strong>schéma générique</strong> (Partie A) rempli avec 6 KPI ITSM. Séparateur <code>;</code> — le CSV complet est copiable ci-dessous.</p>
+  <div class="tbl-wrap"><table class="data">
+    <thead><tr><th>Measure</th><th>KPI name</th><th>Family</th><th>Definition</th><th>Target</th><th>Dir.</th></tr></thead>
+    <tbody>
+<tr><td>% P1+P2 incidents</td><td>% P1+P2 incidents</td><td>Incidents</td><td>Share of incidents opened in the period whose priority at closure is P1 or P2.</td><td>0,06</td><td>min</td></tr>
+<tr><td>MTTR</td><td>MTTR - mean time to restore</td><td>Incidents</td><td>Average time in working hours between incident creation and service restoration.</td><td>8</td><td>min</td></tr>
+<tr><td>SLA compliance</td><td>SLA compliance</td><td>SLA &amp; ageing</td><td>Share of tickets resolved within the contractual target for their priority and service.</td><td>0,95</td><td>max</td></tr>
+<tr><td>Backlog &gt; 6 months</td><td>Backlog over 6 months</td><td>SLA &amp; ageing</td><td>Tickets still open at period end created more than 182 days before that date.</td><td>20</td><td>min</td></tr>
+<tr><td>% changes generating an incident</td><td>% changes generating an incident</td><td>Changes</td><td>Share of changes closed in the period linked to at least one incident created within 72h.</td><td>0,02</td><td>min</td></tr>
+<tr><td>Anomaly rate</td><td>Anomaly rate</td><td>Data quality</td><td>Share of tickets created in the period failing at least one of the 9 completeness rules.</td><td>0,20</td><td>min</td></tr>
+    </tbody>
+  </table></div>
+  <div class="code" id="itsm-definitions-csv">
+  <div class="code-head">
+    <span class="code-lang">csv</span><span class="tag tag-example">ITSM example</span><span class="code-title">Definitions.csv (ITSM)</span>
+    <a class="code-anchor" href="#itsm-definitions-csv" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc csv">Copier</button>
+  </div>
+  <pre class="code-body"><code>KPI_Id;Measure;KPI_Name;Family;Definition;Formula;Source;Owner;TargetValue;Direction;Reviewed
+p1p2;% P1+P2 incidents;% P1+P2 incidents;Incidents;Share of incidents opened in the period whose priority at closure is P1 or P2.;DIVIDE([P1+P2 opened];[Incidents opened]);ITSM tool - incident table;Service Management;0,06;min;30/06/2026
+mttr;MTTR;MTTR - mean time to restore;Incidents;Average time in working hours between incident creation and service restoration.;AVERAGEX(Resolved;[WorkingHours]);ITSM tool - incident table;Production;8;min;12/05/2026
+sla;SLA compliance;SLA compliance;SLA &amp; ageing;Share of tickets resolved within the contractual target for their priority and service.;DIVIDE([Resolved within SLA];[Resolved tickets]);ITSM tool - SLA engine;Service Management;0,95;max;30/06/2026
+backlog;Backlog &gt; 6 months;Backlog over 6 months;SLA &amp; ageing;Tickets still open at period end created more than 182 days before that date.;CALCULATE([Open tickets];Ticket[AgeDays] &gt; 182);ITSM tool - task table;Service Delivery;20;min;30/06/2026
+chg;% changes generating an incident;% changes generating an incident;Changes;Share of changes closed in the period linked to at least one incident created within 72h.;DIVIDE([Changes with linked incident];[Changes closed]);ITSM tool - change + incident;Change Management;0,02;min;18/07/2026
+anomaly;Anomaly rate;Anomaly rate;Data quality;Share of tickets created in the period failing at least one of the 9 completeness rules.;DIVIDE([Tickets with anomaly];[Tickets created]);ITSM tool + rules table;Reporting team;0,20;min;01/08/2026</code></pre>
+</div>
+</section>
+
+<section id="itsm-measures"><h2>B2 · Mesures de base (exemple)</h2><p>Une mesure de base par KPI, nommée EXACTEMENT comme <span class="mono">Definitions[Measure]</span>. Les variantes (delta, statut…) viennent du groupe de calcul générique.</p><div class="code" id="itsm-base-code">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-example">ITSM example</span>
+    <a class="code-anchor" href="#itsm-base-code" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// One BASE measure per KPI, named EXACTLY like Definitions[Measure].
+// No delta / previous-period / status measure: those come from the calculation group.
+
+[% P1+P2 incidents] =
+DIVIDE(
+    CALCULATE( [Incidents opened], Ticket[Priority] IN { "P1", "P2" } ),
+    [Incidents opened]
+)
+
+// Variants are applied via the visual filter on 'KPI Variant'[Variant]:
+//   Value | Previous period | Delta | Delta % | % of target | Status</code></pre>
+</div></section>
+
+<section id="itsm-svg"><h2>B3 · Mesures SVG spécifiques (exemple)</h2><p>Ces visuels SVG référencent des tables du modèle ITSM (<span class="mono">Ticket[Priority]</span>, <span class="mono">[Incidents opened]</span>…). À réécrire selon ton sujet — les 2 badges génériques (<a href="#e10-badges">étape 10</a>) marchent sans changement.</p><div class="where"><b>Où :</b> même méthode qu'en A9 — mesure &gt; <span class="path">Outils de mesure &gt; Catégorie de données &gt; URL de l'image</span>.</div><div class="code" id="itsm-svg-sparkline">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-example">ITSM example</span><span class="code-title">Sparkline</span>
+    <a class="code-anchor" href="#itsm-svg-sparkline" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// SPARKLINE over 8 periods — ITSM example (references [Incidents opened]).
+SVG_Sparkline =
+VAR Pts  = 8
+VAR T    = TOPN( Pts, ALLSELECTED( 'Date'[YearMonth] ), 'Date'[YearMonth], DESC )
+VAR Vals = ADDCOLUMNS( T, "@v", CALCULATE( [Incidents opened] ) )
+VAR MaxV = MAXX( Vals, [@v] )
+VAR Bars =
+    CONCATENATEX(
+        ADDCOLUMNS( Vals, "@i", RANKX( Vals, 'Date'[YearMonth],, ASC ) ),
+        "&lt;rect x='" &amp; ( [@i] - 1 ) * 13 &amp; "' y='" &amp; 34 - DIVIDE( [@v], MaxV ) * 34 &amp;
+        "' width='10' height='" &amp; DIVIDE( [@v], MaxV ) * 34 &amp;
+        "' fill='" &amp; IF( [@i] = Pts, "%2300915A", "%23B7E9D3" ) &amp; "'/&gt;", ""
+    )
+RETURN
+    "data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='104' height='34'&gt;" &amp; Bars &amp; "&lt;/svg&gt;"</code></pre>
+</div><div class="code" id="itsm-svg-bullet">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-example">ITSM example</span><span class="code-title">Bullet</span>
+    <a class="code-anchor" href="#itsm-svg-bullet" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// BULLET: actual vs target (replaces gauges) — ITSM example.
+SVG_Bullet =
+VAR v      = [SLA compliance]
+VAR target = [SLA target]
+VAR W      = 220
+VAR Fill   = IF( v &gt;= target, "%2300915A", IF( v &gt;= target * 0.95, "%23C77A0A", "%23C0392B" ) )
+VAR Bar    = "&lt;rect x='0' y='3' width='" &amp; W &amp; "' height='22' fill='%23F0F1F2'/&gt;" &amp;
+             "&lt;rect x='0' y='3' width='" &amp; ROUND( v * W, 0 ) &amp; "' height='22' fill='" &amp; Fill &amp; "'/&gt;"
+VAR Tick   = "&lt;rect x='" &amp; ROUND( target * W, 0 ) &amp; "' y='0' width='2' height='28' fill='%23003924'/&gt;"
+VAR Label  = "&lt;text x='8' y='18' font-family='Segoe UI' font-size='11' font-weight='700' fill='white'&gt;" &amp; FORMAT( v, "0.0%" ) &amp; "&lt;/text&gt;"
+RETURN
+    "data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='" &amp; W &amp; "' height='28'&gt;" &amp; Bar &amp; Tick &amp; Label &amp; "&lt;/svg&gt;"</code></pre>
+</div><div class="code" id="itsm-svg-prio">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-example">ITSM example</span><span class="code-title">Priority badge</span>
+    <a class="code-anchor" href="#itsm-svg-prio" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// PRIORITY BADGE — ITSM example (references Ticket[Priority]).
+SVG_PrioBadge =
+VAR p = SELECTEDVALUE( Ticket[Priority] )
+VAR c = SWITCH( p, "P1", "%237E2A20", "P2", "%23C0392B", "P3", "%23C77A0A", "%235C6166" )
+RETURN
+    "data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='44' height='18'&gt;" &amp;
+    "&lt;rect width='44' height='18' fill='" &amp; c &amp; "'/&gt;" &amp;
+    "&lt;text x='22' y='13' text-anchor='middle' font-family='Segoe UI' font-size='10' font-weight='700' fill='white'&gt;" &amp; p &amp; "&lt;/text&gt;&lt;/svg&gt;"</code></pre>
+</div><div class="code" id="itsm-svg-minibar">
+  <div class="code-head">
+    <span class="code-lang">dax</span><span class="tag tag-example">ITSM example</span><span class="code-title">Mini bar</span>
+    <a class="code-anchor" href="#itsm-svg-minibar" title="Lien direct vers ce bloc" aria-label="Lien direct">#</a>
+    <button type="button" class="copy-btn" aria-label="Copier le bloc dax">Copier</button>
+  </div>
+  <pre class="code-body"><code>// IN-CELL MINI BAR — ITSM example (references [Opened], Ticket[Priority]).
+SVG_MiniBar =
+VAR v   = [Opened]
+VAR max = MAXX( ALLSELECTED( Ticket[Priority] ), [Opened] )
+VAR w   = 120
+RETURN
+    "data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='" &amp; w &amp; "' height='12'&gt;" &amp;
+    "&lt;rect width='" &amp; w &amp; "' height='12' fill='%23F0F1F2'/&gt;" &amp;
+    "&lt;rect width='" &amp; ROUND( DIVIDE( v, max ) * w, 0 ) &amp; "' height='12' fill='%2300915A'/&gt;&lt;/svg&gt;"</code></pre>
+</div></section>
+
+<section id="itsm-visuals">
+  <h2>B4 · Poser les visuels</h2>
+  <ol class="steps">
+    <li>Page <span class="mono">_Library</span> &gt; sélectionner un pattern &gt; Ctrl+C &gt; page cible &gt; Coller.
+      Remplace le champ par ta mesure de base ; variantes = filtre du visuel sur <span class="mono">'KPI Variant'[Variant]</span>.</li>
+    <li>Bande KPI <span class="mono">Y=112, H=180</span>, gouttière 14 ; les 5 cartes en <span class="mono">X=20 / 398 / 776 / 1154 / 1532</span> (largeur 364) — <a href="#ann-geometrie">annexe Coordonnées</a>. Corps libre à partir de <span class="mono">Y=306</span>.</li>
+    <li>Désactive fond <strong>et</strong> bordure de chaque visuel.
+      <div class="where"><b>Où :</b> visuel sélectionné &gt; <span class="path">Visualisations &gt; Format (pinceau) &gt; Effets</span> : <span class="path">Arrière-plan</span> Désactivé, <span class="path">Bordure</span> Désactivé.</div></li>
+    <li>Contrôle : titre, dénominateur, cible, rien sous 8 pt, pas de scroll horizontal, puis passe la <a href="#e13-export">revue de l'étape 13</a>.</li>
+  </ol>
+  <div class="callout info">Une fois validé : URL avec <span class="mono">?rs:Command=Render&amp;rc:Toolbar=false</span>, puis ajouter la ligne dans la page d'accueil.</div>
+</section>
+
+<div class="part-divider" id="annexes">
+  <div class="lab">Annexes · à consulter au besoin</div>
+  <h2>Bibliothèques et repères</h2>
+  <p>Des tableaux de référence, <strong>hors du fil des étapes</strong>. Viens ici quand tu ajoutes un filtre,
+  choisis un visuel, ou veux les coordonnées exactes des objets.</p>
+</div>
+
+<section id="ann-filtres">
+  <h2>Bibliothèque de filtres</h2>
+  <p>Quel type de segment poser dans le tiroir (<a href="#e5-tiroir">étape 5</a>) selon le besoin.</p>
+  <div class="tbl-wrap"><table class="data">
+    <thead><tr><th>Bloc</th><th>Type de segment</th><th>Haut.</th><th>Quand / réglages</th></tr></thead>
+    <tbody>
+<tr><td class="mono">flt-period</td><td>liste déroulante</td><td>36 px</td><td>Trimestre/mois, sélection unique, « Sélectionner tout » décoché. Toujours le premier du tiroir.</td></tr>
+<tr><td class="mono">flt-period-relative</td><td>date relative</td><td>36 px</td><td>« 12 derniers mois glissants » (pages de tendance). Jamais avec flt-period dans le même tiroir.</td></tr>
+<tr><td class="mono">flt-hierarchy</td><td>liste déroulante hiérarchique</td><td>36 px</td><td>Une hiérarchie (ex. Dim1 &gt; Dim2 &gt; Dim3). UN segment, pas trois.</td></tr>
+<tr><td class="mono">flt-search</td><td>liste + barre de recherche</td><td>36 px</td><td>Dès que la liste dépasse 20 valeurs.</td></tr>
+<tr><td class="mono">flt-multi</td><td>liste multi-sélection</td><td>36 px</td><td>Groupes, types. « Sélection multiple avec CTRL » décoché.</td></tr>
+<tr><td class="mono">flt-buttons</td><td>segment en tuiles</td><td>58 px</td><td>2 à 5 valeurs courtes, horizontal, 4 par ligne.</td></tr>
+<tr><td class="mono">flt-range</td><td>curseur numérique</td><td>48 px</td><td>Ancienneté, montants ; bornes affichées.</td></tr>
+<tr><td class="mono">flt-toggle</td><td>segment 2 états</td><td>36 px</td><td>Ouvert/Clos, Avec/Sans. Colonne booléenne dédiée au modèle.</td></tr>
+<tr><td class="mono">flt-measure</td><td>paramètre de champ</td><td>36 px</td><td>« Quel KPI afficher ? » : un graphique au lieu de six.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><strong>Ordre imposé dans le tiroir</strong> (identique dans tous les rapports) :
+  Période &gt; Dimension 1 &gt; Dimension 2 &gt; Dimension 3 &gt; Type &gt; Catégorie &gt; Ancienneté.
+  7 segments maximum. Au-delà, c'est un problème de périmètre, pas de filtre.</div>
+</section>
+
+<section id="ann-visuels">
+  <h2>Bibliothèque de visuels</h2>
+  <p>Les représentations autorisées, à copier-coller depuis la page <span class="mono">_Library</span> du gabarit.
+  On copie le visuel et on change la mesure — on ne redessine pas.</p>
+  <div class="tbl-wrap"><table class="data">
+    <thead><tr><th>Visuel</th><th>Type</th><th>Taille</th><th>Quand / ce qu'on lie</th></tr></thead>
+    <tbody>
+<tr><td>Carte KPI direction</td><td>natif</td><td class="mono">364 × 180</td><td>5 max/page, valeur 30 pt Light</td></tr>
+<tr><td>Carte KPI dense</td><td>natif</td><td class="mono">302 × 104</td><td>6 max/rangée, filet 3 px = famille</td></tr>
+<tr><td>Sparkline</td><td>SVG</td><td class="mono">104 × 34</td><td>Tendance (SVG_Sparkline)</td></tr>
+<tr><td>Bullet cible</td><td>SVG</td><td class="mono">220 × 28</td><td>Remplace les jauges (SVG_Bullet)</td></tr>
+<tr><td>Badge de statut</td><td>SVG</td><td class="mono">auto × 18</td><td>ON TARGET / WATCH / BREACH (SVG_StatusBadge, générique)</td></tr>
+<tr><td>Delta</td><td>SVG</td><td class="mono">96 × 16</td><td>Flèche + variation (SVG_Delta, générique)</td></tr>
+<tr><td>Barre horizontale</td><td>natif</td><td class="mono">libre</td><td>Classement, 1 couleur, 5-8 barres</td></tr>
+<tr><td>Colonnes + ligne</td><td>natif</td><td class="mono">libre</td><td>Volume + taux, seul double axe autorisé</td></tr>
+<tr><td>Table à barres</td><td>natif</td><td class="mono">libre</td><td>Matrice + barres de données, en-tête #003924</td></tr>
+<tr><td>Heatmap</td><td>natif</td><td class="mono">libre</td><td>Matrice + règles de couleur (6 paliers)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout info"><strong>Réglages de lisibilité — à appliquer à chaque graphe.</strong> Un graphe doit se
+    comprendre sans revenir au tableau. Trois réglages par défaut, dans le <span class="path">volet Format du visuel</span>&nbsp;:
+    <br>• <strong>Lignes de la grille</strong> activées (<span class="path">Axe Y &gt; Lignes du quadrillage</span>), fines et
+      grises <span class="mono">#EDF0F2</span> — l'œil raccroche les valeurs.
+    <br>• <strong>Axes chiffrés</strong> visibles (<span class="path">Axe X</span> et <span class="path">Axe Y</span> activés,
+      titres masqués si le libellé du visuel suffit) plutôt que des étiquettes de données partout.
+    <br>• <strong>Légende complète</strong> (<span class="path">Légende</span> activée, en bas) qui nomme
+      <strong>chaque</strong> série ou catégorie ; si le visuel le permet, on y montre aussi la valeur. Jamais une couleur
+      sans son étiquette.
+    <br>Et on garde la règle couleur de l'<a href="#e3-theme">étape 3</a>&nbsp;: vert = structure, ambre/rouge = seuils.</div>
+</section>
+
+<section id="ann-geometrie">
+  <h2>Coordonnées &amp; placement — 1920 × 1080</h2>
+  <p>Position exacte de <strong>chaque objet</strong>, en <strong>pixels</strong>. Tout est calé sur le fond
+  (étape 2) : logo baké à gauche, en-tête 0–60, bande de scope 60–94, pied 1054–1080.</p>
+  <div class="callout info"><strong>Où saisir ces valeurs :</strong> sélectionne l'objet &gt; volet
+  <span class="path">Format (mise en forme) &gt; Général &gt; Propriétés</span> : <span class="path">Position</span>
+  (Horizontal = <span class="mono">X</span>, Vertical = <span class="mono">Y</span>) et
+  <span class="path">Taille</span> (<span class="mono">Largeur</span>, <span class="mono">Hauteur</span>). Tout en pixels.</div>
+  <h3>Bandes du fond (jamais modifiées)</h3>
+  <div class="tbl-wrap"><table class="data">
+    <thead><tr><th>Élément</th><th>Position</th><th>Hauteur</th><th>Style</th></tr></thead>
+    <tbody>
+<tr><td>Bande d'en-tête</td><td class="mono">y=0</td><td class="mono">h=60</td><td>blanc, logo BNP à gauche, filet bas vert #00915A</td></tr>
+<tr><td>Bande de scope</td><td class="mono">y=60</td><td class="mono">h=34</td><td>vert clair #E8F4EF, filet bas #DCDEE0</td></tr>
+<tr><td>Pied de page</td><td class="mono">y=1054</td><td class="mono">h=26</td><td>blanc, filet haut vert #00915A</td></tr>
+<tr><td>Fond de page</td><td class="mono">—</td><td class="mono">—</td><td>#F0F1F2</td></tr>
+    </tbody>
+  </table></div>
+  <h3>En-tête (étapes 4, 5, 12)</h3><div class="tbl-wrap"><table class="data"><thead><tr><th>Objet</th><th>X</th><th>Y</th><th>Largeur</th><th>Hauteur</th></tr></thead><tbody><tr><td>Logo (déjà dans le fond)</td><td class="mono">24</td><td class="mono">11</td><td class="mono">174</td><td class="mono">38</td></tr>
+<tr><td>Trait de séparation (déjà dans le fond)</td><td class="mono">214</td><td class="mono">15</td><td class="mono">1</td><td class="mono">30</td></tr>
+<tr><td>Titre « Report title » (align. vertical Milieu)</td><td class="mono">230</td><td class="mono">11</td><td class="mono">620</td><td class="mono">38</td></tr>
+<tr><td>Sous-titre optionnel (alors titre H=22)</td><td class="mono">230</td><td class="mono">33</td><td class="mono">620</td><td class="mono">15</td></tr>
+<tr><td>Menu (navigateur de page)</td><td class="mono">880</td><td class="mono">14</td><td class="mono">560</td><td class="mono">32</td></tr>
+<tr><td>Bouton Filters</td><td class="mono">1610</td><td class="mono">14</td><td class="mono">120</td><td class="mono">32</td></tr>
+<tr><td>Bouton d'aide « ? »</td><td class="mono">1746</td><td class="mono">14</td><td class="mono">32</td><td class="mono">32</td></tr></tbody></table></div>
+  <h3>Barre de rappel / scope (étape 9)</h3><div class="tbl-wrap"><table class="data"><thead><tr><th>Objet</th><th>X</th><th>Y</th><th>Largeur</th><th>Hauteur</th></tr></thead><tbody><tr><td>Carte Scope_Period</td><td class="mono">20</td><td class="mono">66</td><td class="mono">240</td><td class="mono">22</td></tr>
+<tr><td>Carte Scope_Dim1</td><td class="mono">270</td><td class="mono">66</td><td class="mono">240</td><td class="mono">22</td></tr>
+<tr><td>Carte Scope_Dim2</td><td class="mono">520</td><td class="mono">66</td><td class="mono">240</td><td class="mono">22</td></tr>
+<tr><td>Carte Scope_Category</td><td class="mono">770</td><td class="mono">66</td><td class="mono">300</td><td class="mono">22</td></tr>
+<tr><td>Carte [Header_Refresh] (droite)</td><td class="mono">1560</td><td class="mono">66</td><td class="mono">340</td><td class="mono">22</td></tr>
+<tr><td>Badge [Filters_Count] (sur le bouton)</td><td class="mono">1712</td><td class="mono">8</td><td class="mono">22</td><td class="mono">16</td></tr></tbody></table></div>
+  <h3>Corps &amp; pied (étape 11 et visuels)</h3><div class="tbl-wrap"><table class="data"><thead><tr><th>Objet</th><th>X</th><th>Y</th><th>Largeur</th><th>Hauteur</th></tr></thead><tbody><tr><td>Bande KPI (zone entière)</td><td class="mono">20</td><td class="mono">112</td><td class="mono">1880</td><td class="mono">180</td></tr>
+<tr><td>Carte KPI 1</td><td class="mono">20</td><td class="mono">112</td><td class="mono">364</td><td class="mono">180</td></tr>
+<tr><td>Carte KPI 2</td><td class="mono">398</td><td class="mono">112</td><td class="mono">364</td><td class="mono">180</td></tr>
+<tr><td>Carte KPI 3</td><td class="mono">776</td><td class="mono">112</td><td class="mono">364</td><td class="mono">180</td></tr>
+<tr><td>Carte KPI 4</td><td class="mono">1154</td><td class="mono">112</td><td class="mono">364</td><td class="mono">180</td></tr>
+<tr><td>Carte KPI 5</td><td class="mono">1532</td><td class="mono">112</td><td class="mono">364</td><td class="mono">180</td></tr>
+<tr><td>Corps libre (visuels)</td><td class="mono">20</td><td class="mono">306</td><td class="mono">1880</td><td class="mono">740</td></tr>
+<tr><td>Pied (liens / statut)</td><td class="mono">20</td><td class="mono">1056</td><td class="mono">1880</td><td class="mono">22</td></tr></tbody></table></div>
+  <h3>Tiroir de filtres (étape 5)</h3><div class="tbl-wrap"><table class="data"><thead><tr><th>Objet</th><th>X</th><th>Y</th><th>Largeur</th><th>Hauteur</th></tr></thead><tbody><tr><td>Panneau grp_Filters</td><td class="mono">1600</td><td class="mono">0</td><td class="mono">320</td><td class="mono">1080</td></tr>
+<tr><td>Bandeau « Filters »</td><td class="mono">1600</td><td class="mono">0</td><td class="mono">320</td><td class="mono">60</td></tr>
+<tr><td>Segment 1</td><td class="mono">1616</td><td class="mono">76</td><td class="mono">288</td><td class="mono">36</td></tr>
+<tr><td>Segment 2</td><td class="mono">1616</td><td class="mono">124</td><td class="mono">288</td><td class="mono">36</td></tr>
+<tr><td>Segment 3</td><td class="mono">1616</td><td class="mono">172</td><td class="mono">288</td><td class="mono">36</td></tr>
+<tr><td>Bouton Apply &amp; close</td><td class="mono">1616</td><td class="mono">980</td><td class="mono">288</td><td class="mono">36</td></tr>
+<tr><td>Bouton Clear all</td><td class="mono">1616</td><td class="mono">1024</td><td class="mono">288</td><td class="mono">36</td></tr>
+<tr><td>Voile 25% (SOUS le panneau)</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1600</td><td class="mono">1080</td></tr></tbody></table></div>
+  <h3>Pop-up d'aide (étape 12)</h3><div class="tbl-wrap"><table class="data"><thead><tr><th>Objet</th><th>X</th><th>Y</th><th>Largeur</th><th>Hauteur</th></tr></thead><tbody><tr><td>Panneau grp_About</td><td class="mono">780</td><td class="mono">430</td><td class="mono">360</td><td class="mono">210</td></tr>
+<tr><td>Croix « × »</td><td class="mono">1108</td><td class="mono">438</td><td class="mono">24</td><td class="mono">24</td></tr>
+<tr><td>Carte [About_Version]</td><td class="mono">796</td><td class="mono">474</td><td class="mono">328</td><td class="mono">24</td></tr>
+<tr><td>Carte [About_Team]</td><td class="mono">796</td><td class="mono">506</td><td class="mono">328</td><td class="mono">24</td></tr>
+<tr><td>Bouton Contact</td><td class="mono">796</td><td class="mono">566</td><td class="mono">160</td><td class="mono">34</td></tr></tbody></table></div>
+  <div class="callout warn"><strong>Règles de grille.</strong> 12 colonnes, gouttière 14 px, marges 20 px.
+  3 rangées de visuels maximum ; au-delà, drillthrough. Angle des cartes : 0. Aucune ombre. Rien sous 8 pt (11 px).
+  Scroll vertical toléré, scroll horizontal jamais.</div>
+  <h3>Fond avec repères de grille (aide au montage)</h3>
+  <div class="callout info">Facultatif : ce fond « quadrillé » aide à placer les objets pendant la construction.
+  <strong>Remplace-le par le fond nu (étape 2) avant de publier.</strong> Clic droit &gt; <em>Enregistrer l'image sous…</em>.</div>
+  <figure class="tpl-figure">
+    <div class="tpl-mat"><img loading="lazy" alt="BG-CADRE-GRILLE-1920x1080 — même fond avec repères de grille" src="data:image/png;base64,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PcuyyZMnT58+/e/+7u+OPvroarW6aasth/GNb3zju9/9bpZlfX1969evT9N0zJgx++yzz8tf/vJjjjlmypQp5TDKxch33nnnGWeckSTJWWedNWvWrPIO5T3XrVv39re/fd26dWmarl+/vl6v12q13Xfffb/99jvssMOOOOKINE3LkV9wwQU//OEPkyR55Stfed555yVJ8sADD5xyyinlqNasWVMuXh47duy0adMOP/zwt7zlLR0dHZtV5mazeeKJJz788MMHHXTQ+eefv+lPywFfe+21X/ziF2+77bbe3t7WxyjLdt1111mzZl188cVD9YkCAAAAAF7oWg8DHJIbHffDz9248sFWgG49grAVobM023/81Jm7Tjtmz5f+3aR9Nju/WeS/W77kJw/+7v9/8PaFqx+vVbPWktuitYS6tSVEmuYDA6skSX+eX3/sxz9683fuXLFkVLWzSJJGUrxk3K4n7n7wP77q2PL8Te9cdthTTjnl0ksvTZJk4sSJr3vd63p7excvXnzHHXeUtfTCCy887bTTysXXe+yxx6OPPlquHb711lsPPvjgoih6enqmTJmycuXKl770pfPmzSv3tZg6derSpUuTJJk2bdrkyZNXr1599913l3/Agw8++Pvf//7UqVPLLT4Gh/GpT33qs5/9bJIkXV1dBx98cL1ev//++5cvX54kyejRo7/85S+fcsopeZ4XRVGtVt/5znd+97vfTZLkkEMOmTt3bpl6y/jb3d09efLkdevWJUkyffr0SZMmrVy5cv78+eWvfOSRR1555ZVjxozJsuwjH/nI+eefnyTJ61//+uuuuy5JkoULF86YMaM8c9asWRMnTly2bNntt9++cuXK8r2uvfbanXfeufwLlHn6P/7jP4466qjykvnz5++///7lqueyiV922WXvfve7kyQZOXLktGnTuru7H3roob6+vr322uuBBx74Uz85v5p7+2EzX/F8P3cAAAAAwPZrW7s6/EmKpNrd37++3ru+3re+v29Df9+avu6bH77rCzdfceh3P37z4/cVRdHXrCdJsnT9qp8svut799++uHvlQZOnnfPKt5y03+GdadbT17Oh3tdb71/f39fd37uh3reh3npRr9fnPnH/wtWP583muoH79/f3FEnaUd3W8u1x48ZVB7zrXe+64oorfvCDH9x+++1XX311Z2dno9H42Mc+tnLlynIX4wkTJlSr1Y6O1oYeJ598ck9PT1EUHR0dEydOrFarEyZMKLehGDyzWq3++7//+y9/+ct58+YtW7bszW9+c5Zlt9122z/+4z9uuZHF4DDe+ta3/upXv7rlllsef/zxyy67rKura82aNe95z3sWLlxYDmPp0qXXXHNNlmUdHR233nrr3Llzyxxc3ifLssFbXXnllb/85S/vvvvupUuXHnnkkdVq9Re/+MWZZ56ZZa0/yM4771yeVo48SZLhw4ePGDGiWq2OGjXq6quvvvzyy6+//vqHHnro0EMPzbLsN7/5zb/9278Nvle5g8cFF1xQqVSGDx+epumFF15Y/l7lH6Gnp+dTn/pUmqZ77rnnkiVL7rzzzt///vcLFiw4//zzjzrqqMEBAwAAAAAMWYCuVFoFM2/mebP1v7zZLPK8o1pLkuwbR33gv+2677p6f62S9eeN1/3vz7/xqnPedc3n33r1Z/7hqk++9dovXnP/bb3NZqNZ/q91bd545nuaJFfff+u6nu40T/JGs2g2k2YzSysd1W0NvlyuW6rX6+VOEUcddVRZe/PWMJ9pu81ms6urq1qt/uEPfzjnnHPK5/J1dHQ0m80yTJfLnMszm81muQnGhg0bJkyY8JnPfKbRaFSr1TvuuKO7u7tcszw4jFqtVl7SaDTq9XpZt0866aQDDjigfADg3Llzy+x78cUXr1+/viiKckH0+eefv2nOLodU3qq/v7/RaGzYsGG33XY7++yzy1XJv/71r+v1Vt8vh91sNmu12uAvWO6qkabpmjVrGgNGjhz5spe9rFwD3t/fX55Z7gSyYMGCG264oVwGniTJVVdd9fjjjw/uE7J69eqnnnqqvFW5crxWq+21114f/vCHv/71r297o2oAAAAAYIcyZLmwNrCBRmvrjby1l3NSFNWkWl+3+t0HvO59L3nteXf+9LAf/mtrm+Nlixc8cX82fHRWG551jqwOG5Em6VNrntzQs6711MKi1XoHHkm48SZJkjby5u+WLmpt7ZHnA2/R+lGWVre9ArqsrkmSdHZ2lk32wQcfPP3003t6evI8/+hHPzphwoRGo1H20yRJjjjiiGOOOSZJkvPPP/+WW27Jsqx8zl7508EAXd5z+PDhHR0dw4cPL3eoKKNzV1fXYPN95s/y9JFardbR0VFm7u7u7mXLllWrrQcwlntfrFmz5tvf/naSJOecc8706dPTNP3xj398//33l9m3DNCDjyvs7OzMsqx899///vflOaNGjdp0wJu+KJt7GeWHDRuWZdm6det+9KMfXXnllXmeT5069X3ve1+5B0i53cfs2bMbjcZRRx31oQ99qCiKdevWXXLJJWna2q0lz/OJEyeWO2ivXbt25syZ//zP/7xgwYLyjcrGPVSfKAAAAADghW7IAnRWyZJma2vnge9JJU+bPRv2Gb/X7CNP/af/+PbHfvb1eUvmP7Duqd8+dl/a25c000YjbzbyZj1PWtGyozWSRuvCtNna47l1sJkmzSJtJK2vpFLeufXTZpo0kixNs20G6MFcO2rUqBUrVkydOnXvvfe+7LLLJk6ceOWVV5577rnlsuXBM6vV6uzZs0eOHFkUxfve975mszlixIjB6FwG6MF7Llq06MEHH7z11ls///nPf+ADH8gHfPCDHyzXO28aYcvL0zRdtmzZAw88MH/+/Dlz5hx11FFLlixpNBoHHnjga1/72iRJvv/97z/66KNjxoz5xCc+cfzxx7e2K+nrmz17dpl9N43I5RrnJ5544r777ps9e/bZZ59drpj+yEc+Up4wWMkHRzt4bVEUo0ePPv3003fZZZc3velNTz755PHHH3/PPffstttug+/yxBNPXHnllUmSnHrqqZ/4xCfKldfl6uyyUFer1UsvvXTfffdtNBrr16//0pe+dNBBBx177LE33HDD4DsCAAAAAAxpgE4qSd4c+Mpbi5ebRWeenPXq40/8yddm3/T9YcNHp331799767wnFhd5PrCNRl4MrJUe+Gfe6sutCzceHHiRJ3nS+ml5wjM/zZO8mbVWBLcG/2wLbgcrcK1WW7hw4fTp06dNm5YkyapVq2bPnn3ddddlWVYuLi6tXr161113Pe+884qiWLBgwec///ndd9990/sMqlarJ5544t57733IIYecddZZa9as2X///b/+9a9/9KMfLZ/Ut+UwqtXqT3/603322efAAw884YQTfvOb3+yyyy6nnnrqDTfcMGrUqEajcdFFF5XNt1arnXzyyWX7vuKKK1auXFlm301HMnLkyLvuumvatGn/9E//tHbt2le+8pXf+9733vWud5VbcGxjDXKtVlu1atXq1asPOOCA0aNHJ0ly6623fvKTn1y/fn2apo1GI03Tb33rW6tWrdpnn32OPfbYXXbZ5ZhjjimKYunSpXPmzBncCXq//fa77bbbzj333D322CNJkt7e3muvvXbWrFknnXRSuWsHAAAAAMCQbsFRraat7tzagqOSF3l/75QJU2bf+bM5d17fMWJsf3+9yDq++btf/PLhe5JqrQzQZVN+zl8bw3Trq5lX0kqtXAH9LLl1cCPm1atXv/rVr7755pvvueeeq6++uqur6+abbz7mmGNuueWWwXXB5cLhoihOO+20ciOOL3zhC/PmzUuSpNymY7C9lhsln3nmmd/85jcvvfTSn/70pwsWLLj77rtPO+208hl9mw2jbNzNZvPVr371JZdccvHFF1999dW//e1v//CHP3zzm9/cZZddiqK47rrr5s+f39XVdeyxx65cuXL06NGvec1rKpXKihUrLr/88jRNyzXOg7l81apVs2bN+od/+IfygYFveMMb3va2t9Xr9XKQg6dtmtdLzWazUqlcccUVd9xxx1133XXsscc+8sgjX/nKV9797neXy5+7u7svvvjiSqXyxje+sbu7e8WKFccdd1yZ1L/61a+We0CnaVqv18eMGfPpT396/vz5l1122SGHHFL+Aa+44oqPfOQjQ/WJAgAAAABe6IYsQHdk1YH9MVp1OG/mSVK9f/nSO5fcU+0cWa/X82YzSbMlyx5+ZMUTSZq1/jmwSvp5fjXy6sAT/LYxnsFnDDYajTzPe3t7i6I47rjjTj/99HLL5nKDi00bcZl6v/GNb+y8887r1q277777BgN0qTyzKIq3vOUtp5566sknn3z00UfPmDGjUqk82/bH5eVFUUybNu0973nPe9/73uOOO+7ggw8eO3Zs+ajANE2/+MUvpmna09Nz6KGHjhs3buzYsddee21Ze2fPnt3X11fu8jwYlJvNZlEUF1544ahRo5Ik+fSnPz137txyn+tNf/HBF2W/Ll+UT1/s7+9/0YtedOmll44ePbparc6ZM2fBggXVavU73/nOww8/nOf5V77ylXHjxo0fP/6kk04qH3I4b968G2+8sfxNywcz9vf377TTTieddNJNN930mc98ptyd4wc/+MFQfaIAAAAAgBe6bW2j/CfprGblU+rSSutpgR1ZVqtmPXnRitEDYTYtiiR9esVxK4cWreOtpwxu7XuyzR81i2qSZtvccXjTDlupVIYNG1b+c8OGDeUy3v7+/vJIuXNFWYqbzebkyZO/9rWvveMd7+js7Ozr69t0X4vydZIky5cvbzQazWYzy7Lybs+2/fHgJevWrSsvqVar6dP1vFqtzp0796abbkqS5M1vfvPUqVPLn+Z5ftVVVz322GP333//j3/84+OPP74V8TdZ2pym6ZQpU84999wzzjijKIr3vve9d955ZzmGzX6vwe48+KeoDkiSpHweY3lOudn0V7/61TRNX/KSlxx99NHlOc1mc968eT//+c/TNP3KV75y5JFHNpvNyy+//NBDD91nn33Ka6vV6tlnn/2lL32pu7u73DwEAAAAAGAoA3StUm3tvFEUaTMpGv0Tdhp38OR9f3T3ryqdXQMrcDeeVv5/usWLP3rwGWnaWmddJNk2V0A3Go3ycXyrVq1asWJFX1/fypUrf/SjH33ta18r2/T73//+8sw8z7MsKw9Wq9VGo/H2t7/9mmuu+cEPfpBlWdlzywBdFuey7Zbp+Y8+dq+vr6+8pBzPlpdccMEFWZaNGzfue9/7Xq1WGzy+yy67nHnmmR0dHRdeeOHxxx9fhvvBdy9v+MEPfvBb3/rWvffeu2DBgk996lNf+MIXygC96WmDLb78HcsFzt3d3ffcc89nP/vZdevWJUkya9as/fbb79prr7333nuTJDn77LNPOOGEwZE88cQTe+21V71e/8///M8//OEPM2bMOPfcc1euXHnkkUcecsghe++9d7PZvPrqq9esWZMkyQc+8IFt/0EAAAAAgB3HkAXoJKmmRZI08qSSJo3msEp27IsPvmbeL9MkqSZps5WmnynJxWYvBjLztg8+E6PTSpLn9Ua9f4s9jjf18MMPl4uavz1g8HiWZTNnzjznnHOOOOKIoigajcbSpUsbjcYjjzxS7oNcJumLLrro17/+9RNPPLF06dLyeL1ef+SRR8p7Llu2bNNtprfh0UcfLS95+OGHN31CYLkU+re//W25Z8VrXvOaWq3W29tbPhqxUqm87W1v+9jHPlav12+66aYbb7zx0EMPXbJkSXntypUryzt0dnaed955b3jDG5IkOe+88/72b//2hBNOGHzHRx99tDx/zZo13d3dZbN+2ctetunwJk+e/Na3vvVf/uVf+vv7P/7xj+d53tXVdcQRRzQajaIo0jRtNpuTJk06/PDDr7vuukaj8clPfnLOnDm77rrr0qVLfzRg8FajRo0644wzzjrrrD/6NwEAAAAAdhBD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bLsys+3KzLYl09quzGy7MrM7DltwAAAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQAAAAAACEEaAAAAAAAQgjQAAAAAACEEKABAAAAAAghQAMAAAAAEEKABgAAAAAghAANAAAAAEAIARoAAAAAgBACNAAAAAAAIQRoAAAAAABCCNAAAAAAAIQQoAEAAAAACCFAAwAAAAAQQoAGAAAAACCEAA0AAAAAQAgBGgAAAACAEAI0AAAAAAAhBGgAAAAAAEII0AAAAAAAhBCgAQAAAAAIIUADAAAAABBCgAYAAAAAIIQADQAAAABACAEaAAAAAIAQAjQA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"></div>
+    <figcaption><span class="mono">BG-CADRE-GRILLE-1920x1080.png</span> — même fond avec repères de grille, pour la construction uniquement.</figcaption>
+  </figure>
+</section>
+    </main>
+  </div>
+
+  <footer class="page-foot">
+    Référence interne — Power BI Report Server. Contenu générique, sans donnée métier.
+  </footer>
+
+  <script>
+(function(){
+  // --- Copie ---
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.code');
+      if(!box) return;
+      var code = box.querySelector('pre.code-body code');
+      if(!code) return;
+      var txt = code.textContent;
+      var done = function(){
+        var prev = btn.textContent;
+        btn.textContent = 'Copié';
+        btn.classList.add('done');
+        window.clearTimeout(btn._t);
+        btn._t = window.setTimeout(function(){ btn.textContent = 'Copier'; btn.classList.remove('done'); }, 1500);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt); done(); });
+      } else { fallback(txt); done(); }
+    });
+  });
+  function fallback(txt){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly','');
+    ta.style.position='absolute'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  // --- TOC surlignage (IntersectionObserver) ---
+  var links = {};
+  document.querySelectorAll('.toc a').forEach(function(a){
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var current = null;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var id = en.target.id;
+        if(links[id] && id !== current){
+          if(current && links[current]) links[current].classList.remove('active');
+          links[id].classList.add('active');
+          current = id;
+        }
+      }
+    });
+  }, { rootMargin: '0px 0px -75% 0px', threshold: 0 });
+  document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
+
+  // Fermer le tiroir TOC (mobile) apres un clic
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click', function(){
+      var d = document.querySelector('details.toc');
+      if(d && window.matchMedia('(max-width:900px)').matches){ d.removeAttribute('open'); }
+    });
+  });
+
+  // --- Checklist persistee ---
+  var KEY = 'pbi-kit-checklist';
+  var boxes = document.querySelectorAll('.checklist input[type=checkbox]');
+  var state = {};
+  try{ state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ state = {}; }
+  boxes.forEach(function(b){ if(state[b.dataset.ck]) b.checked = true; });
+  function save(){
+    var o = {};
+    boxes.forEach(function(b){ if(b.checked) o[b.dataset.ck] = 1; });
+    try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){}
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', save); });
+  var reset = document.querySelector('.check-reset');
+  if(reset){ reset.addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; }); save();
+  }); }
+})();
+</script>
+</body>
+</html>

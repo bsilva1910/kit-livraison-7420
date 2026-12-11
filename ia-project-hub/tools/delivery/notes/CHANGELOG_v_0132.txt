@@ -1,0 +1,3 @@
+Version de l'application dans le menu du compte
+- En bas du menu du compte : la version du kit UI et celle d'IA Project Hub (0.<livraison>.0, aussi dans pyproject.toml pour l'intégrateur).
+> Ouvrir le menu du compte : « bnp-ui 0.8.1 - version 0.132.0 ».

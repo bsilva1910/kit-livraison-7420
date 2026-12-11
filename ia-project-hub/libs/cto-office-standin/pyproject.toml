@@ -1,0 +1,19 @@
+# Doublure de cto-office, la librairie du CTO Office de la banque, pour le poste de développement seulement.
+#
+# Le vrai paquet n'existe que sur l'Artifactory de la banque : sans cette doublure, uv lock ne trouverait pas
+# cto-office hors de la banque. Elle a l'interface que les applications utilisent et répond toujours « indisponible ».
+# Le Dockerfile la retire avant de construire, le lanceur du poste installe le vrai paquet à sa place ; le numéro
+# « +standin » la fait reconnaître (check de l'application, zip de livraison).
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cto-office"
+version = "0.1.0+standin"
+description = "Stand-in of cto-office for the development machine: same interface, never answers"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["cto_office"]

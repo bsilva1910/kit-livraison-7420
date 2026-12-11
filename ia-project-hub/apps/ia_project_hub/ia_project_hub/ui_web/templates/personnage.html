@@ -1,0 +1,82 @@
+{#- Le personnage de Noël, porte 9 du calendrier de l'avent (avatars.py, ui_web/personnage.py) : six questions, une à la
+   fois (personnage.js ; sans script, toutes à la suite), puis le personnage, sa tête à adopter dans le badge du compte, et
+   la répartition de l'équipe, sans les noms. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail avent">
+{{ entete }}
+<main class="page avent-page perso">
+  <canvas class="avent-ciel" aria-hidden="true" data-avent-ciel></canvas>
+  <p class="perso-fil"><a href="{{ base }}/adventcalendar">{{ t(langue, "Calendrier de l'avent") }}</a> <span>{{ t(langue, 'Porte 9') }}</span>{% if essai %} <span class="badge badge-warning">{{ t(langue, 'Aperçu') }}</span>{% endif %}</p>
+  {% if erreur %}<p class="perso-refus" role="alert">{{ erreur }}</p>{% endif %}
+
+  {% if not connecte %}
+  <h1 class="perso-titre">{{ t(langue, 'Quel personnage de Noël êtes-vous ?') }}</h1>
+  <p class="perso-promesse">{{ t(langue, 'Connectez-vous pour faire le quiz.') }}</p>
+  <p><a class="btn" href="{{ base }}/index.html">{{ t(langue, 'Se connecter') }}</a></p>
+
+  {% elif refaire %}
+  <div class="perso-tete">
+    <div>
+      <h1 class="perso-titre">{{ t(langue, 'Quel personnage de Noël êtes-vous ?') }}</h1>
+      <p class="perso-promesse">{{ t(langue, 'Six questions, et une tête pour votre badge.') }}</p>
+    </div>
+    <div class="perso-bande" aria-hidden="true">{% for cle in tetes %}<img src="{{ base }}/avatars/{{ cle }}.svg" alt="" width="64" height="64">{% endfor %}</div>
+  </div>
+  <form class="perso-quiz" method="post" action="{{ base }}/adventcalendar/personnage" data-perso>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p class="perso-avance" data-perso-avance hidden aria-live="polite"><span data-perso-texte="{{ t(langue, 'Question %d sur %d') }}"></span><span class="perso-points" aria-hidden="true">{% for question in questions %}<i></i>{% endfor %}</span></p>
+    {% for texte, reponses in questions %}{% set rang = loop.index %}
+    <fieldset class="perso-question" data-perso-question>
+      <legend tabindex="-1">{{ dit(texte) }}</legend>
+      <div class="perso-reponses">
+        {% for dite, _, _ in reponses %}<label class="perso-reponse"><input type="radio" name="q{{ rang }}" value="{{ loop.index0 }}" required><span>{{ dit(dite) }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="perso-actions">
+      <button type="button" class="btn btn-secondary" data-perso-avant hidden>{{ t(langue, 'Précédente') }}</button>
+      <button type="button" class="btn" data-perso-apres hidden>{{ t(langue, 'Suivante') }}</button>
+      <button type="submit" class="btn" data-perso-fin>{{ t(langue, 'Découvrir mon personnage') }}</button>
+    </div>
+  </form>
+
+  {% else %}{% set nom, court, mot = tetes[resultat] %}
+  <section class="perso-resultat">
+    <div class="perso-portrait"><img src="{{ base }}/avatars/{{ resultat }}.svg" alt="" width="280" height="280"></div>
+    <div>
+      <p class="perso-vous">{{ t(langue, 'Vous êtes') }}</p>
+      <h1 class="perso-titre">{{ dit(nom) }}</h1>
+      <p class="perso-promesse">{{ dit(mot) }}</p>
+      <p class="perso-message" role="status">{% if message == 'adoptee' and portee == resultat %}{{ t(langue, 'Adoptée. Regardez votre badge, en haut à droite.') }}{% endif %}</p>
+      <div class="perso-actions">
+        {% if portee == resultat %}<form method="post" action="{{ base }}/adventcalendar/personnage/initiales"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="retour" value="{{ base }}/adventcalendar/personnage">
+          <button type="submit" class="btn btn-secondary">{{ t(langue, 'Revenir à mes initiales') }}</button></form>
+        {% else %}<form method="post" action="{{ base }}/adventcalendar/personnage/adopter"><input type="hidden" name="csrf" value="{{ csrf }}">
+          <button type="submit" class="btn">{{ t(langue, 'Adopter cette tête') }}</button></form>{% endif %}
+        <a class="btn btn-secondary" href="{{ base }}/adventcalendar/personnage?refaire=1">{{ t(langue, 'Refaire le quiz') }}</a>
+      </div>
+    </div>
+  </section>
+  <section class="perso-equipe" aria-labelledby="perso-equipe-titre">
+    <h2 id="perso-equipe-titre">{{ t(langue, "Et dans l'équipe ?") }}</h2>
+    <p class="perso-compte">{% if participants == 1 %}{{ t(langue, 'Une personne a fait le quiz.') }}{% else %}{{ t(langue, '%d personnes ont fait le quiz.')|format(participants) }}{% endif %}</p>
+    <ul>
+      {% for cle, nombre in equipe.items() %}
+      <li{% if cle == resultat %} class="perso-moi"{% endif %}><img src="{{ base }}/avatars/{{ cle }}.svg" alt="" width="56" height="56">
+        <span class="perso-nom">{{ dit(tetes[cle][1]) }}{% if cle == resultat %} <span class="perso-marque">{{ t(langue, 'vous') }}</span>{% endif %}</span>
+        <span class="perso-nombre">{{ nombre }}</span>
+        <span class="perso-desc">{{ dit(tetes[cle][2]) }}</span>
+        <span class="perso-barre" aria-hidden="true"><i style="--part: {{ '%.1f'|format(100 * nombre / (participants or 1)) }}%"></i></span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>{{ t(langue, "Le calendrier de l'avent de l'IA Factory") }}</span> <div class="foot-actions"><a href="{{ base }}/index.html">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+<script src="{{ base }}/assets/avent.js?v={{ v_ciel }}" defer></script>
+<script src="{{ base }}/assets/personnage.js?v={{ v_js }}" defer></script>
+</body>
+</html>

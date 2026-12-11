@@ -1,0 +1,146 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ia-project-hub"
+version = "0.564.0"
+description = "IA Project Hub: the portal of the AI-driven projects (projects, methodology, showcase, design system)"
+requires-python = ">=3.14"  # Python 3.14 everywhere: the workstation of the bank and its servers (25/11/2026: 3.13 no longer supported by the bank)
+dependencies = [
+    "sqlalchemy>=2.0,<3",
+    "alembic>=1.13",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.110", "uvicorn>=0.29", "jinja2>=3.1", "python-multipart>=0.0.9", "python-pptx>=1.0"]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=8", "pytest-cov>=5", "httpx>=0.27", "ruff==0.16.0", "mypy>=1.10"]
+# The language model of the bank, reached through cto-office, the library of the CTO Office, as GovCo does (19/10/2026:
+# a new requirement checked against the existing ones)
+llm = ["cto-office>=0.1"]
+# The SSO of the bank (OpenID Connect), through sso_cib, the library of the CTO Office, as GovCo does (20/10/2026;
+# bnp_shared.sso): it names the author of a change, nothing more
+sso = ["sso-cib"]
+
+# What the tests need, installed by a bare uv sync (the checker of the bank runs uv sync --frozen, which installs
+# the dev group and no extra, then the tests; 25/11/2026, Marc Poisson). The dev extra stays for the launchers of
+# the workstation. ruff is the version of the checker (ruff format --check).
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "httpx>=0.27",
+    "ruff==0.16.0",
+    "mypy>=1.10",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "python-pptx>=1.0",
+    "cto-office>=0.1",  # the stand-in on the workstation and in the checker: the tests of the model use it
+]
+
+# Development machine only: cto-office and sso-cib live on the Artifactory of the bank alone. Each stand-in has the
+# interface the hub uses and never answers. The Dockerfile deletes these lines before uv lock, the launcher of the
+# workstation installs the real packages instead: one line each, with the folder name (ending in -standin) in it.
+[tool.uv.sources]
+cto-office = { path = "libs/cto-office-standin" }
+sso-cib = { path = "libs/sso-cib-standin" }
+
+[project.scripts]
+ia-project-hub = "ia_project_hub.jobs:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["libs/shared/bnp_shared", "libs/ui/bnp_ui", "apps/ia_project_hub/ia_project_hub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "libs/shared", "libs/ui", "apps/ia_project_hub", "tools"]
+addopts = "-q"
+markers = ["exigence(*numeros): exigences de docs/exigences.md que ce test prouve (IA Project Hub les coche)"]
+
+[tool.coverage.run]
+source = ["ia_project_hub"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 140
+target-version = "py314"
+# The watcher runs on the Jenkins server, with its own Python (3.8 to 3.13): its code stays readable there (except (A, B)).
+per-file-target-version = {"deploy/veilleur/*.py" = "py38"}
+src = ["libs/shared", "apps/ia_project_hub", "tests", "tools"]
+extend-exclude = ["libs/ui", "libs/shared", "site", "contenu"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "S", "BLE"]
+ignore = ["UP006", "UP007", "UP031", "UP035", "UP045", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+# Les generateurs de pages portent des gabarits HTML : couper leurs lignes les rendrait illisibles.
+"tools/**" = ["E501", "E741", "S", "B904", "UP032", "UP037"]
+# La table des traductions : une paire par ligne, ruff format ne coupe pas une chaîne (25/11/2026).
+"apps/ia_project_hub/ia_project_hub/langue.py" = ["E501"]
+# Les 24 portes du calendrier de l'avent, chacune son texte en français et en anglais (30/11/2026).
+"apps/ia_project_hub/ia_project_hub/avent.py" = ["E501"]
+"apps/ia_project_hub/ia_project_hub/vrai_faux.py" = ["E501"]
+"apps/ia_project_hub/ia_project_hub/avatars.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = ["libs/shared", "libs/ui", "apps/ia_project_hub"]
+packages = ["ia_project_hub"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+# Kit UI BNP: the tab icon (IA on the green of an application) and the screen check, like every application.
+[tool.bnp-ui]
+icon = "IA"
+kind = "app"
+# Ce que contrôle livrer-tout (python -m bnp_ui.audit) : les feuilles du portail, ses pages étant écrites par build.py.
+audit = ["site/assets/hub.css", "site/assets/idees.css"]
+
+[tool.bnp-ui.demo]
+# HUB_RELEASE=1 : les écrans Release s'ouvrent aussi en démonstration, pour leurs captures avant / après
+env = ["ENVIRONMENT=DEV", "DATABASE_URL=sqlite:///{data}/hub.db", "SECRET_KEY=demonstration", "HUB_RELEASE=1", "TECH_ADMINS=TECH"]
+setup = ["ia-project-hub seed-demo"]
+start = "uvicorn ia_project_hub.ui_web.app:create_app --factory --host 127.0.0.1 --port {port}"
+captures = ["/", "/methodologie.html", "/design-system.html"]
+# Les blocs de code du mode opératoire Power BI défilent dans leur cadre : c'est du code, à copier tel quel.
+allow = ["pre"]
+
+# L'adresse de chaque écran que nomme la colonne Écran de docs/exigences.md (26/10/2026) : les captures avant / après
+# des exigences qu'une livraison apporte (caravelio/tools/captures-livrees.py). Un nom se cherche pour toute une partie
+# de la colonne (entre deux « ; »), sinon pour chacun de ses éléments (entre deux virgules) ; ce qui n'est pas ici
+# (« toutes », « menu du compte », « serveur ») n'est pas un écran. Les onglets d'un projet sont pris sur TPRM, le plus
+# complet. Lue ligne à ligne : un « "nom" = "/adresse" » ou « ["/a", "/b"] » par ligne.
+[tool.bnp-ui.demo.ecrans]
+"accueil" = "/"
+"Résumé" = "/projets/tprm.html"
+"crayon du Résumé" = "/projets/tprm.html"
+"onglet Besoin" = "/projets/tprm-besoin.html"
+"onglets Specs" = "/projets/tprm-specs.html"
+"onglets KSI et Conduite du changement" = ["/projets/tprm-ksi.html", "/projets/tprm-changement.html"]
+"onglet Ateliers" = "/projets/tprm-ateliers.html"
+"onglet Exigences" = "/projets/tprm-exigences.html"
+"onglet Livraisons" = "/projets/tprm-livraisons.html"
+"onglet Architecture" = "/projets/tprm-architecture.html"
+"onglet Usage IA" = "/projets/tprm-usage.html"
+"Questions et demandes d'accès" = "/demandes"
+"menu Usage IA" = "/usage-ia.html"
+"ajout d'une exigence" = "/exigences/tprm/ajouter"
+"Mes exigences à valider" = "/exigences/a-valider"
+"Architecture" = "/architecture.html"
+"Méthodologie" = "/methodologie.html"
+"Design system" = "/design-system.html"
+"Droits d'accès" = "/admin/acces"
+"Monitoring" = "/monitoring.html"
+"Release" = ["/admin/releases", "/projets/tprm-release.html"]
+"Synchronisation" = "/admin/synchro"
+"Planning" = "/admin/planning"

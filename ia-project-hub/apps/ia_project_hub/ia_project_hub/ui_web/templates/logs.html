@@ -1,0 +1,95 @@
+{# Les logs d'une application dans un environnement, pour le tech admin (20/11/2026), lus à son /health/logs ; une
+   application qui n'a pas démarré les donne depuis sa page de secours (bnp_shared.rescue, flotte.py). Trois vues depuis
+   le 03/12/2026 (Bruno : la sortie du démarrage « devrait être à part », « facilement checker les warnings et les
+   erreurs ») : le journal, filtré par niveau et par mots, la sortie du démarrage, les réglages. Redessiné le 07/12/2026
+   (Bruno : « pas harmonieux ») : une barre du kit pour choisir l'application et l'environnement, une carte avec son
+   en-tête, des onglets qui comptent, une barre par vue ; la sortie du démarrage sans les appels réussis des contrôles
+   de santé (flotte.NOISE), en un seul bloc. #}
+{% macro quand(valeur) %}{% if valeur %}{{ valeur[8:10] }}/{{ valeur[5:7] }}/{{ valeur[0:4] }} {{ valeur[11:16] }}{% endif %}{% endmacro %}
+{% if choisie %}{% set cle = choisie.project or choisie.name %}{% set ici = base ~ '/admin/logs?appli=' ~ (cle|urlencode) ~ '&env=' ~ choisie.env %}{% endif %}
+<div class="page-head">
+  <div><h1 class="page-title">Logs</h1></div>
+</div>
+{% if not choisie %}
+<section class="card">
+  <div class="table-scroll"><table class="table"><thead><tr>
+    <th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Environnement') }}</th></tr></thead>
+    <tbody>{% for x in applis %}
+      <tr><td class="nowrap">{{ x.name }}</td>
+        <td><div class="toolbar">{% for env, nom in x.envs %}<a class="btn btn-sm btn-secondary" href="{{ base }}/admin/logs?appli={{ x.key|urlencode }}&amp;env={{ env }}">{{ nom or t(langue, 'Lire') }}</a>{% endfor %}</div></td></tr>
+    {% else %}<tr><td colspan="2" class="muted">{{ t(langue, 'Aucune application déclarée.') }}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% else %}
+<form method="get" action="{{ base }}/admin/logs" class="filters" data-autosubmit>
+  <select class="input filter-wide" name="appli" aria-label="{{ t(langue, 'Application') }}">
+    {% for x in applis %}<option value="{{ x.key }}"{% if x.key == cle %} selected{% endif %}>{{ x.name }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn btn-secondary">{{ t(langue, 'Lire') }}</button></noscript>
+  {% for x in applis if x.key == cle and x.envs|length > 1 %}<nav class="segmented" aria-label="{{ t(langue, 'Environnement') }}">
+    {% for env, nom in x.envs %}<a class="{{ 'active' if env == choisie.env }}"{% if env == choisie.env %} aria-current="page"{% endif %} href="{{ base }}/admin/logs?appli={{ cle|urlencode }}&amp;env={{ env }}">{{ nom }}</a>{% endfor %}
+  </nav>{% endfor %}
+  <div class="filters-end"><a class="btn btn-secondary" href="{{ ici }}&amp;vue={{ vue }}{% if journal and journal.level %}&amp;niveau={{ journal.level }}{% endif %}{% if journal and journal.query %}&amp;q={{ journal.query|urlencode }}{% endif %}{% if tout %}&amp;tout=1{% endif %}">{{ t(langue, 'Relire') }}</a></div>
+</form>
+<section class="card" id="lu">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">{{ choisie.name }}{% if env_dit %} - {{ env_dit }}{% endif %}</h2>
+      {% if lu.version or lu.started_at or lu.startup_at %}<p class="muted small logs-meta">{% if lu.version %}<span>{{ t(langue, 'Version') }} {{ lu.version }}</span>{% endif %}{% if lu.started_at and lu.running %}<span>{{ t(langue, 'Démarrée le') }} {{ quand(lu.started_at) }}</span>{% endif %}{% if lu.startup_at %}<span>{{ t(langue, 'Dernier démarrage') }} {{ quand(lu.startup_at) }}</span>{% endif %}</p>{% endif %}
+    </div>
+    <div class="card-actions">
+      {% if lu.problem %}<span class="badge badge-danger">{{ t(langue, 'Logs non lus') }}</span>
+      {% elif lu.running %}<span class="badge badge-success">{{ t(langue, 'En marche') }}</span>
+      {% else %}<span class="badge badge-danger">{{ t(langue, "N'a pas démarré") }}</span>{% endif %}
+    </div>
+  </div>
+  {% if lu.problem %}<p class="muted" title="{{ lu.problem }}">{{ probleme(langue, lu.problem) }}</p>
+  {% else %}
+  {% if essai %}<div class="alert alert-warning" role="status">{{ t(langue, "Un démarrage plus récent (le %s) n'est pas celui qui répond : un autre conteneur a essayé de démarrer.") % quand(lu.startup_at) }} <a href="{{ ici }}&amp;vue=demarrage">{{ t(langue, 'Sortie du démarrage') }}</a></div>{% endif %}
+  {% if not lu.running %}<div class="alert alert-danger" role="status">{{ t(langue, "L'application s'est arrêtée au démarrage") }}{% if lu.at %} {{ t(langue, 'le %s') % quand(lu.at) }}{% endif %}{% if lu.exit is not none %} ({{ t(langue, 'code %d') % lu.exit }}){% endif %}. {{ t(langue, 'Sa page de secours répond à sa place.') }}</div>{% endif %}
+  <nav class="tabs" aria-label="Logs">
+    {% for nom, dit in (('journal', 'Journal technique'), ('demarrage', 'Sortie du démarrage'), ('reglages', 'Réglages du conteneur')) %}<a class="{{ 'active' if vue == nom }}"{% if vue == nom %} aria-current="page"{% endif %} href="{{ ici }}&amp;vue={{ nom }}">{{ t(langue, dit) }} <span class="count">{{ comptes[nom] }}</span></a>{% endfor %}
+  </nav>
+  {% if vue == 'journal' %}
+  <form method="get" action="{{ base }}/admin/logs" class="filters">
+    <nav class="segmented" aria-label="{{ t(langue, 'Niveau') }}">
+      {% for niveau, dit in (('', 'Tout'), ('error', 'Erreurs'), ('warning', 'Avertissements'), ('info', 'Informations')) %}<a class="{{ 'active' if journal.level == niveau }}" href="{{ ici }}&amp;vue=journal&amp;niveau={{ niveau }}{% if journal.query %}&amp;q={{ journal.query|urlencode }}{% endif %}">{{ t(langue, dit) }} ({{ journal.counts[niveau] }})</a>{% endfor %}
+    </nav>
+    <div class="filters-end"><div class="toolbar">
+      <input type="hidden" name="appli" value="{{ cle }}"><input type="hidden" name="env" value="{{ choisie.env }}">
+      <input type="hidden" name="vue" value="journal"><input type="hidden" name="niveau" value="{{ journal.level }}">
+      <input class="input input-search" type="search" name="q" value="{{ journal.query }}" placeholder="{{ t(langue, 'Nom, UID, référence, message') }}" aria-label="{{ t(langue, 'Chercher dans le journal') }}">
+      <button class="btn btn-secondary">{{ t(langue, 'Chercher') }}</button>
+    </div></div>
+  </form>
+  {% if journal.found > journal.entries|length %}<p class="muted small">{{ t(langue, 'Les %d dernières lignes sur %d.') % (journal.entries|length, journal.found) }}</p>{% endif %}
+  <div class="table-scroll"><table class="table"><thead><tr>
+    <th>{{ t(langue, 'Quand') }}</th><th>{{ t(langue, 'Niveau') }}</th><th>{{ t(langue, 'Message') }}</th></tr></thead><tbody>
+    {% for ligne in journal.entries %}<tr{% if ligne.tone == 'danger' %} class="row-alert"{% endif %}><td class="nowrap small">{{ ligne.when }}</td>
+      <td><span class="badge badge-{{ ligne.tone }}">{{ ligne.level }}</span></td>
+      <td class="log-message">{{ ligne.message }} <span class="muted small">{{ ligne.logger }}</span>
+        {% if ligne.trace %}<details class="log-trace"><summary class="small muted">{{ t(langue, 'Détail (%d lignes)') % ligne.trace|length }}</summary><pre class="small">{{ ligne.trace|join('\n') }}</pre></details>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">{{ t(langue, 'Aucune ligne.') }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% elif vue == 'demarrage' %}
+  {% if masquees or tout %}<div class="filters">
+    {% if masquees %}<span class="muted small">{{ t(langue, 'Appels réussis des contrôles de santé et des fichiers statiques masqués : %d') % masquees }}</span>
+    <div class="filters-end"><a class="btn btn-sm btn-secondary" href="{{ ici }}&amp;vue=demarrage&amp;tout=1">{{ t(langue, 'Tout montrer') }}</a></div>
+    {% else %}<span class="muted small">{{ t(langue, 'Toutes les lignes gardées') }}</span>
+    <div class="filters-end"><a class="btn btn-sm btn-secondary" href="{{ ici }}&amp;vue=demarrage">{{ t(langue, 'Masquer les contrôles de santé') }}</a></div>{% endif %}
+  </div>{% endif %}
+  {% if demarrage %}<pre class="log-sortie">{{ demarrage|join('\n') }}</pre>
+  {% else %}<p class="muted">{{ t(langue, "Rien de gardé : l'application n'est pas lancée par le lanceur de secours.") }}</p>{% endif %}
+  {% else %}
+  <div class="filters">
+    <span class="muted small">{{ t(langue, 'Les valeurs secrètes ne sont jamais montrées.') }}</span>
+    <div class="filters-end"><a class="btn btn-sm btn-secondary" href="{{ base }}/admin/logs/reglages?appli={{ cle|urlencode }}">{{ t(langue, 'Comparer les réglages des environnements') }}</a></div>
+  </div>
+  <div class="table-scroll"><table class="table"><thead><tr>
+    <th>{{ t(langue, 'Variable') }}</th><th>{{ t(langue, 'Valeur') }}</th></tr></thead><tbody>
+    {% for v in lu.variables %}<tr><td class="code nowrap">{{ v.name }}</td>
+      <td>{% if not v.set %}<span class="muted">{{ t(langue, 'Non réglée') }}</span>{% elif v.secret %}<span class="badge badge-neutral">{{ t(langue, 'Secret, réglé') }}</span>{% else %}<span class="code">{{ v.value }}</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="2" class="muted">{{ t(langue, "L'application ne donne pas ses réglages.") }}</td></tr>{% endfor %}</tbody></table></div>
+  {% endif %}
+  {% endif %}
+</section>
+{% endif %}

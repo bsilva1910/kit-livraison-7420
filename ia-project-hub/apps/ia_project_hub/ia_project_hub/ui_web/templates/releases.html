@@ -1,0 +1,45 @@
+{# L'entrée Release du menu Tech admin (atelier du 21/10/2026) : déposer des zips, le projet de chacun est reconnu, puis
+   une fenêtre propose de les demander en dev (03/11/2026) ; les dernières releases de chaque projet, déposées quand, et où elles en sont en dev et en prod
+   (22/10/2026) ; la version en service de chaque environnement, lue au monitoring. #}
+{% from "etat_detail.html" import etat with context %}
+{% from "variables_controle.html" import controle with context %}
+{% from "release_synchro.html" import synchro with context %}
+{% set ton = {'ok': 'success', 'warning': 'warning', 'error': 'danger', 'unknown': 'neutral'} %}
+<div class="page-head"><h1 class="page-title">Release</h1></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% for erreur in erreurs %}<div class="alert alert-danger">{{ erreur }}</div>{% endfor %}
+{% include "zips_deposes.html" %}
+{% with action = base ~ '/releases/deposer', plusieurs = true %}{% include "depot_zip.html" %}{% endwith %}
+{# une ligne par dépôt, la dernière activité en tête ; dans chaque environnement la version demandée en dernier, son état
+   et son moment l'un sous l'autre (Bruno, 30/11/2026 : « vraiment horrible », « ça déborde ») #}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Dernières releases') }}</h2></div>
+  <div class="table-scroll"><table class="table releases-menu">
+    <thead><tr><th class="rel-projet">{{ t(langue, 'Projet') }}</th><th class="rel-zip-dernier">{{ t(langue, 'Dernier zip') }}</th><th>Dev</th><th>Prod</th><th>{{ t(langue, 'Synchro') }}</th><th class="rel-actions"></th></tr></thead>
+    <tbody>{% for x in lignes %}
+      <tr><td><strong>{{ x.nom }}</strong><br><span class="muted small">{{ x.depot }}</span></td>
+        <td class="small"><span class="code">{{ x.version }}</span><br><span class="muted">{{ x.deposee }} · {{ x.par }}</span></td>
+        {% for env in ('dev', 'prod') %}{% set e = x[env] %}<td class="small">{% if e %}<div class="rel-env">
+          <span class="rel-env-tete"><span class="code">{{ e.version }}</span> <span class="badge badge-{{ e.ton }}">{{ e.etat }}</span>{{ controle(e.controle, 'variables-' ~ x.depot ~ '-' ~ env) }}</span>
+          <span class="muted">{{ e.quand }}</span>{% if e.note %}<span class="muted">{{ e.note }}</span>{% endif %}</div>
+          {%- else %}<span class="muted">{{ t(langue, 'Pas demandée') }}</span>{% endif %}</td>{% endfor %}
+        <td class="small">{% if x.synchro %}{{ synchro(x.synchro, x.projet, 'menu') }}{% else %}<span class="muted">{{ t(langue, 'Pas de prod') }}</span>{% endif %}</td>
+        <td><div class="rel-boutons">{% include "variables.html" %}
+          <a class="btn btn-secondary btn-sm" href="{{ base }}/projets/{{ x.projet }}-release.html">{{ t(langue, 'Ouvrir') }}</a></div></td></tr>
+    {% else %}<tr><td colspan="6" class="muted">{{ t(langue, 'Aucune release déposée.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Versions en service') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Projet') }}</th>{% for env, nom in envs %}<th>{{ nom }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for p in services %}
+      <tr><td class="nowrap"><a href="{{ base }}/projets/{{ p.projet }}-release.html">{{ p.nom }}</a></td>
+        {% for env, nom in envs %}{% set r = p.lus.get(env) %}
+        <td class="small">{% if r is none %}<span class="muted">{{ t(langue, 'Pas de lien réglé.') }}</span>
+          {% elif r.report %}<span class="code">{{ r.report.version }}</span> {{ etat(lu(r, env, p.projet), 'etat-' ~ p.projet ~ '-' ~ env, p.projet|urlencode, env) }}
+            {%- set faux = mal_place(env, r) %}{% if faux %} <span class="badge badge-danger" title="{{ t(langue, "Cette application ne tourne pas dans l'environnement de ce lien : ENVIRONMENT n'arrive pas dans son conteneur (il se règle dans le fichier que nomme env_file du compose, jamais dans .env).") }}">ENVIRONMENT={{ faux }}</span>{% endif %}
+          {% else %}<span class="muted" title="{{ r.problem }}">{{ probleme(langue, r.problem) }}</span>{% endif %}</td>
+        {% endfor %}</tr>
+    {% endfor %}</tbody></table></div>
+</div>

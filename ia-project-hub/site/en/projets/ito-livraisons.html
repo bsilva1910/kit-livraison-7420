@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - ITO Production Service management - Deliveries</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Home</a><!--hub:projets--><details><summary class="active">Projects</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html" class="active">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Reference</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Method</div><a href="../methodologie.html">The methodology</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">AI usage</a><div class="appbar-menu-group">Data</div><a href="../donnees.html">Data architecture</a><a href="../donnees-sources.html">Declared sources</a><div class="appbar-menu-group">Presentations</div><a href="../presentation/strategie.html?lang=en">Strategy 2027</a><a href="../presentation/presentation.html?lang=en">Methodology presentation</a><a href="../presentation/onboarding.html?lang=en">PO onboarding</a><a href="../presentation/donnees.html?lang=en">Data presentation</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>More</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>ITO Production Service management</h1><!--statut:ito--><span class="badge badge-info statut">In development</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8804" data-adresse="ito-production-service-management-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" href="http://localhost:8809" data-adresse="ito-production-service-management" data-env="dev" data-garder-texte target="_blank" rel="noopener">Development <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="ito-production-service-management" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="ito-production-service-management" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Edit the links" aria-label="Edit the links">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/ito">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Address"><input type="url" class="input" name="proto:ito-production-service-management-proto" data-adresse="ito-production-service-management-proto" data-env="proto" value="http://localhost:8804" data-defaut="http://localhost:8804" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:ito-production-service-management-proto" data-depot="ito-production-service-management-proto" data-env-actif="proto" checked> Active</label></td></tr><tr><td class="nowrap">Development</td><td data-titre="Address"><input type="url" class="input" name="dev:ito-production-service-management" data-adresse="ito-production-service-management" data-env="dev" value="http://localhost:8809" data-defaut="http://localhost:8809" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:ito-production-service-management" data-depot="ito-production-service-management" data-env-actif="dev" checked> Active</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Address"><input type="url" class="input" name="uat:ito-production-service-management" data-adresse="ito-production-service-management" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:ito-production-service-management" data-depot="ito-production-service-management" data-env-actif="uat" checked> Active</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Address"><input type="url" class="input" name="prod:ito-production-service-management" data-adresse="ito-production-service-management" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:ito-production-service-management" data-depot="ito-production-service-management" data-env-actif="prod" checked> Active</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Save</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">ITO Production&#x27;s production services sold to the group&#x27;s entities: catalogue, contracts and services really subscribed, billing, KPIs, reviews with the beneficiaries, Service Owners&#x27; action plans.</p><nav class="tabs" aria-label="ITO Production Service management"><a href="ito.html">Summary</a><details class="menu-local onglets-groupe"><summary>Specifications</summary><div class="menu-local-liste" role="menu"><a href="ito-besoin.html">Need</a><a href="ito-ateliers.html">Workshops</a><a href="ito-specs.html">Functional specs</a><a href="ito-ksi.html">Key Success Indicators</a><a href="ito-changement.html">Change Management</a></div></details><a href="ito-exigences.html">Requirements</a><a href="ito-livraisons.html" class="active">Deliveries</a><a href="ito-architecture.html">Architecture</a><!--hub:reserve--><a href="ito-usage.html">AI usage</a><!--/hub:reserve--><!--hub:release-tab--><a href="ito-release.html">Release</a><!--/hub:release-tab--></nav><div class="chrono-filtre env-filtre"><input type="radio" class="env-proto" name="env-ito" id="env-ito-proto"><label for="env-ito-proto">Prototype <span class="nombre">15</span></label><input type="radio" class="env-dev" name="env-ito" id="env-ito-dev" checked><label for="env-ito-dev">Development <span class="nombre">2</span></label><input type="radio" class="env-prod" name="env-ito" id="env-ito-prod"><label for="env-ito-prod">Production <span class="nombre"><!--hub:prod-nb:ito-->0<!--/hub:prod-nb--></span></label><div class="env-partie env-proto"><h2>ITO Production Service management Proto</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-ito-production-service-management-proto" id="filtre-ito-production-service-management-proto-metier" checked><label for="filtre-ito-production-service-management-proto-metier">Business <span class="nombre">3</span></label><input type="radio" class="filtre-technique" name="filtre-ito-production-service-management-proto" id="filtre-ito-production-service-management-proto-technique"><label for="filtre-ito-production-service-management-proto-technique">Technical <span class="nombre">12</span></label><input type="radio" class="filtre-tout" name="filtre-ito-production-service-management-proto" id="filtre-ito-production-service-management-proto-tout"><label for="filtre-ito-production-service-management-proto-tout">All <span class="nombre">15</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 15</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 14</span>27 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 13</span>25 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 12</span>3 November 2026</div>
+  <div>
+    <div class="chrono-titre">The health card IA Project Hub reads</div>
+    <ul><li>/health/info answers the version, the environment and the start time: IA Project Hub sees this prototype In service, like an implementation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 11</span>2 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 10</span>30 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <p class="chrono-exig small">1 requirement delivered : EX-099</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 9</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 8</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 7</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 6</span>13 October 2026</div>
+  <div>
+    <div class="chrono-titre">UI kit 0.10.0: tables aligned according to the column type</div>
+    <ul><li>Tables (UI kit 0.10.0): each column is aligned according to what it contains, figures on the right, texts and states on the left; cell margins tightened.</li><li>A double click on the edge of a column header fits it to its content; the filter and the menu of a column are no longer cut off by a scrolling table.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 5</span>12 October 2026</div>
+  <div>
+    <div class="chrono-titre">UI kit 0.9.1: tables are worked as in a spreadsheet</div>
+    <ul><li>Tables: a click on a column title sorts it (ascending, then descending, then the page order); the funnel next to the title filters the column.</li><li>When a column lacks room, its title goes onto two lines and the sort and filter icons below.</li><li>A column is moved by dragging its header and widened by dragging its edge; order and widths stay for the next time.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 4</span>12 October 2026</div>
+  <div>
+    <div class="chrono-titre">Application version in the account menu</div>
+    <ul><li>At the bottom of the account menu (round badge): the version of the UI kit and that of the application, then the delivery; the application version is its delivery number (0.&lt;delivery&gt;.0, also in pyproject.toml for the integrator).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 3</span>10 October 2026</div>
+  <div>
+    <div class="chrono-titre">Prototype on UI kit 0.8.0: grids, windows, confirmations</div>
+    <ul><li>Screens on UI kit 0.8.0 (GovCo&#x27;s): the lists are grids with all the rows (sorting and filtering by column title, search on all values, lists, Group by, Columns); filters without a label or &quot;All&quot;, Clear filters always there; New and Edit in a window; anything that cannot be undone asks for confirmation in a window; the kit&#x27;s file button; explanatory sentences under the titles removed.</li><li>Contract register, catalogue, KPIs, plans, meetings, requests: grids; Edit of a contract row, Add a service, Add a document, Edit of a KPI in a window.</li><li>Sent to client and Drafts tiles, count of contracts ending within 6 months, plans by Service Owner: the grid opens filtered.</li><li>Tab icon redrawn (SM).</li><li>Zip for the integrator: no more check of the packages in the Artifactory, so no more identifier or token asked for; the VARIABLES-A-REPORTER.txt file tells the integrator the variables added or removed since the previous zip and the non-secret values of your .env to copy over.</li><li>Workstation launcher: it shows the path of the .env, the command to open it in notepad and the one to restart the app after a change.</li></ul><p class="chrono-exig small">1 requirement delivered : EX-098</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 2</span>7 October 2026</div>
+  <div>
+    <div class="chrono-titre">Integrator zip: a refused package (403) no longer stops the zip; --native-tls warning removed from the launcher</div>
+    <ul><li>Integrator zip: a package that the Artifactory refuses to this token (403) while the repository serves the others is flagged &quot;access denied&quot;, without stopping the zip; only a repository that refuses everything stops it, as before (token refused).</li><li>Workstation launcher: no more uv warning about --native-tls (--system-certs when the workstation&#x27;s uv knows it).</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 1</span>1 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li></ul></div></div></div><div class="env-partie env-dev"><!--hub:valider-livraisons:ito--><!--/hub:valider-livraisons--><h2>ITO Production Service Management</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-ito-production-service-management" id="filtre-ito-production-service-management-metier" checked><label for="filtre-ito-production-service-management-metier">Business <span class="nombre">1</span></label><input type="radio" class="filtre-technique" name="filtre-ito-production-service-management" id="filtre-ito-production-service-management-technique"><label for="filtre-ito-production-service-management-technique">Technical <span class="nombre">1</span></label><input type="radio" class="filtre-tout" name="filtre-ito-production-service-management" id="filtre-ito-production-service-management-tout"><label for="filtre-ito-production-service-management-tout">All <span class="nombre">2</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 2</span>11 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 1</span>11 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:ito:EX-001,EX-002,EX-003,EX-004,EX-005,EX-006,EX-007,EX-008,EX-009,EX-010,EX-011,EX-012,EX-013,EX-014,EX-015,EX-016,EX-017,EX-018,EX-019,EX-020,EX-021,EX-022,EX-023,EX-024,EX-025,EX-026,EX-027,EX-028,EX-029,EX-030,EX-031,EX-032,EX-033,EX-034,EX-035,EX-036,EX-037,EX-038,EX-039,EX-040,EX-041,EX-042,EX-043,EX-044,EX-045,EX-046,EX-047,EX-048,EX-049,EX-050,EX-051,EX-052,EX-053,EX-054,EX-055,EX-056,EX-057,EX-058,EX-059,EX-060,EX-061,EX-062,EX-063,EX-064,EX-065,EX-066,EX-067,EX-068,EX-069,EX-070,EX-071,EX-072,EX-073,EX-074,EX-075,EX-076,EX-077,EX-078,EX-079,EX-080,EX-081,EX-082,EX-083,EX-084,EX-085,EX-086,EX-087,EX-088,EX-089,EX-090,EX-091,EX-092,EX-093,EX-094,EX-095,EX-096,EX-097,EX-098,EX-099,EX-100,EX-101,EX-102,EX-103,EX-104,EX-105,EX-106,EX-107--><p class="chrono-exig small">107 requirements delivered : <a href="ito-exigences.html#EX-001" title="to enter through the bank&#x27;s SSO (OpenID Connect, sso_cib library from the CTO Office) without typing anything, and come back to the page I had requested">EX-001</a>, <a href="ito-exigences.html#EX-002" title="entrer directement, sans page de connexion ni de déconnexion, sous la première personne BPE, puis choisir sous quelle personne travailler dans la liste View as du menu du compte">EX-002</a>, <a href="ito-exigences.html#EX-003" title="for View as to exist only in AUTH_MODE=choose, never with the SSO whatever the environment, except for the technical administrator that the SSO has recognised, who can always return to themself">EX-003</a>, <a href="ito-exigences.html#EX-004" title="arriver par le SSO sur une page No access to ITO Production Service Management qui dit ce que le SSO a donné (UID, prénom, nom, email) et me propose Contact the team, le mail déjà rempli de ces informations et du nom d&#x27;utilisateur SSO, aussi quand on m&#x27;a retiré l&#x27;accès depuis ; une ancienne session que le SSO n&#x27;a pas donnée me renvoie vers le SSO">EX-004</a>, <a href="ito-exigences.html#EX-005" title="to be recognised at my SSO sign-in first by my bank UID, then by the SSO identifier, my email or the words of my name (only one person having to match), and then to take the UID as identifier, the SSO email being written if it was missing, each change logged">EX-005</a>, <a href="ito-exigences.html#EX-006" title="for a failing SSO return to restart the sign-in by itself, once, the page that says why coming only on the second failure in a row">EX-006</a>, <a href="ito-exigences.html#EX-007" title="to read in the account menu what the SSO gave: user name, UID, first name and last name, email">EX-007</a>, <a href="ito-exigences.html#EX-008" title="to see the Fictive data banner as long as the database holds only fictitious data, outside production; it disappears as soon as a real person is declared">EX-008</a>, <a href="ito-exigences.html#EX-009" title="arriver sur l&#x27;écran de mon rôle et ne voir dans le menu que les écrans de mes rôles (BPE : Contracts, Budget, Settings ; Service Owner, Beneficiary, CTO Office : Contracts, Budget ; administrateur technique : Data loading, People, Audit, Logs), une adresse tapée à la main hors de mes droits étant refusée">EX-009</a>, <a href="ito-exigences.html#EX-010" title="to see the bank&#x27;s logo at the top of each screen, the date of the data and the delivered version at the bottom, and to write to the team through Contact the team">EX-010</a>, <a href="ito-exigences.html#EX-011" title="to see a wheel and « Loading... » in the middle of the screen as soon as a page is slow to come, until it is read, with no wheel for a downloaded file">EX-011</a>, <a href="ito-exigences.html#EX-012" title="from 4 to 24 December, to type neige or snow on any screen (an open window or full screen included), whatever my theme, and to see snow fall for ten seconds, without triggering anything in a field where I am writing nor on a workstation set to reduce animations">EX-012</a>, <a href="ito-exigences.html#EX-013" title="à partir des jours fixés par IA Project Hub (14, 16 et 17 décembre 2026), retrouver sur chaque écran de ITO Production Service Management ce que le hub garde pour moi, connecté : signaler un problème ou poser une question au PO, mon thème choisi une fois, les nouveautés de la version lues une seule fois, ma tête dans le badge ; hub absent ou sans jeton de monitoring : rien ne s&#x27;affiche ; le nombre de personnes par jour se compte, jamais qui">EX-013</a>, <a href="ito-exigences.html#EX-014" title="la liste des personnes sur l&#x27;écran commun du kit (bnp_ui/droits.html) : une ligne par personne et rôle, son UID, l&#x27;état Active ou Ended, qui l&#x27;a donné, que je cherche, filtre par rôle ou état et trie ; Tech Admin dit sous la liste, venu de TECH_ADMINS">EX-014</a>, <a href="ito-exigences.html#EX-015" title="donner un rôle à une personne (BPE, Service Owner, Beneficiary, CTO Office), ouvrir une personne par un formulaire (jamais d&#x27;UID dans l&#x27;adresse), un refus revenant avec sa raison ; Tech Admin n&#x27;est jamais proposé">EX-015</a>, <a href="ito-exigences.html#EX-016" title="retirer un rôle : la ligne est terminée et gardée, une personne sans plus aucun rôle ne peut plus entrer et sort de la liste View as">EX-016</a>, <a href="ito-exigences.html#EX-017" title="que l&#x27;UID d&#x27;un administrateur technique nommé dans TECH_ADMINS ne change que dans les réglages ; l&#x27;UID d&#x27;une personne déclarée avant le SSO est remplacé à sa connexion (EX-005), tout ce qu&#x27;elle tient la suivant, le changement journalisé (le changement d&#x27;UID à la main de People est retiré le 10/12/2026 avec l&#x27;écran commun)">EX-017</a>, <a href="ito-exigences.html#EX-018" title="lire depuis le hub les rôles de ITO Production Service Management (BPE, rôle admin ; Service Owner, Beneficiary, CTO Office), qui les tient, puis en donner et en retirer par des écritures signées pour l&#x27;environnement de l&#x27;application (un PO ne touche pas au BPE, un tech admin du hub doit être dans TECH_ADMINS, Tech Admin jamais donné ; aucun rôle n&#x27;a encore de périmètre)">EX-018</a>, <a href="ito-exigences.html#EX-019" title="qu&#x27;un rôle déjà tenu, redonné, ne fasse pas de seconde ligne, et qu&#x27;un périmètre donné à un rôle qui n&#x27;en a pas soit refusé avec sa raison">EX-019</a>, <a href="ito-exigences.html#EX-020" title="qu&#x27;un rôle retiré soit terminé et non effacé, l&#x27;historique gardant qui l&#x27;a donné ou retiré, et que redonné il rouvre la même ligne">EX-020</a> and 87 others</p><!--/hub:livrees-->
+  </div>
+</li></ul></div></div></div><div class="env-partie env-prod"><!--hub:livraisons-prod:ito--><div class="card muted">No release to production recorded.</div><!--/hub:livraisons-prod--></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Surveyed from the repositories on 11 December 2026</span>
+</div></footer>
+</body>
+</html>

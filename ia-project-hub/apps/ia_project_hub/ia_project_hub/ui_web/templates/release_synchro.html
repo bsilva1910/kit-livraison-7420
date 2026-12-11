@@ -1,0 +1,16 @@
+{# Dev et prod synchronisés ou non, lus au monitoring, et le bouton qui met la prod à niveau de la version en service en
+   dev, derrière une fenêtre qui dit ce qui part et que les exigences fonctionnelles sont validées (Bruno, 02/12/2026) #}
+{% macro synchro(s, projet, retour='') %}{% if s %}<div class="rel-synchro">
+  <span class="badge badge-{{ s.ton }}" title="{{ s.titre }}">{{ s.etat }}</span>
+  {%- if s.cible %}
+  <form method="post" action="{{ base }}/releases/{{ projet }}/{{ s.cible }}/prod" data-confirm-title="{{ s.fenetre.titre }}"
+    data-confirm="{{ s.fenetre.texte }}" data-confirm-ok="{{ s.fenetre.ok }}" data-confirm-cancel="{{ t(langue, 'Annuler') }}"
+    data-confirm-close="{{ t(langue, 'Fermer') }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="dev_valide" value="1">
+    {% if retour %}<input type="hidden" name="retour" value="{{ retour }}">{% endif %}
+    <button class="btn btn-primary btn-sm">{{ t(langue, 'Mettre à niveau la prod') }}</button></form>
+  {%- elif s.bloque %}
+  <button type="button" class="btn btn-secondary btn-sm" disabled title="{{ s.bloque }}">{{ t(langue, 'Mettre à niveau la prod') }}</button>
+  <span class="muted small">{{ s.bloque }}</span>
+  {%- elif s.attente %}<span class="muted small">{{ s.attente }}</span>{% endif %}
+</div>{% endif %}{% endmacro %}

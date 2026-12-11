@@ -1,0 +1,7 @@
+Données : un menu dédié à l'architecture des données, aux sources déclarées et à leur présentation
+- Nouveau menu Données, à côté de Méthodologie : l'architecture des données en vue d'ensemble, puis la proposition complète (trois couches technique, applicative et métier ; chaque projet n'embarque que sa part ; temps réel ou copie ; une application qui publie une donnée officielle ; les pilotes et ce qui reste à trancher).
+- Sources déclarées : les sources que chaque application déclare déjà (TPRM, E2E Mapping, Snow Certif), chacune avec sa clé, son usage et ses champs, sans aucun vrai nom de colonne ni aucune valeur.
+- Présentation : un carrousel de dix diapositives qui explique cette organisation des données, en français et en anglais.
+> Ouvrir le menu Données : Architecture des données, Sources déclarées et Présentation y sont.
+> Architecture des données : basculer entre Vue d'ensemble et Version complète.
+> Sources déclarées : déplier Contrats PWise, ses champs s'affichent ; passer le portail en anglais, les sens des champs sont traduits.

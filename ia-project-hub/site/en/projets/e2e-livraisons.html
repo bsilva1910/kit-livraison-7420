@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - E2E Mapping - Deliveries</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Home</a><!--hub:projets--><details><summary class="active">Projects</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html" class="active">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Reference</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Method</div><a href="../methodologie.html">The methodology</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">AI usage</a><div class="appbar-menu-group">Data</div><a href="../donnees.html">Data architecture</a><a href="../donnees-sources.html">Declared sources</a><div class="appbar-menu-group">Presentations</div><a href="../presentation/strategie.html?lang=en">Strategy 2027</a><a href="../presentation/presentation.html?lang=en">Methodology presentation</a><a href="../presentation/onboarding.html?lang=en">PO onboarding</a><a href="../presentation/donnees.html?lang=en">Data presentation</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>More</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>E2E Mapping</h1><!--statut:e2e--><span class="badge badge-info statut">In development</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8798" data-adresse="e2e-mapping-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" href="http://localhost:8795" data-adresse="e2e-mapping" data-env="dev" data-garder-texte target="_blank" rel="noopener">Development <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="e2e-mapping" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="e2e-mapping" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Edit the links" aria-label="Edit the links">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/e2e">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Address"><input type="url" class="input" name="proto:e2e-mapping-proto" data-adresse="e2e-mapping-proto" data-env="proto" value="http://localhost:8798" data-defaut="http://localhost:8798" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:e2e-mapping-proto" data-depot="e2e-mapping-proto" data-env-actif="proto" checked> Active</label></td></tr><tr><td class="nowrap">Development</td><td data-titre="Address"><input type="url" class="input" name="dev:e2e-mapping" data-adresse="e2e-mapping" data-env="dev" value="http://localhost:8795" data-defaut="http://localhost:8795" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:e2e-mapping" data-depot="e2e-mapping" data-env-actif="dev" checked> Active</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Address"><input type="url" class="input" name="uat:e2e-mapping" data-adresse="e2e-mapping" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:e2e-mapping" data-depot="e2e-mapping" data-env-actif="uat" checked> Active</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Address"><input type="url" class="input" name="prod:e2e-mapping" data-adresse="e2e-mapping" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:e2e-mapping" data-depot="e2e-mapping" data-env-actif="prod" checked> Active</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Save</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">End-to-end mapping and governance of IT services.</p><nav class="tabs" aria-label="E2E Mapping"><a href="e2e.html">Summary</a><details class="menu-local onglets-groupe"><summary>Specifications</summary><div class="menu-local-liste" role="menu"><a href="e2e-besoin.html">Need</a><a href="e2e-specs.html">Functional specs</a><a href="e2e-specs-detaillees.html">Detailed specs</a><a href="e2e-ksi.html">Key Success Indicators</a><a href="e2e-changement.html">Change Management</a></div></details><a href="e2e-exigences.html">Requirements</a><a href="e2e-livraisons.html" class="active">Deliveries</a><a href="e2e-architecture.html">Architecture</a><!--hub:reserve--><a href="e2e-usage.html">AI usage</a><!--/hub:reserve--><!--hub:release-tab--><a href="e2e-release.html">Release</a><!--/hub:release-tab--></nav><div class="chrono-filtre env-filtre"><input type="radio" class="env-proto" name="env-e2e" id="env-e2e-proto"><label for="env-e2e-proto">Prototype <span class="nombre">48</span></label><input type="radio" class="env-dev" name="env-e2e" id="env-e2e-dev" checked><label for="env-e2e-dev">Development <span class="nombre">43</span></label><input type="radio" class="env-prod" name="env-e2e" id="env-e2e-prod"><label for="env-e2e-prod">Production <span class="nombre"><!--hub:prod-nb:e2e-->0<!--/hub:prod-nb--></span></label><div class="env-partie env-proto"><h2>E2E Mapping Proto</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-e2e-mapping-proto" id="filtre-e2e-mapping-proto-metier" checked><label for="filtre-e2e-mapping-proto-metier">Business <span class="nombre">13</span></label><input type="radio" class="filtre-technique" name="filtre-e2e-mapping-proto" id="filtre-e2e-mapping-proto-technique"><label for="filtre-e2e-mapping-proto-technique">Technical <span class="nombre">35</span></label><input type="radio" class="filtre-tout" name="filtre-e2e-mapping-proto" id="filtre-e2e-mapping-proto-tout"><label for="filtre-e2e-mapping-proto-tout">All <span class="nombre">48</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 48</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 47</span>27 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 46</span>25 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 45</span>3 November 2026</div>
+  <div>
+    <div class="chrono-titre">The health card IA Project Hub reads</div>
+    <ul><li>/health/info answers the version, the environment and the start time: IA Project Hub sees this prototype In service, like an implementation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 44</span>2 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 43</span>30 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <p class="chrono-exig small">1 requirement delivered : EX-092</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 42</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 41</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 40</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 39</span>13 October 2026</div>
+  <div>
+    <div class="chrono-titre">UI kit 0.10.0: tables aligned according to the column type</div>
+    <ul><li>Tables (UI kit 0.10.0): each column is aligned according to what it contains, figures on the right, texts and states on the left; cell margins tightened.</li><li>A double click on the edge of a column header fits it to its content; the filter and the menu of a column are no longer cut off by a scrolling table.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 38</span>12 October 2026</div>
+  <div>
+    <div class="chrono-titre">UI kit 0.9.1: tables are worked as in a spreadsheet</div>
+    <ul><li>Tables: a click on a column title sorts it (ascending, then descending, then the page order); the funnel next to the title filters the column.</li><li>When a column lacks room, its title goes onto two lines and the sort and filter icons below.</li><li>A column is moved by dragging its header and widened by dragging its edge; order and widths stay for the next time.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 37</span>12 October 2026</div>
+  <div>
+    <div class="chrono-titre">Application version in the account menu</div>
+    <ul><li>At the bottom of the account menu (round badge): the version of the UI kit and that of the application, then the delivery; the application version is its delivery number (0.&lt;delivery&gt;.0, also in pyproject.toml for the integrator).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 36</span>10 October 2026</div>
+  <div>
+    <div class="chrono-titre">Prototype on UI kit 0.8.0: inventories in grids, New in a window</div>
+    <ul><li>Screens on UI kit 0.8.0 (GovCo&#x27;s): the lists are grids with all the rows (sorting and filtering by column title, search on all values, lists, Group by, Columns); filters without a label or &quot;All&quot;, Clear filters always there; New and Edit in a window; anything that cannot be undone asks for confirmation in a window; the kit&#x27;s file button; explanatory sentences under the titles removed.</li><li>The cockpit figures open the inventory filtered on what they count.</li><li>New opens a window above the inventory; Journal in pages of 100 rows.</li><li>check command (environment, database, tables, number of objects).</li><li>Zip for the integrator: no more check of the packages in the Artifactory, so no more identifier or token asked for; the VARIABLES-A-REPORTER.txt file tells the integrator the variables added or removed since the previous zip and the non-secret values of your .env to copy over.</li><li>Workstation launcher: it shows the path of the .env, the command to open it in notepad and the one to restart the app after a change.</li></ul><p class="chrono-exig small">3 requirements delivered : EX-002, EX-080, EX-091</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 35</span>7 October 2026</div>
+  <div>
+    <div class="chrono-titre">Integrator zip: a refused package (403) no longer stops the zip; --native-tls warning removed from the launcher</div>
+    <ul><li>Integrator zip: a package that the Artifactory refuses to this token (403) while the repository serves the others is flagged &quot;access denied&quot;, without stopping the zip; only a repository that refuses everything stops it, as before (token refused).</li><li>Workstation launcher: no more uv warning about --native-tls (--system-certs when the workstation&#x27;s uv knows it).</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 34</span>1 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 33</span>30 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 32</span>30 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 31</span>29 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 30</span>29 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 29</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 28</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 27</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 26</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 25</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 24</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 23</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 22</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 21</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 20</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 19</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Server: the image starts read-only and under the user ID imposed by the platform</div>
+    <ul><li>Data and temporary files remain writable whatever the user.</li><li>Nothing changes on screen or on the workstation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 18</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">More complete requirements</div>
+    <ul><li>27 requirements added (76 in total): prototype buttons with no screen behind them, links specific to each role, tabs and views detailed one by one.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 17</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Server image: it starts on the first try</div>
+    <ul><li>Without any setting, the image starts in demo mode: fictitious people and data, no email sent.</li><li>The startup script works even when the zip comes from Windows (permissions and line endings restored in the image).</li><li>The mirror can have two repositories (local then remote); construire.sh tries the image after building it.</li><li>docs/exigences.md: 49 requirements drawn from the prototype, for the future implementation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 16</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 15</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Zip for the server: fix</div>
+    <ul><li>tools\local\zip-livraison.ps1 no longer ran (brace swallowed by a comment): fixed.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 14</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Alignment of the kit applications</div>
+    <ul><li>Installation in the profile&#x27;s local folder, like the other applications; an installation found in Documents or on the network is copied locally.</li><li>This workstation&#x27;s package mirror is no longer written in any delivered file (no more token in the templates or in the zip).</li><li>Title &quot;E2E Mapping (Prototype)&quot;, tab &quot;(Proto)&quot;, bank logo.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 13</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Zip for the server: mirror restored as a setting name, network drive</div>
+    <ul><li>tools\local\zip-livraison.ps1: in files where the installation wrote the mirror or proxy from valeurs-bnp.psd1 (e.g. deploy\docker\env.example), the zip puts back the setting name instead of stopping.</li><li>The zip also works when the folder is on a network drive.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 12</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Zip for the server: valeurs-bnp files never included</div>
+    <ul><li>tools\local\zip-livraison.ps1 leaves out any valeurs-bnp*.psd1 file (the real one, the filled template, a copy): the mirror token they carry no longer blocks the zip.</li><li>A token forgotten in another file still stops the zip.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 11</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Docker image for the server</div>
+    <ul><li>The Dockerfile is back, at the root: Python 3.13, packages installed by uv sync from pyproject.toml and uv.lock (never uv pip install), only from the internal mirror in uv.toml.</li><li>The mirror credentials are provided when the image is built (secrets), never written into it. Details in the README, section Installer sur le serveur BNP.</li><li>The zip for the server (tools\local\zip-livraison.ps1) now contains the Dockerfile.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 10</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">Code ready for the BNP server</div>
+    <ul><li>No more Docker files in the delivered code: the server is installed with uv, without Docker. The old Docker files are removed from the workstation.</li><li>Server installation: uv lock then uv sync, with packages taken only from the internal mirror declared in uv.toml (uv.example.toml template, without token). Details in the README, section Installer sur le serveur BNP.</li><li>New script tools\local\zip-livraison.ps1: builds the zip to send, named with the delivery number, without valeurs-bnp.psd1, .env, data or Docker.</li><li>The workstation&#x27;s delivery tracking is now called .iaprojecthub (renamed automatically).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 9</span>24 September 2026</div>
+  <div>
+    <div class="chrono-titre">The prototype bears the project name: E2E Mapping Proto</div>
+    <ul><li>The mockup was called e2e-service-mapping, a name that did not say whether it was a prototype or an application. It is now called E2E Mapping Proto, like TPRM Platform Proto and GovCo Proto: the project name followed by Proto.</li><li>On the workstation, the folder, the command and the address follow this name. A previous installation stays in place under the old name: paste the full delivery into a new folder.</li><li>The online address has changed too; the old one still leads there.</li><li>The specification text keeps the full name End to End Service Mapping: it is the document handed over, displayed as is.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 8</span>24 September 2026</div>
+  <div>
+    <div class="chrono-titre">The BNP workstation installs the versions pinned on the development workstation, not the latest ones from the mirror</div>
+    <ul><li>Packages were resolved freely at launch time: two workstations launched two weeks apart did not have the same set of versions as the development workstation.</li><li>The launcher now writes uv.lock as a list of versions and installs those; uv.lock is part of the delivery.</li><li>Without hashes, on purpose: an internal mirror can rebuild a package, and a different hash would stop everything for a difference that changes nothing. The versions, however, are exact.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 7</span>24 September 2026</div>
+  <div>
+    <div class="chrono-titre">A database from before the delivery no longer returns an error</div>
+    <ul><li>init-db only created missing tables: a database kept from one delivery to the next lost the columns added since, and every screen returned Internal Server Error.</li><li>It is now brought up to the code&#x27;s level at startup, and the script says what it added.</li><li>Rows already written take the code&#x27;s default value: a pending request from before the delivery has no expected owner, only the gatekeeper can decide it.</li><li>Packages are installed with uv, from the workstation to the images, and uv.lock is included in the delivery: the VM copies it to pin the versions.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 6</span>24 September 2026</div>
+  <div>
+    <div class="chrono-titre">The internal package mirror, and a port of its own</div>
+    <ul><li>The repository ships valeurs-bnp.example.psd1: copying it to valeurs-bnp.psd1 and writing PYPI_MIRROR in it is enough to install without internet.</li><li>lancer-local.ps1 -Diagnostic gives the exact command, and spots the template that was filled in without being renamed.</li><li>The application starts on port 8798, its own: two kit applications now run at the same time.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 5</span>24 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 4</span>23 September 2026</div>
+  <div>
+    <div class="chrono-titre">A destination on a network drive is rejected</div>
+    <ul><li>The installation stops and writes nothing if the target folder is on a share; it forgets the destination, you just have to paste again.</li><li>A warning was not enough: the destination kept from a previous paste sent the repository back to the network.</li><li>The page puts the update first; the full installation is collapsed further down, as for tprm-platform.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 3</span>23 September 2026</div>
+  <div>
+    <div class="chrono-titre">The same tooling as the other kits</div>
+    <ul><li>Pasting stops immediately at the first error, and a delivery already installed is not reinstalled.</li><li>Update from previous deliveries, for a workstation that missed one.</li><li>A block stores the company logo without anything else touching it.</li><li>etat-poste.ps1: a screen to photograph when something gets stuck (no secret, no data).</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 2</span>23 September 2026</div>
+  <div>
+    <div class="chrono-titre">Local installation and logo placement</div>
+    <ul><li>The installation no longer goes to a network drive: Documents is often redirected there, and Python does not hold up on it.</li><li>The top banner and the browser tab use the logo placed on the workstation.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 1</span>23 September 2026</div>
+  <div>
+    <div class="chrono-titre">First delivery of the prototype</div>
+    <ul><li>The full repository: mapping, approval workflow, annual review, retirement, map, six roles.</li><li>Launch on the workstation without Docker, or a Docker image for a VM.</li></ul>
+  </div>
+</li></ul></div></div></div><div class="env-partie env-dev"><!--hub:valider-livraisons:e2e--><!--/hub:valider-livraisons--><h2>E2E Mapping</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-e2e-mapping" id="filtre-e2e-mapping-metier" checked><label for="filtre-e2e-mapping-metier">Business <span class="nombre">11</span></label><input type="radio" class="filtre-technique" name="filtre-e2e-mapping" id="filtre-e2e-mapping-technique"><label for="filtre-e2e-mapping-technique">Technical <span class="nombre">32</span></label><input type="radio" class="filtre-tout" name="filtre-e2e-mapping" id="filtre-e2e-mapping-tout"><label for="filtre-e2e-mapping-tout">All <span class="nombre">43</span></label><ul class="chrono"><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 43</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-101--><p class="chrono-exig small">1 requirement delivered : <a href="e2e-exigences.html#EX-101" title="à partir des jours fixés par IA Project Hub (14, 16 et 17 décembre 2026), retrouver sur chaque écran de E2E Mapping ce que le hub garde pour moi, connecté : signaler un problème ou poser une question au PO, mon thème choisi une fois, les nouveautés de la version lues une seule fois, ma tête dans le badge ; hub absent ou sans jeton de monitoring : rien ne s&#x27;affiche ; le nombre de personnes par jour se compte, jamais qui">EX-101</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 42</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 41</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-100--><p class="chrono-exig small">1 requirement delivered : <a href="e2e-exigences.html#EX-100" title="to filter the technical log by level (errors, warnings, information, with their count) and to search it for a name, a UID or a reference, the trace folded under its line; a person who came without rights is noted there as information, with their name and UID">EX-100</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 40</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 39</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-098,EX-099--><p class="chrono-exig small">2 requirements delivered : <a href="e2e-exigences.html#EX-098" title="for only the bank UIDs named in TECH_ADMINS (the server&#x27;s .env) to be technical administrators: the role read from the database is ignored, no screen or command (first-admin) gives it, no fictitious administrator is created; nothing is written in the database for them (EX-099), and e2e-mapping check states the list (warns if it is empty, error in production)">EX-098</a>, <a href="e2e-exigences.html#EX-099" title="for a UID of TECH_ADMINS to open the application as technical administrator through the SSO or through View as without any row in the database, no person and no role: the SSO recognises it before any database lookup, View as shows it first, nothing is declared at startup or at init-db, and the technical administrator roles left in the database are converted to reader at init-db and at every startup">EX-099</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 38</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 37</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 36</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 35</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 34</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-098--><p class="chrono-exig small">1 requirement delivered : <a href="e2e-exigences.html#EX-098" title="for only the bank UIDs named in TECH_ADMINS (the server&#x27;s .env) to be technical administrators: the role read from the database is ignored, no screen or command (first-admin) gives it, no fictitious administrator is created; nothing is written in the database for them (EX-099), and e2e-mapping check states the list (warns if it is empty, error in production)">EX-098</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 33</span>27 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 32</span>27 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 31</span>26 November 2026</div>
+  <div>
+    <div class="chrono-titre">Python 3.14; safeguard on the number of database reads</div>
+    <ul><li>The application runs on Python 3.14 everywhere: the bank no longer supports 3.13. Nothing changes on screen.</li><li>Workstation: the launcher requires Python 3.14 or later and rebuilds on its own the environment of a workstation installed earlier.</li><li>Server: the image is built on python:3.14-slim; the zip fixes on its own a 3.13 image already written in deploiement-bnp.psd1.</li><li>Safeguard on the number of database reads: a test opens 18 pages with the fictitious data, then with ten times as many rows, and fails if a page reads the database more often when the data grows. No page did.</li><li>bnp-shared 0.24.0 shared library.</li></ul><!--hub:livrees:e2e:EX-097--><p class="chrono-exig small">1 requirement delivered : <a href="e2e-exigences.html#EX-097" title="for each main page to send the same number of queries to the database with ten times more rows in the sources (no read in a loop)">EX-097</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 30</span>25 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 29</span>20 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-096--><p class="chrono-exig small">1 requirement delivered : <a href="e2e-exigences.html#EX-096" title="so that the start-up output and the end of the technical log can be read at /health/logs with the monitoring token, and so that an application that does not start keeps its container up to give them (rescue page, /health in 503)">EX-096</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 28</span>2 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 27</span>30 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-094,EX-095--><p class="chrono-exig small">2 requirements delivered : <a href="e2e-exigences.html#EX-094" title="to see the application&#x27;s dates and times in Paris time on the bank&#x27;s server, summer time included, with nothing to set at the integrator&#x27;s">EX-094</a>, <a href="e2e-exigences.html#EX-095" title="for an older version of the application to start on a database that a more recent version has migrated, without migrating or deleting anything, saying so in the technical log and to e2e-mapping check; and for a migration only to add">EX-095</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 26</span>28 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-092,EX-093--><p class="chrono-exig small">2 requirements delivered : <a href="e2e-exigences.html#EX-092" title="to sign in through the bank&#x27;s SSO, recognised by my UID, and to return to the requested page; if the application does not know me, to read what the SSO gave about me">EX-092</a>, <a href="e2e-exigences.html#EX-093" title="for the application to state at /health/info, without token or account, that it is running, its version, its ENVIRONMENT, whether it is entered through the SSO and the versions of its libraries; its details (check controls) at /health/details with the monitoring token">EX-093</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 25</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 24</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 23</span>26 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 22</span>13 October 2026</div>
+  <div>
+    <div class="chrono-titre">UI kit 0.10.0: tables aligned according to the column type</div>
+    <ul><li>Tables (UI kit 0.10.0): each column is aligned according to what it contains, figures on the right, texts and states on the left; cell margins tightened.</li><li>A double click on the edge of a column header fits it to its content; the filter and the menu of a column are no longer cut off by a scrolling table.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 21</span>12 October 2026</div>
+  <div>
+    <div class="chrono-titre">UI kit 0.9.1: tables are worked as in a spreadsheet</div>
+    <ul><li>Tables: a click on a column title sorts it (ascending, then descending, then the page order); the funnel next to the title filters the column.</li><li>When a column lacks room, its title goes onto two lines and the sort and filter icons below.</li><li>A column is moved by dragging its header and widened by dragging its edge; order and widths stay for the next time.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 20</span>12 October 2026</div>
+  <div>
+    <div class="chrono-titre">Application version in the account menu</div>
+    <ul><li>At the bottom of the account menu (round badge): the version of the UI kit and that of the application, then the delivery; the application version is its delivery number (0.&lt;delivery&gt;.0, also in pyproject.toml for the integrator).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 19</span>10 October 2026</div>
+  <div>
+    <div class="chrono-titre">Blocks and instances in grids; confirmation before deleting a rule; requirements from the 3rd prototype review</div>
+    <ul><li>Building Blocks and Instantiated Building Blocks: a grid with all the lines (sort and filter by column header, search across all the object&#x27;s values, Status and Manager / Owner lists, Group by), without pages.</li><li>Data quality: Delete on a rule asks for confirmation (&quot;Delete for good&quot;).</li><li>Audit &gt; Journal: filter that applies as soon as a choice is made, Clear filters, First / Previous / Next / Last pages; Data viewer: Enter starts the search, Clear filters always there.</li><li>State colours from the kit (red, orange, green, grey).</li><li>Requirements: those of the 3rd prototype review taken into the list (EX-077 to EX-090, to be built), four cancelled as in the prototype.</li><li>Zip for the integrator: no more check of the packages in the Artifactory, so no more identifier or token asked for; the VARIABLES-A-REPORTER.txt file tells the integrator the variables added or removed since the previous zip and the non-secret values of your .env to copy over.</li><li>Workstation launcher: it shows the path of the .env, the command to open it in notepad and the one to restart the app after a change.</li><li>Workstation launcher, -Reset: the database is no longer deleted, it goes to data\backups\avant-reset-&lt;date&gt;.</li></ul><!--hub:livrees:e2e:EX-010,EX-037,EX-038,EX-069,EX-077,EX-078,EX-079,EX-080,EX-081,EX-082,EX-083,EX-084,EX-085,EX-086,EX-087,EX-088,EX-089,EX-090,EX-091--><p class="chrono-exig small">19 requirements delivered : <a href="e2e-exigences.html#EX-010" title="~~the service catalog organized by universe, with a search, the price, the billing mode and the expiry date of each service~~">EX-010</a>, <a href="e2e-exigences.html#EX-037" title="~~to identify in the catalog the services without price, without billing mode or without universe, and those whose record expires within the year~~">EX-037</a>, <a href="e2e-exigences.html#EX-038" title="~~to modify the catalog record of a service (description, universe, price, billing mode, expiry date), validated line by line~~">EX-038</a>, <a href="e2e-exigences.html#EX-069" title="~~the catalog record at the top of a service component page (universe, price, billing mode, expiry date)~~">EX-069</a>, <a href="e2e-exigences.html#EX-077" title="the catalogue as tiles of the same size, four per row, each with the reference, the allocation key and the date of the service&#x27;s last modification">EX-077</a>, <a href="e2e-exigences.html#EX-078" title="the record of a service component: reference, universe, regions, criticality, allocation key, personal data (role of the supplier), service owner, content, commitments, support, version and last update">EX-078</a>, <a href="e2e-exigences.html#EX-079" title="the inventory of service components filtered by universe, with the reference, the allocation key and the personal data, without the Marketplace column">EX-079</a>, <a href="e2e-exigences.html#EX-080" title="the list of intragroup contracts with their thirteen columns, scrolling sideways, filtered on one or more service components, and a search that reads all the columns">EX-080</a>, <a href="e2e-exigences.html#EX-081" title="the record of an intragroup contract: reference, status, beneficiary and supplier (business line, country, legal entity, Regent code), document type, version, signature date, Argos and Pwise references with the link to Pwise">EX-081</a>, <a href="e2e-exigences.html#EX-082" title="the attributes of a business application, an infrastructure application and a building block in the same terms: Golden App Id, type, category, business line, clusters, the four people in charge (name and UID), strategic status, internet exposure, CIB Vital, continuity level">EX-082</a>, <a href="e2e-exigences.html#EX-083" title="the attributes of an instance: IBB ID, region, country, the portfolio attributes, URL required, support, assignment and management groups">EX-083</a>, <a href="e2e-exigences.html#EX-084" title="to see on the record of an object being validated, and in its Versions tab, each line that changes (value in production, proposed value) and who can validate it">EX-084</a>, <a href="e2e-exigences.html#EX-085" title="to create a building block, an instance or a service component through the New button: a draft in my name, with the next reference or IBB ID">EX-085</a>, <a href="e2e-exigences.html#EX-086" title="to see the service components to recertify on my cockpit, and to recertify them like a building block">EX-086</a>, <a href="e2e-exigences.html#EX-087" title="to see on the record of an intragroup contract only the service components it buys, without the building blocks, the instances or the suppliers">EX-087</a>, <a href="e2e-exigences.html#EX-088" title="to load the service components from a spreadsheet, starting from the current list in the load format">EX-088</a>, <a href="e2e-exigences.html#EX-089" title="to edit a service record (reference, universe, regions, criticality, allocation key, personal data, content, commitments, support), validated line by line">EX-089</a>, <a href="e2e-exigences.html#EX-090" title="to spot in the catalogue the services without a reference, without an allocation key or without a universe, and those not changed for a year">EX-090</a>, <a href="e2e-exigences.html#EX-091" title="to browse all building blocks and all instances in a grid: sort and filter by the header of each column, search across all their values, filter and group by status, manager or building block, without pages">EX-091</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 18</span>7 October 2026</div>
+  <div>
+    <div class="chrono-titre">Integrator zip: a refused package (403) no longer stops the zip; --native-tls warning removed from the launcher</div>
+    <ul><li>Integrator zip: a package that the Artifactory refuses to this token (403) while the repository serves the others is flagged &quot;access denied&quot;, without stopping the zip; only a repository that refuses everything stops it, as before (token refused).</li><li>Workstation launcher: no more uv warning about --native-tls (--system-certs when the workstation&#x27;s uv knows it).</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 17</span>1 October 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 16</span>30 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 15</span>29 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 14</span>29 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 13</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 12</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 11</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 10</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 9</span>28 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 8</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 7</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:e2e:EX-018,EX-074--><p class="chrono-exig small">2 requirements delivered : <a href="e2e-exigences.html#EX-018" title="to propose a modification of an object (fields, manager, links) with a note for the validator, the production version remaining in place until the decision, and any change affecting another person&#x27;s object awaiting the decision of its owner or a custodian">EX-018</a>, <a href="e2e-exigences.html#EX-074" title="the installation parameters: environment, database used, date used by the screens, fictitious person selector on or off">EX-074</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 6</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 5</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 4</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 3</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 2</span>26 September 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 1</span>25 September 2026</div>
+  <div>
+    <div class="chrono-titre">First delivery: building blocks and building block instances</div>
+    <ul><li>The technical administrator loads the building blocks file and the instances file (an Excel file with one tab per source also works).</li><li>The Referential tab of Data sources shows what the load would create or modify, before applying it.</li><li>A load adds or modifies, it never deletes; an empty cell does not erase a known value.</li><li>Building Blocks and Instantiated Building Blocks lists, with search and status filter; a record for each object with its instances and history.</li></ul><!--hub:livrees:e2e:EX-001,EX-002,EX-003,EX-004,EX-005,EX-006,EX-007,EX-008,EX-009,EX-010,EX-011,EX-012,EX-013,EX-014,EX-015,EX-016,EX-017,EX-018,EX-019,EX-020,EX-021,EX-022,EX-023,EX-024,EX-025,EX-026,EX-027,EX-028,EX-029,EX-030,EX-031,EX-032,EX-033,EX-034,EX-035,EX-036,EX-037,EX-038,EX-039,EX-040,EX-041,EX-042,EX-043,EX-044,EX-045,EX-046,EX-047,EX-048,EX-049,EX-050,EX-051,EX-052,EX-053,EX-054,EX-055,EX-056,EX-057,EX-058,EX-059,EX-060,EX-061,EX-062,EX-063,EX-064,EX-065,EX-066,EX-067,EX-068,EX-069,EX-070,EX-071,EX-072,EX-073,EX-074,EX-075,EX-076--><p class="chrono-exig small">76 requirements delivered : <a href="e2e-exigences.html#EX-001" title="to switch from one fictitious person to another, role by role, the switch being recorded in the log">EX-001</a>, <a href="e2e-exigences.html#EX-002" title="to land on a cockpit: indicators that lead to what they count, and my actions">EX-002</a>, <a href="e2e-exigences.html#EX-003" title="a menu and a column of the service model layers (consumers, service offering, building blocks, infrastructure, sourcing) reduced to what my role does">EX-003</a>, <a href="e2e-exigences.html#EX-004" title="to search for any object from the header bar, with suggestions while typing">EX-004</a>, <a href="e2e-exigences.html#EX-005" title="all the results of a search, grouped by object type">EX-005</a>, <a href="e2e-exigences.html#EX-006" title="the inventory of each object type, with its source system and filters (search, status, manager, domain, geography, service level, criticality, certification, pending change)">EX-006</a>, <a href="e2e-exigences.html#EX-007" title="the record of an object: overview, what it serves and what it relies on, one tab per type of direct link">EX-007</a>, <a href="e2e-exigences.html#EX-008" title="the successive versions of an object, in production, proposed or rejected">EX-008</a>, <a href="e2e-exigences.html#EX-009" title="the ServiceNow asset classes of an instance and a preview of the configuration items they would produce">EX-009</a>, <a href="e2e-exigences.html#EX-010" title="~~the service catalog organized by universe, with a search, the price, the billing mode and the expiry date of each service~~">EX-010</a>, <a href="e2e-exigences.html#EX-011" title="a map centered on an object, with the depth, the direction (what it relies on, what relies on it) and the object types to show, with the number of objects reached by type">EX-011</a>, <a href="e2e-exigences.html#EX-012" title="to choose the client view (from the business application), the beneficiary view (from the intragroup contract) or both">EX-012</a>, <a href="e2e-exigences.html#EX-013" title="the impact analysis of an object: everything that would be affected, directly or through the chain, if it changed or disappeared">EX-013</a>, <a href="e2e-exigences.html#EX-014" title="the log of all changes, filterable by object, by person and by change type">EX-014</a>, <a href="e2e-exigences.html#EX-015" title="to have reports: the indicators, the building blocks and instances by status and by domain">EX-015</a>, <a href="e2e-exigences.html#EX-016" title="data quality rule by rule (component without building block, instance without building block or without supplier...), each gap leading to its object">EX-016</a>, <a href="e2e-exigences.html#EX-017" title="to read everything without ever being able to modify or propose">EX-017</a>, <a href="e2e-exigences.html#EX-018" title="to propose a modification of an object (fields, manager, links) with a note for the validator, the production version remaining in place until the decision, and any change affecting another person&#x27;s object awaiting the decision of its owner or a custodian">EX-018</a>, <a href="e2e-exigences.html#EX-019" title="to propose attaching or detaching objects from a links tab, including on an object coming from another system whose fields remain read-only">EX-019</a>, <a href="e2e-exigences.html#EX-020" title="my action queue: returned proposals, objects to recertify, drafts, submitted requests with whom they are waiting on, and what awaits my decision">EX-020</a> and 56 others</p><!--/hub:livrees-->
+  </div>
+</li></ul></div></div></div><div class="env-partie env-prod"><!--hub:livraisons-prod:e2e--><div class="card muted">No release to production recorded.</div><!--/hub:livraisons-prod--></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Surveyed from the repositories on 11 December 2026</span>
+</div></footer>
+</body>
+</html>

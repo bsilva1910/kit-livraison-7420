@@ -1,0 +1,7 @@
+Le portail en français et en anglais
+- Menu du compte : choix Français / English, sous le thème ; la page reste la même et le choix est gardé par le navigateur.
+- Tout le portail change de langue : menus, onglets, écrans, Administration, messages et pages de refus.
+- Les textes aussi : sujets et résumés des projets, besoins, specs remises, exigences, notes de livraison, méthodologie, mode opératoire et modèles Power BI, design system.
+- Les carrousels du Showcase s'ouvrent dans la langue du portail.
+> Ouvrir le menu du compte, choisir English : la page repasse en anglais, puis ouvrir un projet et ses onglets Exigences et Livraisons.
+> Choisir Français : tout revient en français.

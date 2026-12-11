@@ -1,0 +1,22 @@
+{# Le badge de l'état d'une application lue au monitoring ; pas OK, il ouvre une fenêtre qui dit ce qui ne va pas
+   (contrôles, connecteurs, sources, dernière erreur, ENVIRONMENT, ou pourquoi elle n'a pas répondu), avec ses Logs et
+   ses variables. Page Monitoring (EX-188), puis Versions en service de Release (Bruno, 01/12/2026 : « qd jai un warning
+   ou error il faut que je puisse voir rapidement pkoi »). Importé « with context » : t, langue, base. #}
+{% macro etat(x, id, cle, env) %}
+{%- set ton = {'ok': 'success', 'warning': 'warning', 'error': 'danger', 'unknown': 'neutral'} %}
+{%- set mot = {'ok': 'OK', 'warning': t(langue, 'Attention'), 'error': t(langue, 'Erreur'), 'unknown': t(langue, 'Pas de monitoring')} %}
+{%- set logs = base ~ '/admin/logs?appli=' ~ cle ~ '&env=' ~ env %}
+{%- set ennui = ennuis(langue, x) %}
+{%- if ennui %}<button type="button" class="badge badge-{{ 'danger' if x.wrong else ton.get(x.remote.status, 'danger') }} badge-detail" data-dialog-open="{{ id }}" title="{{ t(langue, 'Voir le détail') }}">{{ mot['error'] if x.wrong else mot.get(x.remote.status, x.remote.status) }}</button>
+<dialog class="modal modal-wide" id="{{ id }}" aria-labelledby="{{ id }}-titre">
+  <div class="drawer-head"><h2 id="{{ id }}-titre">{{ x.remote.name }}{% if x.where %} <span class="badge badge-neutral">{{ x.where }}</span>{% endif %}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <div class="drawer-body">
+    <table class="table"><thead><tr><th>{{ t(langue, 'Quoi') }}</th><th>{{ t(langue, 'État') }}</th><th>{{ t(langue, 'Détail') }}</th></tr></thead>
+      <tbody>{% for e in ennui %}<tr><td class="nowrap">{{ e.what }}</td><td><span class="badge badge-{{ ton.get(e.status, 'danger') }}">{{ mot.get(e.status, e.status) }}</span></td><td class="small detail-probleme">{{ e.detail }}</td></tr>{% endfor %}</tbody></table>
+    <div class="form-actions"><a class="btn btn-secondary" href="{{ logs }}">Logs</a>
+      <a class="btn btn-secondary" href="{{ base }}/admin/logs/reglages?appli={{ cle }}">{{ t(langue, "Variables d'environnement") }}</a></div>
+  </div>
+</dialog>
+{%- else %}<span class="badge badge-{{ ton.get(x.remote.status, 'danger') }}">{{ mot.get(x.remote.status, x.remote.status) }}</span>{% endif %}
+{%- endmacro %}

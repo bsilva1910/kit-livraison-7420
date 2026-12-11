@@ -1,0 +1,65 @@
+{#- La carte de vœux de l'IA Factory, porte 24 du calendrier de l'avent (Bruno, 03/12/2026) : elle se déplie en deux
+   volets, le mot à gauche et à droite, le paysage au milieu (voeux_paysage.html). Ouvrir, refermer, plein écran,
+   enregistrer l'image : voeux.js. Sans script, elle est ouverte. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail avent voeux">
+{{ entete }}
+<main class="page avent-page">
+  <canvas class="avent-ciel" aria-hidden="true" data-avent-ciel></canvas>
+  <section class="voeux-vue" data-voeux>
+    <div class="voeux-tete">
+      <h1>{{ t(langue, 'Carte de vœux') }}</h1>
+      {% if apercu %}<span class="badge badge-warning">{{ t(langue, 'Aperçu') }}</span>{% endif %}
+      <div class="voeux-gestes">
+        <button type="button" class="btn" data-voeux-image hidden>{{ t(langue, "Enregistrer l'image") }}</button>
+        <button type="button" class="btn btn-secondary" data-voeux-plein data-quitter="{{ t(langue, 'Quitter le plein écran') }}" hidden>{{ t(langue, 'Plein écran') }}</button>
+        <button type="button" class="btn btn-secondary" data-voeux-refermer hidden>{{ t(langue, 'Refermer la carte') }}</button>
+        <a class="btn btn-secondary" href="{{ base }}/adventcalendar{% if apercu %}?apercu=1{% endif %}">{{ t(langue, 'Revenir au calendrier') }}</a>
+      </div>
+    </div>
+    <p class="voeux-etat" role="status" data-voeux-etat data-echec="{{ t(langue, "L'image n'a pas pu être enregistrée.") }}" data-fichier="{{ t(langue, 'carte-de-voeux-ia-factory') }}"></p>
+    <div class="voeux-cadre">
+      <article class="voeux-carte est-fermee" data-voeux-carte aria-label="{{ t(langue, 'Carte de vœux') }}">
+        <div class="voeux-milieu">
+          {% include "voeux_paysage.html" %}
+        </div>
+        <div class="voeux-volet voeux-gauche">
+          <div class="voeux-papier" data-voeux-papier="gauche">
+            <h2>{{ mot.titre }}</h2>
+            {% for p in mot.merci %}<p>{{ p }}</p>{% endfor %}
+            <svg class="voeux-brin" viewBox="0 0 120 70" aria-hidden="true" focusable="false">
+              <g fill="#1D5C43"><path d="M58 40 C50 22 34 26 30 12 C22 22 12 14 4 22 C12 28 8 38 18 42 C30 48 44 50 58 40Z"/><path d="M62 40 C70 22 86 26 90 12 C98 22 108 14 116 22 C108 28 112 38 102 42 C90 48 76 50 62 40Z"/></g>
+              <path d="M56 40 L14 24 M64 40 L106 24" stroke="#2F7A5A" stroke-width="1.5" fill="none"/>
+              <g fill="#B01E32"><circle cx="54" cy="46" r="8"/><circle cx="67" cy="47" r="8"/><circle cx="60" cy="35" r="8"/></g>
+              <g fill="#FBF7EF" opacity=".7"><circle cx="52" cy="43" r="2"/><circle cx="65" cy="44" r="2"/><circle cx="58" cy="32" r="2"/></g>
+            </svg>
+          </div>
+          <div class="voeux-couverture" aria-hidden="true"><span>{{ mot.gauche }}</span></div>
+        </div>
+        <div class="voeux-volet voeux-droite">
+          <div class="voeux-papier" data-voeux-papier="droite">
+            {% for p in mot.demain %}<p>{{ p }}</p>{% endfor %}
+            <p class="voeux-signature">{{ mot.signature }}</p>
+          </div>
+          <div class="voeux-couverture" aria-hidden="true"><span>{{ mot.droite }}</span></div>
+        </div>
+        <button type="button" class="voeux-sceau" data-voeux-ouvrir aria-label="{{ t(langue, 'Ouvrir la carte') }}">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <path fill="#7E1222" d="M60 3 C79 -2 95 15 106 27 C119 41 119 58 115 73 C112 93 97 108 80 114 C62 120 45 115 29 107 C12 98 3 83 4 63 C1 44 10 29 23 17 C34 7 46 6 60 3Z"/>
+            <circle cx="60" cy="60" r="44" fill="#B01E32"/><circle cx="60" cy="60" r="38" fill="none" stroke="#7E1222" stroke-width="2"/>
+            <path fill="#F3D48C" d="M60 28 L68 51 L92 51 L73 66 L80 89 L60 75 L40 89 L47 66 L28 51 L52 51Z"/>
+          </svg>
+          <span>{{ t(langue, 'Ouvrir la carte') }}</span>
+        </button>
+      </article>
+    </div>
+  </section>
+</main>
+<noscript><style>.voeux-carte.est-fermee .voeux-volet { transform: none; } .voeux-carte .voeux-sceau { display: none; }</style></noscript>
+<footer class="foot"><div class="foot-inner"><span>{{ t(langue, "Le calendrier de l'avent de l'IA Factory") }}</span> <div class="foot-actions"><a href="{{ base }}/index.html">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+<script src="{{ base }}/assets/avent.js?v={{ v_avent }}" defer></script>
+<script src="{{ base }}/assets/voeux.js?v={{ v_js }}" defer></script>
+</body>
+</html>

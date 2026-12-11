@@ -1,0 +1,14 @@
+Kit UI 0.8.0 dans le portail et son design system ; traductions ; onboarding PO ; lanceur et zip
+- Design system : la page du kit passe à 0.8.0 (grille, fenêtres, confirmation, bouton de fichier, filtres, macros).
+- Exigence : supprimer demande confirmation dans une fenêtre, en français ou en anglais selon la langue choisie.
+- Traductions anglaises et françaises des textes ajoutés (exigences, journal du kit).
+- Présentation : l'onboarding PO à jour.
+- Logo adapté au thème sombre ; phrase sous le titre de l'accueil retirée.
+- Zip pour l'intégrateur : plus de vérification des paquets dans l'Artifactory, donc plus d'identifiant ni de jeton demandés ; le fichier VARIABLES-A-REPORTER.txt dit à l'intégrateur les variables nouvelles ou retirées depuis le zip précédent et les valeurs sans secret de ton .env à recopier.
+- Lanceur du poste : il affiche le chemin du .env, la commande pour l'ouvrir dans notepad et celle pour relancer l'appli après un changement.
+- Lanceur du poste, -Reset : la base n'est plus supprimée, elle part dans data\backups\avant-reset-<date>.
+> Design system : la grille de l'exemple se trie et se filtre ; la fenêtre de confirmation s'ouvre.
+> Une exigence en anglais : Delete -> la fenêtre dit « Warning: this cannot be undone. ».
+> Faire le zip : aucune demande d'identifiant ni de jeton ; VARIABLES-A-REPORTER.txt à la racine du zip.
+> Lancer lancer-local.ps1 : la ligne du .env, la commande notepad et la commande de relance s'affichent.
+> lancer-local.ps1 -Reset : l'ancienne base est dans data\backups, rien n'est perdu.

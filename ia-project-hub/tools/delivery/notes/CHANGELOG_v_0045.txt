@@ -1,0 +1,8 @@
+Chacun voit ses projets : administrateur, PO, lecteur
+- Quatre profils : l'administrateur voit et gère tout, le PO voit ses projets, le lecteur voit tout sans rien modifier, une personne sans droit ne voit aucun projet mais garde Architecture, Méthodologie, Design system et Showcase.
+- Menu Administration (administrateur seulement) : déclarer une personne, son rôle et les projets dont elle est PO, la modifier ou la retirer.
+- La page d'un projet hors de ses droits affiche « Projet non visible ».
+- Connexion par View as dans le menu du compte, en attendant l'authentification unique ; un navigateur neuf s'ouvre en administrateur (ADMIN).
+- Serveur de dev de la banque : .env avec APP_ENV=dev et AUTH_MODE=choose.
+> Ouvrir Administration, déclarer une personne PO d'un projet, puis la choisir dans View as : seul ce projet apparaît à l'accueil et dans le menu Projets.
+> Choisir une personne sans droit : aucun projet, les autres menus restent.

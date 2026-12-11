@@ -1,0 +1,188 @@
+{#- La météo des applications (porte 3 du calendrier de l'avent, 03/12/2026) : la page dédiée du CTO Office Portal.
+   Refaite en bulletin météo le 01/12/2026 (Bruno : « 4 éléments qui disent sévère, c'est un peu léger, ça fait pas très
+   météo ») : le ciel du jour en tête, une prévision par application (son temps, sa réponse, les sept derniers jours), puis
+   le serveur et sa base relevés toutes les cinq minutes (machine.py). La page se relit d'elle-même toutes les cinq
+   minutes (data-rafraichir de hub.js). Pour tous à partir du 3 décembre 2026, avant en aperçu pour le tech admin seul. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% import "portail_meteo.html" as meteo_ui with context %}
+{% set actif, retour = 'meteo', base ~ '/portal/meteo' %}{% include "portail_entete.html" %}
+{% set JOURS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] if langue == 'en' else ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'] %}
+<main class="page portail-page" data-rafraichir="300">
+  <section class="portail-tete meteo-ciel ciel-{{ ciel }}" aria-labelledby="meteo-titre">
+    <div class="meteo-ciel-picto">{{ meteo_ui.picto(ciel, 'picto-grand') }}</div>
+    <div class="portail-tete-texte">
+      <h1 id="meteo-titre">{{ t(langue, 'Météo des applications') }}</h1>
+      <p class="meteo-bulletin">{{ meteo_ui.ciel_titre(ciel, meteo, modeles_comptes) }}</p>
+      {% if apps %}{{ meteo_ui.synthese(meteo, meteo_apercu) }}{% endif %}
+    </div>
+    {% if apps %}{% set total = meteo.disponible + meteo.eclaircies + meteo.perturbee + meteo.indisponible + meteo.inconnu %}
+    <p class="meteo-indice"><span class="meteo-indice-valeur">{{ meteo.disponible }}<span class="meteo-indice-sur">/{{ total }}</span></span>
+      <span class="meteo-indice-legende">{{ t(langue, 'applications au soleil') }}</span>
+      <span class="meteo-indice-legende">{{ t(langue, 'Relu à %s')|format(heure(maintenant)) }}</span></p>{% endif %}
+  </section>
+
+  {% if not apps %}
+  <div class="card muted">{{ t(langue, "Aucune application en production pour l'instant.") }}</div>
+  {% else %}
+  <div class="meteo-section-tete">
+    <h2 class="meteo-section">{{ t(langue, 'Les prévisions par application') }}</h2>
+    <button type="button" class="btn btn-secondary btn-sm" data-dialog-open="meteo-regles">{{ t(langue, 'Comment lire la météo') }}</button>
+  </div>
+  <dialog class="modal modal-wide" id="meteo-regles" aria-labelledby="meteo-regles-titre">
+    <div class="drawer-head"><h2 id="meteo-regles-titre">{{ t(langue, 'Comment lire la météo') }}</h2>
+      <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+    <div class="drawer-body">
+      <dl class="meteo-regles">
+        {% for etat, nom, regle in [
+          ('disponible', t(langue, 'Grand soleil'), t(langue, 'Elle répond vite, sans aucune erreur ces dernières 24 heures.')),
+          ('eclaircies', t(langue, 'Léger nuage'), t(langue, "Disponible, avec quelques accrocs : moins de %d erreurs ces dernières 24 heures, une source en retard ou qui a échoué puis s'est rétablie, ou une réponse en plus de %d ms.")|format(regles.erreurs, regles.lente)),
+          ('perturbee', t(langue, 'Gros nuages'), t(langue, 'Perturbée : %d erreurs ou plus ces dernières 24 heures, une connexion à une source en échec, une réponse en erreur, un modèle IA qui ne répond plus, ou un incident en cours.')|format(regles.erreurs)),
+          ('indisponible', t(langue, 'Orage'), t(langue, "Indisponible : elle ne répond pas ou n'a pas démarré.")),
+          ('inconnu', t(langue, 'Brouillard'), t(langue, "État inconnu : elle n'a pas répondu à temps.")),
+        ] %}<div>{{ meteo_ui.picto(etat, 'picto-moyen') }}<dt>{{ nom }}</dt><dd>{{ regle }}</dd></div>{% endfor %}
+      </dl>
+      <p class="muted">{{ t(langue, 'Les jours passés viennent des incidents : gros nuages pour un incident, orage si elle ne répondait plus.') }}</p>
+    </div>
+  </dialog>
+  <div class="meteo-villes">
+    {% for app in apps %}{% set m = app.meteo %}
+    <article class="meteo-ville ciel-{{ m.etat }}" data-meteo-ligne="{{ app.cle }}">
+      <div class="meteo-ville-tete">
+        {{ meteo_ui.picto(m.etat, 'picto-moyen') }}
+        <div class="meteo-ville-nom">
+          <h3><a class="portail-meteo-appli" href="{{ app.url }}" target="_blank" rel="noopener"><img src="{{ base }}/{{ app.icone }}" alt="" class="portail-icone-petite"> {{ app.nom }}<span class="sr-only"> {{ t(langue, '(nouvel onglet)') }}</span></a></h3>
+          {{ meteo_ui.badge(m) }}
+        </div>
+      </div>
+      {% if m.ms is not none %}<dl class="meteo-mesures">
+        <div><dt>{{ t(langue, 'Temps de réponse') }}</dt><dd>{{ t(langue, '%d ms')|format(m.ms) }}</dd></div>
+      </dl>{% endif %}
+      <div class="meteo-ville-notes">{% if m.incident or m.maintenance or m.raisons %}{{ meteo_ui.notes(m) }}{{ meteo_ui.raisons(m) }}{% elif m.etat == 'disponible' %}<p class="portail-meteo-note">{{ t(langue, 'Rien à signaler') }}</p>{% endif %}</div>
+      {% if app.jours %}
+      <ol class="meteo-jours" aria-label="{{ t(langue, 'Les sept derniers jours') }}">
+        {% for j in app.jours %}<li{% if loop.last %} class="meteo-jour-aujourdhui"{% endif %} title="{{ jour_mois(j.jour) }}">
+          <span class="meteo-jour-nom">{% if loop.last %}{{ t(langue, "Auj.") }}{% else %}{{ JOURS[j.jour.weekday()] }}{% endif %}</span>
+          {{ meteo_ui.picto(j.etat, 'picto-petit') }}<span class="sr-only">{{ jour_mois(j.jour) }} : {{ meteo_ui.etat({'etat': j.etat}) }}</span></li>{% endfor %}
+      </ol>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {#- Les modèles IA de la passerelle de la banque qu'utilisent nos applications (07/12/2026), après les applications et
+     avant le serveur, en une carte compacte (Bruno, même jour : « la partie IA prend beaucoup de place pour peu d'info ») :
+     la passerelle et le nombre des autres modèles en tête, puis une ligne par modèle utilisé. -#}
+  {% if apps and modeles %}{% set p = modeles.passerelle %}
+  <section class="meteo-modeles card" aria-labelledby="meteo-modeles-titre" data-meteo-modeles>
+    <div class="meteo-section-tete">
+      <h2 class="meteo-section" id="meteo-modeles-titre">{{ t(langue, 'Modèles IA') }}</h2>
+      <p class="meteo-modeles-passerelle small" data-meteo-passerelle="{{ p.etat }}">{{ meteo_ui.picto(p.etat, 'picto-petit') }}
+        <span>{{ t(langue, 'Passerelle IA') }}</span> {{ meteo_ui.badge(p) }}
+        {%- if p.ms is not none %} · {{ t(langue, '%d ms')|format(p.ms) }}{% endif %}
+        {%- if modeles.autres %} · {% if modeles.autres == 1 %}{{ t(langue, 'Un autre modèle disponible') }}{% else %}{{ t(langue, '%d autres modèles disponibles')|format(modeles.autres) }}{% endif %}{% endif %}</p>
+      <a class="btn btn-secondary btn-sm" href="{{ base }}/passerelle">{{ t(langue, 'Voir les modèles IA') }}</a>
+    </div>
+    {% if modeles.modeles %}
+    <table class="table meteo-modeles-table">
+      <thead><tr><th>{{ t(langue, 'Modèle') }}</th><th>{{ t(langue, 'État') }}</th><th class="num">{{ t(langue, 'Temps de réponse') }}</th><th>{{ t(langue, 'Utilisé par') }}</th></tr></thead>
+      <tbody>
+      {% for m in modeles.modeles %}
+      <tr data-modele="{{ m.nom }}"><td class="nowrap">{{ meteo_ui.picto(m.meteo.etat, 'picto-petit') }} <strong>{{ m.nom }}</strong></td>
+        <td>{{ meteo_ui.badge(m.meteo) }}</td>
+        <td class="num nowrap">{% if m.meteo.ms is not none %}{{ t(langue, '%d ms')|format(m.meteo.ms) }}{% else %}-{% endif %}</td>
+        <td>{{ m.applis|join(', ') }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">{{ t(langue, "Aucune de nos applications ne dit encore quel modèle IA elle utilise.") }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <h2 class="meteo-section">{% if environnement == 'PROD' %}{{ t(langue, 'Le serveur de production') }}{% else %}{{ t(langue, 'Le serveur (%s)')|format(environnement) }}{% endif %}</h2>
+  {% if not serveur %}
+  <div class="card muted" data-serveur-vide>{{ t(langue, 'Premier relevé dans quelques minutes : le serveur est relu toutes les cinq minutes.') }}</div>
+  {% else %}
+  {% set etats = serveur.gauges|map(attribute='state')|list %}
+  {% set temps = 'indisponible' if 'tendu' in etats else 'eclaircies' if 'charge' in etats else 'disponible' %}
+  <div class="meteo-station ciel-{{ temps }}">
+    {{ meteo_ui.picto(temps, 'picto-moyen') }}
+    <div>
+      <p class="meteo-station-titre">{% if temps == 'indisponible' %}{{ t(langue, 'Orage sur le serveur') }}{% elif temps == 'eclaircies' %}{{ t(langue, 'Quelques nuages sur le serveur') }}{% else %}{{ t(langue, 'Ciel dégagé sur le serveur') }}{% endif %}</p>
+      {% if serveur.uptime %}<p class="meteo-releve" data-serveur-allume>{{ t(langue, 'Machine allumée depuis %s.')|format(duree(serveur.uptime)) }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="meteo-jauges">
+    {% set NOMS = {'processeur': t(langue, 'Processeur'), 'memoire': t(langue, 'Mémoire'), 'disque': t(langue, 'Disque')} %}
+    {% set INSTRUMENTS = {'processeur': t(langue, 'La température de la machine'), 'memoire': t(langue, 'La pression sur la mémoire'), 'disque': t(langue, 'Le niveau du disque')} %}
+    {% set ETATS = {'calme': t(langue, 'Calme'), 'charge': t(langue, 'Chargé'), 'tendu': t(langue, 'Tendu')} %}
+    {% set TONS = {'calme': 'success', 'charge': 'warning', 'tendu': 'danger'} %}
+    {% for g in serveur.gauges %}
+    <section class="meteo-jauge jauge-{{ g.state or 'vide' }}" data-jauge="{{ g.name }}">
+      <header class="meteo-jauge-tete"><h3>{{ NOMS[g.name] }}</h3><p>{{ INSTRUMENTS[g.name] }}</p></header>
+      <div class="meteo-jauge-corps">
+        {{ meteo_ui.instrument(g.name, g.percent) }}
+        <div class="meteo-jauge-texte">
+        {% if g.percent is none %}
+          <p class="meteo-jauge-valeur muted">{{ t(langue, 'non lu sur ce serveur') }}</p>
+        {% else %}
+          <p class="meteo-jauge-valeur">{{ nombre(g.percent, 0) }}<span class="meteo-jauge-unite"> %</span></p>
+          <p class="meteo-jauge-detail"><span class="badge badge-{{ TONS[g.state] }}">{{ ETATS[g.state] }}</span></p>
+          <p class="meteo-jauge-detail">{% if g.used is not none and g.total %}{{ t(langue, '%s sur %s')|format(taille(g.used), taille(g.total)) }}{% elif g.name == 'processeur' and serveur.cores %}{{ t(langue, '%d processeurs')|format(serveur.cores) }}{% endif %}</p>
+        {% endif %}
+        </div>
+      </div>
+      {% if g.path.ligne %}
+      <svg class="meteo-courbe" viewBox="0 0 240 48" preserveAspectRatio="none" role="img" aria-label="{{ t(langue, '%s sur les dernières %d heures, au plus %s %%')|format(NOMS[g.name], serveur.hours, nombre(g.high or 0, 0)) }}">
+        <line class="meteo-courbe-seuil" x1="0" x2="240" y1="{{ 48 - 2 - 44 * 0.9 }}" y2="{{ 48 - 2 - 44 * 0.9 }}"/>
+        <path class="meteo-courbe-aire" d="{{ g.path.aire }}"/><path class="meteo-courbe-ligne" d="{{ g.path.ligne }}"/>
+      </svg>
+      <p class="meteo-courbe-legende"><span>{{ t(langue, '%d h')|format(serveur.hours) }}</span><span>{{ t(langue, 'au plus %s %%')|format(nombre(g.high or 0, 0)) }}</span><span>{{ t(langue, 'maintenant') }}</span></p>
+      {% endif %}
+    </section>
+    {% endfor %}
+    <section class="meteo-jauge meteo-base" data-jauge="base">
+      <header class="meteo-jauge-tete"><h3>{{ t(langue, 'Bases de données') }}</h3><p>{{ t(langue, 'Toutes les bases, PostgreSQL et SQLite') }}</p></header>
+      <div class="meteo-jauge-corps">
+        {{ meteo_ui.station('base') }}
+        <div class="meteo-jauge-texte">
+        {% if serveur.base_size is none %}
+          <p class="meteo-jauge-valeur muted">{{ t(langue, 'non lue') }}</p>
+        {% else %}
+          <p class="meteo-jauge-valeur meteo-jauge-taille">{{ taille(serveur.base_size) }}</p>
+          <p class="meteo-jauge-detail">{% if serveur.base_change is not none %}{% if serveur.base_change > 0 %}{{ t(langue, '+%s en %d h')|format(taille(serveur.base_change), serveur.hours) }}{% elif serveur.base_change < 0 %}{{ t(langue, '%s en %d h')|format(taille(serveur.base_change), serveur.hours) }}{% else %}{{ t(langue, 'Stable sur %d h')|format(serveur.hours) }}{% endif %}{% endif %}</p>
+          <dl class="meteo-base-chiffres">
+            {% if serveur.base_connections is not none %}<div><dt>{{ t(langue, 'Connexions') }}</dt><dd>{{ serveur.base_connections }}</dd></div>{% endif %}
+            {% if serveur.base_cache is not none %}<div><dt>{{ t(langue, 'Lectures en mémoire') }}</dt><dd>{{ nombre(serveur.base_cache, 1) }} %</dd></div>{% endif %}
+          </dl>
+        {% endif %}
+        </div>
+      </div>
+      {% if serveur.base_path.ligne %}
+      <svg class="meteo-courbe" viewBox="0 0 240 48" preserveAspectRatio="none" role="img" aria-label="{{ t(langue, 'Taille des bases sur les dernières %d heures')|format(serveur.hours) }}">
+        <path class="meteo-courbe-aire" d="{{ serveur.base_path.aire }}"/><path class="meteo-courbe-ligne" d="{{ serveur.base_path.ligne }}"/>
+      </svg>
+      <p class="meteo-courbe-legende"><span>{{ t(langue, '%d h')|format(serveur.hours) }}</span><span>{{ t(langue, 'maintenant') }}</span></p>{% endif %}
+      {% if serveur.schemas %}
+      <button type="button" class="btn btn-secondary btn-sm meteo-schemas-ouvrir" data-dialog-open="meteo-schemas">{{ t(langue, 'Le poids de chaque base') }}</button>
+      <dialog class="modal modal-wide meteo-schemas" id="meteo-schemas" aria-labelledby="meteo-schemas-titre">
+        <div class="drawer-head"><h2 id="meteo-schemas-titre">{{ t(langue, 'Le poids de chaque base et de ses schémas') }}</h2>
+          <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+        <div class="drawer-body">
+          <ul>
+            {% for nom, octets, part in serveur.schemas %}<li><span class="meteo-schema-nom">{{ nom }}</span><span class="meteo-schema-barre"><span style="width: {{ part }}%"></span></span><span class="meteo-schema-taille">{{ taille(octets) }}</span></li>{% endfor %}
+          </ul>
+        </div>
+      </dialog>
+      {% endif %}
+    </section>
+  </div>
+  {% endif %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>CTO Office Portal</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+</body>
+</html>

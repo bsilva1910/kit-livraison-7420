@@ -1,0 +1,84 @@
+/* Le personnage de Noël, porte 9 du calendrier de l'avent : dans le monde d'avent.css (ses couleurs, Fraunces), chargée par
+   cette seule page. Les têtes : tetes.svg. */
+.avent .page.perso { padding-top: var(--space-5); padding-bottom: var(--space-6); }
+.perso [hidden] { display: none; }
+.perso > :not(canvas) { width: min(1080px, 100%); margin-left: auto; margin-right: auto; }
+.perso-fil { margin-top: 0; margin-bottom: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: var(--fs-14);
+  color: color-mix(in srgb, var(--neige) 85%, var(--nuit)); }
+.perso-fil a { color: var(--or-pale); text-underline-offset: 3px; text-decoration: underline; }
+.perso-fil span:not(.badge)::before { content: "\203A"; margin-right: var(--space-3); color: var(--or); }
+.perso-fil .badge { background: var(--or); color: var(--encre); border-color: transparent; }
+.perso-titre { margin: 0; font-family: var(--titre); font-weight: 800; font-size: clamp(36px, 4vw, 60px); line-height: 1; letter-spacing: -0.03em;
+  color: var(--neige); text-wrap: balance; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.perso-titre::first-letter { text-transform: uppercase; }
+.perso-promesse { margin: var(--space-3) 0 var(--space-4); max-width: 34ch; font-family: var(--titre); font-style: italic; font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.35; color: var(--or-pale); text-wrap: pretty; }
+.perso-refus { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--houx) 70%, var(--nuit)); }
+.perso-tete { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-6); margin-bottom: var(--space-5); }
+.perso-bande { display: grid; grid-template-columns: repeat(4, 64px); gap: 10px; }
+.perso-bande img, .perso-equipe img { display: block; border-radius: 50%; }
+.perso-bande img:nth-child(even) { transform: translateY(8px); }
+
+/* Le quiz : une carte de papier ; chaque réponse, une étiquette */
+.perso-quiz { padding: var(--space-6); border-radius: 20px; color: var(--encre); background: radial-gradient(120% 90% at 50% 0%, var(--neige), var(--carton));
+  box-shadow: 0 24px 60px -24px #000; box-sizing: border-box; }
+.perso-avance { margin: 0 0 var(--space-4); display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-14);
+  font-weight: var(--fw-semibold); color: var(--encre-douce); }
+.perso-points { display: flex; gap: 8px; }
+.perso-points i { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--encre) 18%, transparent); }
+.perso-points .fait { background: var(--sapin-clair); }
+.perso-points .ici { background: var(--houx); box-shadow: 0 0 0 3px color-mix(in srgb, var(--houx) 28%, transparent); }
+.perso-question { margin: 0 0 var(--space-5); padding: 0; border: 0; min-width: 0; animation: perso-arrive .35s var(--sortie); }
+.perso-question legend { padding: 0; margin-bottom: var(--space-4); font-family: var(--titre); font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15;
+  letter-spacing: -0.01em; color: var(--encre); text-wrap: balance; }
+.perso-question legend:focus { outline: none; }
+.perso-reponses { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.perso-reponse { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding: 12px 18px; box-sizing: border-box; border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--encre) 16%, transparent); background: #fff; color: var(--encre); font-size: var(--fs-16); line-height: 1.35; cursor: pointer;
+  transition: border-color .15s, transform .15s; }
+.perso-reponse:hover { border-color: var(--sapin-clair); transform: translateY(-2px); }
+.perso-reponse:has(:checked) { border-color: var(--houx); background: color-mix(in srgb, var(--houx) 7%, #fff); }
+.perso-reponse:has(:focus-visible) { outline: 3px solid var(--or-fonce); outline-offset: 2px; }
+.perso-reponse input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--houx); }
+
+/* Les boutons, comme ceux du calendrier */
+.perso-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.perso-actions form { margin: 0; }
+.perso .btn { border-radius: 999px; background: var(--houx); border-color: var(--houx); color: var(--neige); }
+.perso .btn:hover { background: var(--houx-fonce); border-color: var(--houx-fonce); color: var(--neige); }
+.perso .btn:disabled { opacity: .45; cursor: not-allowed; }
+.perso .btn:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.perso .btn-secondary { background: transparent; border-color: currentColor; color: var(--neige); }
+.perso .btn-secondary:hover { background: var(--neige); color: var(--encre); border-color: var(--neige); }
+.perso-quiz .btn-secondary { color: var(--encre); }
+
+/* Le résultat : la tête dans son anneau d'or */
+.perso-resultat { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: var(--space-6); }
+.perso-portrait { padding: 10px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--or-pale), var(--or) 50%, var(--or-fonce));
+  box-shadow: 0 22px 50px -14px #000; animation: perso-surgit .7s var(--sortie); }
+.perso-portrait img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.perso-vous { margin: 0 0 var(--space-1); font-weight: var(--fw-semibold); color: var(--or); }
+.perso-message { margin: 0 0 var(--space-4); }
+.perso-message:empty { display: none; }
+.perso-equipe { margin-top: var(--space-6); }
+.perso-equipe h2 { margin: 0; font-family: var(--titre); font-weight: 700; font-size: 28px; color: var(--neige); }
+.perso-compte { margin: var(--space-1) 0 var(--space-4); color: color-mix(in srgb, var(--neige) 80%, var(--nuit)); }
+.perso-equipe ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-5); }
+.perso-equipe li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 4px var(--space-3); padding: 10px 16px 10px 10px; border-radius: 16px;
+  background: color-mix(in srgb, var(--neige) 8%, transparent); border: 1px solid color-mix(in srgb, var(--neige) 14%, transparent); }
+.perso-equipe li.perso-moi { border-color: var(--or); background: color-mix(in srgb, var(--or) 16%, transparent); }
+.perso-equipe img { grid-row: span 3; align-self: start; }
+.perso-nom { font-weight: var(--fw-semibold); align-self: end; }
+.perso-marque { margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-12); color: var(--encre); background: var(--or); }
+.perso-nombre { align-self: end; font-family: var(--titre); font-weight: 800; font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--or-pale); }
+.perso-desc { grid-column: 2 / -1; font-size: var(--fs-14); line-height: 1.4; color: color-mix(in srgb, var(--neige) 80%, var(--nuit)); }
+.perso-barre { grid-column: 2 / -1; align-self: start; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--neige) 14%, transparent); }
+.perso-barre i { display: block; width: var(--part); height: 100%; border-radius: 4px; background: var(--or); }
+
+@keyframes perso-arrive { from { opacity: 0; transform: translateX(24px); } }
+@keyframes perso-surgit { from { transform: scale(.6) rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .perso-question, .perso-portrait { animation: none; }
+  .perso-reponse { transition: none; }
+  .perso-reponse:hover { transform: none; }
+}

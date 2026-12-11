@@ -1,0 +1,54 @@
+{#- Quoi de neuf ? (porte du 17 décembre 2026), le journal du CTO Office Portal (journal.py) : un jour, une application,
+   ce que sa mise en production apporte à ses utilisateurs, ou l'incident clos. Rien n'est saisi. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% set actif = 'nouveautes' %}{% include "portail_entete.html" %}
+<main class="page portail-page">
+  <section class="portail-tete">
+    <div class="portail-tete-texte">
+      <h1>{{ t(langue, 'Quoi de neuf ?') }} <span class="portail-sous-titre">{{ t(langue, 'Ce qui a changé dans nos applications.') }}</span></h1>
+    </div>
+  </section>
+  {% if apercu %}<p class="portail-avis-apercu"><span class="badge badge-info">{{ t(langue, 'Aperçu : visible de tous le %s')|format(apercu) }}</span></p>{% endif %}
+  {% if apps %}
+  <nav class="segmented journal-filtre" aria-label="{{ t(langue, 'Application') }}">
+    <a href="{{ base }}/portal/nouveautes"{% if not appli %} class="active" aria-current="true"{% endif %}>{{ t(langue, 'Toutes') }}</a>
+    {% for a in apps %}<a href="{{ base }}/portal/nouveautes?appli={{ a.cle }}"{% if a.cle == appli %} class="active" aria-current="true"{% endif %}>{{ a.nom }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% for groupe in entrees|groupby('day')|reverse %}
+  <section class="journal-jour" aria-labelledby="jour-{{ groupe.grouper }}">
+    <h2 class="journal-date" id="jour-{{ groupe.grouper }}">{{ jour(groupe.grouper) }}</h2>
+    {% for x in groupe.list %}{% set a = par_cle[x.key] %}
+    <article class="card journal-entree{% if x.kind == 'version' and not x.news and not x.first %} journal-muette{% endif %}">
+      <img src="{{ base }}/{{ a.icone }}" alt="" class="portail-icone">
+      <div class="journal-texte">
+        <h3><a href="{{ base }}/portal/{{ a.cle }}">{{ a.nom }}</a>
+          {% if x.kind == 'incident' %}<span class="badge badge-neutral">{{ t(langue, 'Incident clos') }}</span>
+          {% else %}{% if x.news %}<span class="badge badge-success">{{ tn(langue, '%d nouveauté(s)', x.news|length) }}</span>{% endif %}
+          <span class="badge badge-neutral">{{ t(langue, 'Version %s')|format(x.versions[-1]) }}</span>{% endif %}</h3>
+        {% if x.kind == 'incident' %}
+          {% for phrase in x.lived %}<p>{{ phrase }}</p>{% endfor %}
+        {% elif x.news %}
+          <ul class="journal-liste">
+            {% for n in x.news[:5] %}<li><span>{{ n.titre }}</span>{% if n.pour %} <span class="muted">{{ n.pour }}</span>{% endif %}</li>{% endfor %}
+          </ul>
+          {% if x.news|length > 5 %}<details><summary>{{ tn(langue, 'Voir les %d autres', x.news|length - 5) }}</summary>
+          <ul class="journal-liste">
+            {% for n in x.news[5:] %}<li><span>{{ n.titre }}</span>{% if n.pour %} <span class="muted">{{ n.pour }}</span>{% endif %}</li>{% endfor %}
+          </ul></details>{% endif %}
+        {% elif x.first %}<p>{{ t(langue, 'Première mise en production suivie ici.') }}</p>
+        {% else %}<p class="muted">{{ t(langue, "Mise à jour sans nouveauté annoncée.") }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}
+  <div class="card muted">{{ t(langue, "Rien pour l'instant : les prochaines mises en production s'écriront ici.") }}</div>
+  {% endfor %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>CTO Office Portal</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+</body>
+</html>

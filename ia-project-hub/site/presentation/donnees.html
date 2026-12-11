@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2300432A%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%226%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%233FC98A%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22%2300915A%22%2F%3E%3C%2Fsvg%3E">
+<title>L'organisation des données</title>
+<style>
+:root{
+  color-scheme: light;
+  --vert:#00915A; --vert-f:#00623D; --vert-c:#EDF6F1; --vert-t:#C7E3D7; --vert-v:#3FC98A;
+  --encre:#15211B; --encre-2:#48584F; --encre-3:#6F7F76;
+  --trait:#E3E9E5;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#002718;color:#fff;
+  font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+.diapo{position:fixed;inset:0;display:none;flex-direction:column;justify-content:flex-start;
+  padding:9vmin 8vmin 12vmin;overflow-x:hidden;overflow-y:auto}
+.diapo.on{display:flex;animation:entree .42s cubic-bezier(.22,.61,.36,1) both}
+@keyframes entree{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.diapo.sombre{background:linear-gradient(158deg,#00623D 0%,#00432A 48%,#002718 100%);color:#fff}
+.diapo.sombre::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:7vmin 7vmin;
+  -webkit-mask-image:radial-gradient(70vmin 60vmin at 82% -6%,#000,transparent 72%);
+          mask-image:radial-gradient(70vmin 60vmin at 82% -6%,#000,transparent 72%)}
+.diapo.clair{background:#fff;color:var(--encre)}
+.dw{position:relative;z-index:1;width:100%;max-width:150vmin;margin:auto}
+
+.dk{font:700 1.55vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--vert-v);margin:0 0 3.2vmin;display:flex;align-items:center;gap:1.6vmin}
+.dk::after{content:"";height:1px;width:14vmin;background:currentColor;opacity:.4}
+.clair .dk{color:var(--vert-f)}
+.dh{font:400 clamp(28px,5.6vmin,68px)/1.1 var(--serif);letter-spacing:-.018em;margin:0;
+  max-width:22em}
+.ds{margin:2.6vmin 0 0;font:400 clamp(18px,3vmin,36px)/1.32 var(--serif);color:var(--vert-v)}
+.clair .ds{color:var(--vert-f)}
+.dp{margin:4vmin 0 0;font:600 1.7vmin/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.5)}
+.clair .dp{color:var(--encre-3)}
+.dsur{margin:0 0 3vmin;font:600 1.7vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.45)}
+
+/* devise */
+.dev{margin:0;padding:0 0 0 3.4vmin;border-left:.5vmin solid var(--vert-v);list-style:none}
+.dev li{margin:0 0 1.4vmin;font:400 clamp(22px,4.3vmin,54px)/1.28 var(--serif)}
+.dev li:last-child{margin:2.6vmin 0 0;color:var(--vert-v)}
+
+/* liste a puces */
+.dl{margin:4.6vmin 0 0;padding:0;list-style:none;max-width:60em}
+.dl li{position:relative;padding:2.4vmin 0 2.4vmin 4.4vmin;
+  font:400 clamp(18px,2.9vmin,34px)/1.4 var(--sans);border-top:1px solid var(--trait)}
+.sombre .dl li{border-top-color:rgba(255,255,255,.18)}
+.dl li::before{content:"";position:absolute;left:0;top:3.6vmin;width:2.4vmin;height:.35vmin;
+  background:var(--vert)}
+.sombre .dl li::before{background:var(--vert-v)}
+
+/* chiffres */
+.dch{display:grid;grid-template-columns:repeat(4,1fr);gap:4vmin;margin:6vmin 0 0}
+.dch .v{display:block;font:600 clamp(44px,10.5vmin,128px)/.95 var(--sans);letter-spacing:-.045em}
+.dch .l{display:block;margin-top:1.6vmin;font:600 clamp(13px,1.9vmin,23px)/1.3 var(--sans);
+  color:var(--vert-v)}
+
+/* deux colonnes */
+.d2{display:grid;grid-template-columns:1fr 1fr;gap:6vmin;margin:5vmin 0 0}
+.d2 h3{margin:0 0 2.2vmin;font:600 clamp(15px,2.2vmin,26px)/1.3 var(--sans)}
+.d2 ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.d2 li{counter-increment:n;padding:1.7vmin 0;font:400 clamp(15px,2.4vmin,29px)/1.3 var(--sans);
+  border-top:1px solid var(--trait);display:flex;gap:1.8vmin;align-items:baseline}
+.d2 li::before{content:counter(n);font:600 1.6vmin/1 var(--sans);color:var(--vert);min-width:2vmin}
+.d2 .pale{opacity:.42}
+.dchute{margin:5vmin 0 0;font:400 clamp(17px,2.7vmin,32px)/1.35 var(--serif);color:var(--vert-f)}
+.sombre .dchute{color:var(--vert-v)}
+
+/* citation */
+.dcite{margin:0;font:400 clamp(26px,5.2vmin,62px)/1.2 var(--serif);letter-spacing:-.015em;
+  padding-left:3.4vmin;border-left:.5vmin solid var(--vert-v);max-width:24em}
+
+/* projet */
+.d3{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:5vmin;margin:5vmin 0 0}
+.d3 h3{margin:0 0 2vmin;font:700 1.55vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vert-f)}
+.d3 p{margin:0;font:400 clamp(16px,2.5vmin,30px)/1.36 var(--serif);color:var(--encre)}
+.d3 ul{margin:0;padding:0;list-style:none}
+.d3 li{padding:1.5vmin 0;font:400 clamp(14px,2.05vmin,24px)/1.35 var(--sans);
+  border-top:1px solid var(--trait);color:var(--encre-2)}
+.d3 li:first-child{border-top:0;padding-top:0}
+.d3 .q{display:block;font:700 1.5vmin/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--vert);margin-bottom:.5vmin}
+.dgenre{display:inline-block;margin:0 0 2.4vmin;padding:.9vmin 2vmin;border-radius:99px;
+  background:var(--vert-c);color:var(--vert-f);font:700 1.5vmin/1 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase}
+
+/* couches */
+.dcq{margin:5vmin 0 0;display:grid;gap:1.6vmin;max-width:110vmin}
+.dcq div{display:grid;grid-template-columns:24vmin 1fr;gap:3vmin;align-items:center;
+  padding:2.4vmin 3vmin;border:1px solid rgba(255,255,255,.25);border-radius:1.4vmin}
+.dcq div:last-child{background:rgba(63,201,138,.14);border-color:rgba(63,201,138,.5)}
+.dcq b{font:600 clamp(14px,2.2vmin,26px)/1.2 SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--vert-v)}
+.dcq span{font:400 clamp(15px,2.4vmin,28px)/1.3 var(--sans)}
+
+/* chapo : la phrase qui dit pourquoi la diapositive est la */
+.dchapo{margin:2.4vmin 0 0;font:400 clamp(15px,2.35vmin,27px)/1.42 var(--sans);
+  color:var(--encre-2);max-width:52em}
+.sombre .dchapo{color:rgba(255,255,255,.74)}
+
+/* plan de la presentation */
+.dplan{margin:4.4vmin 0 0;padding:0;list-style:none;counter-reset:pl;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vmin}
+@media (max-width:820px){.dplan{grid-template-columns:1fr 1fr}}
+.dplan li{counter-increment:pl;padding:2.4vmin 2.8vmin;border:1px solid var(--trait);
+  border-radius:1.4vmin}
+.dplan li::before{content:counter(pl,decimal-leading-zero);display:block;margin-bottom:1.2vmin;
+  font:700 1.5vmin/1 var(--sans);letter-spacing:.14em;color:var(--vert-f)}
+.dplan b{display:block;font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans);color:var(--encre)}
+.dplan span{display:block;margin-top:.9vmin;font:400 clamp(13px,1.95vmin,22px)/1.4 var(--sans);
+  color:var(--encre-2)}
+
+/* tableau */
+.dtab{margin:4.2vmin 0 0;border-collapse:collapse;width:100%}
+.dtab th,.dtab td{text-align:left;padding:1.9vmin 2.2vmin;border-top:1px solid var(--trait);
+  font:400 clamp(13px,2.05vmin,24px)/1.36 var(--sans);vertical-align:top}
+.dtab thead th{border-top:0;font:700 1.5vmin/1.3 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--vert-f);padding-bottom:1.2vmin}
+.dtab tbody th{font-weight:600;color:var(--encre);width:26%}
+.dtab tbody td{color:var(--encre-2)}
+.dtab tbody td:last-child{background:var(--vert-c);color:var(--encre)}
+.sombre .dtab th,.sombre .dtab td{border-top-color:rgba(255,255,255,.18)}
+.sombre .dtab thead th{color:var(--vert-v)}
+.sombre .dtab tbody th{color:#fff}
+.sombre .dtab tbody td{color:rgba(255,255,255,.8)}
+.sombre .dtab tbody td:last-child{background:rgba(63,201,138,.14);color:#fff}
+
+/* ce que la demonstration couvre, ce qu'elle ne dit pas */
+.dbornes{display:grid;grid-template-columns:1fr 1fr;gap:5vmin;margin:4.4vmin 0 0}
+.dbornes h3{margin:0 0 2vmin;padding-left:2.6vmin;position:relative;
+  font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans)}
+.dbornes h3::before{content:"";position:absolute;left:0;top:.9vmin;width:1.3vmin;height:1.3vmin;
+  border-radius:50%}
+.dbornes .oui h3::before{background:var(--vert)}
+.dbornes .non h3::before{background:#9C4C17}
+.dbornes ul{margin:0;padding:0;list-style:none}
+.dbornes li{padding:1.6vmin 0;border-top:1px solid var(--trait);
+  font:400 clamp(13px,2.05vmin,24px)/1.36 var(--sans);color:var(--encre-2)}
+.dbornes li:first-child{border-top:0}
+.dbornes .oui{border-top:.4vmin solid var(--vert);padding-top:2.4vmin}
+.dbornes .non{border-top:.4vmin solid #9C4C17;padding-top:2.4vmin}
+
+/* repartition par projet */
+.dleg{display:flex;flex-wrap:wrap;gap:3vmin;margin:4vmin 0 0}
+.dleg span{display:inline-flex;align-items:center;gap:1.1vmin;
+  font:400 clamp(12px,1.85vmin,21px)/1 var(--sans);color:var(--encre-2)}
+.dleg i{width:1.5vmin;height:1.5vmin;border-radius:.4vmin;flex:none}
+.dleg i.p1,.dbar i.p1{background:#00734A}
+.dleg i.p2,.dbar i.p2{background:#5B3FA8}
+.dleg i.p3,.dbar i.p3{background:#9C4C17}
+.dmesures{display:grid;grid-template-columns:repeat(auto-fit,minmax(40vmin,1fr));
+  gap:3vmin 5vmin;margin:2.6vmin 0 0}
+.dmes h3{margin:0 0 1.4vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--encre-3)}
+.dbar{display:grid;grid-template-columns:minmax(14vmin,auto) 1fr auto;align-items:center;
+  gap:1.6vmin;padding:.6vmin 0}
+.dbar .q{font:400 clamp(12px,1.8vmin,21px)/1.2 var(--sans);color:var(--encre-2)}
+.dbar .piste{display:block;height:1.4vmin;background:#EEF2F0;border-radius:.45vmin;overflow:hidden}
+.dbar i{display:block;height:100%;border-radius:0 .45vmin .45vmin 0;min-width:.5vmin}
+.dbar b{font:600 clamp(13px,2vmin,23px)/1 var(--sans);color:var(--encre)}
+
+/* etapes numerotees */
+.detapes{margin:4.4vmin 0 0;padding:0;list-style:none;counter-reset:e;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3vmin}
+@media (max-width:900px){.detapes{grid-template-columns:1fr 1fr}}
+.detapes li{counter-increment:e;position:relative;padding-top:2.2vmin;
+  border-top:.4vmin solid var(--vert-t)}
+.detapes li::before{content:counter(e);position:absolute;top:-1.5vmin;left:0;width:2.8vmin;
+  height:2.8vmin;border-radius:50%;background:var(--vert);color:#fff;
+  font:700 1.55vmin/2.8vmin var(--sans);text-align:center}
+.detapes b{display:block;margin:1.6vmin 0 .9vmin;
+  font:600 clamp(14px,2.15vmin,25px)/1.3 var(--sans);color:var(--encre)}
+.detapes p{margin:0;font:400 clamp(12px,1.9vmin,22px)/1.4 var(--sans);color:var(--encre-2)}
+.sombre .detapes li{border-top-color:rgba(63,201,138,.45)}
+.sombre .detapes b{color:#fff}
+.sombre .detapes p{color:rgba(255,255,255,.76)}
+.sombre .dplan li{border-color:rgba(255,255,255,.25)}
+.sombre .dplan li::before{color:var(--vert-v)}
+.sombre .dplan b{color:#fff}
+.sombre .dplan span{color:rgba(255,255,255,.76)}
+
+/* ---- onboarding : bornes sur fond sombre, et le ton « nous » ---- */
+.dbornes .nous h3::before{background:var(--vert-v)}
+.dbornes .nous{border-top:.4vmin solid var(--vert-v);padding-top:2.4vmin}
+.sombre .dbornes li{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.8)}
+.sombre .dbornes .oui{border-top-color:var(--vert-v)}
+.sombre .dbornes .oui h3::before{background:var(--vert-v)}
+.sombre .dbornes .non{border-top-color:#E0A47A}
+.sombre .dbornes .non h3::before{background:#E0A47A}
+.sombre .dbornes .nous{border-top-color:#fff}
+.sombre .dbornes .nous h3::before{background:#fff}
+
+/* flux : des etapes reliees par des fleches */
+.dflux{margin:5vmin 0 0;padding:0;list-style:none;display:flex;gap:3.4vmin}
+.dflux li{position:relative;flex:1;padding:2.6vmin 2.4vmin;border:1px solid var(--trait);
+  border-radius:1.4vmin;background:#fff}
+.dflux li+li::before{content:"→";position:absolute;left:-3.1vmin;top:50%;transform:translateY(-50%);
+  font:600 2.6vmin/1 var(--sans);color:var(--vert)}
+.dflux b{display:block;font:600 clamp(15px,2.35vmin,28px)/1.25 var(--sans);color:var(--encre)}
+.dflux p{margin:1.2vmin 0 0;font:400 clamp(12px,1.85vmin,21px)/1.4 var(--sans);color:var(--encre-2)}
+.dflux li.ici{background:var(--vert);border-color:var(--vert);transform:translateY(-1.2vmin);
+  box-shadow:0 2vmin 4vmin -2vmin rgba(0,67,42,.55)}
+.dflux li.ici b,.dflux li.ici p{color:#fff}
+.fici{position:absolute;top:-1.4vmin;left:2.4vmin;padding:.6vmin 1.4vmin;border-radius:99px;
+  background:#002718;color:var(--vert-v);font:700 1.3vmin/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase}
+.sombre .dflux li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+.sombre .dflux li+li::before{color:var(--vert-v)}
+.sombre .dflux b{color:#fff}
+.sombre .dflux p{color:rgba(255,255,255,.76)}
+.dflux.court{margin-top:3.6vmin;gap:2.6vmin}
+.dflux.court li{padding:1.5vmin 1vmin;text-align:center;border-radius:99px}
+.dflux.court li+li::before{left:-2.3vmin;font-size:2vmin}
+.dflux.court b{font-size:clamp(12px,1.85vmin,21px)}
+
+/* regle : le numero en grand, ce qu'on evite, ce qu'on fait */
+.dregle{display:grid;grid-template-columns:1.2fr 1fr;gap:7vmin;align-items:center}
+.rgn{display:block;margin:0 0 1vmin;font:700 clamp(64px,17vmin,200px)/.82 var(--sans);
+  letter-spacing:-.06em;color:transparent;-webkit-text-stroke:.28vmin var(--vert)}
+.sombre .rgn{-webkit-text-stroke-color:var(--vert-v)}
+.rgchamps{margin:3.4vmin 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:1.2vmin}
+.rgchamps li{padding:1vmin 1.8vmin;border-radius:99px;background:var(--vert-c);color:var(--vert-f);
+  font:600 clamp(12px,1.75vmin,20px)/1 var(--sans)}
+.sombre .rgchamps li{background:rgba(63,201,138,.16);color:#fff}
+.rgd{display:grid;gap:2.4vmin}
+.rgd div{padding:2.6vmin 3vmin;border-radius:1.4vmin;border-left:.6vmin solid}
+.rgd h3{margin:0 0 1.4vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.16em;
+  text-transform:uppercase}
+.rgd ul{margin:0;padding:0;list-style:none}
+.rgd li{padding:1.1vmin 0;font:400 clamp(14px,2.2vmin,26px)/1.36 var(--serif)}
+.rgnon{background:#FBF3EE;border-color:#9C4C17}
+.rgnon h3{color:#9C4C17}
+.rgnon li{color:var(--encre-2)}
+.rgoui{background:var(--vert-c);border-color:var(--vert)}
+.rgoui h3{color:var(--vert-f)}
+.rgoui li{color:var(--encre)}
+.sombre .rgnon{background:rgba(224,164,122,.1);border-color:#E0A47A}
+.sombre .rgnon h3{color:#E0A47A}
+.sombre .rgnon li{color:rgba(255,255,255,.72)}
+.sombre .rgoui{background:rgba(63,201,138,.14);border-color:var(--vert-v)}
+.sombre .rgoui h3{color:var(--vert-v)}
+.sombre .rgoui li{color:#fff}
+
+/* echelle : les pourquoi en escalier, jusqu'au besoin */
+.dech{margin:4.4vmin 0 0;padding:0;list-style:none;display:grid;gap:1.4vmin}
+.dech li{margin-left:calc(var(--i) * 7vmin);display:flex;align-items:baseline;gap:2.4vmin;
+  padding:1.6vmin 2.4vmin;border-left:.4vmin solid var(--vert-t)}
+.dech .q,.dechfin .q{font:700 1.5vmin/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--vert-f);min-width:26vmin}
+.dech .r{font:400 clamp(16px,2.6vmin,31px)/1.3 var(--serif);color:var(--encre)}
+.dechfin{margin:3vmin 0 0 21vmin;display:grid;grid-template-columns:1.4fr 1fr;gap:2.4vmin}
+.dechfin div{padding:2.4vmin 3vmin;border-radius:1.4vmin}
+.dechfin .q{display:block;min-width:0;margin-bottom:1.2vmin}
+.dechfin b{font:600 clamp(17px,2.8vmin,33px)/1.25 var(--sans)}
+.dechfin .besoin{background:var(--vert);color:#fff}
+.dechfin .besoin .q{color:rgba(255,255,255,.75)}
+.dechfin .sol{border:.25vmin dashed var(--vert-t);color:var(--encre-2)}
+.dechfin .sol b{font-weight:400}
+
+/* statuts */
+.dstatuts{display:grid;grid-template-columns:repeat(4,1fr);gap:2vmin;margin:4.2vmin 0 0}
+.st{padding:2.2vmin 2.4vmin;border-radius:1.2vmin;border-top:.6vmin solid;background:#F6F8F7}
+.st b{display:block;font:700 clamp(13px,2vmin,24px)/1.2 var(--sans);color:var(--encre)}
+.st span{display:block;margin-top:.8vmin;font:400 clamp(12px,1.75vmin,20px)/1.35 var(--sans);
+  color:var(--encre-2)}
+.st.ok{border-color:var(--vert);background:var(--vert-c)}
+.st.attente{border-color:#B7791F}
+.st.idee{border-color:#5B3FA8}
+.st.plus{border-color:#8A9A91}
+.st.hors{border-color:#9C4C17}
+
+@media (max-aspect-ratio:1/1){
+  .dflux{flex-direction:column;gap:2vmin}
+  .dflux li+li::before{content:"↓";left:50%;top:-2vmin;transform:translateX(-50%)}
+  .dregle{grid-template-columns:1fr;gap:3vmin}
+  .dstatuts{grid-template-columns:1fr 1fr}
+  .dechfin{margin-left:0;grid-template-columns:1fr}
+  .dech li{margin-left:calc(var(--i) * 3vmin);flex-direction:column;gap:.6vmin}
+}
+
+/* ---- dix diapositives : deux d'avant fondues en une ---- */
+.dcite.petit{margin:0 0 3vmin;font-size:clamp(18px,3.1vmin,38px);max-width:34em}
+.ddouble{display:grid;grid-template-columns:1fr 1fr;gap:6vmin;margin:3.6vmin 0 0;align-items:start}
+/* deux bandes pleine largeur l'une sous l'autre : les familles cote a cote, les etapes en ligne */
+.ddouble.empile{grid-template-columns:1fr;gap:4vmin;margin-top:2.8vmin}
+.empile .mfs{display:grid;grid-template-columns:2fr 1fr;gap:3vmin}
+.empile .mv{font-size:clamp(30px,6vmin,72px)}
+.empile .betapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3vmin}
+.empile .betapes li,.empile .betapes li:first-child{border-top:1px solid var(--trait);padding-top:1.6vmin}
+.empile .betapes li::before,.empile .betapes li:first-child::before{top:1.6vmin}
+.bloc{min-width:0}
+.bk{margin:0 0 1.4vmin;font:700 1.55vmin/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--vert-f)}
+.sombre .bk{color:var(--vert-v)}
+.bt{margin:0 0 1.6vmin;font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans)}
+.bc{margin:0 0 1.6vmin;font:400 clamp(13px,1.95vmin,23px)/1.4 var(--sans);color:var(--encre-2)}
+.sombre .bc{color:rgba(255,255,255,.74)}
+.bp{margin:2vmin 0 0;font:400 clamp(14px,2.1vmin,25px)/1.38 var(--serif);color:var(--vert-f)}
+.sombre .bp{color:var(--vert-v)}
+.bpts{margin:0;padding:0;list-style:none}
+.bpts li{position:relative;padding:1.6vmin 0 1.6vmin 3.6vmin;border-top:1px solid var(--trait);
+  font:400 clamp(14px,2.2vmin,26px)/1.38 var(--sans)}
+.bpts li:first-child{border-top:0}
+.bpts li::before{content:"";position:absolute;left:0;top:2.8vmin;width:2vmin;height:.35vmin;
+  background:var(--vert)}
+.sombre .bpts li{border-top-color:rgba(255,255,255,.18)}
+.sombre .bpts li::before{background:var(--vert-v)}
+.b-cite{padding:3vmin 3.4vmin;border-radius:1.4vmin;background:var(--vert-c)}
+.bcite{margin:0;font:400 clamp(18px,3vmin,36px)/1.25 var(--serif);letter-spacing:-.01em;
+  color:var(--encre)}
+.b-cite .bp{color:var(--encre-2);font-family:var(--sans)}
+.betapes,.blignes{margin:0;padding:0;list-style:none;counter-reset:be}
+.betapes li,.blignes li{padding:1.3vmin 0;border-top:1px solid var(--trait)}
+.betapes li:first-child,.blignes li:first-child{border-top:0;padding-top:0}
+.betapes li{counter-increment:be;position:relative;padding-left:4.6vmin}
+.betapes li::before{content:counter(be);position:absolute;left:0;top:1.3vmin;width:2.8vmin;
+  height:2.8vmin;border-radius:50%;background:var(--vert);color:#fff;
+  font:700 1.5vmin/2.8vmin var(--sans);text-align:center}
+.betapes li:first-child::before{top:0}
+.betapes b,.blignes b{display:block;font:600 clamp(14px,2.1vmin,25px)/1.3 var(--sans)}
+.betapes span,.blignes span{display:block;margin-top:.4vmin;
+  font:400 clamp(12px,1.85vmin,22px)/1.38 var(--sans);color:var(--encre-2)}
+.sombre .betapes li,.sombre .blignes li{border-top-color:rgba(255,255,255,.18)}
+.sombre .betapes li::before{color:#002718;background:var(--vert-v)}
+.sombre .betapes span,.sombre .blignes span{color:rgba(255,255,255,.76)}
+.b-devise .dev li{font-size:clamp(17px,3.1vmin,38px);margin-bottom:.9vmin}
+.b-devise .dev li:last-child{margin-top:1.8vmin}
+.b-points,.b-etapes,.b-lignes,.b-boucle,.b-statuts,.b-bornes,.b-deux,.b-mesure{position:relative}
+
+/* la boucle, en anneau ; l'enchainement d'avant, pale, en dessous */
+.anneau{position:relative;height:30vmin;max-width:64vmin;margin:0 auto}
+.anneau::before{content:"";position:absolute;inset:3.4vmin 9vmin;border:.3vmin dashed rgba(63,201,138,.6);
+  border-radius:50%}
+.anneau .n{position:absolute;padding:1.1vmin 2vmin;border-radius:99px;background:var(--vert);
+  color:#fff;white-space:nowrap;font:600 clamp(12px,1.95vmin,23px)/1.1 var(--sans)}
+.n1{top:0;left:50%;transform:translateX(-50%)}
+.n2{right:0;top:50%;transform:translateY(-50%)}
+.n3{bottom:0;left:50%;transform:translateX(-50%)}
+.n4{left:0;top:50%;transform:translateY(-50%)}
+.anneau .f{position:absolute;font:600 2.8vmin/1 var(--sans);font-style:normal;color:var(--vert-v)}
+.f1{top:5.5vmin;right:15vmin}
+.f2{bottom:5.5vmin;right:15vmin}
+.f3{bottom:5.5vmin;left:15vmin}
+.f4{top:5.5vmin;left:15vmin}
+.anneau .centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  font:italic 400 clamp(14px,2.3vmin,27px)/1.2 var(--serif);color:var(--vert-v)}
+.clair .anneau .centre,.clair .anneau .f{color:var(--vert-f)}
+.avant{margin:3vmin 0 0;opacity:.55}
+.avant .at{display:block;margin-bottom:1vmin;font:700 1.4vmin/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase}
+.avant ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.6vmin 1.4vmin}
+.avant li{font:400 clamp(12px,1.8vmin,21px)/1.3 var(--sans)}
+.avant li+li::before{content:"→";margin-right:1.4vmin}
+
+/* la boucle relevee : deux familles de cartes, le chiffre par jour en grand */
+.mfs{display:flex;flex-direction:column;gap:2.4vmin}
+.mf{min-width:0}
+.mt{margin:0 0 1.2vmin;font:700 1.45vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vert-f)}
+.mcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26vmin),1fr));gap:1.6vmin}
+.mc{--c:var(--vert-f);padding:2vmin 2.2vmin;border-radius:1.2vmin;background:#fff;
+  border-top:.6vmin solid var(--c);box-shadow:0 .3vmin 1.4vmin rgba(21,33,27,.08)}
+.mc.p1{--c:#00734A}
+.mc.p2{--c:#5B3FA8}
+.mc.p3{--c:#9C4C17}
+.mc h4{margin:0 0 1vmin;font:600 clamp(13px,1.9vmin,23px)/1.2 var(--sans);color:var(--encre)}
+.mv{display:block;font:600 clamp(34px,7.2vmin,88px)/.9 var(--sans);letter-spacing:-.04em;color:var(--c);
+  font-variant-numeric:tabular-nums}
+.mu{display:block;margin-top:.6vmin;font:600 clamp(11px,1.5vmin,18px)/1.25 var(--sans);color:var(--encre-3)}
+.md{margin:1.4vmin 0 0;padding-top:1.2vmin;border-top:1px solid var(--trait);display:flex;flex-wrap:wrap;
+  gap:.4vmin 1.6vmin;font:400 clamp(12px,1.65vmin,20px)/1.35 var(--sans);color:var(--encre-2)}
+
+/* les chiffres, puis leur repartition, sur une seule diapositive */
+.dch.court{margin-top:3.4vmin}
+.dch.court .v{font-size:clamp(34px,7.4vmin,92px)}
+.clair .dch .l{color:var(--vert-f)}
+.clair .dch .v{color:var(--encre)}
+
+/* les trois projets, cote a cote */
+.dprojets{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;margin:4vmin 0 0}
+.pj{display:flex;flex-direction:column;padding:3vmin;border-radius:1.4vmin;background:#fff;
+  color:var(--encre);border-top:.8vmin solid var(--c)}
+.pj.p1{--c:#00734A}
+.pj.p2{--c:#5B3FA8}
+.pj.p3{--c:#9C4C17}
+.pj .dgenre{align-self:flex-start;margin-bottom:1.8vmin}
+.pj h3{margin:0 0 1.4vmin;font:600 clamp(15px,2.4vmin,28px)/1.25 var(--sans)}
+.pj p{margin:0;flex:1;font:400 clamp(13px,2vmin,24px)/1.4 var(--serif);color:var(--encre-2)}
+.pjv{margin-top:2.4vmin;padding-top:2vmin;border-top:1px solid var(--trait);display:flex;
+  align-items:baseline;gap:1.4vmin}
+.pjv b{font:600 clamp(30px,6.4vmin,78px)/.95 var(--sans);letter-spacing:-.04em;color:var(--c)}
+.pjv span{font:600 clamp(12px,1.75vmin,21px)/1.25 var(--sans);color:var(--encre-3)}
+
+/* les sept reflexes en une grille */
+.dcartes{margin:4vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2.2vmin}
+.dcartes li{padding:2.4vmin 2.6vmin;border-radius:1.4vmin;background:var(--vert-c);
+  border-top:.5vmin solid var(--vert)}
+.dcartes .cn{display:block;font:700 clamp(22px,4.4vmin,52px)/1 var(--sans);letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:.2vmin var(--vert)}
+.dcartes b{display:block;margin:1.2vmin 0 .9vmin;font:600 clamp(14px,2.15vmin,25px)/1.25 var(--sans);
+  color:var(--encre)}
+.dcartes span:not(.cn){display:block;font:400 clamp(12px,1.8vmin,21px)/1.4 var(--sans);
+  color:var(--encre-2)}
+
+/* blocs sur fond sombre */
+.sombre .b-cite{background:rgba(255,255,255,.08)}
+.sombre .bcite{color:#fff}
+.sombre .b-cite .bp{color:rgba(255,255,255,.7)}
+.sombre .dstatuts .st{background:rgba(255,255,255,.08)}
+.sombre .st b{color:#fff}
+.sombre .st span{color:rgba(255,255,255,.72)}
+.sombre .st.ok{background:rgba(63,201,138,.16)}
+.b-statuts .dstatuts{grid-template-columns:1fr 1fr;gap:1.2vmin;margin:0}
+.b-statuts .st{padding:1.3vmin 1.8vmin}
+.b-statuts .st span{margin-top:.3vmin}
+.b-bornes .dbornes{margin:0;gap:3vmin}
+.b-bornes .dbornes li{padding:1.1vmin 0}
+.b-deux .d2{margin:0;gap:3vmin}
+.b-deux .d2 li{font-size:clamp(13px,2vmin,24px)}
+/* echelle suivie d'un bloc (onboarding) : l'escalier se resserre, le « plutot que / dites » vient dessous */
+.dech.serre{margin-top:2.6vmin;gap:.8vmin}
+.dech.serre li{padding:1vmin 2.4vmin}
+.dechfin.serre{margin-top:1.4vmin}
+.dechfin.serre div{padding:1.5vmin 2.4vmin}
+.dechfin.serre .q{margin-bottom:.6vmin}
+.ddessous{margin:2.2vmin 0 0;padding-top:2vmin;border-top:1px solid var(--trait)}
+.ddessous .bt{margin-bottom:1.2vmin}
+.ddessous .d2 h3{margin-bottom:1.2vmin}
+.ddessous .d2 li{padding:1vmin 0}
+.ddessous .bp{margin-top:1.4vmin}
+
+/* notes de l'orateur : cachees, la touche N les montre */
+.dnotes{display:none;position:absolute;left:4vmin;right:4vmin;bottom:10vmin;z-index:5;max-height:62%;
+  overflow:auto;padding:3vmin 3.4vmin;border-radius:1.4vmin;background:#00190F;color:#fff;
+  box-shadow:0 2vmin 6vmin rgba(0,0,0,.35)}
+body.notes .dnotes{display:block}
+.dnotes .nk{margin:0 0 1vmin;font:700 1.4vmin/1 var(--sans);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--vert-v)}
+.dnotes h3{margin:0 0 2vmin;font:400 clamp(16px,2.6vmin,30px)/1.25 var(--serif)}
+.dnotes .dbornes{margin:0}
+.dnotes .dbornes li{color:rgba(255,255,255,.82);border-top-color:rgba(255,255,255,.18)}
+.dnotes .dbornes h3{font-family:var(--sans)}
+
+@media (max-aspect-ratio:1/1){
+  .ddouble,.dprojets{grid-template-columns:1fr;gap:4vmin}
+  .dcartes{grid-template-columns:1fr 1fr}
+  .anneau{height:44vmin}
+  .anneau::before{inset:5vmin 12vmin}
+  .f1,.f4{top:7vmin}
+  .f2,.f3{bottom:7vmin}
+  /* au telephone, les petites capitales descendent sous le lisible : plancher a 11px */
+  .dk,.dp,.dsur,.bk,.nk,.dgenre,.dmes h3,.d3 h3,.d3 .q,.dtab thead th,.mt,.avant .at,
+  .rgd h3,.dech .q,.dechfin .q,.fici{font-size:11px}
+  .anneau .f{font-size:14px}
+  .anneau .n{white-space:normal;max-width:32%;text-align:center;border-radius:2vmin}
+  .anneau .centre{white-space:normal;max-width:30%;text-align:center}
+  .empile .mfs,.empile .betapes{grid-template-columns:1fr}
+}
+
+/* chrome */
+.barre{position:fixed;left:0;top:0;height:.45vmin;background:var(--vert-v);z-index:40;
+  transition:width .32s ease}
+.chrome{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;
+  gap:1.6vmin;padding:2vmin 3vmin;font-size:1.7vmin}
+.chrome .creux{flex:1}
+.cbtn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:.9vmin;padding:1vmin 1.8vmin;font:600 1.6vmin/1 var(--sans)}
+.cbtn:hover{background:rgba(255,255,255,.18)}
+.cbtn.on{background:var(--vert);border-color:var(--vert)}
+.clairfond .cbtn{border-color:var(--trait);background:#fff;color:var(--encre-2)}
+.clairfond .cbtn:hover{background:var(--vert-c)}
+.clairfond .cbtn.on{background:var(--vert);border-color:var(--vert);color:#fff}
+.clairfond .compte{color:var(--encre-3)}
+.compte{font:600 1.7vmin/1 var(--sans);color:rgba(255,255,255,.65);min-width:8vmin;
+  text-align:center;font-variant-numeric:tabular-nums}
+.groupe{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:.9vmin;overflow:hidden}
+.clairfond .groupe{border-color:var(--trait)}
+.groupe .cbtn{border:0;border-radius:0}
+
+/* sommaire */
+.somm{position:fixed;inset:0;z-index:50;background:#00190F;display:none;
+  padding:8vmin;overflow:auto}
+.somm.on{display:block}
+.somm h2{margin:0 0 4vmin;font:400 4vmin/1.2 var(--serif);color:#fff}
+.somm ol{margin:0;padding:0;list-style:none;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(38vmin,1fr));gap:1.2vmin;counter-reset:s}
+.somm button{counter-increment:s;width:100%;text-align:left;display:flex;gap:2vmin;
+  padding:1.8vmin 2.4vmin;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;
+  border-radius:1vmin;font:400 2.1vmin/1.3 var(--sans)}
+.somm button::before{content:counter(s);font-weight:600;color:var(--vert-v);min-width:3vmin}
+.somm button:hover{background:rgba(255,255,255,.12);border-color:var(--vert-v)}
+
+@media (max-aspect-ratio:1/1){
+  .dch{grid-template-columns:repeat(2,1fr)}
+  .d2,.d3{grid-template-columns:1fr;gap:3vmin}
+  .dcq div{grid-template-columns:1fr;gap:.8vmin}
+  .diapo{padding:10vmin 7vmin 14vmin}
+}
+@media (prefers-reduced-motion:reduce){
+  .diapo.on{animation:none}
+  .barre{transition:none}
+}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .barre,.chrome,.somm,.dnotes{display:none!important}
+  .diapo{position:static;display:flex!important;animation:none;height:100vh;
+    break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<section class="diapo sombre"><div class="dw"><p class="dsur" data-i18n="t1">Gestion des données</p><h1 class="dh" data-i18n="t2">L'organisation des données</h1><p class="ds" data-i18n="t3">Décrire une donnée une fois, la réutiliser partout, savoir toujours d'où elle vient et qui en répond</p><p class="dp" data-i18n="t4">Proposition d'architecture, à trancher avant tout développement</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t5">Pourquoi</p><h2 class="dh" data-i18n="t6">Chaque application lit la banque pour elle seule</h2><p class="dchapo" data-i18n="t7">Les projets lisent souvent les mêmes données. Sans description commune, chacun la refait, et personne ne voit l'ensemble.</p><div class="d2"><div class="pale"><h3 data-i18n="t11">Aujourd'hui</h3><ol><li data-i18n="t8">La même source est déclarée dans chaque projet qui la lit.</li><li data-i18n="t9">Deux projets peuvent lire les incidents et ne pas avoir les mêmes champs.</li><li data-i18n="t10">Personne ne sait qui dépend d'une source avant qu'elle change.</li></ol></div><div class=""><h3 data-i18n="t15">Demain</h3><ol><li data-i18n="t12">Une donnée est décrite une fois, dans un catalogue commun.</li><li data-i18n="t13">Tous les projets qui la lisent en ont la même définition.</li><li data-i18n="t14">IA Project Hub montre d'où elle vient, qui la lit et qui en répond.</li></ol></div></div><p class="dchute" data-i18n="t16">On ne part pas de rien : TPRM et Snow Certif décrivent déjà leurs sources de la même façon.</p></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t23">Trois couches</p><h2 class="dh" data-i18n="t24">De ce que l'utilisateur cherche jusqu'à l'endroit où on le lit</h2><div class="dcq"><div><b data-i18n="t17">Métier</b><span data-i18n="t18">La donnée telle qu'un utilisateur la cherche, consolidée depuis plusieurs applications : le Tiers, l'Incident, la Personne.</span></div><div><b data-i18n="t19">Applicative</b><span data-i18n="t20">Ce que veut dire la donnée d'une application : son schéma, ses champs de base, ses extensions, ses requêtes usuelles.</span></div><div><b data-i18n="t21">Technique</b><span data-i18n="t22">Comment on lit une source : une base, un fichier Excel, une liste SharePoint, un stockage S3, une API.</span></div></div><p class="dchute" data-i18n="t25">Chaque couche peut changer sans que celle du dessus le voie.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t38">Un exemple</p><h2 class="dh" data-i18n="t39">Le Tiers de TPRM vient de trois applications</h2><p class="dchapo" data-i18n="t40">Pour l'utilisateur, c'est un seul objet. Le dictionnaire dit, attribut par attribut, qui le fournit.</p><table class="dtab"><thead><tr><th data-i18n="t26">Ce que l'utilisateur voit</th><th data-i18n="t27">Jeu applicatif</th><th data-i18n="t28">Source technique</th></tr></thead><tbody><tr><th scope="row"><span data-i18n="t29">La fiche du tiers</span></th><td><span data-i18n="t30">La liste du métier</span></td><td><span data-i18n="t31">Liste SharePoint</span></td></tr><tr><th scope="row"><span data-i18n="t32">Ses contrats</span></th><td><span data-i18n="t33">Contrats PWise</span></td><td><span data-i18n="t34">Export Excel aujourd'hui, API demain</span></td></tr><tr><th scope="row"><span data-i18n="t35">Ses risques</span></th><td><span data-i18n="t36">Risques Risk 360</span></td><td><span data-i18n="t37">Base de données</span></td></tr></tbody></table><p class="dp" data-i18n="t41">Une clé de rapprochement relie les trois ; une règle de priorité dit laquelle fait foi quand elles divergent.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t55">Le jeu de données</p><h2 class="dh" data-i18n="t56">La même donnée pour tous, et plus pour qui en a besoin</h2><div class="ddouble"><div class="bloc b-lignes"><ul class="blignes"><li><b data-i18n="t42">Le socle</b><span data-i18n="t43">Les champs que tout projet reçoit, toujours remplis de la même façon.</span></li><li><b data-i18n="t44">Les extensions</b><span data-i18n="t45">Ce qu'un projet demande en plus, par son nom.</span></li><li><b data-i18n="t46">Les requêtes usuelles</b><span data-i18n="t47">Écrites une fois, reprises par chaque projet.</span></li><li><b data-i18n="t48">Les règles</b><span data-i18n="t49">Une clé unique, une date valide, un code pays ISO.</span></li></ul></div><div class="bloc b-points"><h3 class="bt" data-i18n="t50">Les incidents ServiceNow</h3><ul class="bpts"><li data-i18n="t51">Socle : numéro, priorité, ouvert le, groupe, état.</li><li data-i18n="t52">Extensions : les tâches, les CI touchés, l'historique d'affectation.</li><li data-i18n="t53">Requête usuelle : les incidents ouverts de priorité 1 ou 2.</li></ul><p class="bp" data-i18n="t54">Un jeu n'ajoute que : un champ du socle ne disparaît pas et ne change pas de sens.</p></div></div></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t63">Changer de source</p><h2 class="dh" data-i18n="t64">D'un export Excel à une API, sans rien casser</h2><p class="dchapo" data-i18n="t65">Les contrats arrivent aujourd'hui par un export. Une API devient disponible : seule la couche technique bouge.</p><ol class="detapes" style="grid-template-columns:repeat(3,1fr)"><li><b data-i18n="t57">Régler le lecteur</b><p data-i18n="t58">Le réglage du serveur nomme la nouvelle source.</p></li><li><b data-i18n="t59">Écrire la correspondance</b><p data-i18n="t60">Les champs de l'API reliés aux noms du jeu.</p></li><li><b data-i18n="t61">Passer le test de contrat</b><p data-i18n="t62">La source rend-elle le schéma attendu ? Sinon, rien ne bascule.</p></li></ol><p class="dp" data-i18n="t66">Le jeu, l'objet métier, les écrans et les autres projets ne changent pas.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t76">Temps réel ou copie</p><h2 class="dh" data-i18n="t77">Une même donnée, deux façons de la lire</h2><p class="dchapo" data-i18n="t78">Les deux passent par des sources différentes et rendent le même schéma. Chaque projet choisit son mode.</p><div class="ddouble"><div class="bloc b-points"><h3 class="bt" data-i18n="t67">En direct</h3><ul class="bpts"><li data-i18n="t68">Lue au moment où on la demande.</li><li data-i18n="t69">Par une API, ou une base interrogée sur place.</li><li data-i18n="t70">Toujours à jour, plus coûteuse à chaque appel.</li></ul></div><div class="bloc b-points"><h3 class="bt" data-i18n="t71">En copie</h3><ul class="bpts"><li data-i18n="t72">Recopiée à un rythme donné, chaque nuit par exemple.</li><li data-i18n="t73">Sa fraîcheur attendue est déclarée.</li><li data-i18n="t74">Le hub montre quand elle a été rafraîchie et signale une copie en retard.</li></ul></div></div><p class="dchute" data-i18n="t75">Chaque changement de source ou de correspondance garde qui l'a fait, et quand.</p></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t79">Une application qui publie</p><h2 class="dh" data-i18n="t80">Ce qu'une application produit peut devenir une source officielle</h2><p class="dchapo" data-i18n="t81">HC Monitoring lit les Actuals de Clarity, et Workforce Report se sert de ce qu'il en produit.</p><ol class="dflux"><li><b data-i18n="t83">Clarity</b><p data-i18n="t82">Les Actuals, un jeu officiel du catalogue.</p></li><li><b data-i18n="t85">HC Monitoring</b><p data-i18n="t84">Son traitement, ses règles.</p></li><li><b data-i18n="t87">Le jeu publié</b><p data-i18n="t86">Déclaré comme les autres, « dérivé de » Clarity.</p></li><li><b data-i18n="t89">Workforce Report</b><p data-i18n="t88">Le lit comme n'importe quelle source.</p></li></ol><p class="dp" data-i18n="t90">L'application qui publie s'engage sur le contrat : elle voit qui la lit avant de changer quoi que ce soit.</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t99">Dans IA Project Hub</p><h2 class="dh" data-i18n="t100">Le dictionnaire de données, dans le menu Données</h2><p class="dchapo" data-i18n="t101">Chaque projet n'embarque que les jeux qu'il utilise. Le hub décrit tout, et ne lit aucune donnée réelle.</p><ol class="dcartes"><li><span class="cn">01</span><b data-i18n="t91">Les univers</b><span data-i18n="t92">Les grandes familles et leurs objets métier.</span></li><li><span class="cn">02</span><b data-i18n="t93">Les fiches</b><span data-i18n="t94">Chaque objet, jeu et source, champ par champ.</span></li><li><span class="cn">03</span><b data-i18n="t95">Le lignage</b><span data-i18n="t96">D'un objet jusqu'aux sources, d'une source jusqu'aux projets touchés.</span></li><li><span class="cn">04</span><b data-i18n="t97">Les responsables</b><span data-i18n="t98">Propriétaire, gestionnaire et dépositaire de chaque donnée.</span></li></ol></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t105">La suite</p><h2 class="dh" data-i18n="t106">Commencer par ServiceNow et TPRM</h2><ul class="dl"><li data-i18n="t102">ServiceNow : un jeu, plusieurs projets, la preuve de la réutilisation.</li><li data-i18n="t103">TPRM : trois applications rapprochées en un seul Tiers.</li><li data-i18n="t104">Puis Clarity, HC Monitoring et Workforce Report : la chaîne d'une application à l'autre.</li></ul><p class="dp" data-i18n="t107">À trancher d'abord : où vit le catalogue, où s'exécute la consolidation, et qui est propriétaire de chaque donnée.</p></div></section>
+<div class="barre"></div>
+<div class="chrome">
+  <div class="groupe">
+    <button class="cbtn" type="button" data-langue="fr">FR</button>
+    <button class="cbtn" type="button" data-langue="en">EN</button>
+  </div>
+  <button class="cbtn" type="button" data-action="sommaire"><span data-i18n="t118">Sommaire</span></button>
+  <button class="cbtn" type="button" data-action="plein"><span data-i18n="t119">Plein écran</span></button>
+  <div class="creux"></div>
+  <a class="cbtn" href="donnees.pptx" data-powerpoint onclick="this.href=this.href.split('?')[0]+'?lang='+document.documentElement.lang">PowerPoint</a>
+  <a class="cbtn" href="../donnees.html"><span data-i18n="t120">L'architecture des données</span></a>
+  <div class="groupe">
+    <button class="cbtn" type="button" data-action="precedent" aria-label="Precedent">&lsaquo;</button>
+    <button class="cbtn" type="button" data-action="suivant" aria-label="Suivant">&rsaquo;</button>
+  </div>
+  <span class="compte">1 / 10</span>
+</div>
+<div class="somm"><h2 data-i18n="t121">Sommaire</h2><ol><li><button type="button" data-va="0"><span data-i18n="t108">Ouverture</span></button></li><li><button type="button" data-va="1"><span data-i18n="t109">Pourquoi</span></button></li><li><button type="button" data-va="2"><span data-i18n="t110">Trois couches</span></button></li><li><button type="button" data-va="3"><span data-i18n="t111">Un exemple : le Tiers</span></button></li><li><button type="button" data-va="4"><span data-i18n="t112">Le jeu de données</span></button></li><li><button type="button" data-va="5"><span data-i18n="t113">Changer de source</span></button></li><li><button type="button" data-va="6"><span data-i18n="t114">Temps réel ou copie</span></button></li><li><button type="button" data-va="7"><span data-i18n="t115">Une application qui publie</span></button></li><li><button type="button" data-va="8"><span data-i18n="t116">Dans IA Project Hub</span></button></li><li><button type="button" data-va="9"><span data-i18n="t117">La suite</span></button></li></ol></div>
+<script>
+(function(){
+  var EN = {"t1": "Data management", "t2": "How data is organised", "t3": "Describe a piece of data once, reuse it everywhere, always know where it comes from and who answers for it", "t4": "Architecture proposal, to be decided before any development", "t5": "Why", "t6": "Each application reads the bank for itself alone", "t7": "Projects often read the same data. Without a shared description, each one redoes it, and nobody sees the whole.", "t8": "The same source is declared in each project that reads it.", "t9": "Two projects can read the incidents and not get the same fields.", "t10": "Nobody knows who depends on a source before it changes.", "t11": "Today", "t12": "A piece of data is described once, in a shared catalogue.", "t13": "Every project that reads it has the same definition.", "t14": "IA Project Hub shows where it comes from, who reads it and who answers for it.", "t15": "Tomorrow", "t16": "We are not starting from nothing: TPRM and Snow Certif already describe their sources the same way.", "t17": "Business", "t18": "Data as a user looks for it, consolidated from several applications: the Third party, the Incident, the Person.", "t19": "Application", "t20": "What the data of one application means: its schema, its base fields, its extensions, its usual queries.", "t21": "Technical", "t22": "How a source is read: a database, an Excel file, a SharePoint list, an S3 store, an API.", "t23": "Three layers", "t24": "From what the user looks for down to where it is read", "t25": "Each layer can change without the one above noticing.", "t26": "What the user sees", "t27": "Application dataset", "t28": "Technical source", "t29": "The third party record", "t30": "The business list", "t31": "SharePoint list", "t32": "Its contracts", "t33": "PWise contracts", "t34": "Excel export today, API tomorrow", "t35": "Its risks", "t36": "Risk 360 risks", "t37": "Database", "t38": "An example", "t39": "The TPRM Third party comes from three applications", "t40": "For the user it is a single object. The dictionary says, attribute by attribute, who provides it.", "t41": "A matching key links the three; a priority rule says which one prevails when they disagree.", "t42": "The core", "t43": "The fields every project receives, always filled the same way.", "t44": "The extensions", "t45": "What a project asks for on top, by its name.", "t46": "The usual queries", "t47": "Written once, reused by every project.", "t48": "The rules", "t49": "A unique key, a valid date, an ISO country code.", "t50": "ServiceNow incidents", "t51": "Core: number, priority, opened on, group, state.", "t52": "Extensions: the tasks, the CIs affected, the assignment history.", "t53": "Usual query: open incidents of priority 1 or 2.", "t54": "A dataset only adds: a core field never disappears and never changes meaning.", "t55": "The dataset", "t56": "The same data for everyone, and more for whoever needs it", "t57": "Set the reader", "t58": "The server setting names the new source.", "t59": "Write the mapping", "t60": "The fields of the API linked to the dataset's names.", "t61": "Pass the contract test", "t62": "Does the source return the expected schema? If not, nothing switches.", "t63": "Changing source", "t64": "From an Excel export to an API, without breaking anything", "t65": "Contracts arrive today through an export. An API becomes available: only the technical layer moves.", "t66": "The dataset, the business object, the screens and the other projects do not change.", "t67": "Direct", "t68": "Read at the moment it is asked for.", "t69": "Through an API, or a database queried in place.", "t70": "Always up to date, costlier on each call.", "t71": "As a copy", "t72": "Copied at a given pace, every night for example.", "t73": "Its expected freshness is declared.", "t74": "The hub shows when it was refreshed and flags a copy that is late.", "t75": "Each change of source or mapping keeps who made it, and when.", "t76": "Real time or copy", "t77": "The same data, two ways to read it", "t78": "Both go through different sources and return the same schema. Each project chooses its mode.", "t79": "An application that publishes", "t80": "What an application produces can become an official source", "t81": "HC Monitoring reads the Clarity Actuals, and Workforce Report uses what it produces from them.", "t82": "The Actuals, an official catalogue dataset.", "t83": "Clarity", "t84": "Its processing, its rules.", "t85": "HC Monitoring", "t86": "Declared like the others, “derived from” Clarity.", "t87": "The published dataset", "t88": "Reads it like any source.", "t89": "Workforce Report", "t90": "The publishing application commits to the contract: it sees who reads it before changing anything.", "t91": "The domains", "t92": "The large families and their business objects.", "t93": "The pages", "t94": "Each object, dataset and source, field by field.", "t95": "Lineage", "t96": "From an object down to the sources, from a source up to the projects affected.", "t97": "The owners", "t98": "Owner, steward and custodian of each piece of data.", "t99": "In IA Project Hub", "t100": "The data dictionary, in the Data menu", "t101": "Each project only embeds the datasets it uses. The hub describes everything, and reads no real data.", "t102": "ServiceNow: one dataset, several projects, the proof of reuse.", "t103": "TPRM: three applications matched into a single Third party.", "t104": "Then Clarity, HC Monitoring and Workforce Report: the chain from one application to another.", "t105": "Next", "t106": "Start with ServiceNow and TPRM", "t107": "To decide first: where the catalogue lives, where consolidation runs, and who owns each piece of data.", "t108": "Opening", "t109": "Why", "t110": "Three layers", "t111": "An example: the Third party", "t112": "The dataset", "t113": "Changing source", "t114": "Real time or copy", "t115": "An application that publishes", "t116": "In IA Project Hub", "t117": "Next", "t118": "Contents", "t119": "Full screen", "t120": "The data architecture", "t121": "Contents"};
+  var diapos = Array.prototype.slice.call(document.querySelectorAll('.diapo'));
+  var barre = document.querySelector('.barre');
+  var compte = document.querySelector('.compte');
+  var somm = document.querySelector('.somm');
+  var corps = document.body;
+  var i = 0;
+
+  function montre(n){
+    n = Math.max(0, Math.min(diapos.length - 1, n));
+    diapos[i].classList.remove('on');
+    i = n;
+    diapos[i].classList.add('on');
+    corps.classList.toggle('clairfond', diapos[i].classList.contains('clair'));
+    barre.style.width = ((i + 1) / diapos.length * 100) + '%';
+    compte.textContent = (i + 1) + ' / ' + diapos.length;
+    if (history.replaceState) { history.replaceState(null, '', '#' + (i + 1)); }
+  }
+  function suivant(){ montre(i + 1); }
+  function precedent(){ montre(i - 1); }
+  function sommaire(ouvre){
+    somm.classList.toggle('on', ouvre === undefined ? !somm.classList.contains('on') : ouvre);
+  }
+  function plein(){
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    var k = e.key;
+    if (somm.classList.contains('on') && (k === 'Escape' || k === 's' || k === 'S')) {
+      sommaire(false); e.preventDefault(); return;
+    }
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') {
+      suivant(); e.preventDefault();
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') {
+      precedent(); e.preventDefault();
+    } else if (k === 'Home') { montre(0); e.preventDefault(); }
+    else if (k === 'End') { montre(diapos.length - 1); e.preventDefault(); }
+    else if (k === 'f' || k === 'F') { plein(); e.preventDefault(); }
+    else if (k === 's' || k === 'S') { sommaire(); e.preventDefault(); }
+    else if (k === 'n' || k === 'N') { corps.classList.toggle('notes'); e.preventDefault(); }
+  });
+
+  /* un clic sur la diapositive avance, sauf sur un lien ou un bouton */
+  document.addEventListener('click', function(e){
+    if (e.target.closest('a, button, .somm, .chrome, .dnotes')) { return; }
+    suivant();
+  });
+
+  var depart = null;
+  document.addEventListener('touchstart', function(e){ depart = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (depart === null) { return; }
+    var d = e.changedTouches[0].clientX - depart;
+    if (Math.abs(d) > 50) { if (d < 0) { suivant(); } else { precedent(); } }
+    depart = null;
+  }, {passive:true});
+
+  document.querySelector('[data-action="suivant"]').addEventListener('click', suivant);
+  document.querySelector('[data-action="precedent"]').addEventListener('click', precedent);
+  document.querySelector('[data-action="plein"]').addEventListener('click', plein);
+  document.querySelector('[data-action="sommaire"]').addEventListener('click', function(){ sommaire(); });
+  Array.prototype.forEach.call(somm.querySelectorAll('button[data-va]'), function(b){
+    b.addEventListener('click', function(){ montre(parseInt(b.getAttribute('data-va'), 10)); sommaire(false); });
+  });
+
+  /* langue : meme mecanique que le site */
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-langue]'));
+  function pose(l){
+    document.documentElement.lang = l;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(e){
+      var k = e.getAttribute('data-i18n');
+      if (e.dataset.fr === undefined) { e.dataset.fr = e.innerHTML; }
+      e.innerHTML = (l === 'en' && EN[k] !== undefined) ? EN[k] : e.dataset.fr;
+    });
+    btns.forEach(function(b){
+      var on = b.getAttribute('data-langue') === l;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem('showcase.langue', l); } catch (e) {}
+  }
+  var demande = null, memoire = null;
+  try { demande = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { memoire = localStorage.getItem('showcase.langue'); } catch (e) {}
+  pose(demande === 'en' || demande === 'fr' ? demande : (memoire === 'en' ? 'en' : 'fr'));
+  btns.forEach(function(b){
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); pose(b.getAttribute('data-langue')); });
+  });
+
+  var depuis = parseInt((location.hash || '').replace('#', ''), 10);
+  montre(isNaN(depuis) ? 0 : depuis - 1);
+})();
+</script>
+</body>
+</html>

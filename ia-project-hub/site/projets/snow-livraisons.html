@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Snow Certif - Livraisons</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Accueil</a><!--hub:projets--><details><summary class="active">Projets</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html" class="active">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Référentiel</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Méthode</div><a href="../methodologie.html">La méthodologie</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">Usage IA</a><div class="appbar-menu-group">Données</div><a href="../donnees.html">Architecture des données</a><a href="../donnees-sources.html">Sources déclarées</a><div class="appbar-menu-group">Présentations</div><a href="../presentation/strategie.html?lang=fr">Stratégie 2027</a><a href="../presentation/presentation.html?lang=fr">Présentation de la méthode</a><a href="../presentation/onboarding.html?lang=fr">Onboarding PO</a><a href="../presentation/donnees.html?lang=fr">Présentation des données</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>Plus</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>Snow Certif</h1><!--statut:snow--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8800" data-adresse="snow-certif-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" href="http://localhost:8799" data-adresse="snow-certif" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="snow-certif" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="snow-certif" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Modifier les liens" aria-label="Modifier les liens">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/snow">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Adresse"><input type="url" class="input" name="proto:snow-certif-proto" data-adresse="snow-certif-proto" data-env="proto" value="http://localhost:8800" data-defaut="http://localhost:8800" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:snow-certif-proto" data-depot="snow-certif-proto" data-env-actif="proto" checked> Actif</label></td></tr><tr><td class="nowrap">Développement</td><td data-titre="Adresse"><input type="url" class="input" name="dev:snow-certif" data-adresse="snow-certif" data-env="dev" value="http://localhost:8799" data-defaut="http://localhost:8799" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:snow-certif" data-depot="snow-certif" data-env-actif="dev" checked> Actif</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Adresse"><input type="url" class="input" name="uat:snow-certif" data-adresse="snow-certif" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:snow-certif" data-depot="snow-certif" data-env-actif="uat" checked> Actif</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Adresse"><input type="url" class="input" name="prod:snow-certif" data-adresse="snow-certif" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:snow-certif" data-depot="snow-certif" data-env-actif="prod" checked> Actif</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Enregistrer</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">Recertification annuelle du catalogue de services ServiceNow.</p><nav class="tabs" aria-label="Snow Certif"><a href="snow.html">Résumé</a><details class="menu-local onglets-groupe"><summary>Spécifications</summary><div class="menu-local-liste" role="menu"><a href="snow-besoin.html">Besoin</a><a href="snow-ksi.html">Indicateurs clés de succès</a><a href="snow-changement.html">Conduite du changement</a></div></details><a href="snow-exigences.html">Exigences</a><a href="snow-livraisons.html" class="active">Livraisons</a><a href="snow-architecture.html">Architecture</a><!--hub:reserve--><a href="snow-usage.html">Usage IA</a><!--/hub:reserve--><!--hub:release-tab--><a href="snow-release.html">Release</a><!--/hub:release-tab--></nav><div class="chrono-filtre env-filtre"><input type="radio" class="env-proto" name="env-snow" id="env-snow-proto"><label for="env-snow-proto">Prototype <span class="nombre">43</span></label><input type="radio" class="env-dev" name="env-snow" id="env-snow-dev" checked><label for="env-snow-dev">Développement <span class="nombre">58</span></label><input type="radio" class="env-prod" name="env-snow" id="env-snow-prod"><label for="env-snow-prod">Production <span class="nombre"><!--hub:prod-nb:snow-->0<!--/hub:prod-nb--></span></label><div class="env-partie env-proto"><h2>Snow Certif Proto</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-snow-certif-proto" id="filtre-snow-certif-proto-metier" checked><label for="filtre-snow-certif-proto-metier">Métier <span class="nombre">13</span></label><input type="radio" class="filtre-technique" name="filtre-snow-certif-proto" id="filtre-snow-certif-proto-technique"><label for="filtre-snow-certif-proto-technique">Technique <span class="nombre">30</span></label><input type="radio" class="filtre-tout" name="filtre-snow-certif-proto" id="filtre-snow-certif-proto-tout"><label for="filtre-snow-certif-proto-tout">Tout <span class="nombre">43</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 43</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 42</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 41</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 40</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">La fiche de santé que lit IA Project Hub</div>
+    <ul><li>/health/info répond la version, l&#x27;environnement et l&#x27;heure de démarrage : IA Project Hub voit ce prototype En service, comme une implémentation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 39</span>2 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 38</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">1 exigence(s) livrée(s) : EX-056</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 37</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 36</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 35</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 34</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Kit UI 0.10.0 : tableaux alignés selon le type de colonne</div>
+    <ul><li>Tableaux (kit UI 0.10.0) : chaque colonne s&#x27;aligne selon ce qu&#x27;elle contient, les chiffres à droite, les textes et les états à gauche ; marges des cellules resserrées.</li><li>Un double clic sur le bord du titre d&#x27;une colonne l&#x27;ajuste à son contenu ; le filtre et le menu d&#x27;une colonne ne sont plus coupés par un tableau qui défile.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 33</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Kit UI 0.9.1 : les tableaux se travaillent comme dans un tableur</div>
+    <ul><li>Tableaux : un clic sur le titre d&#x27;une colonne la trie (croissant, puis décroissant, puis l&#x27;ordre de la page) ; l&#x27;entonnoir à côté du titre filtre la colonne.</li><li>Quand une colonne manque de place, son titre passe sur deux lignes et les icônes de tri et de filtre dessous.</li><li>Une colonne se déplace en tirant son titre et s&#x27;élargit en tirant son bord ; ordre et largeurs restent pour la fois suivante.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 32</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Version de l&#x27;application dans le menu du compte</div>
+    <ul><li>En bas du menu du compte (badge rond) : la version du kit UI et celle de l&#x27;application, puis la livraison ; la version de l&#x27;application est son numéro de livraison (0.&lt;livraison&gt;.0, aussi dans pyproject.toml pour l&#x27;intégrateur).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 31</span>10 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Prototype au kit UI 0.8.0 : listes d&#x27;articles en grilles, fenêtres, confirmations</div>
+    <ul><li>Écrans au kit UI 0.8.0 (celui de GovCo) : les listes sont des grilles avec toutes les lignes (tri et filtre par le titre des colonnes, recherche sur toutes les valeurs, listes, Group by, Columns) ; filtres sans libellé ni « All », Clear filters toujours là ; New et Edit dans une fenêtre ; ce qui ne se défait pas demande confirmation dans une fenêtre ; bouton de fichier du kit ; phrases d&#x27;explication sous les titres retirées.</li><li>Campagnes et Rôles : New campaign, Add et Edit dans une fenêtre ; Launch, Close, Remove, Publish et Discard confirmés dans une fenêtre.</li><li>Journal et E-mails en pages de 100 lignes.</li><li>Zip pour l&#x27;intégrateur : plus de vérification des paquets dans l&#x27;Artifactory, donc plus d&#x27;identifiant ni de jeton demandés ; le fichier VARIABLES-A-REPORTER.txt dit à l&#x27;intégrateur les variables nouvelles ou retirées depuis le zip précédent et les valeurs sans secret de ton .env à recopier.</li><li>Lanceur du poste : il affiche le chemin du .env, la commande pour l&#x27;ouvrir dans notepad et celle pour relancer l&#x27;appli après un changement.</li></ul><p class="chrono-exig small">1 exigence(s) livrée(s) : EX-055</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 30</span>7 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Zip pour l&#x27;intégrateur : un paquet refusé (403) n&#x27;arrête plus le zip ; avertissement --native-tls retiré du lanceur</div>
+    <ul><li>Zip pour l&#x27;intégrateur : un paquet que l&#x27;Artifactory refuse à ce jeton (403) alors que le dépôt sert les autres est signalé « accès refusé », sans arrêter le zip ; seul un dépôt qui refuse tout arrête, comme avant (jeton refusé).</li><li>Lanceur du poste : plus d&#x27;avertissement de uv sur --native-tls (--system-certs quand le uv du poste le connaît).</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 29</span>1er octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 28</span>30 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 27</span>29 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 26</span>29 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 25</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 24</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 23</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 22</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 21</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 20</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 19</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 18</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 17</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 16</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 15</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 14</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre">Serveur : l&#x27;image démarre en lecture seule et sous l&#x27;identifiant imposé par la plateforme</div>
+    <ul><li>Les données et les fichiers temporaires restent inscriptibles quel que soit l&#x27;utilisateur.</li><li>Rien ne change à l&#x27;écran ni sur le poste.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 13</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre">Image du serveur : elle démarre du premier coup</div>
+    <ul><li>Sans aucun réglage, l&#x27;image démarre en démonstration : personnes et données fictives, aucun mail envoyé.</li><li>Le script de démarrage fonctionne même quand le zip vient de Windows (droits et fins de ligne remis dans l&#x27;image).</li><li>Le miroir peut avoir deux dépôts (local puis distant) ; construire.sh essaie l&#x27;image après l&#x27;avoir construite.</li><li>docs/exigences.md : 54 exigences tirées du prototype, pour la future implémentation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 12</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 11</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 10</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 9</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 8</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 7</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 6</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 5</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 4</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 3</span>24 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 2</span>17 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 1</span>17 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li></ul></div></div></div><div class="env-partie env-dev"><!--hub:valider-livraisons:snow--><!--/hub:valider-livraisons--><h2>Snow Certif</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-snow-certif" id="filtre-snow-certif-metier" checked><label for="filtre-snow-certif-metier">Métier <span class="nombre">19</span></label><input type="radio" class="filtre-technique" name="filtre-snow-certif" id="filtre-snow-certif-technique"><label for="filtre-snow-certif-technique">Technique <span class="nombre">39</span></label><input type="radio" class="filtre-tout" name="filtre-snow-certif" id="filtre-snow-certif-tout"><label for="filtre-snow-certif-tout">Tout <span class="nombre">58</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 58</span>7 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 57</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:snow:EX-102--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-102" title="à partir des jours fixés par IA Project Hub (14, 16 et 17 décembre 2026), retrouver sur chaque écran de Snow Certif ce que le hub garde pour moi, connecté : signaler un problème ou poser une question au PO, mon thème choisi une fois, les nouveautés de la version lues une seule fois, ma tête dans le badge ; hub absent ou sans jeton de monitoring : rien ne s&#x27;affiche ; le nombre de personnes par jour se compte, jamais qui">EX-102</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 56</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 55</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:snow:EX-101--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-101" title="filtrer le journal technique par niveau (erreurs, avertissements, informations, avec leur nombre) et y chercher un nom, un UID ou une référence, la trace repliée sous sa ligne ; une personne venue sans droits y est notée en information, avec son nom et son UID">EX-101</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 54</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 53</span>1er décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:snow:EX-098,EX-099,EX-100--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-098" title="nommer dans le réglage TECH_ADMINS du serveur les UID de la banque des administrateurs techniques (plus déclarés en base depuis le 01/12/2026 : EX-100), que l&#x27;écran People ne peut pas désactiver, ouverts en premier par View as, et que le diagnostic liste sur sa ligne TECH_ADMINS (avertissement si elle est vide, erreur en production)">EX-098</a>, <a href="snow-exigences.html#EX-099" title="que le rôle d&#x27;administrateur technique ne vienne que du réglage TECH_ADMINS : jamais donné par l&#x27;écran People ni par first-admin, aucune personne fictive qui le porte, et le rôle trouvé en base retiré par init-db et à chaque démarrage (la personne reste, chaque retrait au journal avec l&#x27;origine TECH_ADMINS)">EX-099</a>, <a href="snow-exigences.html#EX-100" title="qu&#x27;un UID nommé dans le réglage TECH_ADMINS ouvre l&#x27;application comme administrateur technique, par le SSO (son UID, ou son login quand le SSO ne donne pas d&#x27;UID) comme par View as (en tête de la liste), sur une base où il n&#x27;existe pas : ni personne ni rôle n&#x27;est lu ni écrit pour lui, retiré ou non ; plus rien n&#x27;est déclaré au démarrage ni par init-db">EX-100</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 52</span>1er décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 51</span>1er décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 50</span>1er décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 49</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 48</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:snow:EX-091,EX-098,EX-099--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-091" title="donner ou retirer les rôles de support de production, de gestionnaire du catalogue et d&#x27;équipe catalogue, et désactiver une personne ; le rôle d&#x27;administrateur technique ne vient que du réglage TECH_ADMINS (EX-099), celui de propriétaire du lancement d&#x27;une campagne">EX-091</a>, <a href="snow-exigences.html#EX-098" title="nommer dans le réglage TECH_ADMINS du serveur les UID de la banque des administrateurs techniques (plus déclarés en base depuis le 01/12/2026 : EX-100), que l&#x27;écran People ne peut pas désactiver, ouverts en premier par View as, et que le diagnostic liste sur sa ligne TECH_ADMINS (avertissement si elle est vide, erreur en production)">EX-098</a>, <a href="snow-exigences.html#EX-099" title="que le rôle d&#x27;administrateur technique ne vienne que du réglage TECH_ADMINS : jamais donné par l&#x27;écran People ni par first-admin, aucune personne fictive qui le porte, et le rôle trouvé en base retiré par init-db et à chaque démarrage (la personne reste, chaque retrait au journal avec l&#x27;origine TECH_ADMINS)">EX-099</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 47</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 46</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Pages plus rapides avec tout le catalogue et toutes les personnes de ServiceNow</div>
+    <ul><li>La recherche d&#x27;une personne et le questionnaire qui en nomme une ne lisent plus toutes les personnes de ServiceNow : ils les cherchent dans la base, et restent immédiats avec des dizaines de milliers de comptes.</li><li>Progress ne calcule plus l&#x27;avancement trois fois par page, et Catalogue ne relit plus le catalogue trois fois.</li><li>Les vues de Catalogue ne relisent plus les sources de ServiceNow tant qu&#x27;aucune n&#x27;a changé : chaque vue et chaque filtre s&#x27;ouvrent presque instantanément, et un chargement se voit à la page suivante.</li><li>Le lancement d&#x27;une campagne déclare chaque propriétaire une fois, et non une fois par article.</li><li>Charger un export, importer un classeur ou répondre au questionnaire ne bloque plus l&#x27;application pour les autres.</li><li>Les pages partent compressées : My items avec toute une campagne passe de 2,4 Mo à environ 120 Ko sur le réseau.</li></ul><!--hub:livrees:snow:EX-095,EX-096,EX-097--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-095" title="que l&#x27;application continue de répondre à tous pendant qu&#x27;une personne charge un export, importe un classeur ou répond au questionnaire">EX-095</a>, <a href="snow-exigences.html#EX-096" title="que la recherche d&#x27;une personne, et le questionnaire qui en nomme une, restent immédiats même quand la copie de ServiceNow porte tous les comptes de la banque">EX-096</a>, <a href="snow-exigences.html#EX-097" title="que les pages du catalogue ne relisent pas les sources de ServiceNow tant qu&#x27;aucune n&#x27;a changé, et montrent toujours le dernier chargement">EX-097</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 45</span>26 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">My items plus rapide ; garde-fou du nombre de lectures de la base</div>
+    <ul><li>My items relisait la campagne et le questionnaire pour chaque article : la page les lit une fois et reste aussi rapide avec beaucoup d&#x27;articles.</li><li>Un test ouvre 31 pages principales et fiches avec les données fictives, puis avec dix fois plus de tout : il échoue si une page lit la base plus souvent quand les données grandissent.</li><li>Socle bnp-shared 0.24.0.</li></ul><!--hub:livrees:snow:EX-094--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-094" title="que chaque page principale s&#x27;ouvre aussi vite avec tout le catalogue de la banque qu&#x27;avec quelques articles : son nombre de requêtes à la base ne grandit pas avec les données (vérifié par les tests avec dix fois plus de lignes)">EX-094</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 44</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Python 3.14</div>
+    <ul><li>L&#x27;application tourne en Python 3.14 partout : la banque ne supporte plus le 3.13. Rien ne change à l&#x27;écran.</li><li>Poste : le lanceur demande Python 3.14 ou plus récent et refait seul l&#x27;environnement d&#x27;un poste installé avant.</li><li>Serveur : l&#x27;image se construit sur python:3.14-slim ; le zip corrige seul une image 3.13 déjà écrite dans deploiement-bnp.psd1.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 43</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 42</span>22 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Sources lues dans une base : chargées en flux</div>
+    <ul><li>Une source lue dans une base n&#x27;est plus jamais montée entière en mémoire : ses lignes arrivent par paquets, comme un fichier.</li><li>Mise à jour des librairies communes de données, sans rien changer à l&#x27;écran.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 41</span>20 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Notifications par Teams à la place des e-mails</div>
+    <ul><li>Plus aucun e-mail : chaque notification est un bouton qui ouvre Teams sur une conversation avec la personne, le message déjà écrit ; on le relit et on l&#x27;envoie.</li><li>Page d&#x27;une campagne en cours : nouvelle carte Tell the owners, un bouton par personne qui a encore des articles à recertifier.</li><li>Progress : nouvelle carte To remind today (relances toutes les deux semaines, chaque semaine quand le domaine est en retard ; après deux relances sans réponse, le responsable du domaine) ; Remind de chaque personne ouvre Teams.</li><li>Page d&#x27;un article renvoyé : un bouton prévient la personne dans Teams, avec le commentaire.</li><li>Chaque clic s&#x27;inscrit dans le journal et compte les relances. L&#x27;entrée E-mails et le point du lundi sont retirés.</li><li>Pour les essais : TEAMS_TEST_RECIPIENT dans le .env ouvre toutes les conversations avec cette seule adresse (ignoré en production).</li></ul><!--hub:livrees:snow:EX-011,EX-020,EX-021,EX-038,EX-093--><p class="chrono-exig small">5 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-011" title="être prévenu par Teams au lancement avec la liste de mes articles, puis relancé tant que je n&#x27;ai pas répondu">EX-011</a>, <a href="snow-exigences.html#EX-020" title="relancer une personne à la main par Teams sur ses articles en attente">EX-020</a>, <a href="snow-exigences.html#EX-021" title="être prévenu par Teams d&#x27;un propriétaire relancé deux fois sans réponse">EX-021</a>, <a href="snow-exigences.html#EX-038" title="lancer la campagne après confirmation, chaque propriétaire prévenu par Teams, une seule campagne en cours à la fois">EX-038</a>, <a href="snow-exigences.html#EX-093" title="que la sortie du démarrage et la fin du journal technique se lisent à /health/logs avec le jeton de monitoring, et qu&#x27;une application qui ne démarre pas garde son conteneur debout pour les donner (page de secours, /health en 503)">EX-093</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 40</span>20 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Reprise de tout le prototype : rôles, validation, avancement, e-mails, questionnaire, imports, reporting</div>
+    <ul><li>Nouvelle entrée Roles pour le gestionnaire du catalogue : les gestionnaires, l&#x27;équipe catalogue et le responsable de chaque domaine du catalogue, à donner ou retirer ; il reste toujours un gestionnaire actif.</li><li>Deux nouveaux rôles : Catalogue team (voit tout le catalogue) et Domain manager (voit et peut répondre pour les articles de ses domaines).</li><li>My items : liste filtrable par périmètre (mes articles, mes domaines, tout le catalogue selon le rôle), avec le domaine et la personne à qui l&#x27;article est confié.</li><li>Au lancement d&#x27;une campagne, un article sans propriétaire actif va au responsable de son domaine (sinon au gestionnaire qui lance) ; l&#x27;écran avant le lancement dit les domaines sans responsable.</li><li>People (administrateur technique) peut aussi donner le rôle Catalogue team ; le lanceur du poste déclare une personne CATTEAM.</li><li>Page d&#x27;une campagne : sa trajectoire, jalons (part des articles validés attendue à une date) et seuil de l&#x27;orange, à régler tant qu&#x27;elle n&#x27;est pas close ; une nouvelle campagne reçoit le plan 35 %, 75 %, 95 %, 100 %.</li><li>Nouvelle entrée Validation (équipe catalogue et gestionnaire) : les réponses à valider, les plus anciennes d&#x27;abord ; valider (jamais sa propre réponse) ou renvoyer avec un commentaire, que le propriétaire lit sur la page de l&#x27;article avant de répondre à nouveau.</li><li>Une réponse validée devient la dernière recertification de l&#x27;article et ouvre les corrections à faire dans ServiceNow ; celles qu&#x27;un chargement du catalogue montre faites se ferment seules, les autres se marquent faites à la main.</li><li>Page d&#x27;un article : la personne à qui il est confié peut le déléguer ; le responsable du domaine et le gestionnaire peuvent le réassigner (la personne se cherche par UID ou par nom).</li><li>My items : une carte Recertify as they stand recertifie d&#x27;un coup les articles cochés qui ne changent pas (toutes les réponses à oui).</li><li>Nouvelle entrée Progress : l&#x27;avancement de la campagne sur son périmètre (articles validés face à la trajectoire, vert, orange ou rouge, date de fin projetée, prochain jalon, retard de l&#x27;équipe catalogue, décisions, santé du catalogue), par domaine et par personne jusqu&#x27;à la liste des articles, exportable en Excel.</li><li>Nouvelle entrée Journal : qui a fait quoi et quand sur les articles de son périmètre.</li><li>E-mails de la campagne : au lancement (chaque personne ses articles), réponse renvoyée, relances toutes les deux semaines (chaque semaine quand le domaine est en retard), escalade au responsable du domaine après deux relances, point du lundi aux gestionnaires et responsables de domaine. Ils sont écrits dans l&#x27;application ; l&#x27;envoi réel n&#x27;est pas encore branché.</li><li>Nouvelle entrée E-mails (gestionnaire) : la liste des e-mails écrits, filtrable par type, et le rendu exact de chacun ; bouton Remind sur Progress pour relancer une personne à la main.</li><li>Nouvelle commande snow-certif daily, à lancer chaque matin : relances, escalades et point du lundi.</li><li>Nouvelle entrée Questionnaire (gestionnaire) : les versions publiées et les campagnes qui les utilisent ; ouvrir une nouvelle version en brouillon, reformuler les questions, en couper, les ordonner, ajouter ses propres questions (oui ou non, un non ouvre une correction), puis publier (les campagnes pas encore lancées la prennent) ou abandonner. Le parcours de la version 2 reste : propriétaire et usage d&#x27;abord.</li><li>Nouvelle entrée Imports (gestionnaire) : reprendre l&#x27;historique Excel des recertifications et charger le backlog des évolutions, après un aperçu qui explique chaque ligne ; colonnes reconnues par leur titre, ou choisies à la main ; un même fichier n&#x27;est jamais importé deux fois.</li><li>Nouvelle entrée Catalogue (équipe catalogue, gestionnaire, responsables de domaine) : vue d&#x27;ensemble, gouvernance, usage et backlog du catalogue, filtrés par domaine, propriétaire, catégorie, criticité et période, comparés à il y a trois mois, chaque liste exportable en Excel.</li></ul><!--hub:livrees:snow:EX-002,EX-005,EX-006,EX-007,EX-008,EX-010,EX-011,EX-013,EX-017,EX-018,EX-019,EX-020,EX-021,EX-022,EX-023,EX-024,EX-025,EX-026,EX-027,EX-028,EX-029,EX-030,EX-031,EX-032,EX-033,EX-036,EX-037,EX-038,EX-040,EX-041,EX-042,EX-043,EX-044,EX-045,EX-046,EX-047,EX-048,EX-049,EX-050,EX-051,EX-052,EX-053,EX-054,EX-067--><p class="chrono-exig small">44 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-002" title="ne voir que les articles qui me sont confiés ou dont je suis propriétaire, ceux de mes domaines si j&#x27;en suis responsable, tous si je suis de l&#x27;équipe catalogue">EX-002</a>, <a href="snow-exigences.html#EX-005" title="l&#x27;avancement de la campagne sur mon périmètre : articles validés face à la trajectoire, statut vert, orange ou rouge, date de fin projetée, prochain jalon, alerte si l&#x27;équipe catalogue prend du retard, répartition des décisions">EX-005</a>, <a href="snow-exigences.html#EX-006" title="l&#x27;avancement et la santé du catalogue par domaine, et les personnes qui ont le plus d&#x27;articles en attente, avec leurs relances et escalades">EX-006</a>, <a href="snow-exigences.html#EX-007" title="restreindre l&#x27;avancement à un domaine ou à une personne, jusqu&#x27;à la liste de ses articles">EX-007</a>, <a href="snow-exigences.html#EX-008" title="exporter en Excel la liste des articles affichée">EX-008</a>, <a href="snow-exigences.html#EX-010" title="le journal de qui a fait quoi et quand sur mon périmètre, filtrable par action">EX-010</a>, <a href="snow-exigences.html#EX-011" title="être prévenu par Teams au lancement avec la liste de mes articles, puis relancé tant que je n&#x27;ai pas répondu">EX-011</a>, <a href="snow-exigences.html#EX-013" title="recertifier d&#x27;un coup, tels quels, plusieurs articles qui ne changent pas">EX-013</a>, <a href="snow-exigences.html#EX-017" title="voir le commentaire de l&#x27;équipe catalogue sur une réponse renvoyée, la corriger et la soumettre à nouveau">EX-017</a>, <a href="snow-exigences.html#EX-018" title="déléguer un article à une autre personne">EX-018</a>, <a href="snow-exigences.html#EX-019" title="réassigner un article de mon domaine à une autre personne">EX-019</a>, <a href="snow-exigences.html#EX-020" title="relancer une personne à la main par Teams sur ses articles en attente">EX-020</a>, <a href="snow-exigences.html#EX-021" title="être prévenu par Teams d&#x27;un propriétaire relancé deux fois sans réponse">EX-021</a>, <a href="snow-exigences.html#EX-022" title="recevoir chaque lundi un point d&#x27;avancement par e-mail">EX-022</a>, <a href="snow-exigences.html#EX-023" title="la file des réponses à valider, avec qui les a soumises, quand, depuis combien de jours et la décision proposée">EX-023</a>, <a href="snow-exigences.html#EX-024" title="valider une réponse, jamais une que j&#x27;ai soumise moi-même, les corrections à faire dans ServiceNow créées d&#x27;après la décision">EX-024</a>, <a href="snow-exigences.html#EX-025" title="renvoyer une réponse au propriétaire avec un commentaire">EX-025</a>, <a href="snow-exigences.html#EX-026" title="la liste des corrections à faire dans ServiceNow (valeur actuelle, valeur attendue, date), closes d&#x27;elles-mêmes quand le changement apparaît dans ServiceNow">EX-026</a>, <a href="snow-exigences.html#EX-027" title="marquer une correction comme faite">EX-027</a>, <a href="snow-exigences.html#EX-028" title="une vue d&#x27;ensemble du catalogue : articles actifs, taux de recertification, demande, nouveaux articles, stock sur 24 mois, créations et retraits, articles les plus demandés, anomalies par urgence">EX-028</a> et 24 autre(s)</p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 39</span>20 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Base de données sur PostgreSQL seul</div>
+    <ul><li>Snow Certif garde ses données sur le serveur PostgreSQL de la banque, dans son schéma snow_certif, comme Data : plus de fichier SQLite sur le poste ni dans l&#x27;image du serveur.</li><li>La base se règle par les cinq variables DB_POSTGRES_HOST, DB_POSTGRES_PORT, DB_POSTGRES_DATABASE, DB_POSTGRES_USER et DB_POSTGRES_PASSWORD du fichier .env (ou DATABASE_URL) ; le lanceur du poste dit lesquelles manquent.</li><li>Les mêmes tables, colonnes et index qu&#x27;avant (préfixe sc_) ; l&#x27;ancien fichier data\snow_certif.db reste sur le poste, il n&#x27;est plus lu.</li><li>Couche de données commune en 0.10.0 et socle commun en 0.21.0.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 38</span>12 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Couche de données commune : bnp-data 0.3.0</div>
+    <ul><li>Le moteur des sources passe en 0.3.0, la même version que TPRM Platform : de quoi y brancher une source écrite en code, et des textes pour le modèle interne qui ne nomment plus aucune application.</li><li>Rien ne change à l&#x27;écran ni dans la base.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 37</span>12 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Catalogue utilisateur : les deux catalogues de ServiceNow chargés depuis leurs exports CSV</div>
+    <ul><li>Data sources a deux nouvelles sources : End-user catalogue et IT catalogue, chargées depuis l&#x27;export CSV de ServiceNow tel quel (séparateur ;), les colonnes reconnues par leur libellé, sans fichier de correspondances.</li><li>L&#x27;application lit un seul catalogue utilisateur au-dessus d&#x27;elles : un article publié par les deux catalogues n&#x27;apparaît qu&#x27;une fois, avec ses deux catalogues.</li><li>Le propriétaire de chaque article est connu par son nom et son adresse donnés dans l&#x27;export ; le délai de livraison en secondes s&#x27;affiche en mots (2 days, 20 hours).</li><li>Le visualiseur de données s&#x27;ouvre sur la première source qui a des lignes.</li></ul><!--hub:livrees:snow:EX-092--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-092" title="charger les exports CSV des deux catalogues de ServiceNow (catalogue IT et catalogue end-user), tels que ServiceNow les écrit, et les retrouver en un seul catalogue utilisateur, avec le nom et l&#x27;adresse de chaque propriétaire">EX-092</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 36</span>12 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Couche de données commune : la collecte des sources passe sur bnp-data</div>
+    <ul><li>Le moteur qui lit et charge les sources (fichier, API, base avec requête en fichier) vient maintenant de bnp-data, la couche de données commune aux applications, copiée dans libs/datalayer/bnp_data.</li><li>Rien ne change à l&#x27;écran ni dans la base : mêmes tables sc_src_loads et sc_src_records, aucune migration.</li><li>L&#x27;ancien dossier libs/collect est retiré par l&#x27;installeur.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 35</span>4 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Données fictives à charger et à vider, écran People</div>
+    <ul><li>Data sources &gt; Overview : Load fictive data charge un catalogue fictif, ses propriétaires et une campagne en cours déjà en partie répondue, hors production.</li><li>Clear fictive data retire tout ce qui est fictif ; les vraies données, l&#x27;historique des chargements et le journal restent.</li><li>Nouvel écran People pour l&#x27;administrateur technique : déclarer une personne, donner ou retirer un rôle, désactiver une personne.</li><li>Le dernier administrateur technique actif ne peut pas être retiré.</li><li>La page qui suit un formulaire montre toujours le nouvel état : ce qui change est écrit avant que la réponse parte.</li></ul><!--hub:livrees:snow:EX-088,EX-089,EX-090,EX-091--><p class="chrono-exig small">4 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-088" title="charger d&#x27;un clic, hors production, des données fictives : un catalogue, ses propriétaires et une campagne en cours déjà en partie répondue">EX-088</a>, <a href="snow-exigences.html#EX-089" title="vider d&#x27;un clic les données fictives (lignes des sources, campagnes, personnes), sans toucher aux vraies données, à l&#x27;historique des chargements ni au journal">EX-089</a>, <a href="snow-exigences.html#EX-090" title="voir les personnes déclarées, leurs rôles et leur statut, et déclarer une nouvelle personne">EX-090</a>, <a href="snow-exigences.html#EX-091" title="donner ou retirer les rôles de support de production, de gestionnaire du catalogue et d&#x27;équipe catalogue, et désactiver une personne ; le rôle d&#x27;administrateur technique ne vient que du réglage TECH_ADMINS (EX-099), celui de propriétaire du lancement d&#x27;une campagne">EX-091</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 34</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Campagnes, page d&#x27;un article et questionnaire version 2</div>
+    <ul><li>Le gestionnaire du catalogue crée, lance et clôture une campagne ; le lancement fige les articles actifs et ouvre l&#x27;application à leurs propriétaires.</li><li>Le propriétaire retrouve ses articles dans My items, et répond à un questionnaire qui pose une question après l&#x27;autre selon ses réponses.</li><li>Save draft n&#x27;apparaît qu&#x27;après un changement ; Complete the recertification n&#x27;apparaît qu&#x27;à la fin du parcours.</li><li>L&#x27;encadré In ServiceNow reprend les libellés et l&#x27;ordre demandés : catalogue, catégories, article, groupes, délai, consommation, dernière recertification.</li></ul><!--hub:livrees:snow:EX-009,EX-012,EX-014,EX-015,EX-016,EX-034,EX-035,EX-039,EXPO-086,EXPO-087--><p class="chrono-exig small">10 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-009" title="la fiche d&#x27;un article : ce qu&#x27;en dit ServiceNow (encadré In ServiceNow, EXPO-086), sa dernière recertification, à qui il est confié, son statut, sa décision et les corrections demandées">EX-009</a>, <a href="snow-exigences.html#EX-012" title="la liste de mes articles de la campagne, avec leur statut, leur décision et combien attendent ma réponse">EX-012</a>, <a href="snow-exigences.html#EX-014" title="répondre au questionnaire d&#x27;un article, en précisant ce qui doit changer quand je réponds non">EX-014</a>, <a href="snow-exigences.html#EX-015" title="enregistrer mes réponses en brouillon">EX-015</a>, <a href="snow-exigences.html#EX-016" title="soumettre mes réponses à l&#x27;équipe catalogue, la décision en découlant (recertifié tel quel, avec corrections, retrait proposé, transfert) et ce qui manque signalé">EX-016</a>, <a href="snow-exigences.html#EX-034" title="la liste des campagnes, avec leur statut et leur nombre d&#x27;articles, et ouvrir l&#x27;une d&#x27;elles">EX-034</a>, <a href="snow-exigences.html#EX-035" title="créer une campagne en brouillon, avec son nom et ses dates">EX-035</a>, <a href="snow-exigences.html#EX-039" title="clôturer la campagne après confirmation">EX-039</a>, <a href="snow-exigences.html#EXPO-086" title="dans l&#x27;encadré In ServiceNow, lire dans cet ordre Catalogue, Parent category, Category, Item ID, Item name, Item short description, Item owner, Fulfilment group(s) (leur nombre), Committed Delivery Time (en heures ou en jours), Yearly Consumption (un nombre), Last recertification date, Last recertification by et Recertification assigned to, sans Criticality (détail en fin de liste)">EXPO-086</a>, <a href="snow-exigences.html#EXPO-087" title="répondre au questionnaire version 2, qui remplace la version 1 : une question après l&#x27;autre selon mes réponses, Save draft visible seulement après un changement, Complete the recertification (ancien Submit to the catalogue team) visible seulement quand le parcours se termine (détail en fin de liste)">EXPO-087</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 33</span>2 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 32</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:snow:EX-086,EX-087--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-086" title="voir les dates et heures de l&#x27;application à l&#x27;heure de Paris sur le serveur de la banque, heure d&#x27;été comprise, sans rien à régler chez l&#x27;intégrateur">EX-086</a>, <a href="snow-exigences.html#EX-087" title="qu&#x27;une version plus ancienne de l&#x27;application démarre sur une base qu&#x27;une version plus récente a migrée, sans rien migrer ni supprimer, en le disant au journal technique et à snow-certif check ; et qu&#x27;une migration ne fasse qu&#x27;ajouter">EX-087</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 31</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:snow:EX-001,EX-003,EX-074,EX-085--><p class="chrono-exig small">4 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-001" title="entrer dans l&#x27;application par l&#x27;authentification unique de la banque">EX-001</a>, <a href="snow-exigences.html#EX-003" title="voir l&#x27;identité que l&#x27;authentification unique de la banque transmet à l&#x27;application, et si l&#x27;application connaît cette personne">EX-003</a>, <a href="snow-exigences.html#EX-074" title="voir comment on entre dans l&#x27;application, ce que le SSO de la banque (OpenID Connect) a donné à ma connexion (nom reçu, UID, e-mail), l&#x27;adresse de retour à faire enregistrer et la base de données utilisée">EX-074</a>, <a href="snow-exigences.html#EX-085" title="que l&#x27;application dise à /health/info, sans jeton ni compte, qu&#x27;elle est en marche, sa version, son ENVIRONMENT, si l&#x27;on y entre par le SSO et les versions de ses librairies">EX-085</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 30</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 29</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 28</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 27</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Kit UI 0.10.0 : tableaux alignés selon le type de colonne</div>
+    <ul><li>Tableaux (kit UI 0.10.0) : chaque colonne s&#x27;aligne selon ce qu&#x27;elle contient, les chiffres à droite, les textes et les états à gauche ; marges des cellules resserrées.</li><li>Un double clic sur le bord du titre d&#x27;une colonne l&#x27;ajuste à son contenu ; le filtre et le menu d&#x27;une colonne ne sont plus coupés par un tableau qui défile.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 26</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Kit UI 0.9.1 recopié</div>
+    <ul><li>Copie du kit UI à jour (0.9.1) ; aucun écran de l&#x27;application ne change.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 25</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Version de l&#x27;application dans le menu du compte</div>
+    <ul><li>En bas du menu du compte (badge rond) : la version du kit UI et celle de l&#x27;application, puis la livraison ; la version de l&#x27;application est son numéro de livraison (0.&lt;livraison&gt;.0, aussi dans pyproject.toml pour l&#x27;intégrateur).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 24</span>10 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Pages de l&#x27;administration au kit UI 0.8.0 ; lanceur et zip</div>
+    <ul><li>Audit, Log et Source data : pages First / Previous / Next / Last toujours affichées et Clear filters toujours là (le kit au lieu d&#x27;une copie locale).</li><li>Zip pour l&#x27;intégrateur : plus de vérification des paquets dans l&#x27;Artifactory, donc plus d&#x27;identifiant ni de jeton demandés ; le fichier VARIABLES-A-REPORTER.txt dit à l&#x27;intégrateur les variables nouvelles ou retirées depuis le zip précédent et les valeurs sans secret de ton .env à recopier.</li><li>Lanceur du poste : il affiche le chemin du .env, la commande pour l&#x27;ouvrir dans notepad et celle pour relancer l&#x27;appli après un changement.</li><li>Lanceur du poste, -Reset : la base n&#x27;est plus supprimée, elle part dans data\backups\avant-reset-&lt;date&gt;.</li></ul><!--hub:livrees:snow:EX-084--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-084" title="aller d&#x27;un clic à la première, à la précédente, à la suivante ou à la dernière page du journal">EX-084</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 23</span>7 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Zip pour l&#x27;intégrateur : un paquet refusé (403) n&#x27;arrête plus le zip ; avertissement --native-tls retiré du lanceur</div>
+    <ul><li>Zip pour l&#x27;intégrateur : un paquet que l&#x27;Artifactory refuse à ce jeton (403) alors que le dépôt sert les autres est signalé « accès refusé », sans arrêter le zip ; seul un dépôt qui refuse tout arrête, comme avant (jeton refusé).</li><li>Lanceur du poste : plus d&#x27;avertissement de uv sur --native-tls (--system-certs quand le uv du poste le connaît).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 22</span>1er octobre 2026</div>
+  <div>
+    <div class="chrono-titre">État lisible par la vue d&#x27;ensemble d&#x27;IA Project Hub</div>
+    <ul><li>/health/details s&#x27;ouvre aussi à un outil qui présente le jeton de monitoring partagé du serveur (MONITORING_TOKEN), sans compte de personne.</li><li>L&#x27;écran Monitoring reste réservé à l&#x27;APS et à l&#x27;administrateur technique.</li><li>Socle commun 0.6.0.</li></ul><!--hub:livrees:snow:EX-083--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-083" title="que l&#x27;état de l&#x27;application (/health/details) se lise aussi par un outil qui présente le jeton de monitoring partagé du serveur, sans compte de personne">EX-083</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 21</span>1er octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Monitoring pour le support de production (APS)</div>
+    <ul><li>Nouveau rôle APS dans View as : il arrive directement sur l&#x27;écran Monitoring. L&#x27;administrateur technique y a accès aussi.</li><li>Monitoring : état d&#x27;ensemble, version de l&#x27;application et du socle, chaque connecteur (SQL Server, base, fichier, API) avec ses appels et ses échecs sur 24 heures, sa durée moyenne, son dernier succès et sa dernière erreur avec sa référence.</li><li>Chaque source face à son délai normal : à jour, en retard ou très en retard ; puis les contrôles du diagnostic.</li><li>Le même état en JSON à l&#x27;adresse /health/details, au même format pour toutes les applications.</li><li>La personne APS est déclarée d&#x27;office avec View as, même sur un serveur déjà installé.</li></ul><!--hub:livrees:snow:EX-076,EX-077,EX-078,EX-079,EX-080,EX-081,EX-082--><p class="chrono-exig small">7 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-076" title="entrer dans l&#x27;application sous le rôle APS, dans la liste View as, et arriver sur le monitoring">EX-076</a>, <a href="snow-exigences.html#EX-077" title="voir pour chaque connecteur (SQL Server, base, fichier, API) et chaque source lue son état, ses appels et ses échecs des dernières 24 heures, sa durée moyenne, son dernier succès et sa dernière erreur avec sa référence">EX-077</a>, <a href="snow-exigences.html#EX-078" title="voir pour chaque source si elle est à jour, en retard ou très en retard face à son délai normal">EX-078</a>, <a href="snow-exigences.html#EX-079" title="voir l&#x27;état d&#x27;ensemble de l&#x27;application, sa version, celle du socle et le résultat des contrôles du diagnostic">EX-079</a>, <a href="snow-exigences.html#EX-080" title="lire le même état en JSON à l&#x27;adresse /health/details, au format commun à toutes les applications">EX-080</a>, <a href="snow-exigences.html#EX-081" title="ouvrir aussi le monitoring et /health/details, que les autres rôles ne voient pas">EX-081</a>, <a href="snow-exigences.html#EX-082" title="trouver le rôle APS sur un serveur déjà installé, sans rien déclarer">EX-082</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 20</span>1er octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 19</span>30 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 18</span>29 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 17</span>29 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 16</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 15</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 14</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 13</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 12</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 11</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 10</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 9</span>28 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 8</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 7</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:snow:EX-003,EX-062,EX-064,EX-066,EX-067,EX-068,EX-069,EX-070,EX-074--><p class="chrono-exig small">9 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-003" title="voir l&#x27;identité que l&#x27;authentification unique de la banque transmet à l&#x27;application, et si l&#x27;application connaît cette personne">EX-003</a>, <a href="snow-exigences.html#EX-062" title="l&#x27;historique des chargements, avec le détail de chacun (lignes lues, colonne servant d&#x27;identifiant, colonnes, lignes refusées et pourquoi, journal technique du chargement)">EX-062</a>, <a href="snow-exigences.html#EX-064" title="voir pour chaque source si elle se lit bien (colonnes trouvées, champs restés vides), puis ouvrir son analyse détaillée, qui propose les correspondances de colonnes à enregistrer">EX-064</a>, <a href="snow-exigences.html#EX-066" title="l&#x27;état du poste : livraison installée, version de Python, journal technique, dernières erreurs, et pour chaque source son mode de chargement, son réglage et les champs qu&#x27;elle remplit">EX-066</a>, <a href="snow-exigences.html#EX-067" title="lire chaque source dans la copie de la base ServiceNow par une requête SQL écrite dans un fichier de réglage, sans jamais rien modifier dans cette copie">EX-067</a>, <a href="snow-exigences.html#EX-068" title="ajouter une source en déposant un fichier qui la décrit, sans développement">EX-068</a>, <a href="snow-exigences.html#EX-069" title="obtenir le texte à donner au modèle de langage interne de la banque pour qu&#x27;il décrive un fichier ou une table source, ce texte ne contenant jamais les données elles-mêmes">EX-069</a>, <a href="snow-exigences.html#EX-070" title="coller la réponse du modèle de langage interne dans un script du poste, qui la vérifie avant d&#x27;enregistrer la description de la source">EX-070</a>, <a href="snow-exigences.html#EX-074" title="voir comment on entre dans l&#x27;application, ce que le SSO de la banque (OpenID Connect) a donné à ma connexion (nom reçu, UID, e-mail), l&#x27;adresse de retour à faire enregistrer et la base de données utilisée">EX-074</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 6</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 5</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 4</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 3</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 2</span>26 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 1</span>25 septembre 2026</div>
+  <div>
+    <div class="chrono-titre">Premiere version : administration technique et lecture de ServiceNow</div>
+    <ul><li>Application a part du prototype Snow Certif Proto, sur le socle de TPRM Platform (installation, lanceur, livraisons)</li><li>Administration technique seule, pour le role Technical administrator ; choix de la personne par View as, sans page de connexion</li><li>Trois sources lues dans la copie ServiceNow (SQL Server) : articles du catalogue, personnes, demandes par mois</li><li>Chaque requete est un fichier de config/queries, en lecture seule ; chargement a la main possible par fichier Excel ou CSV</li></ul><!--hub:livrees:snow:EX-001,EX-002,EX-003,EX-004,EX-005,EX-006,EX-007,EX-008,EX-009,EX-010,EX-011,EX-012,EX-013,EX-014,EX-015,EX-016,EX-017,EX-018,EX-019,EX-020,EX-021,EX-022,EX-023,EX-024,EX-025,EX-026,EX-027,EX-028,EX-029,EX-030,EX-031,EX-032,EX-033,EX-034,EX-035,EX-036,EX-037,EX-038,EX-039,EX-040,EX-041,EX-042,EX-043,EX-044,EX-045,EX-046,EX-047,EX-048,EX-049,EX-050,EX-051,EX-052,EX-053,EX-054,EX-055,EX-056,EX-057,EX-058,EX-059,EX-060,EX-061,EX-062,EX-063,EX-064,EX-065,EX-066,EX-067,EX-068,EX-069,EX-070,EX-071,EX-072,EX-073,EX-074,EX-075--><p class="chrono-exig small">75 exigence(s) livrée(s) : <a href="snow-exigences.html#EX-001" title="entrer dans l&#x27;application par l&#x27;authentification unique de la banque">EX-001</a>, <a href="snow-exigences.html#EX-002" title="ne voir que les articles qui me sont confiés ou dont je suis propriétaire, ceux de mes domaines si j&#x27;en suis responsable, tous si je suis de l&#x27;équipe catalogue">EX-002</a>, <a href="snow-exigences.html#EX-003" title="voir l&#x27;identité que l&#x27;authentification unique de la banque transmet à l&#x27;application, et si l&#x27;application connaît cette personne">EX-003</a>, <a href="snow-exigences.html#EX-004" title="passer d&#x27;une personne fictive à l&#x27;autre, rôle par rôle">EX-004</a>, <a href="snow-exigences.html#EX-005" title="l&#x27;avancement de la campagne sur mon périmètre : articles validés face à la trajectoire, statut vert, orange ou rouge, date de fin projetée, prochain jalon, alerte si l&#x27;équipe catalogue prend du retard, répartition des décisions">EX-005</a>, <a href="snow-exigences.html#EX-006" title="l&#x27;avancement et la santé du catalogue par domaine, et les personnes qui ont le plus d&#x27;articles en attente, avec leurs relances et escalades">EX-006</a>, <a href="snow-exigences.html#EX-007" title="restreindre l&#x27;avancement à un domaine ou à une personne, jusqu&#x27;à la liste de ses articles">EX-007</a>, <a href="snow-exigences.html#EX-008" title="exporter en Excel la liste des articles affichée">EX-008</a>, <a href="snow-exigences.html#EX-009" title="la fiche d&#x27;un article : ce qu&#x27;en dit ServiceNow (encadré In ServiceNow, EXPO-086), sa dernière recertification, à qui il est confié, son statut, sa décision et les corrections demandées">EX-009</a>, <a href="snow-exigences.html#EX-010" title="le journal de qui a fait quoi et quand sur mon périmètre, filtrable par action">EX-010</a>, <a href="snow-exigences.html#EX-011" title="être prévenu par Teams au lancement avec la liste de mes articles, puis relancé tant que je n&#x27;ai pas répondu">EX-011</a>, <a href="snow-exigences.html#EX-012" title="la liste de mes articles de la campagne, avec leur statut, leur décision et combien attendent ma réponse">EX-012</a>, <a href="snow-exigences.html#EX-013" title="recertifier d&#x27;un coup, tels quels, plusieurs articles qui ne changent pas">EX-013</a>, <a href="snow-exigences.html#EX-014" title="répondre au questionnaire d&#x27;un article, en précisant ce qui doit changer quand je réponds non">EX-014</a>, <a href="snow-exigences.html#EX-015" title="enregistrer mes réponses en brouillon">EX-015</a>, <a href="snow-exigences.html#EX-016" title="soumettre mes réponses à l&#x27;équipe catalogue, la décision en découlant (recertifié tel quel, avec corrections, retrait proposé, transfert) et ce qui manque signalé">EX-016</a>, <a href="snow-exigences.html#EX-017" title="voir le commentaire de l&#x27;équipe catalogue sur une réponse renvoyée, la corriger et la soumettre à nouveau">EX-017</a>, <a href="snow-exigences.html#EX-018" title="déléguer un article à une autre personne">EX-018</a>, <a href="snow-exigences.html#EX-019" title="réassigner un article de mon domaine à une autre personne">EX-019</a>, <a href="snow-exigences.html#EX-020" title="relancer une personne à la main par Teams sur ses articles en attente">EX-020</a> et 55 autre(s)</p><!--/hub:livrees-->
+  </div>
+</li></ul></div></div></div><div class="env-partie env-prod"><!--hub:livraisons-prod:snow--><div class="card muted">Aucune mise en production enregistrée.</div><!--/hub:livraisons-prod--></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Relevé sur les dépôts le 11 décembre 2026</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{# Les demandes faites à Bruno qui attendent une validation, au tech admin seul (03/12/2026, Bruno : « une section à part
+   pour que ce soit pas trop le bordel »). Ailleurs, chacun ne voit que les siennes. #}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Planning') }}</h1></div>
+{% set ici = 'demandes' %}{% include 'planning_onglets.html' %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ tn(langue, '%d demande(s) à valider', demandes|length) }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Demande') }}</th><th>{{ t(langue, 'Proposé par') }}</th><th>{{ t(langue, 'Le') }}</th><th><span class="sr-only">{{ t(langue, 'Actions') }}</span></th></tr></thead>
+    <tbody>{% for x in demandes %}
+      <tr><td><strong>{{ x.name }}</strong>{% if x.subject %}<br><span class="small muted">{{ x.subject }}</span>{% endif %}</td>
+        <td class="small">{{ x.by }}</td><td class="nowrap small">{{ x.le }}</td>
+        <td class="right nowrap"><a class="btn btn-secondary btn-sm" href="{{ base }}/cadrage/{{ x.key }}">{{ t(langue, 'Ouvrir') }}<span class="sr-only"> {{ x.name }}</span></a></td></tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">{{ t(langue, 'Aucune demande à valider.') }}</td></tr>
+    {% endfor %}</tbody></table></div>
+</div>

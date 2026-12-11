@@ -1,0 +1,85 @@
+{# Le suivi d'un projet sur le Planning du tech admin (26/10/2026) : son état, sa prochaine étape, son échéance et son
+   prochain atelier ; les livraisons de chaque dépôt transférées à la banque ; le journal, notes et changements, qui et
+   quand. Rien ne s'efface. #}
+<div class="page-head"><h1 class="page-title">{{ ligne.nom }}</h1>
+  <div class="page-actions">
+    <span class="badge badge-{{ ligne.statut_ton }}">{{ ligne.statut }}</span>
+    <a class="btn btn-secondary btn-sm" href="{{ base }}/projets/{{ ligne.cle }}.html">{{ t(langue, 'Page du projet') }}</a>
+    <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/planning">{{ t(langue, 'Retour au planning') }}</a>
+  </div></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+
+<div class="grid grid-2">
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Suivi') }}</h2>
+    {% if ligne.modifie %}<span class="small muted">{{ t(langue, 'Modifié par %s')|format(ligne.modifie) }}</span>{% endif %}</div>
+  <form method="post" action="{{ base }}/admin/planning/{{ ligne.cle }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="form-section form-grid">
+      <label class="field"><span>{{ t(langue, 'État') }}</span>
+        <select name="etat"><option value="">{{ t(langue, 'Non renseigné') }}</option>
+          {% for valeur, libelle in etats.items() %}<option value="{{ valeur }}"{% if ligne.etat == valeur %} selected{% endif %}>{{ t(langue, libelle) }}</option>{% endfor %}
+        </select></label>
+      <label class="field"><span>{{ t(langue, 'Échéance') }}</span>
+        <input class="input" type="date" name="echeance" value="{{ ligne.echeance_iso }}"></label>
+      <label class="field"><span>{{ t(langue, 'Prochain atelier') }}</span>
+        <input class="input" type="date" name="prochain" value="{{ ligne.prochain_iso }}"></label>
+    </div>
+    <label class="field"><span>{{ t(langue, 'Prochaine étape') }}</span>
+      <textarea class="input" name="etape" rows="3" maxlength="{{ maximum }}">{{ ligne.etape }}</textarea></label>
+    <div class="form-actions"><button class="btn">{{ t(langue, 'Enregistrer') }}</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Ce que dit le relevé') }}</h2></div>
+  <dl class="kv">
+    <dt>{{ t(langue, 'Ateliers') }}</dt><dd>{{ ligne.ateliers }}{% if ligne.dernier_atelier %}, {{ t(langue, 'dernier le %s')|format(ligne.dernier_atelier) }}{% endif %}
+      {% if ligne.ateliers %} <a class="lien-phrase" href="{{ base }}/projets/{{ ligne.cle }}-ateliers.html">{{ t(langue, 'Voir les ateliers') }}</a>{% endif %}</dd>
+    <dt>{{ t(langue, 'Transcripts') }}</dt><dd>{{ ligne.transcripts }}</dd>
+    {% for d in ligne.depots %}
+    <dt>{{ d.nom }}</dt><dd>{{ t(langue, 'Livraison %d du %s')|format(d.derniere, d.le) }} <span class="muted">({{ d.type }})</span>
+      {% if d.titre %}<br><span class="small">{{ d.titre }}</span>{% endif %}
+      {% if d.a_pousser %}<br><span class="badge badge-warning">{{ tn(langue, '%d commit(s) pas sur GitHub', d.a_pousser) }}</span>{% endif %}</dd>
+    {% endfor %}
+  </dl>
+</div>
+</div>
+
+{% if ligne.depots %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Transfert à la banque') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Dépôt') }}</th><th>{{ t(langue, 'Dernière livraison') }}</th><th>{{ t(langue, 'Transférée à la banque') }}</th><th>{{ t(langue, 'Noter un transfert') }}</th></tr></thead>
+    <tbody>{% for d in ligne.depots %}
+      <tr>
+        <td class="nowrap"><strong>{{ d.nom }}</strong><br><span class="small muted">{{ d.role }}</span></td>
+        <td class="nowrap"><span class="code">{{ t(langue, 'L%d')|format(d.derniere) }}</span> {{ d.le }}</td>
+        <td class="nowrap">{% if d.transferee is none %}<span class="muted">{{ t(langue, 'Non noté') }}</span>
+          {% else %}<span class="code">{{ t(langue, 'L%d')|format(d.transferee) }}</span> {{ d.transferee_le }}
+            {% if d.en_attente %}<br><span class="badge badge-warning">{{ tn(langue, '%d à transférer', d.en_attente) }}</span>{% else %}<br><span class="badge badge-success">{{ t(langue, 'À jour') }}</span>{% endif %}{% endif %}</td>
+        <td><form method="post" action="{{ base }}/admin/planning/{{ ligne.cle }}/transfert" class="planning-noter">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="depot" value="{{ d.depot }}">
+          <select name="livraison" class="input-short" aria-label="{{ t(langue, 'Livraison') }}">{% for n in d.numeros %}<option value="{{ n }}">{{ t(langue, 'L%d')|format(n) }}</option>{% endfor %}</select>
+          <input class="input" type="date" name="jour" value="{{ aujourdhui }}" max="{{ aujourdhui }}" aria-label="{{ t(langue, 'Jour du transfert') }}">
+          <button class="btn btn-secondary btn-sm">{{ t(langue, 'Noter') }}</button>
+        </form></td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Journal') }}</h2></div>
+  <form method="post" action="{{ base }}/admin/planning/{{ ligne.cle }}/note">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field"><span>{{ t(langue, 'Ajouter une note') }}</span>
+      <textarea class="input" name="texte" rows="3" required></textarea></label>
+    <div class="form-actions"><button class="btn btn-secondary">{{ t(langue, 'Ajouter') }}</button></div>
+  </form>
+  <ul class="planning-journal">{% for x in journal %}
+    <li class="planning-{{ x.type }}"><span class="small muted">{{ x.le }}, {{ x.par }}</span><div>{{ x.texte }}</div></li>
+  {% else %}<li class="muted">{{ t(langue, 'Rien au journal.') }}</li>{% endfor %}</ul>
+</div>

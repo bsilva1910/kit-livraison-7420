@@ -1,0 +1,8 @@
+{# La fenêtre d'une exigence, ouverte depuis les livraisons ou Mes exigences à valider (hub.js, data-fiche ; Bruno,
+   30/10/2026) : la fiche figée, rien à modifier ; un lien mène à sa page. #}
+<div class="drawer-head"><h2 id="exig-fenetre-titre">{{ numero }}</h2>
+  <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+<div class="drawer-body">
+{% include "exigence_fiche.html" %}
+<div class="form-actions"><a class="btn btn-secondary" href="{{ base }}/exigences/{{ cle }}/{{ numero }}">{{ t(langue, "Ouvrir l'exigence") }}</a></div>
+</div>

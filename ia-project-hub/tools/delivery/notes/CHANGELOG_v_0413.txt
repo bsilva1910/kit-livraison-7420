@@ -1,0 +1,7 @@
+Pages plus rapides ; garde-fou du nombre de lectures de la base
+- Les projets de chaque PO sont lus en une fois, l'historique des releases une fois par page, le nombre de transcripts des projets en cadrage en une seule lecture : l'accueil, les pages des projets, les releases et l'administration des accès restent aussi rapides quand les projets et les releases se multiplient.
+- Un test ouvre 19 pages principales avec peu puis dix fois plus de lignes : il échoue si une page lit la base plus souvent quand les données grandissent.
+- Socle bnp-shared 0.24.0.
+> View as un PO : l'accueil et ses projets s'affichent comme avant.
+> Ouvrir la page Release d'un projet et Admin > Releases : l'historique de chaque release est le même.
+> Admin > Accès : les projets de chaque PO sont les mêmes.

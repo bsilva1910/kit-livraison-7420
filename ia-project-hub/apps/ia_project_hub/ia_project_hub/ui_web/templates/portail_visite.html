@@ -1,0 +1,21 @@
+{#- La visite guidée d'une application du CTO Office Portal (app), commune à la carte et à sa page. -#}
+  <dialog class="modal modal-wide portail-visite" id="visite-{{ app.cle }}" aria-labelledby="visite-{{ app.cle }}-titre" data-visite>
+    <div class="drawer-head">
+      <h2 id="visite-{{ app.cle }}-titre"><img src="{{ base }}/{{ app.icone }}" alt="" class="portail-icone-petite"> {{ t(langue, 'Visite guidée') }} : {{ app.nom }}</h2>
+      <span class="small muted" data-visite-position></span>
+      <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button>
+    </div>
+    <div class="drawer-body">
+      {% for etape in app.visite %}
+      <figure class="portail-etape" data-visite-etape{% if not loop.first %} hidden{% endif %}>
+        <img src="{{ base }}/{{ etape.image }}" alt="{{ etape.titre }}" loading="lazy">
+        <figcaption><strong>{{ etape.titre }}</strong>{% if etape.texte %} <span>{{ etape.texte }}</span>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+      <div class="form-actions portail-visite-actions">
+        <button type="button" class="btn btn-secondary" data-visite-precedent>{{ t(langue, 'Précédent') }}</button>
+        <button type="button" class="btn" data-visite-suivant>{{ t(langue, 'Suivant') }}</button>
+        <a class="btn" href="{{ app.url }}" target="_blank" rel="noopener" data-visite-fin hidden>{{ t(langue, 'Ouvrir %s')|format(app.nom) }} <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </dialog>

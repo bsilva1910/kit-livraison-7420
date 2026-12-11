@@ -1,0 +1,5 @@
+Relevé : la couche de données commune dans Snow Certif et TPRM Platform
+- Les pages de Snow Certif et de TPRM Platform montrent leurs dernières livraisons : le moteur des sources passé sur bnp-data, et dans Snow Certif les deux catalogues de ServiceNow chargés depuis leurs exports CSV.
+- Données > Sources déclarées range les deux nouveaux catalogues de Snow Certif sous ServiceNow, Catalogue de services.
+> Projets > Snow Certif > Livraisons : les livraisons 36 à 38 s'affichent avec leurs notes.
+> Projets > TPRM > Livraisons : la livraison 97 s'affiche avec sa note.

@@ -1,0 +1,17 @@
+{# Ce qu'est devenu chaque rôle donné, application par application (droits_apps.Outcome, dit par Outcome.said) : fait,
+   refusé avec la raison de l'application, injoignable (réessayé avec le formulaire gardé, plus bas), hors de vos droits. #}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Compte rendu') }}</h2>
+    <div class="table-bar-end"><span class="btn-group">
+      <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/droits?vue=personne&amp;p={{ jeton|urlencode }}">{{ t(langue, 'Voir ses droits') }}</a>
+      <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/droits?vue=nouvelle&amp;p={{ jeton|urlencode }}">{{ t(langue, "Donner d'autres droits") }}</a>
+    </span></div></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Rôle') }}</th><th>{{ t(langue, 'Résultat') }}</th><th>{{ t(langue, 'Détail') }}</th></tr></thead>
+    <tbody>{% for appli, g, issue in compte_rendu %}{% set ton, mot = issues[issue.state] %}
+      <tr><td class="nowrap"><strong>{{ appli.name }}</strong></td>
+        <td class="nowrap">{{ libelles(appli).get(g.role, g.role) }}</td>
+        <td class="nowrap"><span class="badge badge-{{ ton }}">{{ t(langue, mot) }}</span></td>
+        <td class="small">{% if issue.state != 'fait' %}{{ dit(issue) }}{% else %}<span class="muted">-</span>{% endif %}</td></tr>
+    {% endfor %}</tbody></table></div>
+</div>

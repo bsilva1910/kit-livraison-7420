@@ -1,0 +1,26 @@
+.venv/
+.venv39/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.env
+.env-*
+data/
+dist/
+build/
+valeurs-bnp.psd1
+*.iaprojecthub-new
+.iaprojecthub/
+tools/delivery/out/
+.llm-backup/
+.claude/
+config/branding/*
+!config/branding/README.md
+uv.toml
+# La vidéo de Stratégie 2027, livrée une fois (02/12/2026) : retirer cette ligne pour livrer une nouvelle version
+site/presentation/strategie.mp4

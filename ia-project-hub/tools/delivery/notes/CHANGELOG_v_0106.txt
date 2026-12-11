@@ -1,0 +1,7 @@
+Monitoring de toutes les applications
+- Nouvelle entrée Monitoring dans le menu, visible par tout le monde.
+- Pour chaque application du serveur : son état, sa version et celle du socle, son environnement, ses connecteurs en erreur, ses sources en retard et l'heure de lecture ; ou pourquoi elle ne répond pas.
+- Le nom de l'application mène à son propre écran Monitoring.
+- Deux réglages sur le serveur : HUB_MONITORING (la liste des applications et leurs adresses) et MONITORING_TOKEN (le jeton partagé par les applications). Socle commun 0.6.0.
+- Pas de Monitoring sur la démo en ligne.
+> Ouvrir Monitoring dans le menu : Snow Certif y apparaît avec son état.

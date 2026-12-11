@@ -1,0 +1,189 @@
+{# Les droits de toutes les applications, gérés depuis le hub (07/12/2026, droits partagés ; droits_apps_page.py) : onglets
+   de l'écran Droits d'accès. Par personne (cherchée par UID ou nom, l'UID jamais dans l'adresse : la recherche est postée,
+   la page suivante porte un jeton court), Nouvelle personne (aucune valeur cochée d'avance), Par application, À vérifier.
+   Le tech admin voit toutes les applications de l'environnement du hub, le PO celles de ses projets, sans les rôles qui
+   gèrent les droits des autres. Le dessin d'un périmètre suit celui de bnp_ui/droits.html (cases pour une liste,
+   recherche à puces sinon, theme.js du kit) ; le rôle choisi montre ses champs (hub.js, data-droits-appli). #}
+{% macro perimetre(h) -%}
+{% if h.perimeter %}<span class="chips">{% for dim, codes in h.perimeter.items() %}{% for code in codes %}<span class="chip">{{ code }}</span>{% endfor %}{% endfor %}</span>{% else %}<span class="muted">-</span>{% endif %}
+{%- endmacro %}
+{% macro etat(h) -%}
+{% if h.active %}<span class="badge badge-success">{{ t(langue, 'Actif') }}</span>{% else %}<span class="badge badge-neutral">{{ t(langue, 'Terminé') }}</span>{% endif %}
+{%- endmacro %}
+{% macro pas_branchee(a) -%}
+<span class="badge badge-neutral">{{ t(langue, a.why) }}</span>
+{%- endmacro %}
+{% macro ouvrir(uid) -%}
+<form method="post" action="{{ base }}/admin/droits/chercher"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="uid" value="{{ uid }}">
+  <button class="btn btn-secondary btn-sm">{{ t(langue, 'Ouvrir') }}</button></form>
+{%- endmacro %}
+
+<div class="page-head"><h1 class="page-title">{{ t(langue, "Droits d'accès") }}</h1></div>
+{% include "droits_onglets.html" %}
+{% if message %}<div class="alert alert-success" role="status">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger" role="alert">{{ erreur }}</div>{% endif %}
+
+{% if vue == 'personne' %}
+<form method="post" action="{{ base }}/admin/droits/chercher" class="filters">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="toolbar">
+    <input class="input input-search" type="search" name="q" value="{{ cherche or '' }}" required minlength="2" maxlength="200" autocomplete="off" spellcheck="false"
+           placeholder="{{ t(langue, 'UID ou nom') }}" aria-label="{{ t(langue, 'Chercher une personne par UID ou nom') }}">
+    <button class="btn">{{ t(langue, 'Chercher') }}</button>
+  </div>
+</form>
+
+{% if trouves %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ tn(langue, '%d personne(s) trouvée(s)', trouves|length) }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Personne') }}</th><th>{{ t(langue, 'UID') }}</th><th>{{ t(langue, 'Applications') }}</th><th><span class="sr-only">{{ t(langue, 'Actions') }}</span></th></tr></thead>
+    <tbody>{% for x in trouves %}
+      <tr><td class="nowrap"><strong>{{ x.name or x.uid }}</strong></td><td class="nowrap"><span class="code">{{ x.uid }}</span></td>
+        <td><span class="chips">{% for nom in x.apps %}<span class="chip">{{ nom }}</span>{% endfor %}</span></td>
+        <td class="right nowrap">{{ ouvrir(x.uid) }}</td></tr>
+    {% endfor %}</tbody></table></div>
+</div>
+{% endif %}
+
+{% if personne %}
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{{ personne.name or personne.uid }}</h2>
+    <a class="btn btn-sm" href="{{ base }}/admin/droits?vue=nouvelle&amp;p={{ jeton|urlencode }}">{{ t(langue, 'Donner des droits') }}</a></div>
+  <p class="small"><span class="code">{{ personne.uid }}</span>{% if personne.email %} <span class="muted">{{ personne.email }}</span>{% endif %}</p>
+</div>
+{% for a in apps %}{% set roles = libelles(a) %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ a.name }}</h2>
+    {% if not a.plugged %}<div class="table-bar-end">{{ pas_branchee(a) }}</div>{% elif a.project not in droits %}<div class="table-bar-end"><span class="badge badge-warning">{{ t(langue, 'Non lu') }}</span></div>{% endif %}</div>
+  {% if a.plugged and droits.get(a.project) %}
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Rôle') }}</th><th>{{ t(langue, 'Périmètre') }}</th><th>{{ t(langue, 'État') }}</th><th>{{ t(langue, 'Depuis le') }}</th><th>{{ t(langue, 'Donné par') }}</th><th><span class="sr-only">{{ t(langue, 'Actions') }}</span></th></tr></thead>
+    <tbody>{% for h in droits[a.project] %}
+      <tr><td class="nowrap"><strong>{{ roles.get(h.role, h.role) }}</strong></td><td>{{ perimetre(h) }}</td><td class="nowrap">{{ etat(h) }}</td>
+        <td class="nowrap">{{ jour(h.granted_at) }}{% if h.ended_at %}<br><span class="small muted">{{ t(langue, 'terminé le %s') % jour(h.ended_at) }}</span>{% endif %}</td>
+        <td>{{ h.granted_by or '-' }}</td>
+        <td class="right nowrap">{% if h.active and h.role in peut.get(a.project, ()) %}<span class="btn-group">
+          <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/droits?{{ {'vue': 'nouvelle', 'p': jeton, 'projet': a.project, 'role': h.role}|urlencode }}">{{ t(langue, 'Modifier') }}</a>
+          <form method="post" action="{{ base }}/admin/droits/retirer"
+                data-confirm-title="{{ t(langue, 'Retirer le rôle ?') }}"
+                data-confirm="{{ t(langue, '%s n’aura plus le rôle %s dans %s. Il pourra lui être redonné.')|format(personne.name or personne.uid, roles.get(h.role, h.role), a.name) }}"
+                data-confirm-ok="{{ t(langue, 'Retirer') }}" data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="p" value="{{ jeton }}">
+            <input type="hidden" name="projet" value="{{ a.project }}"><input type="hidden" name="role" value="{{ h.role }}">
+            <button class="btn btn-danger btn-sm">{{ t(langue, 'Retirer') }}</button></form></span>{% endif %}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% elif a.plugged and a.project in droits %}<p class="table-empty">{{ t(langue, 'Aucun rôle dans cette application.') }}</p>{% endif %}
+</div>
+{% else %}<p class="muted">{{ t(langue, 'Aucune application à gérer dans cet environnement.') }}</p>{% endfor %}
+{% endif %}
+
+{% elif vue == 'nouvelle' %}
+{% if compte_rendu %}{% include "droits_apps_compte_rendu.html" %}{% endif %}
+{% if not compte_rendu or apps %}
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Réessayer les applications injoignables') if compte_rendu else t(langue, 'Donner des droits') }}</h2></div>
+  <form method="post" action="{{ base }}/admin/droits/{{ 'reessayer' if compte_rendu else 'donner' }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="form-section form-grid">
+      <label class="field"><span class="field-required">{{ t(langue, 'UID') }}</span>
+        <input class="input" name="uid" value="{{ personne.uid if personne else '' }}" placeholder="A12345" maxlength="200" autocomplete="off" spellcheck="false" required{% if personne and not saisi %} readonly{% endif %}></label>
+      <label class="field"><span>{{ t(langue, 'Nom') }}</span>
+        <input class="input" name="name" value="{{ personne.name if personne else '' }}" maxlength="200" autocomplete="off"></label>
+      <label class="field"><span>{{ t(langue, 'E-mail') }}</span>
+        <input class="input" type="email" name="email" value="{{ personne.email if personne else '' }}" maxlength="200" autocomplete="off" spellcheck="false"></label>
+    </div>
+    {% for a in apps %}{% set fait = rempli.get(a.project, {}) %}
+    <div class="form-section" data-droits-appli>
+      {% if a.plugged %}
+      <div class="checks"><label><input type="checkbox" name="appli" value="{{ a.project }}"{% if a.project in rempli %} checked{% endif %}> <strong>{{ a.name }}</strong></label></div>
+      <div class="form-grid">
+        <label class="field"><span>{{ t(langue, 'Rôle') }}</span>
+          <select class="input" name="role:{{ a.project }}" data-droits-appli-role>
+            <option value="">{{ t(langue, 'Choisir un rôle') }}</option>
+            {% for r in roles.get(a.project, []) %}<option value="{{ r.code }}"{% if fait.role == r.code %} selected{% endif %}>{{ lib(a.project, r.label) }}</option>{% endfor %}
+          </select></label>
+      </div>
+      {% for r in roles.get(a.project, []) if r.dimensions %}{% set choisi = fait.role == r.code %}
+      <fieldset data-droits-dims="{{ r.code }}" data-droits-appli-dims="{{ r.code }}"{% if not choisi %} hidden disabled{% endif %}>
+        {% for dim in r.dimensions %}{% set nom = 'perimeter:' ~ a.project ~ ':' ~ r.code ~ ':' ~ dim.code %}{% set tenus = fait.perimeter.get(dim.code, []) if choisi else [] %}
+        {% if dim.choose == 'list' %}
+        <div class="field">
+          <span class="{% if dim.required %}field-required{% endif %}">{{ lib(a.project, dim.label) }}</span>
+          {% set valeurs = options.get(a.project, {}).get(dim.code, []) %}
+          {% if valeurs %}<div class="checks">{% for code, libelle in valeurs %}<label><input type="checkbox" name="{{ nom }}" value="{{ code }}"{% if code in tenus %} checked{% endif %}> {{ libelle }}</label>{% endfor %}</div>
+          {% else %}<p class="note">{{ t(langue, 'Aucune valeur à choisir.') }}</p>{% endif %}
+        </div>
+        {% else %}
+        <div class="field">
+          <label class="{% if dim.required %}field-required{% endif %}" for="droits-{{ a.project }}-{{ r.code }}-{{ dim.code }}">{{ lib(a.project, dim.label) }}</label>
+          <input class="input input-search" type="search" id="droits-{{ a.project }}-{{ r.code }}-{{ dim.code }}" autocomplete="off"
+                 data-droits-search="{{ dim.code }}" data-droits-url="{{ base }}/admin/droits/valeurs/{{ a.project }}" placeholder="{{ t(langue, 'Au moins deux caractères') }}">
+          <div class="chips" data-droits-found aria-live="polite"></div>
+          <div class="chips" data-droits-picked data-droits-name="{{ nom }}">
+            {% for code in tenus %}<span class="chip">{{ code }}<input type="hidden" name="{{ nom }}" value="{{ code }}"><button type="button" data-droits-remove aria-label="{{ t(langue, 'Retirer %s')|format(code) }}">&times;</button></span>{% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+      {% else %}
+      <p class="muted"><strong>{{ a.name }}</strong> {{ pas_branchee(a) }}</p>
+      {% endif %}
+    </div>
+    {% else %}<p class="muted">{{ t(langue, 'Aucune application à gérer dans cet environnement.') }}</p>{% endfor %}
+    <div class="form-actions"><button class="btn">{{ t(langue, 'Réessayer') if compte_rendu else t(langue, 'Enregistrer') }}</button></div>
+  </form>
+</div>
+{% endif %}
+
+{% elif vue == 'application' %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ tn(langue, '%d application(s)', apps|length) }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'État') }}</th><th><span class="sr-only">{{ t(langue, 'Actions') }}</span></th></tr></thead>
+    <tbody>{% for a in apps %}
+      <tr{% if choisie and choisie.project == a.project %} aria-current="true"{% endif %}><td class="nowrap"><strong>{{ a.name }}</strong></td>
+        <td>{% if a.plugged %}<span class="badge badge-success">{{ t(langue, 'Branchée') }}</span>{% else %}{{ pas_branchee(a) }}{% endif %}</td>
+        <td class="right nowrap">{% if a.plugged %}<a class="btn btn-secondary btn-sm" href="{{ base }}/admin/droits?vue=application&amp;projet={{ a.project|urlencode }}">{{ t(langue, 'Voir les personnes') }}</a>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">{{ t(langue, 'Aucune application à gérer dans cet environnement.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% if choisie %}{% set roles = libelles(choisie) %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ choisie.name }}</h2>
+    {% if gens is none %}<div class="table-bar-end"><span class="badge badge-warning">{{ t(langue, 'Non lu') }}</span></div>{% endif %}</div>
+  {% if gens %}
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Personne') }}</th><th>{{ t(langue, 'UID') }}</th><th>{{ t(langue, 'Rôle') }}</th><th>{{ t(langue, 'Périmètre') }}</th><th>{{ t(langue, 'État') }}</th><th>{{ t(langue, 'Depuis le') }}</th><th>{{ t(langue, 'Donné par') }}</th><th><span class="sr-only">{{ t(langue, 'Actions') }}</span></th></tr></thead>
+    <tbody>{% for h in gens %}
+      <tr><td class="nowrap"><strong>{{ h.name or h.uid }}</strong></td><td class="nowrap"><span class="code">{{ h.uid }}</span></td>
+        <td class="nowrap">{{ roles.get(h.role, h.role) }}</td><td>{{ perimetre(h) }}</td><td class="nowrap">{{ etat(h) }}</td>
+        <td class="nowrap">{{ jour(h.granted_at) }}</td><td>{{ h.granted_by or '-' }}</td><td class="right nowrap">{{ ouvrir(h.uid) }}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% elif gens is not none %}<p class="table-empty">{{ t(langue, "Personne n'a de rôle dans cette application.") }}</p>{% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Demandes à vérifier') }}</h2></div>
+  {% if demandes %}
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Personne') }}</th><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Origine') }}</th><th>{{ t(langue, 'Fois') }}</th><th>{{ t(langue, 'Depuis le') }}</th><th><span class="sr-only">{{ t(langue, 'Actions') }}</span></th></tr></thead>
+    <tbody>{% for d in demandes %}{% set ton, mot = sources[d.source] %}
+      <tr><td class="nowrap"><strong>{{ d.name or d.uid }}</strong> <span class="code">{{ d.uid }}</span></td><td>{{ noms.get(d.project, d.project) }}</td>
+        <td class="nowrap"><span class="badge badge-{{ ton }}">{{ t(langue, mot) }}</span></td><td>{{ d.times }}</td><td class="nowrap">{{ jour(d.since) }}</td>
+        <td class="right nowrap"><span class="btn-group">
+          <form method="post" action="{{ base }}/admin/droits/demande"><input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="uid" value="{{ d.uid }}"><input type="hidden" name="name" value="{{ d.name }}"><input type="hidden" name="projet" value="{{ d.project }}">
+            <button class="btn btn-sm">{{ t(langue, 'Donner des droits') }}</button></form>
+          <form method="post" action="{{ base }}/admin/droits/ignorer" class="btn-group"><input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="uid" value="{{ d.uid }}"><input type="hidden" name="projet" value="{{ d.project }}">
+            <input class="input input-short" name="mot" required maxlength="300" autocomplete="off" placeholder="{{ t(langue, 'Pourquoi') }}"
+                   aria-label="{{ t(langue, 'Pourquoi ignorer la demande de %s')|format(d.name or d.uid) }}">
+            <button class="btn btn-secondary btn-sm">{{ t(langue, 'Ignorer') }}</button></form></span></td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<p class="table-empty">{{ t(langue, 'Aucune demande à vérifier.') }}</p>{% endif %}
+</div>
+{% endif %}

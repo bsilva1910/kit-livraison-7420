@@ -1,0 +1,102 @@
+{# Les droits d'accès, écran du tech admin (20/10/2026) : qui est PO de quels projets, qui est lecteur, qui est tech
+   admin. Une personne qu'on ne déclare pas lit le portail. Les tech admins du réglage TECH_ADMINS ne se changent pas ici.
+   21/10/2026 (Bruno) : une personne se déclare par son UID, celui sur lequel le SSO la reconnaît ; « Tout sélectionner »
+   pour les projets d'un PO (hub.js) ; la liste à gauche, le formulaire à droite, les projets seulement pour un PO.
+   Atelier du 21/10/2026 : l'e-mail donne le lien Teams du PO sur le Résumé (le SSO le remplit à la connexion) ; le tech
+   admin est PO de tous les projets.
+   26/10/2026 (Bruno : « le matching doit se faire via l'uid systématiquement ») : le SSO ne trouve une personne que sous
+   son UID ; avec le SSO, « Pas un UID » sous celle déclarée autrement (elle lit le portail une fois connectée : la redéclarer sous son
+   UID) ; avec le SSO, la colonne Connexion dit la dernière connexion et ce que le SSO a donné, ou « Jamais connecté ».
+   Même jour (Damien, PO à l'écran et lecteur une fois connecté) : les connexions non reconnues, avec l'UID que le SSO a
+   vraiment donné et la personne déclarée qui leur ressemble ; « Déclarer » remplit le formulaire sous cet UID.
+   30/11/2026 (Bruno : « tech admin ne peut se donner que via la variable d'environnement et pas dans l'UI ») : le
+   formulaire ne propose que PO et Lecteur ; les tech admins sont ceux de TECH_ADMINS, badge à l'appui. #}
+{% set tons = {'tech_admin': 'info', 'po': 'success', 'reader': 'neutral'} %}
+<div class="page-head"><h1 class="page-title">{{ t(langue, "Droits d'accès") }}</h1></div>
+{% include "droits_onglets.html" %}
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+{% if inconnus %}
+<div class="table-card acces-inconnus">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Connexions non reconnues') }}</h2>
+    <div class="table-bar-end small muted">{{ t(langue, 'Le SSO les a reconnues, personne n’est déclaré sous leur UID : elles lisent le portail.') }}</div></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Personne') }}</th><th>{{ t(langue, 'UID lu') }}</th><th>{{ t(langue, 'Donné par le SSO') }}</th><th>{{ t(langue, 'Dernière connexion') }}</th><th>{{ t(langue, 'Déclarée sous') }}</th><th></th></tr></thead>
+    <tbody>{% for x in inconnus %}
+      <tr><td class="nowrap"><strong>{{ x.nom }}</strong></td>
+        <td class="nowrap">{% if x.uid %}<span class="code">{{ x.uid }}</span>{% else %}<span class="badge badge-warning">{{ t(langue, 'Aucun UID') }}</span>{% endif %}</td>
+        <td class="small"><span class="code">{{ x.recu }}</span>{% if x.email %}<br><span class="muted">{{ x.email }}</span>{% endif %}</td>
+        <td class="nowrap small">{{ x.le }}</td>
+        <td class="small">{% if x.sosie %}<span class="badge badge-warning">{{ nom_de(x.sosie, langue) }} : <span class="code">{{ x.sosie.login }}</span></span>{% else %}<span class="muted">-</span>{% endif %}</td>
+        <td class="right nowrap">{% if x.uid %}<a class="btn btn-secondary btn-sm" href="{{ base }}/admin/acces?{{ {'declarer': x.uid, 'nom': x.sosie.name if x.sosie else x.nom, 'email': x.email}|urlencode }}">{{ t(langue, 'Déclarer') }}</a>{% endif %}</td></tr>
+    {% endfor %}</tbody></table></div>
+</div>
+{% endif %}
+
+<div class="grid grid-2-1 acces">
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ tn(langue, '%d personne(s)', personnes|length) }}</h2>
+    {% if edition %}<div class="table-bar-end"><a class="btn btn-secondary btn-sm" href="{{ base }}/admin/acces">{{ t(langue, 'Déclarer une personne') }}</a></div>{% endif %}</div>
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>{{ t(langue, 'Personne') }}</th><th>{{ t(langue, 'UID') }}</th><th>{{ t(langue, 'Rôle') }}</th><th>{{ t(langue, 'Projets') }}</th>{% if sso %}<th>{{ t(langue, 'Connexion') }}</th>{% endif %}<th></th></tr></thead>
+      <tbody>
+      {% for p in personnes %}
+        <tr{% if edition and p.login == edition.login %} aria-current="true"{% endif %}>
+          <td class="nowrap"><strong>{{ nom_de(p, langue) }}</strong></td>
+          <td class="nowrap"><span class="code">{{ p.login }}</span>{% if sso and not p.is_uid %} <span class="badge badge-warning" title="{{ t(langue, 'Le SSO ne reconnaît une personne que par son UID : la déclarer sous son UID, puis retirer cette ligne.') }}">{{ t(langue, 'Pas un UID') }}</span>{% endif %}</td>
+          <td class="nowrap"><span class="badge badge-{{ tons[p.role] }}">{{ t(langue, roles[p.role]) }}</span>{% if p.from_settings %} <span class="badge badge-neutral">TECH_ADMINS</span>{% endif %}</td>
+          <td>{% if p.role == 'po' %}<span class="chips">{% for cle, nom in projets.items() if cle in p.po_projects %}<span class="chip">{{ nom }}</span>{% endfor %}</span>{% elif p.role == 'tech_admin' %}<span class="muted">{{ t(langue, 'Tous les projets') }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+          {% if sso %}<td class="nowrap">{% if p.login in vu_le %}<span title="{{ p.seen_as }}">{{ vu_le[p.login] }}</span>{% elif not p.from_settings %}<span class="badge badge-neutral">{{ t(langue, 'Jamais connecté') }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>{% endif %}
+          <td class="right nowrap">{% if not p.from_settings %}<a class="btn btn-secondary btn-sm" href="{{ base }}/admin/acces?modifier={{ p.login|urlencode }}">{{ t(langue, 'Modifier') }}</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card acces-form">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Modifier %s')|format(edition.name) if edition else t(langue, 'Déclarer une personne') }}</h2></div>
+  <form method="post" action="{{ base }}/admin/acces">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="form-section form-grid">
+      <label class="field"><span class="field-required">{{ t(langue, 'UID') }}</span>
+        <input class="input" name="login" value="{{ edition.login if edition else prerempli.login or '' }}" placeholder="A12345" autocomplete="off" spellcheck="false" {% if edition %}readonly{% endif %} required></label>
+      <label class="field"><span>{{ t(langue, 'Nom') }}</span>
+        <input class="input" name="name" value="{{ edition.name if edition else prerempli.name or '' }}"></label>
+      <label class="field"><span>{{ t(langue, 'E-mail (lien Teams)') }}</span>
+        <input class="input" type="email" name="email" value="{{ edition.email if edition else prerempli.email or '' }}" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div class="form-section">
+      <h3 class="form-section-title field-required">{{ t(langue, 'Rôle') }}</h3>
+      <div class="checks">
+        {% for valeur, libelle in declares.items() %}<label><input type="radio" name="role" value="{{ valeur }}" required{% if (edition.role if edition else 'po') == valeur %} checked{% endif %}> {{ t(langue, libelle) }}</label>{% endfor %}
+      </div>
+    </div>
+    {% set choisis = edition.po_projects if edition else [] %}
+    <div class="form-section acces-projets">
+      <div class="acces-projets-tete">
+        <h3 class="form-section-title">{{ t(langue, 'PO des projets') }} <span class="muted" data-compte="projets" data-modele="{{ t(langue, '%d / %d projets') }}">{{ t(langue, '%d / %d projets') % (projets|select('in', choisis)|list|length, projets|length) }}</span></h3>
+        <span class="btn-group">
+          <button type="button" class="btn btn-ghost btn-sm" data-cocher="projets" value="1">{{ t(langue, 'Tout sélectionner') }}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-cocher="projets" value="0">{{ t(langue, 'Tout désélectionner') }}</button>
+        </span>
+      </div>
+      <div class="checks acces-choix">
+        {% for cle, nom in projets.items() %}<label><input type="checkbox" name="projets" value="{{ cle }}"{% if cle in choisis %} checked{% endif %}> {{ nom }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="form-actions">
+      {% if edition and edition.login != user.login %}<button class="btn btn-danger form-delete" formaction="{{ base }}/admin/acces/retirer" formnovalidate
+        data-confirm-title="{{ t(langue, 'Retirer %s ?')|format(edition.name) }}"
+        data-confirm="{{ t(langue, '%s redevient lecteur.')|format(edition.name) }}"
+        data-confirm-ok="{{ t(langue, 'Retirer') }}"
+        data-confirm-warning="{{ t(langue, 'Attention : cette action ne se défait pas.') }}"
+        data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}">{{ t(langue, 'Retirer') }}</button>{% endif %}
+      {% if edition %}<a class="btn btn-secondary" href="{{ base }}/admin/acces">{{ t(langue, 'Annuler') }}</a>{% endif %}
+      <button class="btn">{{ t(langue, 'Enregistrer') if edition else t(langue, 'Déclarer') }}</button>
+    </div>
+  </form>
+</div>
+</div>

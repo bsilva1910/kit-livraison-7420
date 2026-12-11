@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Manager Portal - Deliveries</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Home</a><!--hub:projets--><details><summary class="active">Projects</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html" class="active">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Reference</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Method</div><a href="../methodologie.html">The methodology</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">AI usage</a><div class="appbar-menu-group">Data</div><a href="../donnees.html">Data architecture</a><a href="../donnees-sources.html">Declared sources</a><div class="appbar-menu-group">Presentations</div><a href="../presentation/strategie.html?lang=en">Strategy 2027</a><a href="../presentation/presentation.html?lang=en">Methodology presentation</a><a href="../presentation/onboarding.html?lang=en">PO onboarding</a><a href="../presentation/donnees.html?lang=en">Data presentation</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>More</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>Manager Portal</h1><!--statut:manager--><span class="badge badge-info statut">In development</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8808" data-adresse="manager-portal" data-env="dev" data-garder-texte target="_blank" rel="noopener">Development <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="manager-portal" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="manager-portal" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Edit the links" aria-label="Edit the links">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/manager">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Development</td><td data-titre="Address"><input type="url" class="input" name="dev:manager-portal" data-adresse="manager-portal" data-env="dev" value="http://localhost:8808" data-defaut="http://localhost:8808" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:manager-portal" data-depot="manager-portal" data-env-actif="dev" checked> Active</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Address"><input type="url" class="input" name="uat:manager-portal" data-adresse="manager-portal" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:manager-portal" data-depot="manager-portal" data-env-actif="uat" checked> Active</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Address"><input type="url" class="input" name="prod:manager-portal" data-adresse="manager-portal" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:manager-portal" data-depot="manager-portal" data-env-actif="prod" checked> Active</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Save</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">What everyone has to do in every application, in the same place, with the deadlines.</p><nav class="tabs" aria-label="Manager Portal"><a href="manager.html">Summary</a><details class="menu-local onglets-groupe"><summary>Specifications</summary><div class="menu-local-liste" role="menu"><a href="manager-besoin.html">Need</a><a href="manager-ksi.html">Key Success Indicators</a><a href="manager-changement.html">Change Management</a></div></details><a href="manager-exigences.html">Requirements</a><a href="manager-livraisons.html" class="active">Deliveries</a><a href="manager-architecture.html">Architecture</a><!--hub:reserve--><a href="manager-usage.html">AI usage</a><!--/hub:reserve--><!--hub:release-tab--><a href="manager-release.html">Release</a><!--/hub:release-tab--></nav><div class="chrono-filtre env-filtre"><input type="radio" class="env-dev" name="env-manager" id="env-manager-dev" checked><label for="env-manager-dev">Development <span class="nombre">16</span></label><input type="radio" class="env-prod" name="env-manager" id="env-manager-prod"><label for="env-manager-prod">Production <span class="nombre"><!--hub:prod-nb:manager-->0<!--/hub:prod-nb--></span></label><div class="env-partie env-dev"><!--hub:valider-livraisons:manager--><!--/hub:valider-livraisons--><h2>Manager Portal</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-manager-portal" id="filtre-manager-portal-metier" checked><label for="filtre-manager-portal-metier">Business <span class="nombre">5</span></label><input type="radio" class="filtre-technique" name="filtre-manager-portal" id="filtre-manager-portal-technique"><label for="filtre-manager-portal-technique">Technical <span class="nombre">11</span></label><input type="radio" class="filtre-tout" name="filtre-manager-portal" id="filtre-manager-portal-tout"><label for="filtre-manager-portal-tout">All <span class="nombre">16</span></label><ul class="chrono"><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 16</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:manager:EX-035--><p class="chrono-exig small">1 requirement delivered : <a href="manager-exigences.html#EX-035" title="à partir des jours fixés par IA Project Hub (14, 16 et 17 décembre 2026), retrouver sur chaque écran de Manager Portal ce que le hub garde pour moi, connecté : signaler un problème ou poser une question au PO, mon thème choisi une fois, les nouveautés de la version lues une seule fois, ma tête dans le badge ; hub absent ou sans jeton de monitoring : rien ne s&#x27;affiche ; le nombre de personnes par jour se compte, jamais qui">EX-035</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 15</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 14</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 13</span>3 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 12</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:manager:EX-034--><p class="chrono-exig small">1 requirement delivered : <a href="manager-exigences.html#EX-034" title="that a UID listed in TECH_ADMINS open the portal as tech admin without any row in the database: View as puts it first, whether known or not, the SSO recognises it by its UID then by its login before reading the database, and neither the start-up nor init-db writes anyone any more for this right">EX-034</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 11</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 10</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 9</span>1 December 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 8</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 7</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:manager:EX-033--><p class="chrono-exig small">1 requirement delivered : <a href="manager-exigences.html#EX-033" title="&quot;Contact the team&quot; at the bottom right of each screen, as in my account menu, an email to the address set by CONTACT_MAIL">EX-033</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 6</span>30 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:manager:EX-032--><p class="chrono-exig small">1 requirement delivered : <a href="manager-exigences.html#EX-032" title="that the tech admin right be given only by TECH_ADMINS (bank UIDs separated by commas, in the server&#x27;s .env): no screen, no command (first-admin refuses), no right in the database (init-db removes once that of an earlier version, the person remains), these UIDs found again at sign-in by the SSO, View as opening on the first of them, and the TECH_ADMINS line of the diagnostic naming them (none otherwise, as an error in production)">EX-032</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 5</span>27 November 2026</div>
+  <div>
+    <div class="chrono-titre">Keeping the tasks of a large source is much faster; the portal no longer freezes in the meantime</div>
+    <ul><li>A source of thousands of tasks of which only one changes re-read the people of each task one by one (5,007 database reads for 5,000 tasks): they are read with the tasks (17 reads).</li><li>A source that pushes its tasks, or a file dropped on Sources, no longer holds up the other pages while it is being kept.</li><li>Pages are compressed: the list of a person who has 400 tasks goes from 433 KB to 9 KB.</li></ul><!--hub:livrees:manager:EX-029,EX-030,EX-031--><p class="chrono-exig small">3 requirements delivered : <a href="manager-exigences.html#EX-029" title="that the number of requests sent to the database to keep a source&#x27;s snapshot stay the same with ten times more tasks, a test verifying it">EX-029</a>, <a href="manager-exigences.html#EX-030" title="that no route do its work in the server loop, the body of a request being read separately">EX-030</a>, <a href="manager-exigences.html#EX-031" title="that the pages be compressed">EX-031</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 4</span>26 November 2026</div>
+  <div>
+    <div class="chrono-titre">Faster Sources; safeguard on the number of database reads</div>
+    <ul><li>Sources (technical administrator) read the open tasks and the latest readings source by source: the page reads everything in one go and stays as fast with many sources.</li><li>A test opens each main screen with little then ten times more data: it fails if a page reads the database more often as the data grows.</li><li>bnp-shared 0.24.0 shared library.</li><li>Workstation (Terminal): the launcher requires Python 3.14 or later and rebuilds on its own an environment made with an older Python.</li></ul><!--hub:livrees:manager:EX-028--><p class="chrono-exig small">1 requirement delivered : <a href="manager-exigences.html#EX-028" title="that the number of requests sent to the database by each main screen stay the same with ten times more sources, tasks and reads, a test verifying it">EX-028</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 3</span>25 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 2</span>20 November 2026</div>
+  <div>
+    <div class="chrono-titre vide">Contribution not recorded</div>
+    <!--hub:livrees:manager:EX-027--><p class="chrono-exig small">1 requirement delivered : <a href="manager-exigences.html#EX-027" title="so that the start-up output and the end of the technical log can be read at /health/logs with the monitoring token, and so that an application that does not start keeps its container up to give them (rescue page, /health in 503)">EX-027</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Delivery 1</span>17 November 2026</div>
+  <div>
+    <div class="chrono-titre">The Manager Portal, first version</div>
+    <ul><li>My day: the overview of what everyone has to do in every application (late, today, this week, later), what to handle first, the week, the next deadlines, one card per application.</li><li>All actions: the list on demand, searched, grouped and sorted by deadline, application or type; Open leads to the application that carries the action.</li><li>Deadlines: the calendar of the deadlines.</li><li>Sources (technical administrator): one source per application, read at its address (/tasks/export, monitoring token of the server), pushed to the API with its token, or a dropped file; freshness and last readings of each.</li><li>HC Monitoring (delivery 64) and GovCo (delivery 116) publish their tasks: declaring them in Sources with their address is enough.</li></ul><!--hub:livrees:manager:EX-001,EX-002,EX-003,EX-004,EX-005,EX-006,EX-007,EX-008,EX-009,EX-010,EX-011,EX-012,EX-013,EX-014,EX-015,EX-016,EX-017,EX-018,EX-019,EX-020,EX-021,EX-022,EX-023,EX-024,EX-025,EX-026--><p class="chrono-exig small">26 requirements delivered : <a href="manager-exigences.html#EX-001" title="to come in through the single sign-on of the bank and see my tasks without having been declared by someone">EX-001</a>, <a href="manager-exigences.html#EX-002" title="to see only the tasks given to me, never those of another person, and no longer see a task its source has closed">EX-002</a>, <a href="manager-exigences.html#EX-003" title="to switch from one fictive person to another">EX-003</a>, <a href="manager-exigences.html#EX-004" title="to read on arrival one sentence that tells my day and four numbers: late, today, this week, later">EX-004</a>, <a href="manager-exigences.html#EX-005" title="to see first what is late and what has a high priority today, with the button that opens the screen of the application where to handle it">EX-005</a>, <a href="manager-exigences.html#EX-006" title="to see one card per application: its number of actions, what is late or for today, its next deadline">EX-006</a>, <a href="manager-exigences.html#EX-007" title="to see the load of my week day by day and the next deadlines after this week">EX-007</a>, <a href="manager-exigences.html#EX-008" title="to know for each source whether its copy is up to date, or how old it is">EX-008</a>, <a href="manager-exigences.html#EX-009" title="to open the list from a tile or a card, already filtered on what I chose, and to come back to the overview">EX-009</a>, <a href="manager-exigences.html#EX-010" title="to search for an action, filter by deadline and by application, group by deadline, application or type, and sort by deadline, priority or application">EX-010</a>, <a href="manager-exigences.html#EX-011" title="to pin an action to find it at the top of the list, and to remove the pin">EX-011</a>, <a href="manager-exigences.html#EX-012" title="to see my actions on a calendar of five weeks, from Monday to Friday, with what has been late since before">EX-012</a>, <a href="manager-exigences.html#EX-013" title="to declare a source on screen (code, name, colour, way, address in this environment, expected freshness) and to change it or switch it off, a refusal saying why">EX-013</a>, <a href="manager-exigences.html#EX-014" title="to see for each source its state, its number of open tasks and its last readings (read, opened, closed, or the reason of the refusal), without ever seeing the tasks">EX-014</a>, <a href="manager-exigences.html#EX-015" title="to be the only one to open the screen of the sources and to act there">EX-015</a>, <a href="manager-exigences.html#EX-016" title="to drop for a source a JSON file in the format of the contract, or a CSV with one line per task, kept whole or refused whole with its reason">EX-016</a>, <a href="manager-exigences.html#EX-017" title="to create the token of a source that pushes its tasks, shown only once, the old one ceasing to work">EX-017</a>, <a href="manager-exigences.html#EX-018" title="to read again right away a source read at its address and read the result">EX-018</a>, <a href="manager-exigences.html#EX-019" title="the snapshot of my tasks to replace the copy of the portal: a new task opens, a task I no longer say closes, a task said again reopens, and the same snapshot writes nothing">EX-019</a>, <a href="manager-exigences.html#EX-020" title="a refused snapshot or an application that does not answer to leave the copy as it is, with the date of the last successful reading">EX-020</a> and 6 others</p><!--/hub:livrees-->
+  </div>
+</li></ul></div></div></div><div class="env-partie env-prod"><!--hub:livraisons-prod:manager--><div class="card muted">No release to production recorded.</div><!--/hub:livraisons-prod--></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Surveyed from the repositories on 11 December 2026</span>
+</div></footer>
+</body>
+</html>

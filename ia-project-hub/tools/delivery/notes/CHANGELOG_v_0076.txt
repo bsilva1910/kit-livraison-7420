@@ -1,0 +1,7 @@
+Anglais par défaut, accès à tout pour tout le monde, fiches de l'accueil cliquables
+- Le portail s'ouvre en anglais ; le français reste au choix dans le menu du compte.
+- Plus de rôles : tout le monde voit tous les projets, l'usage de l'IA compris, et modifie les exigences ; le choix de la personne et le menu Administration disparaissent.
+- Sur l'accueil, les badges Prototype et Implémentation de chaque fiche ouvrent le livrable, et un bouton Ouvrir mène à la page du projet.
+> Ouvrir le portail dans un navigateur neuf : il est en anglais.
+> Sur l'accueil, cliquer un badge Prototype ou Implementation, puis le bouton Open d'une fiche.
+> Onglet Requirements d'un projet : Add a requirement et Edit sont là pour tout le monde.

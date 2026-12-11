@@ -1,0 +1,42 @@
+// Le veilleur des applications (23/11/2026) : toutes les 5 minutes ; le script décide lui-même de ne passer que toutes
+// les 30 minutes la nuit et le week-end. Voir deploy/veilleur/README.md.
+//
+// À régler : l'adresse du hub, un serveur Docker par environnement, et les deux identifiants Jenkins :
+//   veilleur-ssh        clé SSH (« SSH Username with private key ») d'un compte du groupe docker sur chaque serveur
+//   monitoring-token    « Secret text » : le MONITORING_TOKEN des applications
+// Teams plus tard (25/11/2026) : les secrets teams-equipe-url et teams-copie-url (TEAMS_EQUIPE_URL, TEAMS_COPIE_URL)
+// s'ajouteront à withCredentials ; sans eux, le veilleur ne prévient personne et tout se lit sur IA Hub > Incidents.
+pipeline {
+    agent any
+    triggers { cron('H/5 * * * *') }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 20, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '600'))
+    }
+    stages {
+        stage('Veille') {
+            steps {
+                sshagent(credentials: ['veilleur-ssh']) {
+                    withCredentials([string(credentialsId: 'monitoring-token', variable: 'MONITORING_TOKEN')]) {
+                        script {
+                            def code = sh(returnStatus: true, script: '''
+                                python3 deploy/veilleur/veilleur.py \
+                                    --hub https://ADRESSE-DU-HUB \
+                                    --hub-env prod \
+                                    --serveur prod=UTILISATEUR@SERVEUR-PROD \
+                                    --serveur dev=UTILISATEUR@SERVEUR-DEV \
+                                    --etat "$JENKINS_HOME/veilleur/etat.json"
+                            ''')
+                            if (code == 1) {
+                                unstable('Un incident est ouvert : voir IA Hub > Incidents')
+                            } else if (code != 0) {
+                                error('Le veilleur n\'a pas pu tourner')
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

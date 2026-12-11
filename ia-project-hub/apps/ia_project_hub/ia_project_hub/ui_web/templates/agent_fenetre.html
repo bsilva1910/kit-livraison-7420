@@ -1,0 +1,85 @@
+{# Le bonhomme (Ctrl+Shift+B, Bruno 18/11/2026), en surimpression de la page : Bruno debout en bas de l'écran, à côté
+   d'un panneau de discussion flottant, la page restant utilisable derrière. Redessiné à chaque réponse (hub.js,
+   data-agent-form) : l'entretien, puis la proposition à confirmer, ou le refus, ou le projet créé. On peut
+   lui répondre à la voix (dictée de Chrome sur le poste, data-agent-micro), 24/11/2026. #}
+{# Bruno en marionnette (tête, buste, bras, jambes, posés l'un sur l'autre) : hub.js anime chaque articulation quand on
+   tire le panneau, il marche, se penche, ses jambes pendent quand on le soulève, il se rattrape quand on le lâche. #}
+<div class="agent-portrait" role="img" aria-label="{{ t(langue, 'Le bonhomme de IA Hub') }}"><div class="agent-corps">
+  {% for piece in ('jambe-g', 'jambe-d', 'bras') %}<img class="agent-piece agent-{{ piece }}" src="{{ base }}/assets/bonhomme-{{ piece }}.png" alt="">{% endfor %}
+  <div class="agent-haut"><img class="agent-piece agent-buste" src="{{ base }}/assets/bonhomme-buste.png" alt="">
+    <img class="agent-piece agent-tete" src="{{ base }}/assets/bonhomme-tete.png" alt=""></div>
+</div></div>
+<div class="agent-panneau">
+<div class="drawer-head"><h2 id="agent-titre">{{ t(langue, 'Bruno, version de poche') }}</h2>
+  <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+<div class="drawer-body agent">
+  {% if etat == 'entretien' and not cree and not proposition %}
+  <ul class="agent-sujets" aria-label="{{ t(langue, 'Sujets abordés') }}">
+    {% for id, libelle in sujets %}<li class="chip{% if id in couverts %} agent-couvert{% endif %}">{% if id in couverts %}<span aria-hidden="true">&#10003;</span> {% endif %}{{ t(langue, libelle) }}{% if id in couverts %}<span class="sr-only"> {{ t(langue, '(abordé)') }}</span>{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if repris %}
+  <form class="agent-reprise" method="post" action="{{ base }}/agent" data-agent-form>
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nouveau" value="1">
+    <span class="small muted">{{ t(langue, 'On reprend où on s\'était arrêté.') }}</span>
+    <button type="submit" class="btn btn-ghost btn-sm">{{ t(langue, 'Une autre idée') }}</button>
+  </form>
+  {% endif %}
+  <div class="agent-fil" tabindex="0" role="group" aria-label="{{ t(langue, 'La discussion') }}">
+    {% for m in fil %}<p class="agent-bulle agent-{{ m.qui }}"><span class="sr-only">{{ t(langue, 'Bruno :' if m.qui == 'agent' else 'Vous :') }} </span><span class="agent-texte">{{ m.texte }}</span></p>{% endfor %}
+    {% if erreur %}<div class="alert alert-warning" data-agent-erreur>{{ erreur }}</div>{% endif %}
+  </div>
+  {% if sans_reponse and etat == 'entretien' %}
+  <form class="agent-relance" method="post" action="{{ base }}/agent/{{ numero }}" data-agent-form data-attente="{{ t(langue, 'Bruno réfléchit...') }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="reessayer" value="1">
+    <button type="submit" class="btn" data-agent-premier>{{ t(langue, 'Réessayer') }}</button>
+    <a class="btn btn-ghost" href="mailto:{{ contact }}">{{ t(langue, 'Écrire à l\'équipe') }}</a>
+  </form>
+  {% endif %}
+  {% if cree %}
+  <div class="alert alert-success">{{ t(langue, 'Demande envoyée. Toi seul et l\'équipe la voyez, jusqu\'à sa validation.') }}</div>
+  <div class="form-actions"><a class="btn" href="{{ base }}/cadrage/{{ cree }}" data-agent-premier>{{ t(langue, 'Ouvrir ma demande') }}</a></div>
+  {% elif etat == 'refuse' %}
+  <form class="form-actions" method="post" action="{{ base }}/agent" data-agent-form>
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nouveau" value="1">
+    {% if existant %}<a class="btn" href="{{ base }}/{{ 'projets/' ~ existant.id ~ '.html' if existant.id in projets else 'cadrage/' ~ existant.id }}">{{ t(langue, 'Ouvrir %s')|format(existant.name) }}</a>{% endif %}
+    <button type="submit" class="btn btn-secondary" data-agent-premier>{{ t(langue, 'Recommencer avec une autre idée') }}</button>
+  </form>
+  {% elif proposition %}
+  <div class="card agent-proposition">
+    <h3>{{ proposition.name }}</h3>
+    {% if proposition.subject %}<p>{{ proposition.subject }}</p>{% endif %}
+    {% if proposition.personas %}<p>{% for p in proposition.personas %}<span class="chip">{{ p }}</span> {% endfor %}</p>{% endif %}
+    {% if proposition.need %}<details class="agent-besoin"><summary>{{ t(langue, 'Lire le besoin') }}</summary>{{ proposition.need }}</details>{% endif %}
+    {% if proposition.twin %}<div class="alert alert-warning">{{ t(langue, 'Un projet proche existe déjà :') }} <a class="lien-phrase" href="{{ base }}/{{ 'projets/' ~ proposition.twin.id ~ '.html' if proposition.twin.id in projets else 'cadrage/' ~ proposition.twin.id }}" target="_blank" rel="noopener">{{ proposition.twin.name }}<span class="sr-only"> {{ t(langue, '(nouvel onglet)') }}</span></a></div>{% endif %}
+  </div>
+  <form class="form-actions" method="post" action="{{ base }}/agent/{{ numero }}/creer" data-agent-form>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="btn" data-agent-premier>{{ t(langue, 'Envoyer la demande') }}</button>
+    <button type="submit" class="btn btn-secondary" formaction="{{ base }}/agent/{{ numero }}/preciser">{{ t(langue, 'Préciser') }}</button>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Pas maintenant') }}</button>
+  </form>
+  {% elif etat == 'entretien' %}
+  <form class="agent-saisie" method="post" action="{{ base }}/agent/{{ numero }}" data-agent-form>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="sr-only" for="agent-message">{{ t(langue, 'Ta réponse') }}</label>
+    <textarea class="input" id="agent-message" name="message" rows="3" maxlength="{{ max_message }}" required
+              placeholder="{{ t(langue, 'Ta réponse') }}" data-agent-message></textarea>
+    <div class="form-actions"><button type="button" class="btn btn-secondary btn-sm" data-agent-micro hidden
+              data-ecoute="{{ t(langue, 'J\'écoute... (cliquer pour arrêter)') }}" data-installe="{{ t(langue, 'Installation de la dictée...') }}"
+              data-echec="{{ t(langue, 'La dictée n\'est pas disponible sur ce poste : écris ta réponse.') }}"
+              title="{{ t(langue, 'Dictée de Chrome sur ce poste : le son ne quitte pas le poste') }}">{{ t(langue, 'Parler') }}</button>
+      <button type="submit" class="btn btn-sm" data-attente="{{ t(langue, 'Bruno réfléchit...') }}">{{ t(langue, 'Répondre') }}</button>
+      <button type="submit" class="btn btn-ghost btn-sm" name="message" value="{{ t(langue, ignore) }}" formnovalidate
+              data-attente="{{ t(langue, 'Bruno réfléchit...') }}" data-texte="{{ t(langue, ignore) }}">{{ t(langue, 'Je ne sais pas') }}</button>
+      <button type="submit" class="btn btn-ghost btn-sm" name="fin" value="1" formnovalidate
+              data-attente="{{ t(langue, 'Bruno réfléchit...') }}" data-texte="{{ t(langue, finir) }}">{{ t(langue, "J'ai tout dit") }}</button></div>
+  </form>
+  {% else %}
+  <form class="form-actions" method="post" action="{{ base }}/agent" data-agent-form>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="btn" data-agent-premier>{{ t(langue, 'Recommencer') }}</button>
+  </form>
+  {% endif %}
+</div>
+</div>

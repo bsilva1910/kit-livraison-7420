@@ -1,0 +1,8 @@
+Indicateurs clés de succès, conduite du changement, exigences modifiables
+- Deux nouveaux onglets pour chaque projet : Indicateurs clés de succès et Conduite du changement, au même plan partout, remplis de ce que les dépôts disent déjà (cibles à fixer avec le métier).
+- Un administrateur ou le PO du projet ajoute, modifie et supprime une exigence depuis l'onglet Exigences ; un lecteur la voit sans bouton.
+- Supprimer une exigence ajoutée sur le portail l'efface ; supprimer une exigence du prototype l'annule avec sa raison, barrée et hors du total, et « Rétablir » la ramène.
+- « Exporter les modifications » donne les lignes à reporter dans la liste d'exigences du dépôt.
+> Ouvrir un projet, onglets Indicateurs clés de succès et Conduite du changement.
+> En administrateur ou PO du projet, onglet Exigences : Ajouter une exigence, puis Modifier sur une ligne, puis Supprimer avec une raison.
+> En lecteur (View as) : aucun bouton sur la liste.

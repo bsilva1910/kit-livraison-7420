@@ -1,0 +1,84 @@
+{#- Les questions et les demandes d'accès reçues par un PO, toutes ses applications ensemble (portes 10 et 19 du
+   calendrier de l'avent ; ui_web/demandes.py). Le hub n'ouvre aucun accès : le PO le fait dans son application. -#}
+{% macro reponse(q) -%}
+<form method="post" action="{{ base }}/demandes/questions/{{ q.id }}" class="demande-reponse">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label class="field"><span class="field-required">{{ t(langue, 'Réponse') }}</span>
+    <textarea class="input" name="reponse" rows="4" maxlength="{{ max_reponse }}" required>{{ q.answer }}</textarea></label>
+  {% if erreur and erreur_id == q.id %}<span class="field-error" role="alert">{{ erreur }}</span>{% endif %}
+  <div class="checks"><label><input type="checkbox" name="publier" value="1"{% if q.published_at %} checked{% endif %}> {{ t(langue, 'Publier dans les questions fréquentes, sans le nom de son auteur') }}</label></div>
+  <label class="field publier-texte">{{ t(langue, 'La question telle que publiée') }}
+    <textarea class="input" name="question_publiee" rows="2" maxlength="{{ max_texte }}">{{ q.public_text or q.text }}</textarea></label>
+  <div class="form-actions"><button class="btn">{{ t(langue, 'Enregistrer') if q.answered_at else t(langue, 'Répondre') }}</button></div>
+</form>
+{%- endmacro %}
+<div class="page-head"><h1 class="page-title">{{ t(langue, "Questions et demandes d'accès") }}</h1></div>
+{% if notice %}<div class="alert alert-success" role="status">{{ notice }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger" role="alert">{{ erreur }}</div>{% endif %}
+<nav class="tabs" aria-label="{{ t(langue, "Questions et demandes d'accès") }}">
+  {% if avec_questions %}<a href="{{ base }}/demandes?vue=questions"{% if vue == 'questions' %} class="active" aria-current="page"{% endif %}>{{ t(langue, 'Questions') }} <span class="count">{{ n_questions }}</span></a>{% endif %}
+  {% if avec_acces %}<a href="{{ base }}/demandes?vue=acces"{% if vue == 'acces' %} class="active" aria-current="page"{% endif %}>{{ t(langue, "Demandes d'accès") }} <span class="count">{{ n_acces }}</span></a>{% endif %}
+</nav>
+{% if apercu %}<p><span class="badge badge-info">{{ t(langue, 'Aperçu : seulement vos essais') }}</span></p>{% endif %}
+
+{% if vue == 'questions' %}
+{% for q in questions %}
+<article class="card" id="question-{{ q.id }}">
+  <div class="card-head"><h2 class="card-title">{{ noms.get(q.project, q.project) }}</h2><span class="small muted">{{ t(langue, 'Par %s, le %s')|format(q.name, jour(q.asked_at)) }}</span></div>
+  <p class="texte-lignes"><strong>{{ q.text }}</strong></p>
+  {{ reponse(q) }}
+</article>
+{% else %}<div class="card muted">{{ t(langue, "Aucune question n'attend votre réponse.") }}</div>{% endfor %}
+{% if repondues %}
+<h2>{{ t(langue, 'Déjà répondues') }}</h2>
+{% for q in repondues %}
+<details class="card faq" id="question-{{ q.id }}"{% if erreur_id == q.id %} open{% endif %}>
+  <summary>{{ noms.get(q.project, q.project) }}{{ t(langue, ' : ') }}{{ q.text|truncate(120) }} <span class="badge badge-{{ 'success' if q.published_at else 'neutral' }}">{{ t(langue, 'Publiée') if q.published_at else t(langue, 'Privée') }}</span></summary>
+  <p class="small muted">{{ t(langue, 'Par %s, le %s')|format(q.name, jour(q.asked_at)) }}. {{ t(langue, 'Réponse de %s le %s')|format(q.answered_by, jour(q.answered_at)) }}</p>
+  <p class="texte-lignes">{{ q.text }}</p>
+  {{ reponse(q) }}
+</details>
+{% endfor %}
+{% if repondues|length >= historique %}<p class="small muted">{{ t(langue, 'Les %d dernières.')|format(historique) }}</p>{% endif %}
+{% endif %}
+
+{% else %}
+{% for d in demandes %}
+<article class="card" id="acces-{{ d.id }}">
+  <div class="card-head"><h2 class="card-title">{{ noms.get(d.project, d.project) }}</h2><span class="badge badge-{{ tons[d.state] }}">{{ t(langue, etats[d.state]) }}</span></div>
+  <p><strong>{{ d.name }}</strong> <span class="code">{{ d.login }}</span>{% if d.email %} <span class="small">{{ d.email }}</span>{% endif %} <span class="small muted">{{ t(langue, 'Demandée le %s')|format(jour(d.asked_at)) }}</span></p>
+  <p class="texte-lignes">{{ d.reason }}</p>
+  <form method="post" action="{{ base }}/demandes/acces/{{ d.id }}" class="demande-decision">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if erreur and erreur_id == d.id %}<span class="field-error" role="alert">{{ erreur }}</span>{% endif %}
+    {% if d.state == 'attente' %}
+    <label class="field">{{ t(langue, 'Un mot (obligatoire pour refuser)') }}
+      <textarea class="input" name="mot" rows="2" maxlength="{{ max_mot }}"></textarea></label>
+    <div class="form-actions">
+      <button class="btn btn-secondary" name="decision" value="refusee">{{ t(langue, 'Refuser') }}</button>
+      <button class="btn" name="decision" value="acceptee">{{ t(langue, 'Accepter') }}</button>
+    </div>
+    <p class="field-help">{{ t(langue, "Accepter n'ouvre pas l'accès : vous l'ouvrez ensuite dans l'application.") }}</p>
+    {% else %}
+    <p class="field-help">{{ t(langue, "L'accès n'est pas encore ouvert : ouvrez-le dans l'application, puis notez-le ici.") }}</p>
+    <div class="form-actions">
+      {% if ecrans.get(d.project) %}<a class="btn btn-secondary" href="{{ ecrans[d.project] }}" target="_blank" rel="noopener">{{ t(langue, "Ouvrir l'accès dans %s")|format(noms.get(d.project, d.project)) }} <span aria-hidden="true">&#8599;</span><span class="sr-only"> {{ t(langue, '(nouvel onglet)') }}</span></a>{% endif %}
+      <button class="btn" name="decision" value="ouverte">{{ t(langue, "J'ai ouvert l'accès") }}</button>
+    </div>
+    {% endif %}
+  </form>
+</article>
+{% else %}<div class="card muted">{{ t(langue, "Aucune demande d'accès n'attend votre réponse.") }}</div>{% endfor %}
+{% if traitees %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Déjà traitées') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Par') }}</th><th>{{ t(langue, 'Date') }}</th><th>{{ t(langue, 'Motif') }}</th><th>{{ t(langue, 'État') }}</th><th>{{ t(langue, 'Décision') }}</th></tr></thead>
+    <tbody>{% for d in traitees %}<tr>
+      <td>{{ noms.get(d.project, d.project) }}</td><td>{{ d.name }} <span class="code">{{ d.login }}</span></td><td class="nowrap">{{ jour(d.asked_at) }}</td><td class="avis-mot">{{ d.reason }}</td>
+      <td class="nowrap"><span class="badge badge-{{ tons[d.state] }}">{{ t(langue, etats[d.state]) }}</span></td>
+      <td class="avis-mot">{{ d.decided_by }}, {{ jour(d.decided_at) }}{% if d.word %}{{ t(langue, ' : ') }}{{ d.word }}{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+{% endif %}

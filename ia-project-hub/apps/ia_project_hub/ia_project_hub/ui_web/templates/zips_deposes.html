@@ -1,0 +1,35 @@
+{# Après le dépôt de zips sur la page Release du menu (Bruno, 03/11/2026 : « dropper plusieurs zip et que ça me demande si
+   je veux les ask for dev direct plutôt que de passer par chaque projet ») : ce qui a été refusé et pourquoi, puis les
+   releases déposées à demander en dev d'un geste. Une release qui ne peut pas l'être dit pourquoi, sans case ; forcer une
+   relivraison reste un geste à part, sur l'onglet Release du projet. Avant cette fenêtre dans la page : celles des
+   variables à reporter s'ouvrent après elle, donc par-dessus, et se lisent d'abord. #}
+{% if zips or refus %}
+{% set a_demander = zips|selectattr('raison', 'equalto', '')|list %}
+<dialog class="modal modal-wide" id="zips-deposes" aria-labelledby="zips-deposes-title" data-open-on-load data-close-url="{{ base }}/admin/releases"
+        data-discard-title="{{ t(langue, 'Abandonner ces coches ?') }}" data-discard-text="{{ t(langue, 'Les coches de cette fenêtre ne sont pas enregistrées.') }}"
+        data-discard-ok="{{ t(langue, 'Abandonner') }}" data-discard-cancel="{{ t(langue, 'Garder') }}">
+  <div class="drawer-head"><h2 id="zips-deposes-title">{% if zips %}{{ tn(langue, '%d zip(s) déposé(s)', zips|length) }}{% else %}{{ t(langue, 'Aucun zip déposé') }}{% endif %}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <div class="drawer-body">
+    {% if refus %}<div class="alert alert-danger"><div><strong>{{ tn(langue, '%d zip(s) refusé(s)', refus|length) }}</strong>
+      {% for x in refus %}<br>{{ x }}{% endfor %}</div></div>{% endif %}
+    {% if zips %}
+    <form method="post" action="{{ base }}/releases/demander-dev">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if a_demander %}<p><strong>{{ t(langue, 'Les demander en dev ?') }}</strong></p>{% endif %}
+      <div class="table-scroll"><table class="table">
+        <thead><tr><th></th><th>Release</th></tr></thead>
+        <tbody>{% for z in zips %}
+          <tr><td>{% if not z.raison %}<input type="checkbox" name="release" value="{{ z.id }}" aria-label="{{ z.depot }} {{ z.version }}"{% if not z.retour %} checked{% endif %}>{% endif %}</td>
+            <td><strong>{{ z.nom }}</strong> <span class="code">{{ z.version }}</span> <span class="muted small">{{ z.depot }}</span>
+              {%- if z.raison %}<div class="small"><span class="muted">{{ z.raison }}</span> <a href="{{ base }}/projets/{{ z.projet }}-release.html">{{ t(langue, 'Ouvrir') }}</a></div>
+              {%- elif z.retour %}<div class="small"><span class="badge badge-warning">{{ t(langue, 'Retour en arrière de la base') }}</span> {{ z.retour }}</div>{% endif %}
+              {%- if z.variables %}<div><button type="button" class="btn btn-secondary btn-sm" data-dialog-open="variables-{{ z.id }}">{{ t(langue, 'Variables à reporter') }}</button></div>{% endif %}</td></tr>
+        {% endfor %}</tbody></table></div>
+      <div class="form-actions">{% if a_demander %}<button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Ne pas demander') }}</button>
+        <button class="btn">{{ t(langue, 'Demander en dev') }}</button>{% else %}<button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Fermer') }}</button>{% endif %}</div>
+    </form>
+    {% endif %}
+  </div>
+</dialog>
+{% endif %}

@@ -1,0 +1,22 @@
+{#- Les avis donnés sur une application depuis le CTO Office Portal (avis.py), sur le Résumé de son projet : à son PO et
+   au tech admin seulement, le plus récent d'abord. -#}
+{% import "portail_avis.html" as avis_ui %}
+{% macro tableau(lignes) -%}
+<table class="table avis-recus">
+  <thead><tr><th>{{ t(langue, 'Date') }}</th><th>{{ t(langue, 'Par') }}</th><th>{{ t(langue, 'Avis') }}</th><th>{{ t(langue, 'Un mot') }}</th></tr></thead>
+  <tbody>{% for x in lignes %}<tr>
+    <td class="nowrap">{{ jour(x.changed_at) }}</td><td>{{ x.name }}</td>
+    <td class="nowrap"><span class="badge badge-{{ 'success' if x.up else 'warning' }}">{{ avis_ui.pouce(x.up) }} {{ t(langue, "J'aime") if x.up else t(langue, "Je n'aime pas") }}</span></td>
+    <td class="avis-mot">{{ x.word or '-' }}</td></tr>{% endfor %}</tbody>
+</table>
+{%- endmacro %}
+<h2 id="avis">{{ t(langue, 'Avis des utilisateurs') }}</h2>
+{% if apercu %}<p><span class="badge badge-info">{{ t(langue, 'Aperçu : seulement vos essais') }}</span></p>{% endif %}
+{% if recus %}
+{% set hauts = recus|selectattr('up')|list|length %}
+<div class="card">
+  <p class="muted">{{ tn(langue, '%d pouce(s) levé(s)', hauts) }}, {{ tn(langue, '%d pouce(s) baissé(s)', recus|length - hauts) }}</p>
+  {{ tableau(recus[:PREMIERS]) }}
+  {% if recus|length > PREMIERS %}<details class="avis-suite"><summary>{{ t(langue, 'Voir les %d autres avis')|format(recus|length - PREMIERS) }}</summary>{{ tableau(recus[PREMIERS:]) }}</details>{% endif %}
+</div>
+{% else %}<p class="muted">{{ t(langue, "Aucun avis pour l'instant.") }}</p>{% endif %}

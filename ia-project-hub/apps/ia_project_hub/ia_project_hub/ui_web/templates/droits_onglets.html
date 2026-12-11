@@ -1,0 +1,9 @@
+{# Les onglets de l'écran Droits d'accès (07/12/2026, droits partagés) : ceux du hub lui-même (/admin/acces, le tech admin),
+   puis les droits de toutes les applications (/admin/droits, le tech admin et le PO). onglet_droits : l'onglet ouvert ;
+   vide, la barre n'est pas écrite (en ligne). #}
+{% if onglet_droits %}
+<nav class="tabs" aria-label="{{ t(langue, "Droits d'accès") }}">
+  {% if tech %}<a href="{{ base }}/admin/acces"{% if onglet_droits == 'hub' %} class="active" aria-current="page"{% endif %}>IA Project Hub</a>{% endif %}
+  {% for nom, dit in (('personne', 'Par personne'), ('nouvelle', 'Nouvelle personne'), ('application', 'Par application'), ('demandes', 'À vérifier')) %}<a href="{{ base }}/admin/droits?vue={{ nom }}"{% if onglet_droits == nom %} class="active" aria-current="page"{% endif %}>{{ t(langue, dit) }}</a>{% endfor %}
+</nav>
+{% endif %}

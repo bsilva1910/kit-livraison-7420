@@ -1,0 +1,73 @@
+{#- L'IA à la banque, écran du tech admin (outils_ia.py) : les outils, les règles d'or et ce que nos applications font de
+   l'IA ; ajouter, modifier, ordonner, retirer. Chaque texte en français et en anglais. Formulaires en fenêtres du kit. -#}
+{% macro gestes(quoi, x, nom) -%}
+<form method="post" action="{{ base }}/admin/ia/{{ quoi }}/{{ x.id }}/retirer" class="inline-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <span class="btn-group">
+  {% if quoi != 'appli' %}<button class="btn btn-ghost btn-sm" formaction="{{ base }}/admin/ia/{{ quoi }}/{{ x.id }}/monter">{{ t(langue, 'Monter') }}<span class="sr-only"> {{ nom }}</span></button>
+  <button class="btn btn-ghost btn-sm" formaction="{{ base }}/admin/ia/{{ quoi }}/{{ x.id }}/descendre">{{ t(langue, 'Descendre') }}<span class="sr-only"> {{ nom }}</span></button>{% endif %}
+  <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/ia?{{ quoi }}={{ x.project if quoi == 'appli' else x.id }}">{{ t(langue, 'Modifier') }}<span class="sr-only"> {{ nom }}</span></a>
+  <button class="btn btn-danger btn-sm" data-confirm-title="{{ t(langue, 'Retirer de la page ?') }}" data-confirm="{{ nom }}" data-confirm-ok="{{ t(langue, 'Retirer') }}"
+    data-confirm-warning="{{ t(langue, 'Attention : cette action ne se défait pas.') }}" data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}">{{ t(langue, 'Retirer') }}<span class="sr-only"> {{ nom }}</span></button>
+  </span>
+</form>
+{%- endmacro %}
+{% macro deux(champ, libelle, e, obligatoire=false) -%}
+{% for suffixe, langue_dite in (('', 'Français'), ('_en', 'English')) %}<label class="field"><span{% if obligatoire %} class="field-required"{% endif %}>{{ libelle }} - {{ langue_dite }}</span>
+  <textarea class="input" name="{{ champ }}{{ suffixe }}" rows="2" maxlength="{{ texte_max }}"{% if obligatoire %} required{% endif %}>{{ e[champ ~ suffixe] or '' }}</textarea></label>{% endfor %}
+{%- endmacro %}
+{% macro fenetre(quoi, titre) -%}
+{% set e = edition if edition.quoi == quoi else {} %}
+<dialog class="modal modal-wide" id="ia-{{ quoi }}" aria-labelledby="ia-{{ quoi }}-titre"{% if e %} data-open-on-load{% endif %}>
+  <div class="drawer-head"><h2 id="ia-{{ quoi }}-titre">{{ titre }}</h2><button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form method="post" action="{{ base }}/admin/ia/{{ quoi }}" class="drawer-body">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ e.id or '' }}">
+    {% if e and erreur %}<div class="alert alert-danger" role="alert">{{ erreur }}</div>{% endif %}
+    <div class="form-grid">{{ caller(e) }}</div>
+    <div class="form-actions">{% if e %}<a class="btn btn-secondary" href="{{ base }}/admin/ia">{{ t(langue, 'Annuler') }}</a>{% endif %}<button class="btn">{{ t(langue, 'Enregistrer') }}</button></div>
+  </form>
+</dialog>
+{%- endmacro %}
+<div class="page-head"><h1 class="page-title">{{ t(langue, "L'IA à la banque") }}</h1>
+  <div class="page-actions"><a class="btn btn-secondary" href="{{ page_ia }}">{{ t(langue, 'Voir la page') }}</a></div></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur and not edition %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Les outils') }}</h2><div class="table-bar-end">{% if edition.quoi == 'outil' and edition.id %}<a class="btn btn-sm" href="{{ base }}/admin/ia">{{ t(langue, 'Ajouter un outil') }}</a>{% else %}<button type="button" class="btn btn-sm" data-dialog-open="ia-outil">{{ t(langue, 'Ajouter un outil') }}</button>{% endif %}</div></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Outil') }}</th><th>{{ t(langue, champs.purpose) }}</th><th>{{ t(langue, 'Besoins') }}</th><th></th></tr></thead>
+    <tbody>{% for x in outils %}<tr><td><strong>{{ x.name }}</strong></td><td>{{ dit(x, 'purpose') }}</td>
+      <td><span class="chips">{% for code in besoins_de(x) %}<span class="chip">{{ t(langue, besoins[code]) }}</span>{% endfor %}</span></td>
+      <td class="right nowrap">{{ gestes('outil', x, x.name) }}</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">{{ t(langue, "Aucun outil pour l'instant.") }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, "Les règles d'or") }}</h2><div class="table-bar-end">{% if edition.quoi == 'regle' and edition.id %}<a class="btn btn-sm" href="{{ base }}/admin/ia">{{ t(langue, 'Ajouter une règle') }}</a>{% else %}<button type="button" class="btn btn-sm" data-dialog-open="ia-regle">{{ t(langue, 'Ajouter une règle') }}</button>{% endif %}</div></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Règle') }}</th><th>{{ t(langue, 'Lien') }}</th><th></th></tr></thead>
+    <tbody>{% for x in regles %}<tr><td>{{ dit(x, 'text') }}</td><td class="small ia-adresse">{{ x.link or '-' }}</td><td class="right nowrap">{{ gestes('regle', x, dit(x, 'text')|truncate(60)) }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">{{ t(langue, "Aucune règle pour l'instant.") }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, "Nos applications qui utilisent déjà l'IA") }}</h2><div class="table-bar-end">{% if applis %}<button type="button" class="btn btn-sm" data-dialog-open="ia-appli">{{ t(langue, "Dire ce qu'une application fait de l'IA") }}</button>{% endif %}</div></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, "Ce qu'elle fait de l'IA") }}</th><th></th></tr></thead>
+    <tbody>{% for cle, x in notes.items() %}<tr><td><strong>{{ applis.get(cle, cle) }}</strong></td><td>{{ dit(x, 'text') }}</td><td class="right nowrap">{{ gestes('appli', x, applis.get(cle, cle)) }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">{{ t(langue, 'Sans texte, une application dont le modèle est allumé est montrée avec sa phrase du portail.') }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+
+{% call(e) fenetre('outil', t(langue, 'Modifier %s')|format(edition.name) if edition.quoi == 'outil' and edition.id else t(langue, 'Ajouter un outil')) %}
+  <label class="field"><span class="field-required">{{ t(langue, "Nom de l'outil") }}</span><input class="input" name="name" value="{{ e.name or '' }}" maxlength="{{ nom_max }}" required autocomplete="off"></label>
+  <label class="field"><span>{{ t(langue, 'Lien') }}</span><input class="input" type="url" name="link" value="{{ e.link or '' }}" placeholder="https://" autocomplete="off"></label>
+  <fieldset class="ia-large"><legend>{{ t(langue, 'Besoins') }}</legend><div class="checks">{% for code, nom in besoins.items() %}<label><input type="checkbox" name="needs" value="{{ code }}"{% if code in (e.needs or '').split(',') %} checked{% endif %}> {{ t(langue, nom) }}</label>{% endfor %}</div></fieldset>
+  {% for champ, nom in champs.items() %}{{ deux(champ, t(langue, nom), e, champ == 'purpose') }}{% endfor %}
+{% endcall %}
+{% call(e) fenetre('regle', t(langue, 'Modifier la règle') if edition.quoi == 'regle' and edition.id else t(langue, 'Ajouter une règle')) %}
+  {{ deux('text', t(langue, 'Règle'), e, true) }}
+  <label class="field ia-large"><span>{{ t(langue, 'Lien') }}</span><input class="input" type="url" name="link" value="{{ e.link or '' }}" placeholder="https://" autocomplete="off"></label>
+{% endcall %}
+{% call(e) fenetre('appli', t(langue, "Ce qu'elle fait de l'IA")) %}
+  <label class="field ia-large"><span class="field-required">{{ t(langue, 'Application') }}</span><select class="input" name="project" required>{% for cle, nom in applis.items() %}<option value="{{ cle }}"{% if e.project == cle %} selected{% endif %}>{{ nom }}</option>{% endfor %}</select></label>
+  {{ deux('text', t(langue, "Ce qu'elle fait de l'IA"), e, true) }}
+{% endcall %}

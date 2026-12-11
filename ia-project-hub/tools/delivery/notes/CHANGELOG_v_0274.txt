@@ -1,0 +1,10 @@
+Exigences : deux séries de numéros, EX et EXPO, et un passage du dev à la prod sans perte
+- Une exigence saisie sur le portail prend un numéro EXPO-nnn, gardé à vie ; une exigence écrite dans le dépôt reste EX-nnn. Elles ne peuvent plus prendre le même numéro.
+- Au premier démarrage, ce qui a été saisi avant est renommé une fois, avec son historique et ses liens, sans rien supprimer : EX-270 devient EXPO-270 si le dépôt ne la tient pas. Ce que le dépôt tient garde son numéro, ses tests et sa validation. Le journal de Synchronisation le dit.
+- Tech admin > Synchronisation : une section À arbitrer montre côte à côte le texte saisi et celui du dépôt quand ils diffèrent sous le même numéro. Même exigence : rien ne change. Autre exigence : le texte saisi devient une EXPO à faire, la validation reste à l'exigence du dépôt.
+- L'import garde chaque validation, sa justification et sa capture, à leur numéro et sans doublon. Un export d'une autre version du hub est refusé : livrer la même version sur les deux serveurs avant d'exporter.
+- Une exigence du dépôt réécrite sur le portail garde son numéro et affiche le badge Modifiée.
+- L'export des modifications donne aussi le texte saisi quand il diffère de la liste.
+> Synchronisation du serveur de dev : le journal dit Renommage, et la section À arbitrer liste les textes différents.
+> Exporter un projet du dev, l'importer en prod : les exigences validées sont les mêmes des deux côtés, avec leurs signataires, leurs justifications et leurs captures.
+> Saisir une exigence sur le portail : son numéro commence par EXPO.

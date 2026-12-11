@@ -1,0 +1,8 @@
+Nouveau projet technique : le socle commun (bnp-shared)
+- Un projet « Socle commun (bnp-shared) » rejoint l'accueil, marqué Projet technique.
+- Infos : la version du socle et celle que porte chaque application.
+- Fonctions : chaque module et ses fonctions publiques, avec leur ligne d'appel et ce qu'elles font, relevés dans le code.
+- Implémentation et contrats : l'architecture et les contrats d'interface (réglages, connexion, droits, journaux, données, diagnostic, versions).
+- Exigences : 35 exigences techniques, dont 31 prouvées par un test ; l'entrée par le SSO reste à faire.
+- Livraisons : les versions publiées du socle et ce que chacune apporte.
+> Ouvrir Socle commun (bnp-shared), onglet Functions : le module auth montre resolve_login.

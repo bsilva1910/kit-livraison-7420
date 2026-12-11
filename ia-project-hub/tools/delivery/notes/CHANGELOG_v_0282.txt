@@ -1,0 +1,7 @@
+Exigences : un mini-éditeur, et le formatage gardé à l'affichage
+- Je veux, Pour et Résultat attendu ont une barre de mise en forme : gras, italique, liste à puces, liste numérotée, et les retours à la ligne sont gardés.
+- Coller depuis Word, Teams ou une page garde le gras, l'italique, les listes et les lignes, sans les couleurs ni les liens.
+- La mise en forme s'affiche dans la grille, la fiche, l'historique, les livraisons, Mes exigences à valider et la synchronisation.
+- L'export des modifications reste à une ligne par exigence, les sauts de ligne écrits <br>.
+> Saisir une exigence avec du gras et une liste, l'enregistrer : la grille et la fiche les montrent, et le formulaire les retrouve à la réouverture.
+> Ouvrir une exigence du dépôt et enregistrer sans y toucher : elle ne passe pas en Modifiée.

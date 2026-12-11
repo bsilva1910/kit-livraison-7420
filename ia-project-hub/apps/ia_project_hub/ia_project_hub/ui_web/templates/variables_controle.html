@@ -1,0 +1,27 @@
+{# À côté de l'état « En service » d'une release : ses variables comparées à ce qu'elle déclare (attendues.py ; Bruno,
+   01/12/2026 : « un petit warning en disant attention, problème de variable, et que ça nous dise ce qui manque, ou si on
+   est bon », « un petit descriptif en tooltip de à quoi sert la variable »). Importé « with context » : t, tn, langue. #}
+{% macro controle(v, id) %}
+{%- if v %}
+{%- if not v.read %}<span class="badge badge-neutral" title="{{ v.unread }}">{{ t(langue, 'Variables non lues') }}</span>
+{%- elif not v.findings %}<span class="badge badge-success" title="{{ tn(langue, '%d variable(s) déclarée(s) : aucune ne manque, aucune en trop.', v.count) }}">{{ t(langue, 'Variables OK') }}</span>
+{%- else %}
+{%- set resume = [] %}
+{%- if v.missing %}{% set _ = resume.append(tn(langue, '%d manquante(s)', v.missing|length) ~ ' : ' ~ v.missing|map(attribute='name')|join(', ')) %}{% endif %}
+{%- if v.useless %}{% set _ = resume.append(tn(langue, '%d inutile(s)', v.useless|length) ~ ' : ' ~ v.useless|map(attribute='name')|join(', ')) %}{% endif %}
+<button type="button" class="badge badge-{{ 'danger' if v.missing else 'warning' }} badge-detail" data-dialog-open="{{ id }}" title="{{ resume|join(' ; ') }}">{{ t(langue, 'Problème de variables') }}</button>
+<dialog class="modal modal-wide" id="{{ id }}" aria-labelledby="{{ id }}-titre">
+  <div class="drawer-head"><h2 id="{{ id }}-titre">{{ t(langue, 'Problème de variables') }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <div class="drawer-body">
+    <p class="muted small">{{ t(langue, "Le .env.example de la release comparé aux variables de son conteneur. Survoler un nom pour savoir à quoi sert la variable.") }}</p>
+    <table class="table"><thead><tr><th>{{ t(langue, 'Variable') }}</th><th>{{ t(langue, 'Constat') }}</th><th>{{ t(langue, 'Détail') }}</th></tr></thead>
+      <tbody>{% for f in v.findings %}<tr>
+        <td class="nowrap"><span class="code variable-aide" title="{{ f.help or t(langue, 'Pas de description dans le .env.example') }}">{{ f.name }}</span></td>
+        <td>{% if f.missing %}<span class="badge badge-danger">{{ t(langue, 'Manquante') }}</span>{% else %}<span class="badge badge-warning">{{ t(langue, 'Inutile') }}</span>{% endif %}</td>
+        <td class="small">{{ t(langue, f.why) | format(*f.values) if f.values else t(langue, f.why) }}</td></tr>{% endfor %}</tbody></table>
+  </div>
+</dialog>
+{%- endif %}
+{%- endif %}
+{%- endmacro %}

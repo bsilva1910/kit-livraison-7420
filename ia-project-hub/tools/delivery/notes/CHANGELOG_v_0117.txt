@@ -1,0 +1,5 @@
+Zip pour l'intégrateur : un paquet refusé (403) n'arrête plus le zip ; avertissement --native-tls retiré du lanceur
+- Zip pour l'intégrateur : un paquet que l'Artifactory refuse à ce jeton (403) alors que le dépôt sert les autres est signalé « accès refusé », sans arrêter le zip ; seul un dépôt qui refuse tout arrête, comme avant (jeton refusé).
+- Lanceur du poste : plus d'avertissement de uv sur --native-tls (--system-certs quand le uv du poste le connaît).
+> Lancer lancer-local.ps1 : plus de ligne « --native-tls flag is deprecated ».
+> Faire le zip : un paquet refusé (403) est signalé en jaune et le zip se fait.

@@ -1,0 +1,15 @@
+{# Les demandes d'aide envoyées depuis les écrans des applications (porte 14 du calendrier de l'avent) : pour le PO de ses
+   projets et le tech admin. Une demande traitée reste, en bas, et se rouvre. #}
+<div class="page-head"><h1 class="page-title">{{ t(langue, "Demandes d'aide") }}</h1></div>
+{% if apercu %}<div class="alert alert-info">{{ t(langue, "Aperçu : seulement vos essais") }}</div>{% endif %}
+{% if not demandes %}<div class="card muted">{{ t(langue, "Aucune demande pour l'instant.") }}</div>
+{% else %}<div class="table-card"><div class="table-scroll"><table class="table">
+  <thead><tr><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Demande') }}</th><th>{{ t(langue, 'Écran') }}</th><th>{{ t(langue, 'Version') }}</th><th>{{ t(langue, 'Par') }}</th><th>{{ t(langue, 'Envoyée le') }}</th><th>{{ t(langue, 'État') }}</th></tr></thead>
+  <tbody>{% for d in demandes %}<tr>
+    <td>{{ projets[d.project] }}{% if d.env and d.env != 'prod' %} <span class="badge badge-neutral">{{ d.env|upper }}</span>{% endif %}</td>
+    <td class="aide-mot"><span class="badge badge-{{ 'danger' if d.kind == 'problem' else 'info' }}">{{ t(langue, sortes[d.kind]) }}</span>{% if d.trial %} <span class="badge badge-neutral">{{ t(langue, 'Essai') }}</span>{% endif %}<p>{{ d.word }}</p></td>
+    <td>{{ d.screen }} <span class="code">{{ d.path }}</span></td><td>{{ d.version }}</td><td>{{ d.name }}</td><td class="nowrap">{{ moment(d.sent_at) }}</td>
+    <td><form method="post" action="{{ base }}/aide/{{ d.id }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if d.done_at %}<span class="badge badge-success">{{ t(langue, 'Traitée') }}</span><p class="small muted">{{ d.done_by }}, {{ moment(d.done_at) }}</p><button class="btn btn-ghost btn-sm">{{ t(langue, 'Rouvrir') }}</button>
+      {% else %}<button class="btn btn-secondary btn-sm">{{ t(langue, 'Marquer traitée') }}</button>{% endif %}</form></td>
+  </tr>{% endfor %}</tbody></table></div></div>{% endif %}

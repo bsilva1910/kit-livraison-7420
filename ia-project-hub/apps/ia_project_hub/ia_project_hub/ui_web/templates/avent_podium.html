@@ -1,0 +1,18 @@
+{#- Le podium de l'élection (porte 11, election.py), en tête du calendrier à partir du 21 décembre ; avant, l'aperçu du tech
+   admin ne compte que ses propres coeurs d'essai. Les ex aequo partagent leur marche. -#}
+<section class="avent-podium" aria-labelledby="podium-titre">
+  <h2 id="podium-titre">{{ t(langue, 'Le podium de vos portes préférées') }}{% if essai %} <span class="badge badge-warning">{{ t(langue, 'Essai') }}</span>{% endif %}</h2>
+  <ol class="podium-marches">
+    {% for marche in marches %}
+    <li class="podium-marche podium-{{ marche.rang }}">
+      <ul class="podium-portes">
+        {% for porte in marche.portes %}<li><span class="podium-jour">{{ porte.numero }}</span> <span>{{ porte.titre }}</span></li>{% endfor %}
+      </ul>
+      <div class="podium-socle">
+        <strong><span class="sr-only">{{ t(langue, 'Rang') }} </span>{{ marche.rang }}</strong>
+        <span>{{ t(langue, 'Un coeur') if marche.coeurs == 1 else t(langue, '%d coeurs')|format(marche.coeurs) }}{% if marche.portes|length > 1 %}, {{ t(langue, 'ex aequo') }}{% endif %}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

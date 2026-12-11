@@ -1,0 +1,19 @@
+{# Les réglages d'une application dans chacun de ses environnements, côte à côte, les écarts d'abord (01/12/2026) :
+   lus à son /health/logs (bnp-shared 0.29.0), une valeur secrète jamais montrée, seulement réglée ou non. #}
+<div class="page-head">
+  <div><h1 class="page-title">{{ t(langue, 'Réglages de %s') % nom }}</h1></div>
+  <nav class="toolbar">
+    {% if lignes %}<span class="badge badge-{{ 'warning' if ecarts else 'success' }}">{{ tn(langue, '%d écart(s)', ecarts) }}</span>{% endif %}
+    <a class="btn btn-sm btn-secondary" href="{{ base }}/admin/logs">{{ t(langue, 'Retour aux logs') }}</a>
+  </nav>
+</div>
+<section class="card">
+  <div class="table-scroll"><table class="table"><thead><tr>
+    <th>{{ t(langue, 'Variable') }}</th>{% for env, lu in colonnes %}<th>{{ env }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for ligne in lignes %}
+      <tr{% if ligne.differs %} class="ecart"{% endif %}><td class="code nowrap">{{ ligne.name }}{% if ligne.differs %} <span class="badge badge-warning">{{ t(langue, 'Diffère') }}</span>{% endif %}</td>
+        {% for v in ligne.cells %}<td>{% if v is none %}<span class="small muted">-</span>{% elif not v.set %}<span class="muted">{{ t(langue, 'Non réglée') }}</span>{% elif v.secret %}<span class="badge badge-neutral">{{ t(langue, 'Secret, réglé') }}</span>{% else %}<span class="code">{{ v.value }}</span>{% endif %}</td>{% endfor %}</tr>
+    {% else %}<tr><td colspan="{{ colonnes|length + 1 }}" class="muted">{{ t(langue, "Aucun réglage lu : ces applications ne les donnent pas encore (bnp-shared 0.29.0).") }}</td></tr>{% endfor %}</tbody></table></div>
+  {% for env, lu in colonnes %}{% if lu.problem %}<p class="small muted" title="{{ lu.problem }}">{{ env }} : {{ probleme(langue, lu.problem) }}</p>
+  {% elif sans_reglages(lu) %}<p class="small">{{ env }} : {{ t(langue, sans_reglages(lu)) }}{% if lu.started_at %} <span class="muted">({{ t(langue, 'démarré le %s') % lu.started_at[:16].replace('T', ' ') }})</span>{% endif %}</p>{% endif %}{% endfor %}
+</section>

@@ -1,0 +1,79 @@
+{#- CTO Office Portal (Bruno, 30/11/2026) : la porte d'entrée des applications en production, ouverte à tous. Une
+   application y paraît quand le lien Prod de son projet est réglé et actif (vitrine.py) ; ses documents, ses publics et
+   sa visite guidée viennent de sa Documentation (site/portail.json, écrit par build.py). Chaque application s'ouvre
+   dans un nouvel onglet. La recherche : hub.js (data-portail) ; les documents sont sur la page de chaque application (portail_appli.html), la visite : hub.js
+   (data-visite), ses fenêtres : celles du kit. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% import "portail_meteo.html" as meteo_ui with context %}
+{% import "portail_avis.html" as avis_ui with context %}
+{% import "portail_demandes.html" as demandes_ui with context %}
+{% set actif, retour = 'applications', base ~ '/portal' %}{% include "portail_entete.html" %}
+<main class="page portail-page" data-portail>
+  <section class="portail-tete">
+    <div class="portail-tete-texte">
+      <p class="portail-surtitre"><span class="portail-pouls" aria-hidden="true"></span>{% if apps|length == 1 %}{{ t(langue, 'Une application en production') }}{% else %}{{ t(langue, '%d applications en production')|format(apps|length) }}{% endif %}</p>
+      <h1>{{ t(langue, 'Nos applications, une seule porte.') }} <span class="portail-sous-titre">{{ t(langue, "L'appli, son guide, son public.") }}</span></h1>
+      {% if apps %}<div class="portail-tete-outils">
+        <label class="portail-recherche"><span class="sr-only">{{ t(langue, 'Chercher') }}</span>
+          <input class="input input-search" type="search" placeholder="{{ t(langue, 'Chercher une application ou un public') }}" data-portail-recherche></label>
+      </div>{% endif %}
+    </div>
+    {% if apps %}<div class="portail-mosaique" aria-hidden="true">
+      {% for app in apps[:4] %}<img src="{{ base }}/{{ app.icone }}" alt="" class="portail-tuile portail-tuile-{{ loop.index }}">{% endfor %}
+      <span class="portail-tuile-plus">+</span>
+    </div>{% endif %}
+  </section>
+  {% if apps and meteo %}{{ meteo_ui.vignette(meteo, meteo_apercu, base ~ '/portal/meteo') }}{% endif %}
+  {% if bonhomme %}{% include "portail_bonhomme.html" %}{% endif %}
+
+
+  {% if not apps %}
+  <div class="card muted">{{ t(langue, "Aucune application en production pour l'instant.") }}</div>
+  {% endif %}
+  <p class="card muted" data-portail-aucune hidden>{{ t(langue, 'Aucune application ne correspond.') }}</p>
+
+  {% if avis and avis.apercu %}<p class="portail-avis-apercu" data-avis-apercu><span class="badge badge-info">{{ t(langue, 'Aperçu : les avis seront visibles de tous le %s')|format(avis.ouverture) }}</span></p>{% endif %}
+  {% if demandes %}{% for texte, date in demandes.apercu %}<p class="portail-avis-apercu"><span class="badge badge-info">{{ t(langue, texte)|format(date) }}</span></p>{% endfor %}{% endif %}
+  <div class="portail-cartes">
+    {% for app in apps %}
+    <article class="portail-carte" data-portail-carte data-texte="{{ (app.nom ~ ' ' ~ app.accroche ~ ' ' ~ app.phrase ~ ' ' ~ app.publics|join(' '))|lower }}">
+      <div class="portail-carte-tete portail-teinte-{{ app.cle }}">
+        <img src="{{ base }}/{{ app.icone }}" alt="" class="portail-icone">
+        <div>
+          <h2><a class="portail-carte-lien" href="{{ base }}/portal/{{ app.cle }}">{{ app.nom }}</a></h2>
+          {% if app.accroche %}<p class="portail-accroche">{{ app.accroche }}</p>{% endif %}
+          <p class="portail-badges">{% if app.meteo %}{{ meteo_ui.badge(app.meteo) }}{% endif %}<span class="badge badge-success">{{ t(langue, 'En production') }}</span>
+            {% if app.version %}<span class="badge badge-neutral">{{ app.version }}</span>{% endif %}</p>
+        </div>
+      </div>
+      <div class="portail-carte-corps">
+      {% if app.acces %}<p class="portail-acces">{{ t(langue, 'Vous y avez accès en tant que %s')|format(app.acces) }}</p>
+      {% elif app.sans_acces %}<p class="portail-acces portail-sans-acces">{{ t(langue, "Vous n'y avez pas encore accès.") }}</p>{% endif %}
+      {% if app.meteo and (app.meteo.incident or app.meteo.maintenance) %}<div class="portail-meteo portail-meteo-{{ app.meteo.etat }}">{{ meteo_ui.notes(app.meteo) }}</div>{% endif %}
+      <p class="portail-phrase">{{ app.phrase }}</p>
+      {% if app.publics %}
+      <div class="portail-bloc"><p class="portail-bloc-titre">{{ t(langue, 'Pour qui') }}</p>
+        <p class="chips">{% for public in app.publics %}<span class="chip">{{ public }}</span>{% endfor %}</p></div>
+      {% endif %}
+      <div class="portail-actions">
+        <a class="btn" href="{{ app.url }}" target="_blank" rel="noopener">{{ t(langue, 'Ouvrir %s')|format(app.nom) }} <span aria-hidden="true">&#8599;</span><span class="sr-only"> {{ t(langue, '(nouvel onglet)') }}</span></a>
+        {% if app.visite %}<button type="button" class="btn btn-secondary" data-dialog-open="visite-{{ app.cle }}">{{ t(langue, 'Visite guidée') }}</button>{% endif %}
+        <a class="btn btn-ghost" href="{{ base }}/portal/{{ app.cle }}">{{ t(langue, 'Détails') }}</a>
+      </div>
+      {% if demandes %}{{ demandes_ui.ligne(app, demandes) }}{% endif %}
+      {% if avis %}{{ avis_ui.ligne(app, avis) }}{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% for app in apps if app.visite %}{% include "portail_visite.html" %}{% endfor %}
+  {% if avis and avis.jeton %}{% for app in apps if app.cle in avis.miens %}{{ avis_ui.fenetre(app, avis) }}{% endfor %}{% endif %}
+  {% if demandes %}{% for app in apps %}{{ demandes_ui.fenetre(app, demandes) }}{% endfor %}{% endif %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>CTO Office Portal</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+</body>
+</html>

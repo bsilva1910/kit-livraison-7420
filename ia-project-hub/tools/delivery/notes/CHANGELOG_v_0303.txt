@@ -1,0 +1,8 @@
+Exigences : les doublons EXPO reviennent seuls à leur exigence, et seul le hub de production fait foi
+- Une exigence devenue EXPO par « Autre exigence » revient seule à son numéro EX au démarrage du hub, avec son texte et son historique : elle reprend l'état de ses tests (GovCo EX-258 à EX-267).
+- L'export de Synchronisation porte ce rattachement : à l'import, l'aperçu le dit « Rattachement » et l'autre hub le fait aussi ; un fichier plus ancien ne ramène pas l'EXPO.
+- Un texte saisi sur le portail sous un numéro du dépôt est toujours la même exigence reformulée : plus de section À arbitrer.
+- Hors production, ajouter ou modifier une exigence affiche un avertissement : ce qui est saisi là ne sera pas pris en compte, seul le hub de production fait foi.
+> Livrer la même version en dev et en prod, puis ouvrir les exigences de GovCo : plus d'EXPO-258 à EXPO-267, EX-258 à EX-267 à valider (ou validées).
+> Sur le dev, Tech admin > Synchronisation : exporter GovCo ; en prod, déposer le fichier : les lignes Rattachement sont cochées, importer.
+> Sur le dev, Ajouter une exigence : le bandeau d'avertissement est en tête ; en prod, il n'y est pas.

@@ -1,0 +1,363 @@
+{
+ "tprm": {
+  "nom": "TPRM",
+  "accroche": "Third-party risk and DORA compliance",
+  "phrase": "Providers, contracts and DORA verdicts in one place, the contracts read by AI.",
+  "icone": "assets/apps/tprm.svg",
+  "publics": [
+   "GOC"
+  ],
+  "documents": [
+   {
+    "titre": "MVP overview",
+    "public": "Everyone",
+    "resume": "What the first version of TPRM Platform does for third party risk management, for whom, and what changes. A five-minute read.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/tprm-doc-presentation.html"
+   },
+   {
+    "titre": "GOC user guide",
+    "public": "GOC",
+    "resume": "Follow the services in the Tracker, keep the providers, upload and analyse contracts, validate the DORA verdicts, check a draft before signing.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/tprm-doc-guide-goc.html"
+   }
+  ],
+  "version": "Version 1 · December 2026",
+  "visite": [
+   {
+    "image": "documentation/tprm/tracker.jpg",
+    "titre": "The Tracker",
+    "texte": "One line per service, the counters say what needs action."
+   },
+   {
+    "image": "documentation/tprm/universe.jpg",
+    "titre": "The page of a universe",
+    "texte": "What needs action, the corpus, Risk 360 and the services."
+   },
+   {
+    "image": "documentation/tprm/service.jpg",
+    "titre": "The record of a service",
+    "texte": "The banner says what to do, fields are grouped by theme."
+   },
+   {
+    "image": "documentation/tprm/provider.jpg",
+    "titre": "The record of a provider",
+    "texte": ""
+   },
+   {
+    "image": "documentation/tprm/upload.jpg",
+    "titre": "Upload a contract",
+    "texte": "The four steps."
+   }
+  ]
+ },
+ "e2e": {
+  "nom": "E2E Mapping",
+  "accroche": "",
+  "phrase": "End-to-end mapping and governance of IT services.",
+  "icone": "assets/apps/e2e.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "govco": {
+  "nom": "GovCo",
+  "accroche": "Quarterly steering of production",
+  "phrase": "The quarter's indicators collected, checked and presented to the committee.",
+  "icone": "assets/apps/govco.svg",
+  "publics": [
+   "Contributor",
+   "Committee reader"
+  ],
+  "documents": [
+   {
+    "titre": "MVP overview",
+    "public": "Everyone",
+    "resume": "What the first version of GovCo does for the quarterly steering of IT production, for whom, and what changes. A five-minute read.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/govco-doc-presentation.html"
+   },
+   {
+    "titre": "Contributor user guide",
+    "public": "Contributor",
+    "resume": "Enter your KPIs for the quarter, on screen or through Excel, fill in your management indicators and your Executive Summary domains.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/govco-doc-guide-contributor.html"
+   },
+   {
+    "titre": "Committee reader user guide",
+    "public": "Committee reader",
+    "resume": "Read the two boards and the Executive Summary slide, present them in session, copy them into PowerPoint or save them as PDF.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/govco-doc-guide-committee-reader.html"
+   }
+  ],
+  "version": "Version 1 · December 2026",
+  "visite": [
+   {
+    "image": "documentation/govco/panorama-itop.jpg",
+    "titre": "The ITOP board",
+    "texte": "Each tile reads a KPI, the gap against the previous quarter in colour."
+   },
+   {
+    "image": "documentation/govco/my-kpis.jpg",
+    "titre": "My KPIs",
+    "texte": "The previous quarter in grey, the gap and the curve on every line."
+   },
+   {
+    "image": "documentation/govco/kpi-details.jpg",
+    "titre": "More details",
+    "texte": "The KPI's record, its evolution and its audit."
+   },
+   {
+    "image": "documentation/govco/my-pms.jpg",
+    "titre": "My PMS",
+    "texte": "Colour, status, plan and target closure of each indicator."
+   },
+   {
+    "image": "documentation/govco/exec-summary.jpg",
+    "titre": "Executive Summary",
+    "texte": "Your domain is written, the others are read."
+   },
+   {
+    "image": "documentation/govco/present-summary.jpg",
+    "titre": "The Executive Summary slide, in the committee's format",
+    "texte": ""
+   }
+  ]
+ },
+ "snow": {
+  "nom": "Snow Certif",
+  "accroche": "",
+  "phrase": "Annual recertification of the ServiceNow service catalog.",
+  "icone": "assets/apps/snow.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "hc": {
+  "nom": "HC Monitoring",
+  "accroche": "Monthly headcount monitoring",
+  "phrase": "Each team against its budget, the gaps explained, the monthly report in one click.",
+  "icone": "assets/apps/hc.svg",
+  "publics": [
+   "Central Finance",
+   "Team Manager"
+  ],
+  "documents": [
+   {
+    "titre": "MVP overview",
+    "public": "Everyone",
+    "resume": "What the first version of HC Monitoring does, for whom, and what changes in the monthly headcount follow-up. A five-minute read.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/hc-doc-presentation.html"
+   },
+   {
+    "titre": "Central Finance user guide",
+    "public": "Central Finance",
+    "resume": "Load the actuals and the budgets, review the teams, validate explanations and moves, close the month, prepare the Rofo and the report.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/hc-doc-guide-central-finance.html"
+   },
+   {
+    "titre": "Team Manager user guide",
+    "public": "Team Manager",
+    "resume": "Read your team against the budget, explain its gaps, announce departures, arrivals and moves, send your requests to finance.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/hc-doc-guide-team-manager.html"
+   }
+  ],
+  "version": "Version 1 · December 2026",
+  "visite": [
+   {
+    "image": "documentation/hc/dashboard.jpg",
+    "titre": "The Dashboard of central finance",
+    "texte": "Where each team stands, and what is blocking."
+   },
+   {
+    "image": "documentation/hc/my-team.jpg",
+    "titre": "My team",
+    "texte": "A manager's grid, the gap to explain in colour, the Edit button on each line."
+   },
+   {
+    "image": "documentation/hc/data.jpg",
+    "titre": "Data",
+    "texte": "Check a file before loading it."
+   },
+   {
+    "image": "documentation/hc/team-review.jpg",
+    "titre": "The review of a team",
+    "texte": "Its gaps and their explanation, its requests, its plugs."
+   },
+   {
+    "image": "documentation/hc/moves.jpg",
+    "titre": "Moves",
+    "texte": "The moves to validate on top."
+   },
+   {
+    "image": "documentation/hc/variations.jpg",
+    "titre": "Variations",
+    "texte": "The budgets compared, cluster by cluster."
+   },
+   {
+    "image": "documentation/hc/edit.jpg",
+    "titre": "Edit",
+    "texte": "First say what is happening."
+   }
+  ]
+ },
+ "po": {
+  "nom": "Purchase Order Management",
+  "accroche": "",
+  "phrase": "Purchase orders of CTO OFFICE - Finance, from request to payment: approval route by amount, invoices matched to their order, discrepancy cases followed.",
+  "icone": "assets/apps/po.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "ito": {
+  "nom": "ITO Production Service management",
+  "accroche": "",
+  "phrase": "ITO Production's production services sold to the group's entities: catalogue, contracts and services really subscribed, billing, KPIs, reviews with the beneficiaries, Service Owners' action plans.",
+  "icone": "assets/apps/ito.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "workforce": {
+  "nom": "Workforce Report",
+  "accroche": "",
+  "phrase": "The quarterly review of the production workforce, domain by domain: information section, alerts that call for an action, action plans followed up to their committed date, summary for the CTO.",
+  "icone": "assets/apps/workforce.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "comit": {
+  "nom": "Com'it",
+  "accroche": "",
+  "phrase": "COM'IT, the application where each team writes and sends its communication campaigns, revisited with a writing assistant: drafting from the template fields, reviewing the text, translation, reading in one's own language.",
+  "icone": "assets/apps/comit.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "powerbi": {
+  "nom": "Power BI",
+  "accroche": "",
+  "phrase": "Power BI Report Server reports built by configuration.",
+  "icone": "assets/apps/powerbi.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "hub": {
+  "nom": "IA Project Hub",
+  "accroche": "The projects run with AI",
+  "phrase": "Each project: what was asked for, what was built, and what runs.",
+  "icone": "assets/apps/hub.svg",
+  "publics": [
+   "Product Owners",
+   "CTO Office team"
+  ],
+  "documents": [
+   {
+    "titre": "MVP overview",
+    "public": "Everyone",
+    "resume": "What the first version of IA Project Hub does, for whom, and what changes in the follow-up of the projects run with AI. A five-minute read.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/hub-doc-presentation.html"
+   },
+   {
+    "titre": "Product Owners user guide",
+    "public": "Product Owners",
+    "resume": "Follow the requirements of your projects, try and validate them, send them back for review, add new ones and have them checked by AI.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/hub-doc-guide-product-owners.html"
+   },
+   {
+    "titre": "CTO Office team user guide",
+    "public": "CTO Office team",
+    "resume": "Find a project, read where it stands, its specs, its requirements and its deliveries, browse the methodology, open the CTO Office Portal and the advent calendar.",
+    "version": "Version 1 · December 2026",
+    "page": "projets/hub-doc-guide-equipe-cto-office.html"
+   }
+  ],
+  "version": "Version 1 · December 2026",
+  "visite": [
+   {
+    "image": "documentation/hub/accueil.jpg",
+    "titre": "The home page",
+    "texte": "The portfolio by status, one card per project."
+   },
+   {
+    "image": "documentation/hub/projet.jpg",
+    "titre": "The page of a project",
+    "texte": "Its status, its environments, the figures of its requirements."
+   },
+   {
+    "image": "documentation/hub/exigences.jpg",
+    "titre": "The Requirements tab",
+    "texte": "The two gauges, Validate all and Add a requirement, the grid."
+   },
+   {
+    "image": "documentation/hub/fiche.jpg",
+    "titre": "The card of a requirement",
+    "texte": "Edit, Delete, Send back for review, Validate."
+   },
+   {
+    "image": "documentation/hub/a-valider.jpg",
+    "titre": "My requirements to validate",
+    "texte": "Three requirements ticked, the Validate the selection bar."
+   },
+   {
+    "image": "documentation/hub/portail.jpg",
+    "titre": "The CTO Office Portal",
+    "texte": "One card per application in production."
+   },
+   {
+    "image": "documentation/hub/avent.jpg",
+    "titre": "The IA Factory advent calendar",
+    "texte": ""
+   }
+  ]
+ },
+ "data": {
+  "nom": "Data",
+  "accroche": "",
+  "phrase": "The data of the bank loaded once and managed from integration to quality and use.",
+  "icone": "assets/apps/data.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "manager": {
+  "nom": "Manager Portal",
+  "accroche": "",
+  "phrase": "What everyone has to do in every application, in the same place, with the deadlines.",
+  "icone": "assets/apps/manager.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ },
+ "socle": {
+  "nom": "Socle commun (bnp-shared)",
+  "accroche": "",
+  "phrase": "The common technical library of the applications: settings, sign-in, rights, journals, data access, diagnostics.",
+  "icone": "assets/apps/socle.svg",
+  "publics": [],
+  "documents": [],
+  "version": "",
+  "visite": []
+ }
+}

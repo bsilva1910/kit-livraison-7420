@@ -1,0 +1,113 @@
+{# Le tableau de bord du tech admin (07/12/2026, Bruno : « un écran d'accueil tableau de bord pour un pilotage global »),
+   v2 du même jour (maquette « v2 - Console Tech admin » du canevas Claude Design, « bcp mieux la V2 ») : l'état de la
+   prod en une ligne, À traiter par priorité avec un bouton d'action, les incidents ouverts, une tuile par application
+   (Détail, Logs), puis serveur, releases et usage en cartes compactes. Un hub ne lit que son environnement. La page se
+   relit toute seule toutes les 5 minutes. #}
+{% from "release_synchro.html" import synchro with context %}
+<div class="tb" data-rafraichir="{{ rafraichir }}">
+<div class="page-head">
+  <div><h1 class="page-title">{{ t(langue, 'Tableau de bord') }}</h1>
+    <p class="muted small tb-sous-titre">{{ t(langue, 'Hub de %s : %s seulement')|format(env|upper, env|upper) }} · {{ t(langue, 'lu à %s')|format(lu_a) }}</p></div>
+  <div class="page-actions">
+    <a class="btn btn-secondary" href="{{ base }}/admin/incidents?ouvrir=1">{{ t(langue, 'Ouvrir un incident') }}</a>
+    {% if releases_allumees %}<a class="btn btn-primary" href="{{ base }}/admin/releases">{{ t(langue, 'Déposer une release') }}</a>{% endif %}
+  </div>
+</div>
+
+<section class="card tb-etat" aria-label="{{ t(langue, 'État de la prod') }}">
+  <div class="tb-etat-phrase">
+    {% if not etat.total %}<strong>{{ t(langue, 'Aucune application en production.') }}</strong>
+    {% elif etat.indispo or etat.perturbees %}<strong>{% if etat.indispo %}{{ tn(langue, '%d application(s) indisponible(s)', etat.indispo) }}{% endif %}{% if etat.indispo and etat.perturbees %}, {% endif %}{% if etat.perturbees %}{{ tn(langue, '%d application(s) perturbée(s)', etat.perturbees) }}{% endif %}</strong>
+      <span class="muted small">{{ etat.qui }}</span>
+    {% else %}<strong>{{ t(langue, 'Toutes les applications sont disponibles') }}</strong>{% endif %}
+  </div>
+  <div class="tb-pouls">{% for p in pouls %}<a class="tb-pouls-item" href="{{ base }}{{ p.href }}"><span class="muted small">{{ t(langue, p.label) }}</span>
+    <span class="badge badge-{{ p.tone }}">{{ t(langue, p.value) }}</span></a>{% endfor %}</div>
+</section>
+
+<div class="grid grid-2-1">
+  <section class="card" aria-labelledby="tb-a-traiter">
+    <div class="card-head"><h2 id="tb-a-traiter" class="card-title">{{ t(langue, 'À traiter') }}</h2><span class="muted small">{{ t(langue, 'par priorité') }}</span></div>
+    {% if tb.todo %}<table class="table tb-todo"><tbody>{% for x in tb.todo %}
+      <tr><td class="nowrap"><span class="badge badge-{{ x.tone }}">{{ t(langue, priorites[x.priority]) }}</span></td>
+        <td>{{ tn(langue, x.label, x.count) }}{% if x.why %}<div class="muted small">{{ x.why }}</div>{% endif %}</td>
+        <td class="tb-action"><a class="btn btn-secondary btn-sm" href="{{ base if x.href.startswith('/') else '' }}{{ x.href }}">{{ t(langue, x.action) }}</a></td></tr>
+    {% endfor %}</tbody></table>
+    {% else %}<p class="muted">{{ t(langue, 'Rien à traiter.') }}</p>{% endif %}
+  </section>
+
+  <section class="card" aria-labelledby="tb-incidents">
+    <div class="card-head"><h2 id="tb-incidents" class="card-title">{{ t(langue, 'Incidents ouverts') }}</h2>
+      <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/incidents">{{ t(langue, 'Tous les incidents') }}</a></div>
+    {% for i in tb.opened %}<a class="tb-incident" href="{{ base }}/admin/incidents/{{ i.id }}"><span class="badge badge-{{ 'danger' if i.priority <= 2 else 'warning' if i.priority == 3 else 'neutral' }}">P{{ i.priority }}</span>
+      <span><strong>{{ i.title or i.name }}</strong><br><span class="muted small">{{ i.name }} · {{ t(langue, 'depuis %s')|format(quand(i.started_at)) }}</span></span></a>
+    {% else %}<p class="muted">{{ t(langue, 'Aucun incident ouvert.') }}</p>{% endfor %}
+  </section>
+</div>
+
+<section class="card" aria-labelledby="tb-prod">
+  <div class="card-head"><h2 id="tb-prod" class="card-title">{{ t(langue, 'Applications') }}</h2>
+    <div class="tb-boutons"><a class="btn btn-secondary btn-sm" href="{{ base }}/monitoring.html">{{ t(langue, 'Monitoring') }}</a>
+      <a class="btn btn-secondary btn-sm" href="{{ base }}/portal/meteo">{{ t(langue, 'Météo') }}</a></div></div>
+  {% if tb.live %}<div class="card-grid">{% for a in tb.live %}{% set m = meteo.get(a.etat, meteo['inconnu']) %}
+    <div class="card tb-appli">
+      <div class="tb-appli-tete"><strong>{{ a.nom }}</strong> <span class="badge badge-{{ m[0] }}">{{ t(langue, m[1]) }}</span></div>
+      <span class="tb-frise" role="img" aria-label="{{ t(langue, 'Météo de %s heure par heure')|format(a.nom) }}">{% for h in a.heures %}<span class="tb-heure tb-{{ h }}" title="{{ '%02d h'|format(loop.index0) }} : {{ t(langue, heures_dites.get(h, h)) }}"></span>{% endfor %}</span>
+      <div class="muted small"><span class="code">{{ a.version or t(langue, 'non lue') }}</span> · {% if a.ms is not none %}{{ a.ms }} ms{% else %}-{% endif %} · {% if a.erreurs is not none %}{{ tn(langue, '%d erreur(s)', a.erreurs) }}{% else %}{{ t(langue, 'erreurs non lues') }}{% endif %}</div>
+      <div class="tb-boutons"><a class="btn btn-secondary btn-sm" href="{{ base }}/admin/logs?appli={{ a.cle }}&amp;env={{ env }}">{{ t(langue, 'Détail') }}</a>
+        <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/logs?appli={{ a.cle }}&amp;env={{ env }}&amp;vue=journal&amp;niveau=error">{{ t(langue, 'Logs') }}</a></div>
+    </div>{% endfor %}</div>
+  <p class="tb-legende small muted">{% for h in ('disponible', 'eclaircies', 'perturbee', 'indisponible', 'non-lue', 'a-venir') %}<span><span class="tb-heure tb-{{ h }}" aria-hidden="true"></span> {{ t(langue, heures_dites[h]) }}</span> {% endfor %}</p>
+  {% else %}<p class="muted">{{ t(langue, 'Aucune application en production.') }}</p>{% endif %}
+</section>
+
+<div class="tb-trois">
+  <section class="card" aria-labelledby="tb-serveur">
+    <div class="card-head"><h2 id="tb-serveur" class="card-title">{{ t(langue, 'Serveur') }}</h2><a class="btn btn-secondary btn-sm" href="{{ base }}/portal/meteo#serveur">{{ t(langue, 'Station') }}</a></div>
+    {% if tb.server %}<dl class="tb-jauges">{% for g in tb.server.gauges %}
+      <div><dt>{{ t(langue, jauges.get(g.name, g.name)) }}</dt>
+        <dd>{% if g.percent is not none %}<meter min="0" max="100" low="70" high="90" optimum="0" value="{{ g.percent|round|int }}">{{ g.percent|round|int }} %</meter> {{ g.percent|round|int }} %{% else %}<span class="muted">{{ t(langue, 'non lue') }}</span>{% endif %}</dd></div>
+    {% endfor %}</dl>
+    {% else %}<p class="muted">{{ t(langue, 'Pas encore de relevé du serveur.') }}</p>{% endif %}
+    <p class="tb-ligne"><span>{{ t(langue, 'Modèles IA') }}</span>
+      {% if tb.models %}<span class="badge badge-{{ 'success' if tb.models[0] == tb.models[1] else 'danger' }}">{{ t(langue, '%d / %d répondent')|format(tb.models[0], tb.models[1]) }}</span>
+      {% else %}<span class="muted">{{ t(langue, 'non lus') }}</span>{% endif %}</p>
+  </section>
+
+  <section class="card" id="releases" aria-labelledby="tb-releases">
+    <div class="card-head"><h2 id="tb-releases" class="card-title">{{ t(langue, 'Releases') }}</h2><a class="btn btn-secondary btn-sm" href="{{ base }}/admin/releases">{{ t(langue, 'Release') }}</a></div>
+    <p class="tb-ligne"><span><strong>{{ t(langue, 'Synchro %d/%d')|format(synchronisees, tb.sync|length) }}</strong> · {{ tn(langue, '%d prod en retard', tb.behind|length) }}</span>
+      <span class="muted small">{{ tn(langue, '%d sur 7 jours', tb.releases_week.values()|sum) }}</span></p>
+    {% for s in desync %}<div class="tb-desync"><strong>{{ s.nom }}</strong> <span class="code small">dev {{ s.dev or '?' }} · prod {{ s.prod or '?' }}</span>
+      {{ synchro(s, s.cle, 'admin') }}</div>
+    {% else %}<p class="muted small">{{ t(langue, 'Dev et prod synchronisés partout.') }}{% if not tb.sync %} ({{ t(langue, 'aucune synchro lue') }}){% endif %}</p>{% endfor %}
+    {% if dernieres %}<table class="table tb-compacte"><tbody>{% for r in dernieres %}<tr><td>{{ r.depot }}</td><td class="code small">{{ r.version }}</td><td>{{ r.env|upper }}</td>
+      <td><span class="badge badge-{{ r.tone }}" title="{{ quand(r.at) }} · {{ r.by }}">{{ t(langue, actions.get(r.action, r.action)) }}</span></td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="muted small">{{ t(langue, 'Aucune release.') }}</p>{% endif %}
+  </section>
+
+  <section class="card" aria-labelledby="tb-usage">
+    <div class="card-head"><h2 id="tb-usage" class="card-title">{{ t(langue, 'Usage et accès') }}</h2><a class="btn btn-secondary btn-sm" href="{{ base }}/admin/acces">{{ t(langue, "Droits d'accès") }}</a></div>
+    <dl class="tb-chiffres">
+      <div><dt class="muted small">{{ t(langue, "Connectés aujourd'hui") }}</dt><dd>{% if tb.access.seen_today is none %}<span class="muted small">{{ t(langue, 'non suivis sans SSO') }}</span>{% else %}{{ tb.access.seen_today }}{% endif %}</dd></div>
+      <div><dt class="muted small">{{ t(langue, 'Personnes autorisées') }}</dt><dd>{{ tb.access.authorised }}</dd></div>
+      <div><dt class="muted small">{{ t(langue, "Accès refusés aujourd'hui") }}</dt><dd>{% if tb.env_unread and not tb.refusals.today %}<span class="muted small">{{ t(langue, 'non lu') }}</span>{% else %}{{ tb.refusals.today }}{% endif %}</dd></div>
+      <div><dt class="muted small">{{ t(langue, 'Refusés sur 7 jours') }}</dt><dd>{{ tb.refusals.week }}</dd></div>
+    </dl>
+    {% if tb.access_requests %}<p class="tb-ligne"><span>{{ tn(langue, "%d demande(s) d'accès à vérifier", tb.access_requests) }}</span><a class="btn btn-secondary btn-sm" href="{{ base }}/admin/droits?vue=demandes">{{ t(langue, 'Vérifier') }}</a></p>{% endif %}
+    {% if tb.unknown_uids %}<p class="tb-ligne"><span>{{ tn(langue, '%d UID inconnu(s) du hub', tb.unknown_uids) }}</span><a class="btn btn-secondary btn-sm" href="{{ base }}/admin/acces">{{ t(langue, 'Vérifier') }}</a></p>{% endif %}
+  </section>
+</div>
+
+<section class="table-card" id="refus" aria-labelledby="tb-refus">
+  <div class="table-bar"><h2 id="tb-refus" class="table-bar-title">{{ t(langue, 'Accès refusés sur 7 jours') }}</h2></div>
+  {% if tb.refused %}<div class="table-scroll"><table class="table">
+    <thead><tr><th>UID</th><th>{{ t(langue, 'Nom reçu') }}</th><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Env.') }}</th>
+      <th>{{ t(langue, 'Tentatives') }}</th><th>{{ t(langue, 'Dernière') }}</th><th>{{ t(langue, 'Raison') }}</th><th></th></tr></thead>
+    <tbody>{% for r in tb.refused %}<tr><td class="code small">{{ r.uid or '-' }}</td><td>{{ r.name }}</td><td>{{ tb.names.get(r.project, r.project) }}</td><td>{{ r.env|upper }}</td>
+      <td>{{ r.count }}</td><td class="nowrap small">{{ quand(r.last) }}</td><td class="small">{{ r.why }}</td>
+      <td class="tb-action">{% if r.uid %}<a class="btn btn-secondary btn-sm" href="{{ base }}/admin/acces?declarer={{ r.uid|urlencode }}&amp;nom={{ r.name|urlencode }}">{{ t(langue, 'Déclarer') }}</a> {% endif %}<a class="btn btn-secondary btn-sm" href="{{ base }}/admin/logs?appli={{ r.project }}&amp;env={{ r.env }}&amp;vue=journal&amp;q={{ r.uid|urlencode }}">{{ t(langue, 'Logs') }}</a></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<p class="muted tb-vide">{{ t(langue, 'Aucun accès refusé sur 7 jours.') }}</p>{% endif %}
+  {% if tb.unread %}<p class="small muted tb-vide">{{ t(langue, 'Non lus : %s')|format(tb.unread.keys()|join(', ')) }}</p>{% endif %}
+</section>
+</div>

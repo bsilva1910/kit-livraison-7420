@@ -1,0 +1,104 @@
+/* La boîte à idées en mode sapin (porte 7 du calendrier de l'avent, 7 décembre 2026) : chargée par /portal/idees seule
+   (idees_page.py), sur les jetons du kit. */
+.idees-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding: 0; overflow: hidden; }
+.idees-gauche { overflow-y: auto; min-width: 0; padding: var(--space-5) var(--space-6) var(--space-6) var(--space-6); }
+.idees-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.idees-tete h1 { margin: 0; font-size: var(--fs-28); color: var(--text-heading); }
+.idees-tete p { margin: var(--space-2) 0 0; }
+.idees-invite { font-size: var(--fs-16); color: var(--text-secondary); }
+.idees-deposer { flex: none; }
+
+/* Le sapin : un décor de nuit, le même en clair et en sombre. */
+.idees-decor { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 55%, var(--green-800), var(--showcase-bg) 75%); color: var(--white); }
+.idees-arbre { flex: 1; min-height: 0; width: 100%; display: block; overflow: visible; padding-top: var(--space-4); }
+.idees-c-clair { stop-color: var(--green-600); }
+.idees-c-moyen { stop-color: var(--sphere-dark); }
+.idees-c-sombre { stop-color: var(--green-900); }
+.idees-c-bois { stop-color: var(--domain-amber); }
+.idees-c-nuit { stop-color: var(--sphere-deep); }
+.idees-c-or { stop-color: var(--data-warning); }
+.idees-c-blanc { stop-color: var(--white); }
+.idees-c-lueur-0, .idees-c-lueur-2 { stop-color: var(--data-warning); }
+.idees-c-lueur-1 { stop-color: var(--highlight-bad); }
+.idees-c-lueur-3 { stop-color: var(--data-info); }
+.idees-aura { opacity: .34; }
+.idees-sol { fill: var(--green-50); }
+.idees-pied-ombre { fill: var(--sphere-deep); opacity: .25; }
+.idees-dessous { fill: var(--sphere-deep); opacity: .6; }
+.idees-aiguilles-claires, .idees-aiguilles-sombres, .idees-neige, .idees-fil { fill: none; stroke-linecap: round; }
+.idees-aiguilles-claires { stroke: var(--sphere-mid); stroke-width: 1.6; opacity: .65; }
+.idees-aiguilles-sombres { stroke: var(--green-700); stroke-width: 1.6; opacity: .6; }
+.idees-neige { stroke: var(--white); stroke-width: 3.5; opacity: .8; }
+.idees-fil { stroke: var(--data-warning); stroke-width: 1.4; opacity: .6; }
+.idees-lumiere { animation: idees-lumiere 3s ease-in-out infinite; }
+.idees-lumiere-1 { animation-delay: -.6s; }
+.idees-lumiere-2 { animation-delay: -1.2s; }
+.idees-lumiere-3 { animation-delay: -1.8s; }
+.idees-lumiere-4 { animation-delay: -2.4s; }
+@keyframes idees-lumiere { 50% { opacity: .3; } }
+.idees-etoile { fill: var(--data-warning); }
+.idees-etoile-ombre { fill: var(--domain-amber); opacity: .45; }
+.idees-papier { fill: var(--verre); }
+.idees-ruban { fill: var(--data-warning); }
+.idee-teinte-0 .idees-ruban { fill: var(--domain-rose); }
+.idees-couvercle { fill: var(--showcase-chip); }
+.idees-flocons { position: absolute; inset: 0; pointer-events: none; }
+.idees-flocons i { position: absolute; top: calc(-1 * var(--space-2)); width: var(--space-1); height: var(--space-1); border-radius: var(--radius-full); background: var(--white);
+  animation: idees-flocon 12s linear infinite; }
+@keyframes idees-flocon { to { transform: translate(40px, 110vh); } }
+.idees-compte { position: absolute; top: var(--space-4); right: var(--space-5); margin: 0; font-weight: var(--fw-semibold); color: var(--white); }
+.idees-legende { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-4); margin: 0; padding: var(--space-2) var(--space-4) var(--space-3); list-style: none;
+  background: var(--green-50); }
+.idees-legende a { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-13); color: var(--green-900); text-decoration: none; }
+.idees-legende a:hover, .idees-legende a[aria-current] { text-decoration: underline; }
+.idee-pastille { flex: none; width: var(--space-3); height: var(--space-3); border-radius: var(--radius-full); background: var(--verre); border: 1px solid var(--grey-600); }
+
+/* Une couleur de verre par application ; l'or pour une nouvelle, l'argent pour toutes. */
+.idee-teinte-0 { --verre: var(--data-warning); }
+.idee-teinte-1 { --verre: color-mix(in srgb, var(--domain-rose), var(--env-uat)); }
+.idee-teinte-2 { --verre: var(--data-info); }
+.idee-teinte-3 { --verre: var(--domain-violet); }
+.idee-teinte-4 { --verre: var(--domain-rose); }
+.idee-teinte-5 { --verre: var(--sphere-light); }
+.idee-teinte-6 { --verre: var(--env-uat); }
+.idee-teinte-7 { --verre: var(--grey-300); }
+.idee-accroche { cursor: pointer; transition: opacity .3s; }
+.idee-cachee { opacity: .18; }
+.idee-verre { fill: var(--verre); }
+.idee-capsule { fill: var(--data-warning); }
+.idee-crochet { fill: none; stroke: var(--data-warning); stroke-width: 2; }
+.idee-anneau { fill: var(--white); opacity: 0; }
+.idee-accroche:hover .idee-anneau { opacity: .3; }
+.idee-balance .idee-anneau, .idee-posee .idee-anneau { opacity: .45; }
+.idee-boule { transform-origin: 0 -33px; }
+.idee-balance { animation: idee-balance 2.6s ease-in-out both; }
+@keyframes idee-balance { 12% { transform: rotate(38deg) scale(1.25); } 28% { transform: rotate(-32deg) scale(1.35); } 44% { transform: rotate(24deg) scale(1.35); } 60% { transform: rotate(-16deg) scale(1.3); } 76% { transform: rotate(9deg) scale(1.2); } 90% { transform: rotate(-4deg) scale(1.1); } }
+.idee-posee { animation: idee-posee 2.2s cubic-bezier(.3, .9, .4, 1) both; }
+@keyframes idee-posee { from { transform: translate(-900px, -300px) scale(2.5); opacity: 0; } 55% { transform: translate(0, 0) scale(1.5); opacity: 1; } 68% { transform: rotate(24deg) scale(1.3); } 80% { transform: rotate(-16deg) scale(1.15); } 91% { transform: rotate(7deg); } to { transform: none; } }
+
+.idees-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.idees-barre .filters { margin: 0; }
+.idees-trouvees { margin: 0 0 var(--space-3); font-size: var(--fs-13); color: var(--text-secondary); }
+.idees-liste { display: flex; flex-direction: column; gap: var(--space-3); }
+.idee { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  scroll-margin-top: var(--space-7); }
+.idee-visee { border-color: var(--focus); box-shadow: var(--shadow-lift); }
+.idee-corps { display: flex; flex-direction: column; flex: 1; gap: var(--space-2); padding: var(--space-4); }
+.idee-appli { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-secondary); }
+.idee-phrase { margin: 0; font-size: var(--fs-16); color: var(--text-heading); overflow-wrap: anywhere; }
+.idee-phrase button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.idee-phrase button:hover { text-decoration: underline; }
+.idee-pourquoi { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.idee-qui { margin: 0; font-size: var(--fs-13); color: var(--text-secondary); }
+.idee-reponse { padding: var(--space-2) 0 0; border-top: 1px solid var(--border); }
+.idee-reponse p { margin: var(--space-1) 0 0; overflow-wrap: anywhere; }
+.idee-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); }
+.idee-actions form { margin: 0; }
+.idee-gestes { display: flex; flex-wrap: wrap; margin-left: auto; }
+.idee-soutiens { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-secondary); }
+.idee-nombre { margin-left: var(--space-1); font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); }
+.idees-forme { display: flex; flex-direction: column; gap: var(--space-4); }
+.idees-forme p { margin: 0; }
+.idee-citation { font-weight: var(--fw-semibold); color: var(--text-heading); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .idees-lumiere, .idees-flocons i, .idee-balance, .idee-posee { animation: none; } }

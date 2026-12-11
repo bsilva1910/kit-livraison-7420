@@ -1,0 +1,75 @@
+{# Le planning des projets, écran du tech admin (26/10/2026, Bruno : « une vue planning des projets avec les dates, l'état,
+   les dernières livraisons sur GitHub pour transfert côté BNP et des statuts que je pourrais mettre à jour ; j'ai
+   beaucoup de sujets en parallèle »). Une ligne par projet sur un même axe du temps : sa durée depuis le début, ses
+   ateliers, ses livraisons, son échéance et son prochain atelier ; puis le tableau du suivi. Le relevé vient du poste
+   (planning.json), le suivi de la base (planning.py). #}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Planning') }}</h1>
+  {% if releve %}<div class="page-actions small muted">{{ t(langue, 'Relevé du %s')|format(releve) }}</div>{% endif %}</div>
+{% set ici = 'planning' %}{% include 'planning_onglets.html' %}
+
+<div class="tiles tiles-4">
+  <div class="tile"><span class="tile-label">{{ t(langue, 'Projets') }}</span><span class="tile-value">{{ tuiles.projects }}</span></div>
+  <div class="tile{% if tuiles.pending %} tile-warning{% endif %}"><span class="tile-label">{{ t(langue, 'Livraisons à transférer à la banque') }}</span>
+    <span class="tile-value">{{ tuiles.pending }}</span><span class="tile-sub">{{ tn(langue, '%d dépôt(s)', tuiles.pending_depots) }}</span></div>
+  <div class="tile{% if tuiles.due %} tile-warning{% endif %}"><span class="tile-label">{{ t(langue, 'Échéances sous %d jours')|format(proche) }}</span><span class="tile-value">{{ tuiles.due }}</span></div>
+  <div class="tile{% if tuiles.waiting %} tile-danger{% endif %}"><span class="tile-label">{{ t(langue, 'Bloqués ou en attente') }}</span><span class="tile-value">{{ tuiles.waiting }}</span></div>
+</div>
+
+<div class="card planning">
+  <div class="planning-defile">
+    <div class="planning-grille">
+      <div class="planning-nom"></div>
+      <div class="planning-axe">{% for m in graphe.months %}<span style="left: {{ m.left }}%">{{ m.title }}</span>{% endfor %}</div>
+      {% for l in graphe.lines %}
+      <a class="planning-nom" href="{{ base }}/admin/planning/{{ l.key }}">{{ l.name }}</a>
+      <div class="planning-piste">
+        {% for m in graphe.months %}<span class="planning-mois" style="left: {{ m.left }}%"></span>{% endfor %}
+        {% if l.bar %}<span class="planning-barre planning-{{ l.state or 'aucun' }}" style="left: {{ l.bar[0] }}%; width: {{ l.bar[1] }}%"></span>{% endif %}
+        {% for d in l.deliveries %}<span class="planning-livraison planning-{{ d.kind }}" style="left: {{ d.left }}%" title="{{ d.title }}"></span>{% endfor %}
+        {% for w in l.workshops %}<span class="planning-atelier" style="left: {{ w.left }}%" title="{{ w.title }}"></span>{% endfor %}
+        {% if l.next_workshop %}<span class="planning-atelier planning-prevu" style="left: {{ l.next_workshop.left }}%" title="{{ l.next_workshop.title }}"></span>{% endif %}
+        {% if l.due %}<span class="planning-echeance" style="left: {{ l.due.left }}%" title="{{ l.due.title }}"></span>{% endif %}
+        <span class="planning-jour" style="left: {{ graphe.today }}%"></span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="planning-legende small muted">
+    <span><span class="planning-atelier"></span> {{ t(langue, 'Atelier') }}</span>
+    <span><span class="planning-atelier planning-prevu"></span> {{ t(langue, 'Prochain atelier') }}</span>
+    <span><span class="planning-livraison planning-metier"></span> {{ t(langue, 'Livraison métier') }}</span>
+    <span><span class="planning-livraison planning-technique"></span> {{ t(langue, 'Livraison technique') }}</span>
+    <span><span class="planning-echeance"></span> {{ t(langue, 'Échéance') }}</span>
+    <span><span class="planning-jour"></span> {{ t(langue, "Aujourd'hui") }}</span>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Suivi') }}</h2></div>
+  <div class="table-scroll"><table class="table planning-table">
+    <thead><tr><th>{{ t(langue, 'Projet') }}</th><th>{{ t(langue, 'État') }}</th><th>{{ t(langue, 'Prochaine étape') }}</th>
+      <th>{{ t(langue, 'Échéance') }}</th><th>{{ t(langue, 'Ateliers') }}</th><th>{{ t(langue, 'Livraisons et banque') }}</th><th>{{ t(langue, 'Dernière note') }}</th></tr></thead>
+    <tbody>{% for x in lignes %}
+      <tr>
+        <td class="nowrap"><a href="{{ base }}/admin/planning/{{ x.cle }}"><strong>{{ x.nom }}</strong></a><br>
+          <span class="badge badge-{{ x.statut_ton }}">{{ x.statut }}</span></td>
+        <td class="nowrap"><span class="badge badge-{{ x.etat_ton }}">{{ x.etat_libelle }}</span></td>
+        <td class="small">{{ x.etape or '-' }}</td>
+        <td class="nowrap small">{% if x.echeance %}{{ x.echeance }}
+          {% if not x.termine and x.echeance_dans < 0 %}<br><span class="badge badge-danger">{{ tn(langue, 'Dépassée de %d jour(s)', -x.echeance_dans) }}</span>
+          {% elif not x.termine and x.echeance_dans <= proche %}<br><span class="badge badge-warning">{{ tn(langue, 'Dans %d jour(s)', x.echeance_dans) }}</span>{% endif %}
+          {% else %}<span class="muted">-</span>{% endif %}</td>
+        <td class="nowrap small">{% if x.dernier_atelier %}{{ t(langue, 'Dernier : %s')|format(x.dernier_atelier) }}{% else %}<span class="muted">{{ t(langue, 'Aucun') }}</span>{% endif %}
+          {% if x.prochain %}<br><strong>{{ t(langue, 'Prochain : %s')|format(x.prochain) }}</strong>{% endif %}</td>
+        <td class="small">{% for d in x.depots %}<div class="planning-depot" title="{{ d.nom }}"><span class="muted">{{ d.role }}</span>
+            <span class="code">{{ t(langue, 'L%d')|format(d.derniere) }}</span> {{ d.le }}
+            {% if d.transferee is none %}<span class="badge badge-neutral">{{ t(langue, 'Banque : non noté') }}</span>
+            {% elif d.en_attente %}<span class="badge badge-warning">{{ tn(langue, '%d à transférer', d.en_attente) }}</span>
+            {% else %}<span class="badge badge-success">{{ t(langue, 'Banque à jour') }}</span>{% endif %}
+            {% if d.a_pousser %}<span class="badge badge-warning">{{ tn(langue, '%d commit(s) pas sur GitHub', d.a_pousser) }}</span>{% endif %}</div>
+          {% else %}<span class="muted">-</span>{% endfor %}</td>
+        <td class="small">{% if x.note %}{{ x.note|truncate(140) }}<br><span class="muted">{{ x.note_le }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>

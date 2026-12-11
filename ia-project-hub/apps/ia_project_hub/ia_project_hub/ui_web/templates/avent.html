@@ -1,0 +1,105 @@
+{#- Le calendrier de l'avent de l'IA Factory (Bruno, 30/11/2026) : une porte par jour du 1er au 24 décembre, ouverte à
+   son jour (avent.py) ; une porte fermée n'a dans la page que son numéro et sa date. Ouvert à tous, comme le CTO Office
+   Portal. Ouvrir une porte, la garder ouverte d'une visite à l'autre, dire « patience » sur une porte fermée : hub.js
+   (data-avent) ; le détail de chaque porte : une fenêtre du kit. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail avent">
+{{ entete }}{# la barre du hub : son menu, le badge du compte et les thèmes (02/12/2026) #}
+<main class="page avent-page" data-avent{% if apercu %} data-apercu{% elif connecte %} data-garder="{{ base }}/adventcalendar/porte" data-garder-csrf="{{ csrf }}"{% endif %} data-patience="{{ t(langue, 'Patience : cette porte s’ouvre le %s.') }}">
+  <canvas class="avent-ciel" aria-hidden="true" data-avent-ciel></canvas>
+  <div class="avent-guirlande" aria-hidden="true">
+    <svg viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="M0 6 Q 166.7 70 333.3 6 T 666.7 6 T 1000 6"/></svg>
+    {% for i in range(24) %}{% set t_ = ((i % 8) + 0.5) / 8 %}<span class="avent-ampoule" style="--i: {{ i }}; left: {{ '%.2f'|format((i + 0.5) * 100 / 24) }}%; top: {{ '%.1f'|format(6 + 128 * t_ * (1 - t_) - 4) }}px"></span>{% endfor %}
+  </div>
+  <section class="avent-tete">
+    <div class="avent-tete-texte">
+      <h1>{{ t(langue, "Le calendrier de l'avent de l'IA Factory") }}</h1>
+      <p class="avent-sous-titre">{{ t(langue, 'Une nouveauté chaque jour, du 1er au 24 décembre %d.')|format(annee) }}</p>
+      <p class="avent-statut">
+        {% if apercu %}<span class="badge badge-warning">{{ t(langue, 'Aperçu') }}</span> {{ t(langue, 'Toutes les portes sont ouvertes, comme le 24 décembre.') }}
+          <a href="{{ base }}/adventcalendar">{{ t(langue, 'Revenir au calendrier du jour') }}</a>
+        {% elif ouvertes == 0 %}{{ t(langue, 'La première porte s’ouvre le %s.')|format(prochaine) }}
+        {% elif prochaine %}{{ t(langue, 'Porte du jour : la %s. La suivante s’ouvre le %s.')|format(du_jour, prochaine) }}
+        {% else %}{{ t(langue, 'Toutes les portes sont ouvertes. Joyeuses fêtes !') }}{% endif %}
+        {% if peut_apercu %}<a class="avent-apercu" href="{{ base }}/adventcalendar?apercu=1">{{ t(langue, 'Voir toutes les portes en aperçu') }}</a>{% endif %}
+      </p>
+    </div>
+    <div class="avent-medaillon" aria-hidden="true">
+      {% if apercu or ouvertes == 24 %}<strong>{{ nombre }}</strong><span>{{ t(langue, 'portes ouvertes') }}</span>
+      {% elif ouvertes == 0 %}<strong>J-{{ attente }}</strong><span>{{ t(langue, 'avant la première porte') }}</span>
+      {% else %}<strong{% if du_jour|length > 2 %} class="avent-deux-jours"{% endif %}>{{ du_jour }}</strong><span>{{ t(langue, 'la porte du jour') }}</span>{% endif %}
+    </div>
+  </section>
+
+{% if v_election %}<link rel="stylesheet" href="{{ base }}/assets/avent-jeux.css?v={{ v_election }}">{% endif %}
+  {% if podium %}{{ podium }}{% endif %}
+  <p class="avent-patience" role="status" aria-live="polite" data-avent-message></p>
+
+  <ol class="avent-plateau" aria-label="{{ t(langue, "Calendrier de l'avent") }}">
+    {% for porte in portes %}
+    <li class="avent-porte{% if porte.taille %} avent-{{ porte.taille }}{% endif %}{% if porte.du_jour %} avent-du-jour{% endif %}{% if porte.jour % 3 == 0 and porte.taille != 'grande' %} avent-droite{% endif %}"
+        data-avent-porte="{{ porte.jour }}"{% if porte.ouverte %} data-ouverte{% if porte.jour in vues %} data-vue{% endif %}{% endif %} style="--ordre: {{ loop.index0 }}">
+      {% if porte.ouverte %}
+      <div class="avent-dedans" data-avent-refermer title="{{ t(langue, 'Refermer la porte') }}">
+        <p class="avent-dedans-jour">{{ porte.date }}</p>
+        <h2>{{ porte.titre }}</h2>
+        <p class="avent-dedans-accroche">{{ porte.accroche }}</p>
+        <button type="button" class="btn btn-sm" data-dialog-open="avent-{{ porte.jour }}" tabindex="-1">{{ t(langue, 'Découvrir') }}</button>
+      </div>
+      {% else %}
+      <div class="avent-dedans avent-dedans-vide"></div>
+      {% endif %}
+      {% set libelle = t(langue, 'Ouvrir la porte du %s')|format(porte.date) if porte.ouverte else t(langue, 'Porte du %s, encore fermée')|format(porte.date) %}
+      {% if porte.taille == 'grande' %}
+      <button type="button" class="avent-battant avent-battant-gauche" data-avent-battant{% if not porte.ouverte %} aria-disabled="true" data-date="{{ porte.date }}"{% endif %} aria-label="{{ libelle }}">
+        <span class="avent-face"><span class="avent-ruban-h"></span><span class="avent-ruban-v"></span></span><span class="avent-dos"></span>
+      </button>
+      <span class="avent-battant avent-battant-droit" aria-hidden="true" data-avent-battant-muet>
+        <span class="avent-face"><span class="avent-ruban-h"></span><span class="avent-ruban-v"></span></span><span class="avent-dos"></span>
+      </span>
+      <svg class="avent-noeud" viewBox="0 0 120 96" aria-hidden="true">
+        <defs><linearGradient id="avent-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D48C"/><stop offset=".55" stop-color="#E0B04F"/><stop offset="1" stop-color="#9A6E1C"/></linearGradient></defs>
+        <path d="M60 48 C 40 20, 6 14, 8 34 C 10 52, 40 54, 60 48 Z" fill="url(#avent-or)"/>
+        <path d="M60 48 C 80 20, 114 14, 112 34 C 110 52, 80 54, 60 48 Z" fill="url(#avent-or)"/>
+        <path d="M56 52 L 38 92 L 50 86 L 56 94 L 60 54 Z M64 52 L 82 92 L 70 86 L 64 94 L 60 54 Z" fill="url(#avent-or)"/>
+        <ellipse cx="60" cy="48" rx="11" ry="10" fill="#9A6E1C"/><ellipse cx="58" cy="46" rx="6" ry="5" fill="#F3D48C" opacity=".7"/>
+      </svg>
+      <span class="avent-numero" aria-hidden="true">{{ porte.numero }}</span>
+      {% else %}
+      <button type="button" class="avent-battant" data-avent-battant{% if not porte.ouverte %} aria-disabled="true" data-date="{{ porte.date }}"{% endif %} aria-label="{{ libelle }}">
+        <span class="avent-face"><span class="avent-numero" aria-hidden="true">{{ porte.numero }}</span>{% if porte.du_jour %}<span class="avent-sceau" aria-hidden="true"></span>{% endif %}</span>
+        <span class="avent-dos"></span>
+      </button>
+      {% endif %}
+      {% if porte.ouverte %}<span class="avent-deja" aria-hidden="true">{{ t(langue, 'Déjà ouverte') }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% if election %}{{ election }}{% endif %}
+
+
+  {% for porte in portes if porte.ouverte %}
+  <dialog class="modal avent-fenetre" id="avent-{{ porte.jour }}" aria-labelledby="avent-{{ porte.jour }}-titre">
+    <div class="drawer-head">
+      <h2 id="avent-{{ porte.jour }}-titre"><span class="avent-fenetre-jour">{{ porte.numero }}</span> {{ porte.titre }}</h2>
+      <button type="button" class="avent-fermer" data-dialog-close aria-label="{{ t(langue, 'Fermer') }}" title="{{ t(langue, 'Fermer') }}"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="drawer-body">
+      <p class="avent-fenetre-accroche">{{ porte.accroche }}</p>
+      <p>{{ porte.texte }}</p>
+      {% if porte.etapes %}<ol class="avent-etapes">{% for etape in porte.etapes %}<li>{{ etape|mise_en_forme }}</li>{% endfor %}</ol>{% endif %}
+      {% if porte.suite %}<p>{{ porte.suite }}</p>{% endif %}
+      <p class="chips"><span class="small muted">{{ t(langue, 'Pour qui') }}</span> <span class="chip">{{ porte.pour }}</span></p>
+      <div class="form-actions"><button type="button" class="btn btn-secondary avent-fermer-bas" data-dialog-close>{{ t(langue, 'Fermer') }}</button>{% if porte.lien %}<a class="btn" href="{{ porte.lien }}">{{ porte.bouton or t(langue, 'Y aller') }}</a>{% endif %}</div>
+    </div>
+  </dialog>
+  {% endfor %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>{{ t(langue, "Le calendrier de l'avent de l'IA Factory") }}</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+<script src="{{ base }}/assets/avent.js?v={{ v_js }}" defer></script>
+{% if election %}<script src="{{ base }}/assets/avent-jeux.js?v={{ v_election_js }}" defer></script>{% endif %}
+</body>
+</html>

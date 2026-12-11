@@ -1,0 +1,43 @@
+{#- Le compte rendu du sondage du mois (sondage.py), écran du tech admin : chaque mois, ses réponses et la moyenne de
+   chaque question avec l'écart au mois d'avant, puis les réponses du mois choisi ; les pouces du portail par application. -#}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Avis du mois') }}</h1>
+  {% if not ouvert %}<div class="page-actions"><a class="btn btn-secondary" href="{{ base }}/portal?sondage=1">{{ t(langue, 'Essayer le sondage') }}</a></div>{% endif %}</div>
+<p><span class="badge badge-{{ 'success' if ouvert else 'neutral' }}">{{ fenetre }}</span></p>
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Compte rendu par mois') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Mois') }}</th><th class="num">{{ t(langue, 'Réponses') }}</th>{% for cle, question, court in questions %}<th class="num">{{ t(langue, court) }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for m in mois %}<tr{% if m.mois == choisi %} aria-current="true"{% endif %}>
+      <td><a href="{{ base }}/admin/avis?mois={{ m.mois }}">{{ nom_mois(m.mois) }}</a></td><td class="num">{{ m.reponses }}</td>
+      {% for cle, question, court in questions %}<td class="num"><strong>{{ note(m.moyennes[cle]) }}</strong> / {{ etoiles }}{% if m.ecarts[cle] is not none %} <span class="small muted">({{ ecart(m.ecarts[cle]) }})</span>{% endif %}</td>{% endfor %}
+    </tr>{% else %}<tr><td colspan="5" class="muted">{{ t(langue, "Aucune réponse pour l'instant.") }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% if sources|length > 1 %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Où les réponses ont été données') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Application') }}</th><th class="num">{{ t(langue, 'Réponses') }}</th>{% for cle, question, court in questions %}<th class="num">{{ t(langue, court) }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for s in sources %}<tr><td>{{ nom_appli(s.source) }}</td><td class="num">{{ s.reponses }}</td>{% for cle, question, court in questions %}<td class="num">{{ note(s.moyennes[cle]) }} / {{ etoiles }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+{% if reponses %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Réponses de %s')|format(nom_mois(choisi)) }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Date') }}</th><th>{{ t(langue, 'Par') }}</th><th>{{ t(langue, 'Application') }}</th>{% for cle, question, court in questions %}<th class="num">{{ t(langue, court) }}</th>{% endfor %}<th>{{ t(langue, 'Un mot') }}</th></tr></thead>
+    <tbody>{% for x in reponses %}<tr><td class="nowrap">{{ jour(x.answered_at) }}</td><td>{{ x.name }}</td><td>{{ nom_appli(x.source) }}</td>
+      {% for cle, question, court in questions %}<td class="num">{{ x[cle] }}</td>{% endfor %}<td class="avis-mot">{{ x.word or '-' }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+{% if pouces %}
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Pouces du CTO Office Portal') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Application') }}</th><th class="num">{{ t(langue, "J'aime") }}</th><th class="num">{{ t(langue, "Je n'aime pas") }}</th></tr></thead>
+    <tbody>{% for nom, cle, hauts, bas in pouces %}<tr><td><a href="{{ base }}/projets/{{ cle }}.html#avis">{{ nom }}</a></td><td class="num">{{ hauts }}</td><td class="num">{{ bas }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}

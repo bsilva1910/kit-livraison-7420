@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - HC Monitoring - Livraisons</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Accueil</a><!--hub:projets--><details><summary class="active">Projets</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html" class="active">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Référentiel</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Méthode</div><a href="../methodologie.html">La méthodologie</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">Usage IA</a><div class="appbar-menu-group">Données</div><a href="../donnees.html">Architecture des données</a><a href="../donnees-sources.html">Sources déclarées</a><div class="appbar-menu-group">Présentations</div><a href="../presentation/strategie.html?lang=fr">Stratégie 2027</a><a href="../presentation/presentation.html?lang=fr">Présentation de la méthode</a><a href="../presentation/onboarding.html?lang=fr">Onboarding PO</a><a href="../presentation/donnees.html?lang=fr">Présentation des données</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>Plus</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>HC Monitoring</h1><!--statut:hc--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8802" data-adresse="hc-monitoring-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" href="http://localhost:8794" data-adresse="hc-monitoring" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="hc-monitoring" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="hc-monitoring" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Modifier les liens" aria-label="Modifier les liens">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/hc">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Adresse"><input type="url" class="input" name="proto:hc-monitoring-proto" data-adresse="hc-monitoring-proto" data-env="proto" value="http://localhost:8802" data-defaut="http://localhost:8802" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:hc-monitoring-proto" data-depot="hc-monitoring-proto" data-env-actif="proto" checked> Actif</label></td></tr><tr><td class="nowrap">Développement</td><td data-titre="Adresse"><input type="url" class="input" name="dev:hc-monitoring" data-adresse="hc-monitoring" data-env="dev" value="http://localhost:8794" data-defaut="http://localhost:8794" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:hc-monitoring" data-depot="hc-monitoring" data-env-actif="dev" checked> Actif</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Adresse"><input type="url" class="input" name="uat:hc-monitoring" data-adresse="hc-monitoring" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:hc-monitoring" data-depot="hc-monitoring" data-env-actif="uat" checked> Actif</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Adresse"><input type="url" class="input" name="prod:hc-monitoring" data-adresse="hc-monitoring" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:hc-monitoring" data-depot="hc-monitoring" data-env-actif="prod" checked> Actif</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Enregistrer</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">Suivi mensuel des effectifs de CTO OFFICE - Finance : écarts au budget, mouvements, plans de localisation.</p><nav class="tabs" aria-label="HC Monitoring"><a href="hc.html">Résumé</a><a href="hc-documentation.html">Documentation</a><details class="menu-local onglets-groupe"><summary>Spécifications</summary><div class="menu-local-liste" role="menu"><a href="hc-besoin.html">Besoin</a><a href="hc-ateliers.html">Ateliers</a><a href="hc-specs.html">Specs fonctionnelles</a><a href="hc-ksi.html">Indicateurs clés de succès</a><a href="hc-changement.html">Conduite du changement</a></div></details><a href="hc-exigences.html">Exigences</a><a href="hc-livraisons.html" class="active">Livraisons</a><a href="hc-architecture.html">Architecture</a><!--hub:reserve--><a href="hc-usage.html">Usage IA</a><!--/hub:reserve--><!--hub:release-tab--><a href="hc-release.html">Release</a><!--/hub:release-tab--></nav><div class="chrono-filtre env-filtre"><input type="radio" class="env-proto" name="env-hc" id="env-hc-proto"><label for="env-hc-proto">Prototype <span class="nombre">25</span></label><input type="radio" class="env-dev" name="env-hc" id="env-hc-dev" checked><label for="env-hc-dev">Développement <span class="nombre">105</span></label><input type="radio" class="env-prod" name="env-hc" id="env-hc-prod"><label for="env-hc-prod">Production <span class="nombre"><!--hub:prod-nb:hc-->0<!--/hub:prod-nb--></span></label><div class="env-partie env-proto"><h2>HC Monitoring Proto</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-hc-monitoring-proto" id="filtre-hc-monitoring-proto-metier" checked><label for="filtre-hc-monitoring-proto-metier">Métier <span class="nombre">12</span></label><input type="radio" class="filtre-technique" name="filtre-hc-monitoring-proto" id="filtre-hc-monitoring-proto-technique"><label for="filtre-hc-monitoring-proto-technique">Technique <span class="nombre">13</span></label><input type="radio" class="filtre-tout" name="filtre-hc-monitoring-proto" id="filtre-hc-monitoring-proto-tout"><label for="filtre-hc-monitoring-proto-tout">Tout <span class="nombre">25</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 25</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 24</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 23</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 22</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">La fiche de santé que lit IA Project Hub</div>
+    <ul><li>/health/info répond la version, l&#x27;environnement et l&#x27;heure de démarrage : IA Project Hub voit ce prototype En service, comme une implémentation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 21</span>2 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 20</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">1 exigence(s) livrée(s) : EX-141</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 19</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 18</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 17</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 16</span>20 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">V2, circuits, baseline et plugs (atelier du 20/10/2026)</div>
+    <ul><li>V2, My team : la finance centrale et les responsables au-dessus des équipes lisent par slot (le Budget ID en premier, la personne en second), le responsable d&#x27;équipe par personne (EX-128).</li><li>V2, My team : l&#x27;écart en petit dans le coin de la case, par défaut ; Cells propose aussi l&#x27;écart sous l&#x27;estimé, l&#x27;estimé seul ou l&#x27;écart seul (EX-124, EX-139).</li><li>V2, My team : une personne partie avant le dernier mois chargé reste pour l&#x27;histoire du slot, sans action ; Edit range les histoires par familles (la personne part, elle reste, la position bouge, quelque chose est faux) (EX-129, EX-130).</li><li>V2, Edit : une position part dans un autre pays et une autre équipe ; après la finance centrale, le responsable de l&#x27;équipe d&#x27;arrivée l&#x27;accepte ou la refuse ; acceptée, -1 d&#x27;un côté, +1 de l&#x27;autre (EX-121, EX-131).</li><li>V2, Edit : une personne nommée alors qu&#x27;elle est dans une autre équipe est un transfert, que le responsable de cette équipe confirme ou refuse ; refusé, elle revient sur son slot (EX-120, EX-132).</li><li>V2, My team : un badge « ! » devant le nom d&#x27;une ligne en cours de circuit, au survol ce qui a été transmis, à qui et quand (EX-133).</li><li>V2, To do : les réponses attendues (position qui arrive, transfert à confirmer, plug à répartir) et, en tête, « For information », les notifications des circuits à marquer vues (EX-140).</li><li>V2, Plugs : la finance centrale pose un plug sur un cluster ou un sous-cluster, vu seulement de son responsable, qui le répartit vers ses équipes ; un départ non remplacé compte pour un plug moins ; un plug se lit « TBD plug -1 » (EX-137, EX-138).</li><li>V2, Budget : figer l&#x27;estimé en rolling forecast brouillon, le comparer à la référence, lire ses contrôles, puis l&#x27;appliquer ou le jeter ; l&#x27;historique des baselines et leur fichier (EX-136).</li><li>V2, Movements : les mouvements de l&#x27;année ou depuis la dernière baseline, raison par raison et niveau par niveau, et leur poids en décembre ; export Excel (EX-134).</li><li>V2, Report : le rapport du mois, à imprimer, avec les explications des responsables (EX-135).</li></ul><p class="chrono-exig small">16 exigence(s) livrée(s) : EX-120, EX-121, EX-124, EX-128, EX-129, EX-130, EX-131, EX-132, EX-133, EX-134, EX-135, EX-136, EX-137, EX-138, EX-139, EX-140</p>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 15</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">V2, My team en grille v3 et mois clos (revue de design du 13/10/2026)</div>
+    <ul><li>V2, My team : le nom reste collé à gauche quand les mois défilent, les titres en haut et le total en bas ; les mois sous deux titres, les réels (« Jan to Jul closed · Aug open ») puis l&#x27;estimé ; chaque case montre l&#x27;estimé et l&#x27;écart dessous, ou l&#x27;un des deux seulement (bouton Cells, gardé par le navigateur) (EX-124).</li><li>V2, My team : regrouper par des niveaux en pastilles (organisation, sous-cluster, équipe, pays, BAU ou projet, type de ressource), à tirer pour changer l&#x27;ordre, à retirer d&#x27;un clic ou à ajouter par « + Add a level » ; tout déplier, tout replier (EX-087, EX-123).</li><li>V2, My team : un écart à expliquer a un fond coloré, un écart expliqué n&#x27;a que son chiffre coloré ; la colonne To explain compte les mois encore à expliquer, en rouge quand l&#x27;un d&#x27;eux est clos ; lignes « Every slot », « Gaps » ou « To explain » (EX-125).</li><li>V2, My team : un menu « ⋯ » par ligne liste ce qu&#x27;on peut y faire et les écarts encore à expliquer du slot (EX-126).</li><li>V2, Teams : la finance centrale clôt un mois chargé (et ceux d&#x27;avant encore ouverts), après confirmation et sans retour ; ses écarts encore à expliquer passent en retard, ses explications ne changent plus. Dans les données fictives, janvier à juillet sont clos (EX-127).</li><li>Tableaux (kit UI 0.10.0) : chaque colonne s&#x27;aligne selon ce qu&#x27;elle contient, les chiffres à droite, les textes et les états à gauche ; marges des cellules resserrées.</li><li>Un double clic sur le bord du titre d&#x27;une colonne l&#x27;ajuste à son contenu ; le filtre et le menu d&#x27;une colonne ne sont plus coupés par un tableau qui défile.</li></ul><p class="chrono-exig small">11 exigence(s) livrée(s) : EX-086, EX-087, EX-113, EX-114, EX-116, EX-117, EX-123, EX-124, EX-125, EX-126, EX-127</p>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 14</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">V2 revue avec la finance (atelier du 13/10/2026)</div>
+    <ul><li>V2, My team : un slot sans changement dans l&#x27;année tient sur une ligne ; un slot qui a une histoire le dit (« 2 lines ») et se déplie, la personne partie grisée. La ligne porte la personne qui reste. « Budget slots » lit les slots par leur Budget ID (EX-112, EX-113).</li><li>V2, écarts : « Gaps in Aug » (le mois en revue) ou « All gaps » (l&#x27;année) ; recherche par UID, nom ou Budget ID ; un clic sur une case en écart ouvre son explication sur place, à saisir pour le mois en revue ou d&#x27;avance pour un mois à venir (EX-114 à EX-116).</li><li>V2, un seul bouton Edit par ligne : on choisit ce qui arrive (départ remplacé, non remplacé, prolongation, changement de type, autre slot, réel faux, ligne ajoutée, changement de pays, type ou nature) et seuls les champs de ce choix s&#x27;affichent (EX-117).</li><li>V2, une personne des réels sans slot (Nadia Benali) est une ligne en rouge de son équipe, à rattacher à une ligne TBD ou à un slot (EX-118). Un UID se cherche dans l&#x27;annuaire ; une personne prise à un autre slot le quitte le mois d&#x27;avant (EX-119, EX-120).</li><li>V2, changement de pays : demandé à la finance centrale ; accepté, -1 ici, +1 là-bas avec une ligne TBD (EX-121).</li><li>V2, Teams de la finance centrale : de haut en bas, des clusters jusqu&#x27;aux équipes, avec les cumuls (EX-122).</li></ul><p class="chrono-exig small">11 exigence(s) livrée(s) : EX-112, EX-113, EX-114, EX-115, EX-116, EX-117, EX-118, EX-119, EX-120, EX-121, EX-122</p>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 13</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Organisation fictive : les noms de la revue des écrans (13/10/2026)</div>
+    <ul><li>Les responsables des clusters et des sous-clusters portent les noms factices proposés pendant la revue des écrans (Infrastructure, CTO Office, Production Security, Technical Office and Expertise, Chief of Staff ; Telecom and Data Center, Governance and Sourcing, Finance, Project and Portfolio Management, Software Asset Management, Audit).</li><li>Le sous-cluster Finance du CTO Office a son propre responsable.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 12</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">V2 : plugs, une action par bouton, revue des écrans (12/10/2026)</div>
+    <ul><li>V2, plugs : la finance centrale pose un plug (cadre moins ou ajout plus) sur une équipe depuis sa revue ; le responsable en propose un, qui attend l&#x27;accord de la finance centrale. Un plug accepté est un slot à part : un plug plus prend des lignes, un plug moins se solde par les slots qui rendent leur budget. Exigences EX-105 à EX-109.</li><li>V2, My team : une action par bouton (Leaves, Move, Actual sur une personne ; Add, Ask sur un slot ; Edit sur une ligne ajoutée). Leaves dit ce qui suit un départ : vraie fin, remplacement TBD ou nommé, même personne qui change de type, prolongation (EX-110).</li><li>V2, cascade : le slot porte la personne qui le tient (nom, UID, intitulé, type), le Budget ID en second ; colonne Country ; BAU puis projets sous chaque équipe ; mois écoulés grisés ; responsable à côté de chaque niveau ; regroupement par organisation, pays, ou les deux dans un sens ou dans l&#x27;autre.</li><li>V2, To do : l&#x27;écart dit en mots (au-dessus ou au-dessous du budget) ; « Same as Jul » reprend l&#x27;explication du mois précédent (EX-111).</li><li>Organisation fictive plus proche de la vraie : 6 clusters, 11 sous-clusters, 21 équipes, une personne rattachée directement au CTO Office, un cluster Other sans responsable.</li><li>Tableaux (kit UI 0.9.2) : un clic sur le titre d&#x27;une colonne la trie, l&#x27;entonnoir à côté la filtre ; une colonne se déplace en tirant son titre et s&#x27;élargit en tirant son bord, retenus pour la fois suivante.</li></ul><p class="chrono-exig small">9 exigence(s) livrée(s) : EX-086, EX-087, EX-105, EX-106, EX-107, EX-108, EX-109, EX-110, EX-111</p>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 11</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">V2 de la finance centrale (suite du 12/10/2026)</div>
+    <ul><li>V2, Teams (accueil de la finance centrale) : équipe par équipe, l&#x27;estimé de décembre face au budget et le nombre de problèmes (écarts à expliquer, explications à valider, slots au-dessus du budget à venir, remplacements, demandes en attente) ; pastilles dans l&#x27;en-tête.</li><li>V2, revue d&#x27;une équipe : valider une explication (elle est alors figée) ou la renvoyer au responsable avec ce qui manque, l&#x27;écart revenant dans sa liste à faire ; tout valider d&#x27;un coup ; accepter ou refuser (avec la raison) les demandes de l&#x27;équipe.</li><li>V2, Consolidation : toutes les équipes en cascade, par organisation ou par pays ; Requests : les demandes de tous les responsables, regroupées par équipe, pays, slot ou demandeur, à décider.</li><li>La finance locale et les responsables de cluster lisent ces écrans sans rien décider. Exigences EX-099 à EX-104.</li></ul><p class="chrono-exig small">7 exigence(s) livrée(s) : EX-095, EX-099, EX-100, EX-101, EX-102, EX-103, EX-104</p>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 10</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">V2, My team refait (retours du 12/10/2026)</div>
+    <ul><li>Bande d&#x27;indicateurs basse au-dessus des filtres : réel d&#x27;août et estimé de décembre face au budget B26, slots hors budget en août, slots au-dessus du budget à venir, nombre de choses à faire.</li><li>Filtres sur une ligne : équipe, pays, type de ressource, BAU ou projet, tous les slots ou les écarts seuls, par organisation ou par pays.</li><li>Tableau : on déplie un niveau à la fois (organisation, équipe, slot, personnes) ou tout d&#x27;un coup ; une valeur sur son budget reste discrète, un écart ressort en rouge (au-dessus) ou en bleu (au-dessous), l&#x27;écart dans le coin, le budget au survol ; un trait sépare les réels de l&#x27;estimé.</li><li>Écarts seuls : les équipes s&#x27;ouvrent directement sur leurs slots hors budget.</li></ul><p class="chrono-exig small">2 exigence(s) livrée(s) : EX-086, EX-087</p>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 9</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Version 2 simple, à côté de la version 1 (atelier du 12/10/2026)</div>
+    <ul><li>Menu du compte (badge rond) : choix « V1 - complete » ou « V2 - simple » ; le navigateur retient le choix, la V2 s&#x27;ouvre par défaut. La V1 ne change pas.</li><li>V2, My team : l&#x27;équipe slot budgétaire par slot budgétaire, en cascade, avec les personnes et les lignes TBD ; une valeur par mois (réels puis projection), le budget B26 dessous là où il diffère, rouge au-dessus, bleu au-dessous ; filtres pays, internes ou externes, BAU ou projet, profondeur, par organisation ou par pays.</li><li>V2, le responsable ajoute une ligne dans un slot (remplacement TBD, besoin nouveau, avec réquisition), nomme la personne, fixe le dernier mois d&#x27;une personne, la fait passer sur le budget d&#x27;un autre slot.</li><li>V2, Requests : demander à la finance centrale de corriger un réel, le type de ressource ou BAU / projet ; rien ne change avant qu&#x27;elle accepte.</li><li>V2, To do avec sa pastille dans l&#x27;en-tête : slot au-dessus du budget, départ sans suite, TBD dû sans nom, écart d&#x27;août à expliquer sur place ; plus de notifications en haut des pages.</li><li>Specs : compte rendu du 12/10/2026 et spec v0.3 ; exigences EX-085 à EX-098.</li></ul><p class="chrono-exig small">14 exigence(s) livrée(s) : EX-085, EX-086, EX-087, EX-088, EX-089, EX-090, EX-091, EX-092, EX-093, EX-094, EX-095, EX-096, EX-097, EX-098</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 8</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Version de l&#x27;application dans le menu du compte</div>
+    <ul><li>En bas du menu du compte (badge rond) : la version du kit UI et celle de l&#x27;application, puis la livraison ; la version de l&#x27;application est son numéro de livraison (0.&lt;livraison&gt;.0, aussi dans pyproject.toml pour l&#x27;intégrateur).</li><li>Les transcripts anonymisés des ateliers sont dans docs/transcripts.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 7</span>10 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Prototype au kit UI 0.8.0 : grilles, fenêtres, confirmations</div>
+    <ul><li>Écrans au kit UI 0.8.0 (celui de GovCo) : les listes sont des grilles avec toutes les lignes (tri et filtre par le titre des colonnes, recherche sur toutes les valeurs, listes, Group by, Columns) ; filtres sans libellé ni « All », Clear filters toujours là ; New et Edit dans une fenêtre ; ce qui ne se défait pas demande confirmation dans une fenêtre ; bouton de fichier du kit ; phrases d&#x27;explication sous les titres retirées.</li><li>Postes et base de consolidation : toutes les lignes (plus de pages de 50 ni de limite à 500).</li><li>Les anciens liens filtrés (mouvements, postes) ouvrent la grille filtrée.</li><li>Zip pour l&#x27;intégrateur : plus de vérification des paquets dans l&#x27;Artifactory, donc plus d&#x27;identifiant ni de jeton demandés ; le fichier VARIABLES-A-REPORTER.txt dit à l&#x27;intégrateur les variables nouvelles ou retirées depuis le zip précédent et les valeurs sans secret de ton .env à recopier.</li><li>Lanceur du poste : il affiche le chemin du .env, la commande pour l&#x27;ouvrir dans notepad et celle pour relancer l&#x27;appli après un changement.</li></ul><p class="chrono-exig small">1 exigence(s) livrée(s) : EX-084</p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 6</span>7 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Zip pour l&#x27;intégrateur : un paquet refusé (403) n&#x27;arrête plus le zip ; avertissement --native-tls retiré du lanceur</div>
+    <ul><li>Zip pour l&#x27;intégrateur : un paquet que l&#x27;Artifactory refuse à ce jeton (403) alors que le dépôt sert les autres est signalé « accès refusé », sans arrêter le zip ; seul un dépôt qui refuse tout arrête, comme avant (jeton refusé).</li><li>Lanceur du poste : plus d&#x27;avertissement de uv sur --native-tls (--system-certs quand le uv du poste le connaît).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 5</span>1er octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 4</span>1er octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 3</span>30 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 2</span>29 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 1</span>29 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li></ul></div></div></div><div class="env-partie env-dev"><!--hub:valider-livraisons:hc--><!--/hub:valider-livraisons--><h2>HC Monitoring</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-hc-monitoring" id="filtre-hc-monitoring-metier" checked><label for="filtre-hc-monitoring-metier">Métier <span class="nombre">82</span></label><input type="radio" class="filtre-technique" name="filtre-hc-monitoring" id="filtre-hc-monitoring-technique"><label for="filtre-hc-monitoring-technique">Technique <span class="nombre">23</span></label><input type="radio" class="filtre-tout" name="filtre-hc-monitoring" id="filtre-hc-monitoring-tout"><label for="filtre-hc-monitoring-tout">Tout <span class="nombre">105</span></label><ul class="chrono"><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 105</span>10 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-011,EX-012,EX-013,EX-014,EX-271,EX-272,EX-273--><p class="chrono-exig small">7 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-011" title="la liste des personnes sur l&#x27;écran commun du kit (bnp_ui/droits.html) : une ligne par personne et rôle, son UID, les équipes d&#x27;un responsable, l&#x27;état Active ou Ended, qui l&#x27;a donné, que je cherche, filtre par rôle ou état et trie ; Tech Admin dit sous la liste, venu de TECH_ADMINS">EX-011</a>, <a href="hc-exigences.html#EX-012" title="donner un rôle à une personne (Central Finance, ou Team Manager et les unités qu&#x27;elle dirige, cherchées par leur nom), ouvrir une personne par un formulaire (jamais d&#x27;UID dans l&#x27;adresse) et changer les unités d&#x27;un responsable, un refus revenant avec sa raison ; Tech Admin n&#x27;est jamais proposé">EX-012</a>, <a href="hc-exigences.html#EX-013" title="retirer un rôle : la ligne est terminée et gardée, une personne sans plus aucun rôle ne peut plus entrer et sort de la liste View as">EX-013</a>, <a href="hc-exigences.html#EX-014" title="que l&#x27;UID d&#x27;un administrateur technique nommé dans TECH_ADMINS ne change que dans les réglages ; l&#x27;UID d&#x27;une personne déclarée avant le SSO est remplacé à sa connexion (EX-005), tout ce qu&#x27;elle tient la suivant, le changement journalisé (le changement d&#x27;UID à la main de People est retiré le 10/12/2026 avec l&#x27;écran commun)">EX-014</a>, <a href="hc-exigences.html#EX-271" title="lire depuis le hub les rôles de HC Monitoring (Central Finance, rôle admin ; Team Manager limité à ses unités, cherchées par leur nom), qui les tient et avec quelles unités, puis en donner et en retirer par des écritures signées pour l&#x27;environnement de l&#x27;application (un PO ne touche pas à Central Finance, un tech admin du hub doit être dans TECH_ADMINS, Tech Admin jamais donné)">EX-271</a>, <a href="hc-exigences.html#EX-272" title="qu&#x27;un rôle de responsable déjà tenu, redonné, remplace ses unités (celles qui ne sont plus nommées n&#x27;ont plus de responsable, les nouvelles sont choisies à la main, le prochain fichier Clarity les laisse), une unité dirigée par un autre responsable étant refusée avec son nom">EX-272</a>, <a href="hc-exigences.html#EX-273" title="qu&#x27;un rôle retiré soit terminé et non effacé, ses unités laissées, l&#x27;historique gardant qui l&#x27;a donné, changé ou retiré et avec quel périmètre, et que redonné il rouvre la même ligne">EX-273</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 104</span>9 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 103</span>7 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-270--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-270" title="dans Budget by month, déplier la ligne d&#x27;un slot que le fichier de budget donne à plusieurs personnes sur une ligne par personne, avec ses chiffres de chaque mois, son UID et son premier et dernier mois ; les mois d&#x27;un fichier qui n&#x27;a qu&#x27;une ligne pour ce slot sur une ligne « One line in the budget file »">EX-270</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 102</span>7 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 101</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-260,EX-261,EX-262,EX-263,EX-264,EX-265,EX-266,EX-267,EX-268,EX-269--><p class="chrono-exig small">10 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-260" title="que le sondage du mois d&#x27;IA Project Hub soit proposé aux personnes connectées à HC Monitoring, dans une fenêtre, une fois par jour tant qu&#x27;elles n&#x27;ont pas répondu (« Répondre plus tard » : le lendemain ; fermée : plus ce mois-ci), et qu&#x27;elles y répondent sans quitter l&#x27;application ; fermé, déjà répondu, hub absent ou sans jeton de monitoring : rien ne s&#x27;affiche">EX-260</a>, <a href="hc-exigences.html#EX-261" title="à partir des jours fixés par IA Project Hub (14, 16 et 17 décembre 2026), retrouver sur chaque écran de HC Monitoring ce que le hub garde pour moi, connecté : signaler un problème ou poser une question au PO, mon thème choisi une fois, les nouveautés de la version lues une seule fois, ma tête dans le badge ; hub absent ou sans jeton de monitoring : rien ne s&#x27;affiche ; le nombre de personnes par jour se compte, jamais qui">EX-261</a>, <a href="hc-exigences.html#EX-262" title="lire dans Budget (colonnes, filtres, regroupements, waterfall) chaque slot comme le décrit le budget affiché : type de ressource, BAU ou projet, Core / Non Core, Flagship (colonne O) et code PRJ, ligne par ligne du fichier ; un fichier chargé avant, rechargé tel quel, prend sa description, remise à l&#x27;annulation">EX-262</a>, <a href="hc-exigences.html#EX-263" title="que les compteurs de la base soient remis après les numéros déjà pris à chaque démarrage (et par init-db), sans jamais reculer, et que hc-monitoring check dise un compteur en retard">EX-263</a>, <a href="hc-exigences.html#EX-264" title="attribuer par Edit un slot dont tout le monde est parti à une personne connue, dès un mois de l&#x27;année suivante si besoin, et changer un slot que le budget en vigueur met aussi dans mon équipe">EX-264</a>, <a href="hc-exigences.html#EX-265" title="filtrer sur un ou plusieurs clusters par un filtre à part dans Dashboard, Team details, My team (quand j&#x27;en ai plusieurs) et Gaps, combiné au filtre Team (ce qui est dans les deux)">EX-265</a>, <a href="hc-exigences.html#EX-266" title="garder mes filtres et mes regroupements (Keep this view) sur Dashboard, Team details, My team, Gaps, Budget by month et Variations, qui s&#x27;ouvrent ensuite dessus, et revenir à la vue par défaut (Default view) ; chacun garde la sienne, Clear filters montre la page sans filtre">EX-266</a>, <a href="hc-exigences.html#EX-267" title="lire par nom les arrivées, les départs et les changements d&#x27;équipe d&#x27;un mois de réels face au mois d&#x27;avant, sur mon périmètre, et les exporter en Excel">EX-267</a>, <a href="hc-exigences.html#EX-268" title="ouvrir l&#x27;historique d&#x27;une personne ou d&#x27;un slot (même sans personne) : ses réels par périodes (équipe, pays, slot, type, ETP), ses budgets et ses lignes, et ce qui a été fait d&#x27;elle ou de lui avec son auteur">EX-268</a>, <a href="hc-exigences.html#EX-269" title="choisir les deux bornes du waterfall, chaque mois de réels par son nom ou un budget dans un mois (une troisième en option), deux mois de réels ou réels contre budget d&#x27;un clic ; entre deux mois de réels, les marches sont les arrivées, les départs, les changements d&#x27;équipe ou de slot et les changements d&#x27;ETP">EX-269</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 100</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 99</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-258,EX-259--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-258" title="filtrer le journal technique par niveau (erreurs, avertissements, informations, avec leur nombre) et y chercher un nom, un UID ou une référence, la trace repliée sous sa ligne ; une personne venue sans droits y est notée en information, avec son nom et son UID">EX-258</a>, <a href="hc-exigences.html#EX-259" title="du 4 au 24 décembre, taper neige ou snow sur n&#x27;importe quel écran (une fenêtre ouverte ou le plein écran compris), quel que soit mon thème, et voir tomber la neige dix secondes, sans rien déclencher dans un champ où j&#x27;écris ni sur un poste réglé pour réduire les animations">EX-259</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 98</span>3 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 97</span>1er décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-257--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-257" title="qu&#x27;un fichier chargé avant le lot 92 et non défait parte aussi dans Data quand son fichier n&#x27;est plus gardé : reconstruit depuis la base, ce qu&#x27;il a chargé (mois chargés, slots, personnes et lignes mises de côté, avec les ID de HC Monitoring), pas le fichier, dans l&#x27;ordre des chargements ; la page Data Platform et `hc-monitoring send-to-data` disent pour chaque fichier s&#x27;il part depuis son fichier gardé ou reconstruit, et un fichier dont la base ne garde rien reste ici seul avec sa raison">EX-257</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 96</span>1er décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-256--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-256" title="être administrateur technique par le seul réglage `TECH_ADMINS` (mes UID de la banque), avec le SSO comme avec View as, sans rien en base, ni personne ni rôle ; People ne donne jamais ce rôle, et un rôle resté en base est ignoré puis retiré">EX-256</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 95</span>1er décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 94</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 93</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 92</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 91</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-255--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-255" title="qu&#x27;aucun fichier ne se charge sans Data Platform, sur un poste de développement aussi : sans `DATA_URL`, le chargement est refusé avec sa raison et rien n&#x27;est écrit">EX-255</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 90</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-254--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-254" title="que HC Monitoring dise, à POST /health/acces et au seul jeton de monitoring, si une personne (UID de la banque, sinon identifiant du SSO, donnés dans le corps) y a un rôle et lesquels, sans rien écrire ni rien dire d&#x27;autre d&#x27;elle, et que la route n&#x27;existe pas sans jeton réglé">EX-254</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 89</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-253--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-253" title="envoyer à Data depuis la page Data Platform, d&#x27;un bouton (Send the files loaded before), chaque fichier chargé ici avant que Data les garde, et lire combien sont partis et combien restent tenus ici seul ; un échec dit quel fichier, ceux envoyés avant restent envoyés">EX-253</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 88</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-252--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-252" title="voir sur une page Data Platform (Data loading) si Data répond et accepte le jeton de HC Monitoring, si ses deux sources sont connues avec leurs chargements en place, si les objets `hc_actual` et `hc_budget` tiennent toutes leurs lignes, et pour chaque fichier chargé ici s&#x27;il est tenu par Data et ses lignes dans l&#x27;objet ; relancer tout de suite le retrait d&#x27;un fichier défait encore dans Data">EX-252</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 87</span>29 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-248,EX-249,EX-250,EX-251--><p class="chrono-exig small">4 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-248" title="charger depuis HC Monitoring (Data, et Clarity file pour l&#x27;administrateur technique ou `hc-monitoring load-clarity`) un fichier de réels ou de budget qui est gardé dans Data Platform, dans la source de HC Monitoring, puis lu par HC Monitoring depuis ce que Data rend : les écrans montrent exactement ce qu&#x27;un fichier chargé avant le lot 92 montrait">EX-248</a>, <a href="hc-exigences.html#EX-249" title="qu&#x27;un chargement soit refusé, sans rien laisser ni dans Data ni dans HC Monitoring, quand Data ne répond pas, quand il ne rend pas le fichier tel qu&#x27;il a été envoyé, quand le fichier ne se lit plus comme à sa vérification, ou quand le chargement échoue dans HC Monitoring ; la raison est dite">EX-249</a>, <a href="hc-exigences.html#EX-250" title="qu&#x27;annuler un fichier chargé le retire aussi de Data, tout de suite, ou à chaque tour de ménage tant que Data ne répond pas">EX-250</a>, <a href="hc-exigences.html#EX-251" title="envoyer à Data, une fois, par `hc-monitoring send-to-data`, chaque fichier chargé avant le lot 92 et non défait dont le fichier est encore gardé (90 jours), et lire la liste de ceux qui restent tenus par HC Monitoring seul">EX-251</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 86</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 85</span>26 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-246,EX-247--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-246" title="ouvrir Team details et My team sans attendre quand la grille montrerait plus de 200 lignes : elle arrive repliée au niveau le plus profond qui tient dans 200 lignes, les lignes en dessous viennent quand je déplie (ou toutes pour Unfold all), les chiffres de la page comptant toujours tout">EX-246</a>, <a href="hc-exigences.html#EX-247" title="lire dans l&#x27;onglet Réseau du navigateur, pour chaque page, le temps du serveur, le temps passé dans la base et le nombre de requêtes envoyées (en-tête `Server-Timing`), comptés pour cette page seule">EX-247</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 84</span>26 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Moves plus rapide pour un responsable ; garde-fou du nombre de lectures de la base</div>
+    <ul><li>Moves d&#x27;un responsable lisait chaque retour de plug un par un : la page lit tout en une fois et reste aussi rapide quand les retours se multiplient.</li><li>Un test ouvre 25 pages principales avec les données fictives, puis avec dix fois plus de lignes : il échoue si une page lit la base plus souvent quand les données grandissent.</li><li>Socle bnp-shared 0.24.0.</li></ul><!--hub:livrees:hc:EX-245--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-245" title="que chaque page principale envoie le même nombre de requêtes à la base avec dix fois plus de lignes, vérifié par un test à chaque livraison">EX-245</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 83</span>26 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-244--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-244" title="dans Gaps, filtrer les écarts par leur sorte (Above budget, Below budget, Type of resource, plusieurs à la fois) et les grouper par le niveau Gap, placé où je veux parmi les autres niveaux, dans l&#x27;ordre au-dessus du budget, en dessous, de type ; un écart d&#x27;ETP qui est aussi de type se range sous son signe et se retrouve aussi par le filtre Type ; les compteurs des onglets, les pages et l&#x27;onglet Explained gardent le filtre">EX-244</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 82</span>26 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 81</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-025,EX-242,EX-243--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-025" title="repartir d&#x27;une base neuve par hc-monitoring reset --yes, hors production seulement, les copies de sauvegarde restant (sur PostgreSQL, toutes les tables vidées après une copie, mise à jour du 25/11/2026)">EX-025</a>, <a href="hc-exigences.html#EX-242" title="ouvrir Budget by month et Variations sans attendre les lignes de ressource repliées : un grand arbre n&#x27;envoie les lignes d&#x27;une équipe que quand je la déplie (ou toutes pour Unfold all), les chiffres de la page comptant toujours tout">EX-242</a>, <a href="hc-exigences.html#EX-243" title="que les pages des slots (Budget, Team details, Dashboard, Gaps, Moves, Report, My team) et chaque équipe dépliée reprennent ce que la page d&#x27;avant a calculé tant que rien n&#x27;est écrit, et le recalculent dès qu&#x27;une écriture, un fichier chargé, une sauvegarde remise ou un nouveau jour change la base">EX-243</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 80</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-025,EX-234,EX-235,EX-236,EX-237,EX-238,EX-239,EX-240,EX-241--><p class="chrono-exig small">9 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-025" title="repartir d&#x27;une base neuve par hc-monitoring reset --yes, hors production seulement, les copies de sauvegarde restant (sur PostgreSQL, toutes les tables vidées après une copie, mise à jour du 25/11/2026)">EX-025</a>, <a href="hc-exigences.html#EX-234" title="retrouver après le passage de la base sur PostgreSQL tout ce que la base SQLite d&#x27;avant tenait (personnes, fichiers chargés, explications, demandes, journal scellé), avec les mêmes numéros, sans rien refaire : repris une seule fois au premier démarrage sur une base vide, vérifié table par table et sceau par sceau avant d&#x27;être gardé, jamais par-dessus une base qui tient déjà quelque chose, le fichier SQLite laissé tel quel">EX-234</a>, <a href="hc-exigences.html#EX-235" title="expliquer un écart par la catégorie « Moved, budget did not follow » : la personne est passée dans une autre équipe et le budget, figé, est resté dans l&#x27;équipe quittée">EX-235</a>, <a href="hc-exigences.html#EX-236" title="ne plus voir projetée une personne partie : sans date de fin de mission ni date de départ donnée et sans réel sur les 3 derniers mois chargés, elle n&#x27;a plus d&#x27;estimé ; « Stays longer » la projette de nouveau jusqu&#x27;au mois dit">EX-236</a>, <a href="hc-exigences.html#EX-237" title="dire dans Edit qu&#x27;une personne est partie dans un mois déjà chargé, jamais avant son dernier réel sur le slot : ses réels restent, son remplaçant (TBD ou connu) ou le plug qu&#x27;elle sert commence au premier mois à venir">EX-237</a>, <a href="hc-exigences.html#EX-238" title="écrire un commentaire sur la personne, qui la suit, ou sur un de ses slots, qui reste au slot quelle que soit la personne qui le tient, depuis la fiche de la personne ; badge Slot note sur la ligne du slot ; chaque fois au journal">EX-238</a>, <a href="hc-exigences.html#EX-239" title="filtrer Team details et My team par Core / Non Core, code PRJ, Flagship (level 3) et par écart du dernier mois chargé (au-dessus du budget, en dessous, de type de ressource, ou plusieurs)">EX-239</a>, <a href="hc-exigences.html#EX-240" title="filtrer Budget by month et Variations par Core / Non Core et par Flagship (colonne O du fichier de budget), et Variations par code PRJ">EX-240</a>, <a href="hc-exigences.html#EX-241" title="faire défiler la grille de côté depuis une barre collée en bas de l&#x27;écran, sans descendre au bas du tableau, et élargir la première colonne en tirant son bord (ou au clavier), la largeur gardée par mon navigateur">EX-241</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 79</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 78</span>24 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-230,EX-231,EX-232,EX-233--><p class="chrono-exig small">4 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-230" title="filtrer Budget by month par code PRJ (colonne N `Project code` du fichier de budget), un ou plusieurs, ou les slots sans code">EX-230</a>, <a href="hc-exigences.html#EX-231" title="lire en tête de Budget by month le budget du mois courant (le mois des derniers réels chargés) face à chaque fin d&#x27;année à venir (décembre 2026 et décembre 2027 une fois le B27 chargé, décembre 2027 seul en janvier), et la variation du mois courant au dernier décembre">EX-231</a>, <a href="hc-exigences.html#EX-232" title="changer l&#x27;ordre des niveaux de Group by de Budget en les faisant glisser (ou Alt et une flèche), comme dans Team details, et lire le trait entre deux années sur toutes les lignes du tableau jusqu&#x27;au total">EX-232</a>, <a href="hc-exigences.html#EX-233" title="grouper Team details (et My team, Gaps) par Core / Non Core (colonne BX du fichier Clarity) à la place de BAU ou projet, et par Flagship E&amp;P (colonne BY), et lire Core BAU, Non Core ou S&amp;T sur la deuxième ligne de chaque slot">EX-233</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 77</span>24 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-228,EX-229--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-228" title="charger le budget de l&#x27;année suivante (B27) par un fichier qui commence en janvier de cette année, ses mois devenant ceux du budget courant à la place des mois de cette année d&#x27;un Rofo chargé avant, gardés et rendus si le B27 est défait, et un Rofo chargé ensuite ne les reprenant pas">EX-228</a>, <a href="hc-exigences.html#EX-229" title="lire dans Budget by month le budget courant mois par mois sur toute sa période (le Rofo de l&#x27;année depuis son premier mois, puis le B27), la frise de ce qui donne chaque mois, ou un budget seul sur ses propres mois (le Rofo de juin à décembre de l&#x27;année suivante, le B27 de janvier à décembre)">EX-229</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 76</span>20 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 75</span>20 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-227--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-227" title="que la sortie du démarrage et la fin du journal technique se lisent à /health/logs avec le jeton de monitoring, et qu&#x27;une application qui ne démarre pas garde son conteneur debout pour les donner (page de secours, /health en 503)">EX-227</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 74</span>19 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-223--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-223" title="déplacer une colonne de Variations : l&#x27;échanger avec sa voisine par le bouton de Compare, la glisser sur une autre colonne du tableau ou la décaler par les flèches de sa tête (les écarts relus de gauche à droite), puis garder ma vue (les colonnes, leur ordre et les niveaux) pour que la page s&#x27;ouvre dessus, ou revenir à la vue par défaut ; chaque fois au journal">EX-223</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 73</span>19 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-224,EX-225,EX-226--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-224" title="filtrer Budget by month et Variations par cluster (`Cluster N-1`) plutôt que par équipe, un cluster gardant toutes les équipes qu&#x27;il couvre">EX-224</a>, <a href="hc-exigences.html#EX-225" title="chercher dans Budget by month et Variations un UID, un nom ou un Budget ID, comme dans Team details">EX-225</a>, <a href="hc-exigences.html#EX-226" title="grouper les tableaux de Budget par Core / Non Core (colonne AO du fichier de budget) et par Flagship (colonne O du fichier de budget)">EX-226</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 72</span>19 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-223--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-223" title="déplacer une colonne de Variations : l&#x27;échanger avec sa voisine par le bouton de Compare, la glisser sur une autre colonne du tableau ou la décaler par les flèches de sa tête (les écarts relus de gauche à droite), puis garder ma vue (les colonnes, leur ordre et les niveaux) pour que la page s&#x27;ouvre dessus, ou revenir à la vue par défaut ; chaque fois au journal">EX-223</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 71</span>19 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-220,EX-221,EX-222,EX-223--><p class="chrono-exig small">4 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-220" title="trouver sous Budget deux pages, Budget by month (le budget mois par mois, et pour la finance centrale les budgets de l&#x27;année) et Variations (les colonnes comparées, leurs variations, les slots derrière, les courbes), une ancienne adresse de Budget menant à Variations">EX-220</a>, <a href="hc-exigences.html#EX-221" title="filtrer Budget by month et Variations comme Team details : équipe sur ses trois niveaux, pays, type de ressource, BAU ou projet, plusieurs valeurs à la fois, Clear filters">EX-221</a>, <a href="hc-exigences.html#EX-222" title="grouper Variations sur ses propres niveaux (vues d&#x27;un clic, ajouter ou retirer un niveau), sans changer ceux de Budget by month">EX-222</a>, <a href="hc-exigences.html#EX-223" title="déplacer une colonne de Variations : l&#x27;échanger avec sa voisine par le bouton de Compare, la glisser sur une autre colonne du tableau ou la décaler par les flèches de sa tête (les écarts relus de gauche à droite), puis garder ma vue (les colonnes, leur ordre et les niveaux) pour que la page s&#x27;ouvre dessus, ou revenir à la vue par défaut ; chaque fois au journal">EX-223</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 70</span>18 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-217,EX-218,EX-219--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-217" title="choisir mon report dans une liste (Report of the month, Waterfall, Annex), chacun sur sa page">EX-217</a>, <a href="hc-exigences.html#EX-218" title="lire d&#x27;abord dans Budget un tableau simple du budget mois par mois (le budget de référence, ou un autre budget chargé), sur mon périmètre, puis en seconde partie ses variations ; un responsable n&#x27;y voit ni ce qui est chargé ou non, ni les fichiers">EX-218</a>, <a href="hc-exigences.html#EX-219" title="grouper le tableau du budget et ses variations sur autant de niveaux que je veux (Cluster, Team, Country, Type of resource, BAU or project, Flagship level 3, Flagship project), en ajouter ou en retirer un, ou choisir une vue d&#x27;un clic">EX-219</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 69</span>18 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-208,EX-211,EX-212,EX-213,EX-214,EX-215,EX-216--><p class="chrono-exig small">7 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-208" title="que seuls les écarts du dernier mois chargé soient à expliquer, pour tous : un mois d&#x27;avant montre son chiffre seul, sans écart ni couleur (le vert pâle d&#x27;une réaffectation gardé), n&#x27;est plus compté ni en retard, une explication déjà donnée restant lue">EX-208</a>, <a href="hc-exigences.html#EX-211" title="lire l&#x27;onglet Budget sur le périmètre des équipes que je dirige, en lecture seule (sans fichier ni chargement)">EX-211</a>, <a href="hc-exigences.html#EX-212" title="grouper les variations de Budget d&#x27;abord par type de ressource, BAU ou projet, Flagship level 3 ou Flagship project, puis par l&#x27;organisation, et ouvrir les slots d&#x27;une valeur dans une équipe">EX-212</a>, <a href="hc-exigences.html#EX-213" title="choisir d&#x27;un clic une vue de la grille (Organisation, Team › Flagship project, Flagship project › Type, BAU or project › Type, Country › Team), tous ses niveaux appliqués d&#x27;un coup">EX-213</a>, <a href="hc-exigences.html#EX-214" title="cliquer sur le nom d&#x27;une personne dans la grille pour ouvrir sa fiche : son type, sa fin de mission, chaque slot où elle est avec le budget du slot face à ses chiffres mois par mois et l&#x27;écart du slot, un lien vers le budget de son équipe">EX-214</a>, <a href="hc-exigences.html#EX-215" title="écrire sur la fiche d&#x27;une personne un commentaire libre, le voir signalé par un badge Note sur ses lignes de la grille, et le supprimer (son auteur ou la finance centrale) ; chaque commentaire au journal">EX-215</a>, <a href="hc-exigences.html#EX-216" title="grouper les écarts expliqués du mois par catégorie d&#x27;explication, Over budget et Other en tête">EX-216</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 68</span>18 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-200,EX-208,EX-209,EX-210--><p class="chrono-exig small">4 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-200" title="voir un badge Explained sur la ligne d&#x27;un slot dont les écarts sont expliqués, l&#x27;ouvrir pour lire l&#x27;explication, puis la modifier (Edit) ou la supprimer (Delete, après confirmation : l&#x27;écart redevient à expliquer et un slot réaffecté revient dans son équipe), sauf validée par la finance centrale ou dans un mois clos ; une explication d&#x27;un mois d&#x27;avant qui vaut encore (jusqu&#x27;à sa date, un mois vert pâle compris) se supprime depuis un mois suivant : elle s&#x27;arrête la veille, son propre mois la garde (atelier du 18/11/2026)">EX-200</a>, <a href="hc-exigences.html#EX-208" title="que seuls les écarts du dernier mois chargé soient à expliquer, pour tous : un mois d&#x27;avant montre son chiffre seul, sans écart ni couleur (le vert pâle d&#x27;une réaffectation gardé), n&#x27;est plus compté ni en retard, une explication déjà donnée restant lue">EX-208</a>, <a href="hc-exigences.html#EX-209" title="expliquer un écart au-dessus du budget par la catégorie « Over budget » (une personne prise au-delà du budget, par décision du manager)">EX-209</a>, <a href="hc-exigences.html#EX-210" title="grouper la grille de Team details, de My team et de Gaps par `FlagshipLevel3` et par `Flagship Project` du fichier Clarity (colonnes V et W), lus sur chaque ligne de réels et posés sur le slot par le dernier mois de réels qui le tient">EX-210</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 67</span>17 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-205,EX-206,EX-207--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-205" title="que chaque ligne des réels et du fichier de budget dise si elle est S&amp;T (`Macro stream` S&amp;T projects), Non Core ou Core BAU (`Core/Non Core`), gardé sur le slot et sur la ligne de réel, une ligne qui ne dit rien lue Core BAU et dite à l&#x27;essai">EX-205</a>, <a href="hc-exigences.html#EX-206" title="tenir la liste des catégories d&#x27;explication (ajouter, renommer, dire si elle ajoute ou retire des têtes, lui donner sa place parmi les marches, la mettre de côté sans perdre ses explications) dans Organisation, Categories ; les noms restent dans la base, jamais dans le code">EX-206</a>, <a href="hc-exigences.html#EX-207" title="lire en tête de Report un waterfall entre deux ou trois bornes choisies comme dans Budget (réels et forecast d&#x27;un mois, chaque budget chargé), chaque borne empilée S&amp;T, Non Core, Core BAU, et entre deux bornes une marche par catégorie d&#x27;explication puis Not explained ; ouvrir les slots derrière les marches ; vers un forecast un slot prend l&#x27;explication de son écart du mois, vers un budget la finance centrale donne la catégorie de la différence de chaque slot (et la retire)">EX-207</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 66</span>17 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-199,EX-204--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-199" title="expliquer un écart par « Reassigned to another team of the cluster » en choisissant la nouvelle équipe parmi celles du même cluster N-1 (proposée quand les réels y sont) : à partir du mois où la personne saisit sans interruption dans la nouvelle équipe (le mois expliqué au plus tard, lot 67) et jusqu&#x27;à la date de l&#x27;explication (le 31 décembre par défaut), le slot et son budget se lisent dans la nouvelle équipe, sans écart ni dans l&#x27;équipe quittée ni dans l&#x27;équipe rejointe ; le fichier de budget ne change pas">EX-199</a>, <a href="hc-exigences.html#EX-204" title="qu&#x27;une personne réaffectée dans une autre équipe du cluster se lise dans la nouvelle équipe depuis le mois où elle y saisit, même avant le mois expliqué et même dans les mois d&#x27;historique ; que l&#x27;équipe quittée, sans plus rien depuis ce mois, n&#x27;ait plus de ligne (ses totaux gardent les mois d&#x27;avant) ; que chaque mois réaffecté sans écart se montre en vert pâle dans la nouvelle équipe, en disant au survol l&#x27;équipe quittée ; rien à valider par la finance centrale, l&#x27;explication restant modifiable par le responsable">EX-204</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 65</span>17 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 64</span>17 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Les tâches de HC Monitoring pour le Portail Manager</div>
+    <ul><li>/tasks/export : ce que chaque responsable et la finance centrale ont encore à faire (écarts à expliquer, slots à regarder, demandes à traiter, explications à valider, plugs), les mêmes comptes que les pastilles du menu ; donné au seul jeton de monitoring du serveur.</li><li>Socle bnp-shared 0.19.0.</li></ul><!--hub:livrees:hc:EX-203--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-203" title="que l&#x27;application dise à /tasks/export, au seul appel qui présente le jeton de monitoring du serveur, ce que chaque personne a encore à y faire (les mêmes comptes que les pastilles du menu : écarts à expliquer, slots à regarder, demandes à traiter, explications à valider, plugs à décider ou à assigner), une tâche par chose à faire avec son nombre, sans chiffre ni nom de personne">EX-203</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 63</span>17 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-201,EX-202--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-201" title="filtrer les écarts de Gaps comme dans Team details (recherche d&#x27;un UID, d&#x27;un nom ou d&#x27;un Budget ID, Team sur ses trois niveaux, Country, Type of resource, Clear filters) et les grouper par les mêmes niveaux (Group, Organisation, Sub-cluster, Team, Country, BAU or project, Type of resource), chaque niveau plié ou déplié et disant combien d&#x27;écarts il tient, dont combien en retard ; sans niveau choisi, un écart après l&#x27;autre ; les compteurs des onglets, les pages et l&#x27;onglet Explained gardent les filtres">EX-201</a>, <a href="hc-exigences.html#EX-202" title="sur un slot interne au budget, voir « type » sur la ligne de la personne encore externe dans les réels, même quand le slot a d&#x27;autres personnes ou un écart d&#x27;ETP qui cache l&#x27;écart de type, ouvrir la fenêtre de l&#x27;écart du slot depuis sa case ou son bouton Explain">EX-202</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 62</span>17 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-198,EX-199,EX-200--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-198" title="lire dans l&#x27;onglet Gaps tous les écarts encore à expliquer, équipe par équipe, le dernier mois d&#x27;abord, chacun ouvrant sa fenêtre ; et ceux du dernier mois chargé expliqués dans ce mois, sans ceux qu&#x27;une explication d&#x27;un mois précédent couvre encore, 200 par page (17/11/2026)">EX-198</a>, <a href="hc-exigences.html#EX-199" title="expliquer un écart par « Reassigned to another team of the cluster » en choisissant la nouvelle équipe parmi celles du même cluster N-1 (proposée quand les réels y sont) : à partir du mois où la personne saisit sans interruption dans la nouvelle équipe (le mois expliqué au plus tard, lot 67) et jusqu&#x27;à la date de l&#x27;explication (le 31 décembre par défaut), le slot et son budget se lisent dans la nouvelle équipe, sans écart ni dans l&#x27;équipe quittée ni dans l&#x27;équipe rejointe ; le fichier de budget ne change pas">EX-199</a>, <a href="hc-exigences.html#EX-200" title="voir un badge Explained sur la ligne d&#x27;un slot dont les écarts sont expliqués, l&#x27;ouvrir pour lire l&#x27;explication, puis la modifier (Edit) ou la supprimer (Delete, après confirmation : l&#x27;écart redevient à expliquer et un slot réaffecté revient dans son équipe), sauf validée par la finance centrale ou dans un mois clos ; une explication d&#x27;un mois d&#x27;avant qui vaut encore (jusqu&#x27;à sa date, un mois vert pâle compris) se supprime depuis un mois suivant : elle s&#x27;arrête la veille, son propre mois la garde (atelier du 18/11/2026)">EX-200</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 61</span>16 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-058,EX-122,EX-156,EX-194,EX-195,EX-196,EX-197,EX-198--><p class="chrono-exig small">8 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-058" title="voir équipe par équipe, avec son organisation (sans le nom de son responsable, consigne du 16/11/2026), l&#x27;estimé de décembre face au budget et le nombre de problèmes : écarts à expliquer, explications à valider, slots au-dessus du budget à venir, départs sans suite et lignes TBD dues, demandes et plugs en attente">EX-058</a>, <a href="hc-exigences.html#EX-122" title="que les filtres pays et type de ressource ne proposent que les valeurs de mon périmètre (les types seuls, sans les groupes Internal et External, consigne du 16/11/2026)">EX-122</a>, <a href="hc-exigences.html#EX-156" title="choisir plusieurs valeurs dans les filtres d&#x27;équipe, de pays et de type de ressource de la grille, dans une liste façon AG Grid (une recherche, Select all, chaque valeur alignée à gauche avec sa case ; comme dans Excel, tout coché sans filtre, un clic décoche une valeur, une recherche ne garde cochées que les valeurs trouvées, « Add current selection to filter » les ajoute au filtre déjà posé, la sélection en tête à la réouverture), appliquées par Entrée ou quand la liste se ferme">EX-156</a>, <a href="hc-exigences.html#EX-194" title="sur Data, dire d&#x27;abord si le fichier est des réels ou un budget : des réels, le mois du fichier (le suivant à charger proposé) ; un budget, son nom (repris ensuite partout), s&#x27;il est le budget par défaut (la référence des comparaisons) et le mois à partir duquel il s&#x27;applique (le mois courant proposé) ; le premier budget de l&#x27;année est le budget de l&#x27;année, un budget qui n&#x27;est pas par défaut se compare sans prendre la référence, le même nom de nouveau le remplace">EX-194</a>, <a href="hc-exigences.html#EX-195" title="revoir depuis l&#x27;historique de Data les lignes d&#x27;un fichier de réels qui n&#x27;ont pas été intégrées, chacune avec sa raison (autre mois, sans personne, autre mesure, autre année, budget déjà chargé) et ses colonnes principales tant que le fichier est gardé">EX-195</a>, <a href="hc-exigences.html#EX-196" title="quand le budget met une personne dans une équipe et les réels dans une autre équipe du même cluster N-1, trouver dans la fenêtre de l&#x27;écart l&#x27;explication « Reassigned to another team of the cluster » déjà remplie, qui vaut aussi pour les mois suivants jusqu&#x27;au 31 décembre ; et donner à toute explication une date jusqu&#x27;à laquelle elle vaut">EX-196</a>, <a href="hc-exigences.html#EX-197" title="voir en écart à expliquer, même à ETP égal, une personne interne (Employee) dans le budget et encore externe (Contractor) dans les réels, l&#x27;expliquer par « Internalisation in progress » avec une date cible jusqu&#x27;à laquelle l&#x27;écart se lit expliqué ; la date passée, l&#x27;écart redevient à expliquer et la fenêtre propose de prolonger l&#x27;explication">EX-197</a>, <a href="hc-exigences.html#EX-198" title="lire dans l&#x27;onglet Gaps tous les écarts encore à expliquer, équipe par équipe, le dernier mois d&#x27;abord, chacun ouvrant sa fenêtre ; et ceux du dernier mois chargé expliqués dans ce mois, sans ceux qu&#x27;une explication d&#x27;un mois précédent couvre encore, 200 par page (17/11/2026)">EX-198</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 60</span>13 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-193--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-193" title="filtrer tout l&#x27;écran Budget sur un ou plusieurs pays (colonnes, variations, détail d&#x27;une unité, budgets de l&#x27;année, mois par mois, courbes, mouvements par le pays de leur slot), et grouper les variations par pays puis cluster, sous-cluster et équipe, chaque partie d&#x27;un slot comptée dans le pays où le fichier de budget la met">EX-193</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 59</span>10 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-192--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-192" title="lire dans la fenêtre d&#x27;un écart, personne par personne, ce que prévoit le fichier de budget face à ce que dit Clarity ce mois-là (le forecast pour un mois à venir), avec l&#x27;équipe et le pays de qui saisit ailleurs et un total égal à l&#x27;écart, puis expliquer par une catégorie choisie dans une liste fermée et un commentaire libre">EX-192</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 58</span>10 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-171,EX-177,EX-191--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-171" title="lire dans Budget ce que dit le fichier, la somme des lignes de chaque slot mois par mois : un chevauchement compte 2,">EX-171</a>, <a href="hc-exigences.html#EX-177" title="lire dans Team details, sous chaque niveau de l&#x27;organisation, le nombre de slots du premier mois affiché (EX-191), et ne plus voir un slot à 0 à partir de ce mois">EX-177</a>, <a href="hc-exigences.html#EX-191" title="lire dans Team details, sous chaque niveau de l&#x27;organisation et au total, un nombre de slots du premier mois affiché égal au plus grand du budget et des réels (ou du forecast) de ce mois, et non la somme des slots en dessous">EX-191</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 57</span>10 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-169,EX-190--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-169" title="qu&#x27;un slot dont les lignes ou les réels sont dans plusieurs pays ou équipes ne montre, filtré ou regroupé par pays ou par équipe, que les personnes et le budget de cet endroit, les réels disant où est la personne ; sans filtre, une seule rangée ; Budget compte de même chaque ligne du fichier sur son équipe et, dans le Forecast, la personne une seule fois, sur l&#x27;équipe où elle saisit (consigne du 10/11/2026)">EX-169</a>, <a href="hc-exigences.html#EX-190" title="déplier un slot budgétaire sur toutes les lignes du fichier de budget, y compris une ligne sans personne ou une personne absente du slot, avec le pays de chacune, la ligne du slot et ses groupes faisant la somme des lignes dépliées ; une ligne du fichier que personne ne tient sur le slot, TBD comprise, compte à partir du mois qui suit le dernier mois chargé, les mois chargés ne lisant que les réels (l&#x27;écart d&#x27;un mois chargé reste, consigne du 10/11/2026), une personne du fichier sans aucun réel étant prévue à ce que dit sa ligne et non à 1, et un mois à venir à 0 laissé vide">EX-190</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 56</span>10 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 55</span>10 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-190--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-190" title="déplier un slot budgétaire sur toutes les lignes du fichier de budget, y compris une ligne sans personne ou une personne absente du slot, avec le pays de chacune, la ligne du slot et ses groupes faisant la somme des lignes dépliées ; une ligne du fichier que personne ne tient sur le slot, TBD comprise, compte à partir du mois qui suit le dernier mois chargé, les mois chargés ne lisant que les réels (l&#x27;écart d&#x27;un mois chargé reste, consigne du 10/11/2026), une personne du fichier sans aucun réel étant prévue à ce que dit sa ligne et non à 1, et un mois à venir à 0 laissé vide">EX-190</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 54</span>10 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-190--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-190" title="déplier un slot budgétaire sur toutes les lignes du fichier de budget, y compris une ligne sans personne ou une personne absente du slot, avec le pays de chacune, la ligne du slot et ses groupes faisant la somme des lignes dépliées ; une ligne du fichier que personne ne tient sur le slot, TBD comprise, compte à partir du mois qui suit le dernier mois chargé, les mois chargés ne lisant que les réels (l&#x27;écart d&#x27;un mois chargé reste, consigne du 10/11/2026), une personne du fichier sans aucun réel étant prévue à ce que dit sa ligne et non à 1, et un mois à venir à 0 laissé vide">EX-190</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 53</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-172,EX-173,EX-190--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-172" title="que `Cluster N-3` des fichiers reste lu et gardé sur le slot sans être montré nulle part, ni niveau de la grille ni valeur du filtre Team">EX-172</a>, <a href="hc-exigences.html#EX-173" title="choisir dans le filtre Team, une seule liste sans hiérarchie où l&#x27;on tape ce que l&#x27;on cherche, un cluster ou une équipe, et voir tout ce qui est dessous">EX-173</a>, <a href="hc-exigences.html#EX-190" title="déplier un slot budgétaire sur toutes les lignes du fichier de budget, y compris une ligne sans personne ou une personne absente du slot, avec le pays de chacune, la ligne du slot et ses groupes faisant la somme des lignes dépliées ; une ligne du fichier que personne ne tient sur le slot, TBD comprise, compte à partir du mois qui suit le dernier mois chargé, les mois chargés ne lisant que les réels (l&#x27;écart d&#x27;un mois chargé reste, consigne du 10/11/2026), une personne du fichier sans aucun réel étant prévue à ce que dit sa ligne et non à 1, et un mois à venir à 0 laissé vide">EX-190</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 52</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-171,EX-189,EX-190--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-171" title="lire dans Budget ce que dit le fichier, la somme des lignes de chaque slot mois par mois : un chevauchement compte 2,">EX-171</a>, <a href="hc-exigences.html#EX-189" title="lire chaque section de Budget, Checks groupée par cluster N-1 quand un problème n&#x27;en concerne qu&#x27;un, ceux à cheval sur plusieurs clusters à la fin">EX-189</a>, <a href="hc-exigences.html#EX-190" title="déplier un slot budgétaire sur toutes les lignes du fichier de budget, y compris une ligne sans personne ou une personne absente du slot, avec le pays de chacune, la ligne du slot et ses groupes faisant la somme des lignes dépliées ; une ligne du fichier que personne ne tient sur le slot, TBD comprise, compte à partir du mois qui suit le dernier mois chargé, les mois chargés ne lisant que les réels (l&#x27;écart d&#x27;un mois chargé reste, consigne du 10/11/2026), une personne du fichier sans aucun réel étant prévue à ce que dit sa ligne et non à 1, et un mois à venir à 0 laissé vide">EX-190</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 51</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-187,EX-188--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-187" title="lire les ressources dépliées sous une équipe dans Budget triées par nom de famille quand il y en a un, les plugs et les slots sans personne à la fin">EX-187</a>, <a href="hc-exigences.html#EX-188" title="lire dans Budget, Checks chaque personne avec un UID au-dessus de 1 ETP un mois, tous slots confondus, groupée par personne puis détaillée par slot et équipe">EX-188</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 50</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-186--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-186" title="ne pas pouvoir choisir le Forecast dans les colonnes de Budget tant qu&#x27;aucun réel n&#x27;est chargé">EX-186</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 49</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-185--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-185" title="que l&#x27;arbre de Budget s&#x27;ouvre entièrement plié, puis reste tel que je l&#x27;ai laissé quand je change un filtre, une colonne, Plugs only ou l&#x27;équipe lue">EX-185</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 48</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-184--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-184" title="qu&#x27;un plug d&#x27;une équipe où personne n&#x27;est posé sur aucun slot se lise « Plug: -1 » à la place du nombre de slots, avec 0 partout et sans écart dans le coin sur la ligne de l&#x27;équipe ; les niveaux au-dessus et le total restent sur le budget net du fichier">EX-184</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 47</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-181,EX-182,EX-183--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-181" title="lire dans Budget, Checks chaque problème regroupé par `ID line`, une ligne repliée par `ID line`, qu&#x27;on déplie pour lire ses lignes du fichier, et compté une fois dans le nombre de problèmes de sa section comme dans le rapport de Data">EX-181</a>, <a href="hc-exigences.html#EX-182" title="qu&#x27;un pays que rien ne connaît, dans le fichier de budget, soit créé sous le nom écrit plutôt que de refuser la ligne ou le fichier, qu&#x27;une ligne au pays vide soit mise de côté sans refuser le fichier (« No country on the line »), et que l&#x27;essai le dise">EX-182</a>, <a href="hc-exigences.html#EX-183" title="lire dans le rapport du fichier de budget chaque raison pour laquelle une ligne est mise de côté, comptée à part et dite ligne à ligne : « No FTE planned on period » pour une ligne sans `ID line` à 0 partout, le mois et la valeur pour un ETP illisible, l&#x27;absence d&#x27;`ID line` n&#x27;en étant plus une">EX-183</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 46</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-178,EX-179,EX-180--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-178" title="déplier dans Budget, sous chaque équipe, ses lignes de ressources, la ligne de plug parmi elles, positive ou négative, avec ce que dit le fichier, chaque niveau étant net (34 lignes et une ligne à -3 font 31), et n&#x27;afficher que les plugs d&#x27;un bouton">EX-178</a>, <a href="hc-exigences.html#EX-179" title="lire dans Team details la vraie composition de l&#x27;équipe, les gens et les TBD, face à son budget net, sans ligne de plug sur laquelle personne n&#x27;est posé, ni dans le nombre de slots">EX-179</a>, <a href="hc-exigences.html#EX-180" title="qu&#x27;une ligne de plug du fichier de budget sur laquelle personne n&#x27;est posé ne demande aucune explication et n&#x27;entre pas dans la liste à faire, l&#x27;écart se lisant au niveau de l&#x27;équipe">EX-180</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 45</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-108,EX-130,EX-170,EX-173,EX-174,EX-175,EX-176,EX-177--><p class="chrono-exig small">8 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-108" title="que les équipes du fichier viennent de Cluster N-1 Clarity (CB, le cluster) et Cluster N-2 Clarity (CC, l&#x27;équipe), sans sous-cluster, une ligne sans cluster ou sans équipe rangée sous « No team in Clarity » (mise à jour du 09/11/2026) et dite à l&#x27;essai ; qu&#x27;un réel sans personne (UID vide, TBD ADJ, TBD...) soit gardé à part, mois chargé par mois chargé, avec le fichier qui l&#x27;apporte et défait avec lui, sans compter dans le réel d&#x27;une équipe">EX-108</a>, <a href="hc-exigences.html#EX-130" title="lire la Consolidation sur les mois du fichier de budget, depuis le début du budget par défaut, depuis le début de l&#x27;année, ou depuis le mois en cours de validation, les trois toujours proposés (mise à jour du 09/11/2026)">EX-130</a>, <a href="hc-exigences.html#EX-170" title="voir dans Budget, Checks, et dans le rapport du fichier, chaque `ID line` du fichier de budget tenu par deux équipes, au moins 6 mois du fichier, et chaque ligne répétée (un slot au-dessus de 1 ETP, personnes ou TBD), dès un mois du fichier (mise à jour du 09/11/2026), les lignes de plug mises à part, avec les lignes du fichier, leur équipe, leur pays, leur personne et leurs mois ; une personne qui en suit une autre sans mois en commun n&#x27;est pas listée ; les réels ne sont pas contrôlés (deux personnes sur un slot y sont un remplacement) ; le fichier se charge quand même ; chaque section repliée à l&#x27;arrivée, son nombre de problèmes sous son titre (mise à jour du 09/11/2026)">EX-170</a>, <a href="hc-exigences.html#EX-173" title="choisir dans le filtre Team, une seule liste sans hiérarchie où l&#x27;on tape ce que l&#x27;on cherche, un cluster ou une équipe, et voir tout ce qui est dessous">EX-173</a>, <a href="hc-exigences.html#EX-174" title="voir entrer au budget chaque ligne du fichier sans `ID line` sur un slot à elle (`SLOT-TBD-001`, puis le numéro suivant), gardant son numéro quand elle revient avec la même équipe, le même pays et la même personne, et les retrouver dans un bloc de Budget, Checks">EX-174</a>, <a href="hc-exigences.html#EX-175" title="lire « No team in budget » quand `Cluster N-1` ou `Cluster N-2` est vide dans le fichier de budget, et « No team in Clarity » quand il est vide dans le fichier de réels">EX-175</a>, <a href="hc-exigences.html#EX-176" title="voir dans Budget, Checks chaque ligne du fichier de budget à 0 sur tous les mois du fichier, avec son `ID line`, sa ligne dans le fichier, son équipe, son pays et sa personne">EX-176</a>, <a href="hc-exigences.html#EX-177" title="lire dans Team details, sous chaque niveau de l&#x27;organisation, le nombre de slots du premier mois affiché (EX-191), et ne plus voir un slot à 0 à partir de ce mois">EX-177</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 44</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-172--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-172" title="que `Cluster N-3` des fichiers reste lu et gardé sur le slot sans être montré nulle part, ni niveau de la grille ni valeur du filtre Team">EX-172</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 43</span>9 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-156,EX-170,EX-171--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-156" title="choisir plusieurs valeurs dans les filtres d&#x27;équipe, de pays et de type de ressource de la grille, dans une liste façon AG Grid (une recherche, Select all, chaque valeur alignée à gauche avec sa case ; comme dans Excel, tout coché sans filtre, un clic décoche une valeur, une recherche ne garde cochées que les valeurs trouvées, « Add current selection to filter » les ajoute au filtre déjà posé, la sélection en tête à la réouverture), appliquées par Entrée ou quand la liste se ferme">EX-156</a>, <a href="hc-exigences.html#EX-170" title="voir dans Budget, Checks, et dans le rapport du fichier, chaque `ID line` du fichier de budget tenu par deux équipes, au moins 6 mois du fichier, et chaque ligne répétée (un slot au-dessus de 1 ETP, personnes ou TBD), dès un mois du fichier (mise à jour du 09/11/2026), les lignes de plug mises à part, avec les lignes du fichier, leur équipe, leur pays, leur personne et leurs mois ; une personne qui en suit une autre sans mois en commun n&#x27;est pas listée ; les réels ne sont pas contrôlés (deux personnes sur un slot y sont un remplacement) ; le fichier se charge quand même ; chaque section repliée à l&#x27;arrivée, son nombre de problèmes sous son titre (mise à jour du 09/11/2026)">EX-170</a>, <a href="hc-exigences.html#EX-171" title="lire dans Budget ce que dit le fichier, la somme des lignes de chaque slot mois par mois : un chevauchement compte 2,">EX-171</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 42</span>5 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-115,EX-170--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-115" title="vider la base depuis Data copy (les personnes et toutes les données de HC Monitoring), après un avertissement qui dit ce qui part, le mot EMPTY tapé puis une confirmation, la base copiée avant, moi seul gardé avec les administrateurs techniques des réglages et le journal d&#x27;audit gardé, sans que Moves relise dans ce journal les mouvements d&#x27;avant le vidage (consigne du 05/11/2026) ; en production aussi, le temps de la première livraison, puis retiré une fois la production initialisée">EX-115</a>, <a href="hc-exigences.html#EX-170" title="voir dans Budget, Checks, et dans le rapport du fichier, chaque `ID line` du fichier de budget tenu par deux équipes, au moins 6 mois du fichier, et chaque ligne répétée (un slot au-dessus de 1 ETP, personnes ou TBD), dès un mois du fichier (mise à jour du 09/11/2026), les lignes de plug mises à part, avec les lignes du fichier, leur équipe, leur pays, leur personne et leurs mois ; une personne qui en suit une autre sans mois en commun n&#x27;est pas listée ; les réels ne sont pas contrôlés (deux personnes sur un slot y sont un remplacement) ; le fichier se charge quand même ; chaque section repliée à l&#x27;arrivée, son nombre de problèmes sous son titre (mise à jour du 09/11/2026)">EX-170</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 41</span>5 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-170--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-170" title="voir dans Budget, Checks, et dans le rapport du fichier, chaque `ID line` du fichier de budget tenu par deux équipes, au moins 6 mois du fichier, et chaque ligne répétée (un slot au-dessus de 1 ETP, personnes ou TBD), dès un mois du fichier (mise à jour du 09/11/2026), les lignes de plug mises à part, avec les lignes du fichier, leur équipe, leur pays, leur personne et leurs mois ; une personne qui en suit une autre sans mois en commun n&#x27;est pas listée ; les réels ne sont pas contrôlés (deux personnes sur un slot y sont un remplacement) ; le fichier se charge quand même ; chaque section repliée à l&#x27;arrivée, son nombre de problèmes sous son titre (mise à jour du 09/11/2026)">EX-170</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 40</span>5 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-169,EX-170--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-169" title="qu&#x27;un slot dont les lignes ou les réels sont dans plusieurs pays ou équipes ne montre, filtré ou regroupé par pays ou par équipe, que les personnes et le budget de cet endroit, les réels disant où est la personne ; sans filtre, une seule rangée ; Budget compte de même chaque ligne du fichier sur son équipe et, dans le Forecast, la personne une seule fois, sur l&#x27;équipe où elle saisit (consigne du 10/11/2026)">EX-169</a>, <a href="hc-exigences.html#EX-170" title="voir dans Budget, Checks, et dans le rapport du fichier, chaque `ID line` du fichier de budget tenu par deux équipes, au moins 6 mois du fichier, et chaque ligne répétée (un slot au-dessus de 1 ETP, personnes ou TBD), dès un mois du fichier (mise à jour du 09/11/2026), les lignes de plug mises à part, avec les lignes du fichier, leur équipe, leur pays, leur personne et leurs mois ; une personne qui en suit une autre sans mois en commun n&#x27;est pas listée ; les réels ne sont pas contrôlés (deux personnes sur un slot y sont un remplacement) ; le fichier se charge quand même ; chaque section repliée à l&#x27;arrivée, son nombre de problèmes sous son titre (mise à jour du 09/11/2026)">EX-170</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 39</span>5 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-168--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-168" title="voir une roue et « Loading... » au milieu de l&#x27;écran dès qu&#x27;une page tarde à venir, jusqu&#x27;à ce qu&#x27;elle soit lue, sans roue pour un fichier téléchargé">EX-168</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 38</span>4 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-167--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-167" title="atteindre les plugs à assigner depuis Moves, l&#x27;onglet Plugs n&#x27;étant plus au menu">EX-167</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 37</span>4 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-151,EX-153,EX-155,EX-156,EX-157,EX-158,EX-159,EX-160,EX-161,EX-162,EX-163,EX-164,EX-165,EX-166--><p class="chrono-exig small">14 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-151" title="lire et exporter chaque mouvement de mon périmètre entre pays et équipes, position ou personne : d&#x27;où, vers où, à partir de quand, et où en est son circuit ; un mouvement refusé ou retiré n&#x27;y est pas">EX-151</a>, <a href="hc-exigences.html#EX-153" title="voir dans Budget, en deux vues séparées (tableau, ou graphique Trajectory), ce que comparent les colonnes choisies, de mois en mois (le forecast en pointillé après les réels) ; pour tout mon périmètre ou un cluster, un ou plusieurs pays, depuis le mois choisi ; ni mois ni courbe avant le premier chiffre">EX-153</a>, <a href="hc-exigences.html#EX-155" title="des onglets qui disent à quoi ils servent : Dashboard (où en est chaque équipe, ce qui bloque, relire et clore le mois, Teams puis Cockpit jusqu&#x27;ici), Team details (le détail slot par slot, Consolidation jusqu&#x27;ici) ; les adresses ne changent pas">EX-155</a>, <a href="hc-exigences.html#EX-156" title="choisir plusieurs valeurs dans les filtres d&#x27;équipe, de pays et de type de ressource de la grille, dans une liste façon AG Grid (une recherche, Select all, chaque valeur alignée à gauche avec sa case ; comme dans Excel, tout coché sans filtre, un clic décoche une valeur, une recherche ne garde cochées que les valeurs trouvées, « Add current selection to filter » les ajoute au filtre déjà posé, la sélection en tête à la réouverture), appliquées par Entrée ou quand la liste se ferme">EX-156</a>, <a href="hc-exigences.html#EX-157" title="charger d&#x27;un coup, au premier fichier de réels, les mois qu&#x27;il contient à partir de celui que je choisis (janvier par défaut) ; seul son dernier mois a des écarts à expliquer">EX-157</a>, <a href="hc-exigences.html#EX-158" title="voir dans Dashboard les réels puis le forecast de mois en mois, face à la référence">EX-158</a>, <a href="hc-exigences.html#EX-159" title="modifier et expliquer dans Team details comme un responsable, sous mon nom au journal ; ce qui serait une demande s&#x27;applique tout de suite">EX-159</a>, <a href="hc-exigences.html#EX-160" title="un bouton Explain sur la ligne d&#x27;un slot dont un écart reste à expliquer">EX-160</a>, <a href="hc-exigences.html#EX-161" title="dire d&#x27;une ligne TBD, ou d&#x27;un slot sans personne, que la personne est connue, qu&#x27;elle arrive plus tard ou que c&#x27;est annulé ; choisir le remplaçant d&#x27;un départ dans le formulaire même (un TBD par défaut)">EX-161</a>, <a href="hc-exigences.html#EX-162" title="mettre une personne sur un autre slot de l&#x27;équipe depuis un mois chargé encore ouvert : ses réels depuis ce mois la suivent, un mois clos est refusé, un dépassement est dit">EX-162</a>, <a href="hc-exigences.html#EX-163" title="un onglet Moves sur mon périmètre : les entrées et sorties, prolongations, changements de slot, d&#x27;équipe, de pays et de statut, plugs, du plus récent au plus ancien, avec des KPI, des filtres et un export ; d&#x27;abord un tableau des moves à valider, avec ce que je peux en faire, puis celui des moves validés (ou sans validation)">EX-163</a>, <a href="hc-exigences.html#EX-164" title="valider à la place du responsable d&#x27;une équipe ce qui l&#x27;attend, quand je sais que c&#x27;est d&#x27;accord ; le journal et la ligne le disent, le responsable est prévenu">EX-164</a>, <a href="hc-exigences.html#EX-165" title="une grille plus simple : l&#x27;écart toujours dans le coin de la case (plus de choix d&#x27;affichage), les filtres de même hauteur et Clear filters à leur suite, les vues à droite, une séparation légère entre deux années ; pas de scroll propre au tableau, et pas de ligne Total quand une ligne regroupe déjà tout le périmètre">EX-165</a>, <a href="hc-exigences.html#EX-166" title="plier et déplier chaque arbre (My team, Dashboard, Budget, Organisation) avec les mêmes boutons Unfold all et Fold all et le même chevron, gardés dans l&#x27;onglet du navigateur ; un Dashboard plus compact, sans bouton qui double le menu">EX-166</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 36</span>4 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-095,EX-153,EX-154,EX-155,EX-156--><p class="chrono-exig small">5 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-095" title="ouvrir d&#x27;un clic le rapport du mois de mon périmètre, à imprimer : les chiffres mois par mois face à la référence (total, BAU et projets, internes et externes), cluster par cluster, les points d&#x27;attention et les écarts du dernier mois chargé avec l&#x27;explication des responsables et son état (depuis le 04/11/2026 dans l&#x27;annexe du rapport, voir EX-154)">EX-095</a>, <a href="hc-exigences.html#EX-153" title="voir dans Budget, en deux vues séparées (tableau, ou graphique Trajectory), ce que comparent les colonnes choisies, de mois en mois (le forecast en pointillé après les réels) ; pour tout mon périmètre ou un cluster, un ou plusieurs pays, depuis le mois choisi ; ni mois ni courbe avant le premier chiffre">EX-153</a>, <a href="hc-exigences.html#EX-154" title="une première page du rapport lisible par le top management, sur une feuille : une phrase de synthèse, les chiffres clés, la trajectoire, les clusters du plus gros écart au plus petit, les écarts par raison, les mouvements entre pays ; sans Budget ID ni bouton de travail, le reste dans une annexe">EX-154</a>, <a href="hc-exigences.html#EX-155" title="des onglets qui disent à quoi ils servent : Dashboard (où en est chaque équipe, ce qui bloque, relire et clore le mois, Teams puis Cockpit jusqu&#x27;ici), Team details (le détail slot par slot, Consolidation jusqu&#x27;ici) ; les adresses ne changent pas">EX-155</a>, <a href="hc-exigences.html#EX-156" title="choisir plusieurs valeurs dans les filtres d&#x27;équipe, de pays et de type de ressource de la grille, dans une liste façon AG Grid (une recherche, Select all, chaque valeur alignée à gauche avec sa case ; comme dans Excel, tout coché sans filtre, un clic décoche une valeur, une recherche ne garde cochées que les valeurs trouvées, « Add current selection to filter » les ajoute au filtre déjà posé, la sélection en tête à la réouverture), appliquées par Entrée ou quand la liste se ferme">EX-156</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 35</span>4 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-045,EX-083,EX-125,EX-147,EX-148,EX-149,EX-150,EX-151,EX-152--><p class="chrono-exig small">9 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-045" title="fixer ou retirer le dernier mois d&#x27;une personne sur son slot (fin de contrat, prolongation, voir EX-149), jamais dans un mois chargé avant le dernier">EX-045</a>, <a href="hc-exigences.html#EX-083" title="nommer par son UID une personne d&#x27;une équipe que je ne dirige pas : le transfert s&#x27;applique et le responsable de l&#x27;équipe qu&#x27;elle quitte le confirme ou le refuse avec sa raison depuis sa liste à faire ; refusé, la personne revient sur son slot et ma ligne redevient TBD ; je suis prévenu de la réponse ; nommée comme remplaçante connue, le transfert ne commence qu&#x27;après l&#x27;accord de la finance centrale (EX-148, mise à jour du 04/11/2026)">EX-083</a>, <a href="hc-exigences.html#EX-125" title="prolonger une personne jusqu&#x27;à un mois de l&#x27;année suivante (un mois et une année), ou sans fin ; au-delà de ce que le slot a au budget, voir EX-149 (mise à jour du 04/11/2026)">EX-125</a>, <a href="hc-exigences.html#EX-147" title="lire dans les colonnes de Teams ce qui est comparé : effectif à date (spot), réels du mois et estimé de décembre, face à la référence nommée">EX-147</a>, <a href="hc-exigences.html#EX-148" title="dire qu&#x27;une personne connue remplace celle qui part : la demande part à la finance centrale, rien ne change avant son accord ; acceptée, la fin de la personne et la ligne de la remplaçante s&#x27;appliquent ; refusée, je lis sa raison">EX-148</a>, <a href="hc-exigences.html#EX-149" title="prolonger une personne : enregistré tout de suite tant que le slot a un budget pour chacun des mois ajoutés ; au-delà, ou sans fin, la demande part à la finance centrale et rien ne change avant son accord">EX-149</a>, <a href="hc-exigences.html#EX-150" title="répondre d&#x27;abord dans Edit à « que se passe-t-il » (la personne part, reste, la position bouge, quelque chose est faux), puis choisir parmi les seuls cas de ma réponse, et revenir en arrière à chaque étape">EX-150</a>, <a href="hc-exigences.html#EX-151" title="lire et exporter chaque mouvement de mon périmètre entre pays et équipes, position ou personne : d&#x27;où, vers où, à partir de quand, et où en est son circuit ; un mouvement refusé ou retiré n&#x27;y est pas">EX-151</a>, <a href="hc-exigences.html#EX-152" title="retrouver une explication dont l&#x27;écart n&#x27;existe plus (un budget a changé les identifiants, un réel a été corrigé) : dans la revue de l&#x27;équipe, et à côté d&#x27;un écart du même mois et de la même équipe">EX-152</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 34</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-135--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-135" title="dire si un fichier de budget est la Baseline, le Rofo 1 ou le Rofo 2 de l&#x27;année, sans avoir à charger ceux d&#x27;avant (mise à jour du 03/11/2026 : une année peut n&#x27;avoir qu&#x27;un Rofo) ; le dernier chargé peut l&#x27;être de nouveau, un budget d&#x27;avant lui ne change plus, sauf une Baseline jamais chargée (EX-143)">EX-135</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 33</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">Nouveau numéro de version, pour redéposer le zip de déploiement</div>
+    <ul><li>Aucun changement dans l&#x27;application : seul le numéro de version change, le précédent étant déjà livré.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 32</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-099,EX-100,EX-131,EX-142,EX-143,EX-144,EX-145,EX-146--><p class="chrono-exig small">8 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-099" title="lire les budgets de mon périmètre : les colonnes comparées, leur variation et le poids des mouvements, sans les réels, qui se lisent dans Teams ; puis les budgets de l&#x27;année (budget initial, chaque Rofo, le second n&#x27;écrasant pas le premier) en décembre, un budget non chargé dit « not loaded »">EX-099</a>, <a href="hc-exigences.html#EX-100" title="lire les variations cluster par cluster (Cluster N-1 Clarity), dépliables jusqu&#x27;au sous-cluster et à l&#x27;équipe : les colonnes comparées, leurs écarts et le poids des mouvements">EX-100</a>, <a href="hc-exigences.html#EX-131" title="lire dans Budget les budgets comparés mois par mois sur les mois du fichier de budget (ceux de l&#x27;année suivante après ceux de l&#x27;année), avec le même choix des mois que la grille">EX-131</a>, <a href="hc-exigences.html#EX-142" title="charger un fichier de budget dont les identifiants ont changé : la personne et ses réels passent sur le nouveau slot, sauf un slot que le fichier nomme encore ou où un responsable l&#x27;a mise à la main ; ce que les responsables ont écrit sur l&#x27;ancien slot y reste et se retrouve si un fichier le nomme de nouveau ; l&#x27;annulation remet tout">EX-142</a>, <a href="hc-exigences.html#EX-143" title="charger une Baseline jamais chargée même après un Rofo : elle apporte ses chiffres et les slots qu&#x27;elle nomme en premier, les personnes et les slots connus restant tels que le Rofo les dit">EX-143</a>, <a href="hc-exigences.html#EX-144" title="choisir ce que chaque colonne compare (deux, ou trois : un budget ou un forecast de chaque année connue, et son mois, décembre par défaut) ; par défaut, ce qui est chargé décide : le dernier budget de l&#x27;année face au précédent, de l&#x27;année ou de l&#x27;année d&#x27;avant, un budget seul face à son forecast">EX-144</a>, <a href="hc-exigences.html#EX-145" title="d&#x27;un clic sur une variation, ne garder que les équipes en écart ; d&#x27;un clic sur un nom, lire les slots de mon périmètre qui diffèrent entre les colonnes, le plus grand écart d&#x27;abord, et les mouvements de l&#x27;équipe">EX-145</a>, <a href="hc-exigences.html#EX-146" title="voir chaque budget et le forecast en courbes mois par mois, pour le total ou un cluster (le forecast en pointillé après les réels, l&#x27;axe suivant les chiffres), ou le même mois par mois en tableau">EX-146</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 31</span>2 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-134,EX-140,EX-141--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-134" title="charger depuis l&#x27;onglet Data les réels du fichier Clarity un mois à la fois : le mois qui suit le dernier chargé, une fois celui-ci clos ; quand aucun ne l&#x27;est, le dernier mois de réels du fichier (consigne du 02/11/2026), les mois d&#x27;avant sans réel ni écart à expliquer ni clôture ; jamais un mois à venir ; les autres mois du fichier mis de côté et dits">EX-134</a>, <a href="hc-exigences.html#EX-140" title="qu&#x27;à chaque chargement de réels, seule une personne qui a quelqu&#x27;un d&#x27;autre sous elle, au budget ou dans les réels d&#x27;un mois chargé, soit Team Manager : le rôle est ajouté ou retiré, le responsable nommé par un fichier suit le fichier, un responsable choisi à la main reste, l&#x27;essai dit les rôles retirés">EX-140</a>, <a href="hc-exigences.html#EX-141" title="qu&#x27;un fichier ne donne jamais le rôle Team Manager à la finance centrale et le retire à qui cumule les deux, sauf une équipe choisie à la main, et que le rapport signale la finance centrale qui tient une équipe">EX-141</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 30</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-117,EX-134,EX-135,EX-136,EX-137,EX-138,EX-139--><p class="chrono-exig small">7 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-117" title="charger le même fichier comme budget initial d&#x27;une année (la Baseline depuis le lot 23 : rechargée, elle remplace la précédente, EX-136 ; mise à jour du 30/10/2026), les mois d&#x27;avant un Rofo lus dans cette Baseline">EX-117</a>, <a href="hc-exigences.html#EX-134" title="charger depuis l&#x27;onglet Data les réels du fichier Clarity un mois à la fois : le mois qui suit le dernier chargé, une fois celui-ci clos ; quand aucun ne l&#x27;est, le dernier mois de réels du fichier (consigne du 02/11/2026), les mois d&#x27;avant sans réel ni écart à expliquer ni clôture ; jamais un mois à venir ; les autres mois du fichier mis de côté et dits">EX-134</a>, <a href="hc-exigences.html#EX-135" title="dire si un fichier de budget est la Baseline, le Rofo 1 ou le Rofo 2 de l&#x27;année, sans avoir à charger ceux d&#x27;avant (mise à jour du 03/11/2026 : une année peut n&#x27;avoir qu&#x27;un Rofo) ; le dernier chargé peut l&#x27;être de nouveau, un budget d&#x27;avant lui ne change plus, sauf une Baseline jamais chargée (EX-143)">EX-135</a>, <a href="hc-exigences.html#EX-136" title="être averti avant de charger une seconde fois la Baseline ou un même Rofo qu&#x27;il remplace celui déjà chargé (quand, par qui, quel fichier) ; le nouveau le remplace, et l&#x27;ancien revient si le nouveau est défait">EX-136</a>, <a href="hc-exigences.html#EX-137" title="vérifier un fichier sans rien charger et lire son rapport d&#x27;intégration, gardé pour toujours : le verdict et sa raison, les lignes lues, à charger, mises de côté (et pourquoi), en erreur (par raison), ce qui est à vérifier et ce qu&#x27;il écrit dans la base ; le charger depuis ce rapport, la base copiée avant ; l&#x27;exporter en Excel">EX-137</a>, <a href="hc-exigences.html#EX-138" title="lire l&#x27;historique de l&#x27;année : chaque fichier vérifié ou chargé, sur Data ou sur Clarity file, quand, par qui, comme quoi, son résultat et son rapport ; défaire le dernier fichier chargé">EX-138</a>, <a href="hc-exigences.html#EX-139" title="lire les lignes d&#x27;un fichier, chargées, mises de côté ou en erreur, et les exporter en Excel, celles en erreur ou mises de côté avec toutes les colonnes du fichier (gardé 90 jours, le rapport ensuite seul)">EX-139</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 29</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-132,EX-133--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-132" title="qu&#x27;une version plus ancienne de l&#x27;application démarre sur une base qu&#x27;une version plus récente a migrée, sans rien migrer ni supprimer ni copier, en le disant au journal technique et à hc-monitoring check ; et qu&#x27;une migration ne fasse qu&#x27;ajouter">EX-132</a>, <a href="hc-exigences.html#EX-133" title="ne plus voir dans la grille les personnes parties avant le premier mois du fichier de budget (sans réel depuis ce mois, leur ligne ou leur mission finie avant lui, ou sans slot de budget), ni projeter sur un slot à elles une personne sans réel depuis ce mois ; la finance centrale les retrouve depuis janvier">EX-133</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 28</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-129,EX-130,EX-131--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-129" title="lire ma grille sur les mois du fichier de budget courant (de juin 2026 à décembre 2027 pour le fichier d&#x27;octobre), à partir du dernier mois chargé par défaut (les mois passés cachés), ou depuis le premier mois du fichier ; l&#x27;année suivante en projection, face à son budget du fichier, sans projection après la fin de mission">EX-129</a>, <a href="hc-exigences.html#EX-130" title="lire la Consolidation sur les mois du fichier de budget, depuis le début du budget par défaut, depuis le début de l&#x27;année, ou depuis le mois en cours de validation, les trois toujours proposés (mise à jour du 09/11/2026)">EX-130</a>, <a href="hc-exigences.html#EX-131" title="lire dans Budget les budgets comparés mois par mois sur les mois du fichier de budget (ceux de l&#x27;année suivante après ceux de l&#x27;année), avec le même choix des mois que la grille">EX-131</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 27</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-106--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-106" title="que chaque ligne de réel garde le type de ressource, BAU ou projet (Macro stream, BU), le projet (FTE Repartition, R) et Onshore, Nearshore ou Offshore (BL) du fichier, que la région d&#x27;un pays vienne de Dept Region, et que la fin de mission d&#x27;une personne (Res Termination Date) soit gardée sur elle et lue dans My team, et qu&#x27;aucune projection ne la compte après le mois de sa fin de mission (mise à jour du 30/10/2026)">EX-106</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 26</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-047,EX-118,EX-127,EX-128--><p class="chrono-exig small">4 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-047" title="voir dans mon équipe une personne des réels rangée sous l&#x27;équipe sans slot, puis la rattacher à une ligne TBD dont elle prend la place, ou à un slot, même quand son premier mois de réels est rangé sous une autre équipe ; sur un slot qu&#x27;elle tient déjà plus tard dans l&#x27;année, sa ligne commence plus tôt au lieu d&#x27;être doublée (mise à jour du 30/10/2026)">EX-047</a>, <a href="hc-exigences.html#EX-118" title="que le fichier de budget mette chaque personne sur son slot pour les mois où elle y a une valeur (deux personnes sur un même slot : l&#x27;une remplace l&#x27;autre), et que mes personnes jusque-là sans slot y passent avec leurs réels pour toute l&#x27;année, janvier compris, comme les réels des fichiers Clarity suivants (mise à jour du 30/10/2026)">EX-118</a>, <a href="hc-exigences.html#EX-127" title="qu&#x27;une ligne du fichier de budget sans UID que l&#x27;annuaire connaît prenne la personne des réels sans slot du même nom (nom et prénom, sans tenir compte des majuscules, des accents ni de l&#x27;ordre des mots), seulement quand ce nom n&#x27;est qu&#x27;à une personne des réels et à un UID du fichier, chaque rapprochement dit à l&#x27;essai">EX-127</a>, <a href="hc-exigences.html#EX-128" title="recharger un fichier de budget qui écrase tout : chaque slot qu&#x27;il nomme prend ce qu&#x27;il dit (équipe, pays, type, projet, cost center...), les lignes qu&#x27;un fichier de budget précédent avait données aux personnes qu&#x27;il nomme sont remplacées, ses chiffres deviennent la référence quand ils changent ; le même fichier rechargé met aussi les personnes sur leur slot pour toute l&#x27;année ; le défaire remet tout comme avant">EX-128</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 25</span>29 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-116--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-116" title="déposer depuis l&#x27;onglet Budget le fichier de budget courant (.xlsx ou .csv), l&#x27;essayer sans rien écrire (ce qu&#x27;il ajoute, ses erreurs ligne par ligne, ce qui est lu avec un défaut), puis le charger, tout ou rien, la base copiée avant : chaque slot (ID line) dans son équipe (Cluster N-1, Cluster N-2) avec son pays, son type de ressource, BAU ou projet (Macro stream), son projet, son code projet, son cost center et sa dernière mise à jour ; chaque mois lu par le nom de sa colonne (Jun-26 à Dec-27), un budget courant par année, la référence de toutes les comparaisons dès son premier mois ; une ligne sans ID line mise de côté, comptée et dite à l&#x27;essai avec ses numéros, le fichier chargé sans elle (mise à jour du 29/10/2026)">EX-116</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 24</span>29 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-048,EX-052,EX-104,EX-116,EX-117,EX-118,EX-119,EX-120,EX-121,EX-122,EX-123,EX-124,EX-125,EX-126--><p class="chrono-exig small">14 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-048" title="une liste « à faire » réduite aux problèmes, avec leur nombre (depuis le 29/10/2026, ce nombre sur l&#x27;onglet My team, EX-121) : slot au-dessus de son budget dans un mois à venir, départ sans suite alors que le budget continue, ligne TBD due sans personne nommée ni réquisition, écart du dernier mois chargé à expliquer ou renvoyé par la finance centrale avec son commentaire, personne sans slot, plug moins à solder">EX-048</a>, <a href="hc-exigences.html#EX-052" title="demander le changement du type de ressource (par « Change of status », un contractor embauché comme employé, nommé ainsi le 29/10/2026) ou de la nature (BAU ou projet) d&#x27;un slot, avec sa justification, rien ne changeant avant que la finance centrale accepte">EX-052</a>, <a href="hc-exigences.html#EX-104" title="ouvrir d&#x27;un bouton Edit sur la ligne d&#x27;une personne (ou d&#x27;un slot sans personne) une fenêtre en deux temps : d&#x27;abord le cas, en grandes tuiles, puis le formulaire de ce cas seul, rangé sur deux colonnes, avec ce qui va se passer une fois enregistré et Back pour changer de cas, même quand il n&#x27;y en a qu&#x27;un ; depuis le 29/10/2026 plus aucun menu à côté : ajouter une ligne, demander à la finance centrale et retirer une ligne passent par Edit, un écart s&#x27;explique d&#x27;un clic sur sa case, un plug et ses lignes ont aussi leur Edit ; BAU ou projet faux dit l&#x27;autre nature sans la faire choisir">EX-104</a>, <a href="hc-exigences.html#EX-116" title="déposer depuis l&#x27;onglet Budget le fichier de budget courant (.xlsx ou .csv), l&#x27;essayer sans rien écrire (ce qu&#x27;il ajoute, ses erreurs ligne par ligne, ce qui est lu avec un défaut), puis le charger, tout ou rien, la base copiée avant : chaque slot (ID line) dans son équipe (Cluster N-1, Cluster N-2) avec son pays, son type de ressource, BAU ou projet (Macro stream), son projet, son code projet, son cost center et sa dernière mise à jour ; chaque mois lu par le nom de sa colonne (Jun-26 à Dec-27), un budget courant par année, la référence de toutes les comparaisons dès son premier mois ; une ligne sans ID line mise de côté, comptée et dite à l&#x27;essai avec ses numéros, le fichier chargé sans elle (mise à jour du 29/10/2026)">EX-116</a>, <a href="hc-exigences.html#EX-117" title="charger le même fichier comme budget initial d&#x27;une année (la Baseline depuis le lot 23 : rechargée, elle remplace la précédente, EX-136 ; mise à jour du 30/10/2026), les mois d&#x27;avant un Rofo lus dans cette Baseline">EX-117</a>, <a href="hc-exigences.html#EX-118" title="que le fichier de budget mette chaque personne sur son slot pour les mois où elle y a une valeur (deux personnes sur un même slot : l&#x27;une remplace l&#x27;autre), et que mes personnes jusque-là sans slot y passent avec leurs réels pour toute l&#x27;année, janvier compris, comme les réels des fichiers Clarity suivants (mise à jour du 30/10/2026)">EX-118</a>, <a href="hc-exigences.html#EX-119" title="lire la liste des fichiers de budget chargés et défaire le dernier, la base copiée avant : ce qu&#x27;il a ajouté supprimé, les personnes qu&#x27;il avait mises sur leur slot revenues avec leurs réels">EX-119</a>, <a href="hc-exigences.html#EX-120" title="que la grille reste comme je l&#x27;ai laissée : un clic n&#x27;importe où sur la ligne d&#x27;un niveau le plie ou le déplie ; ce que j&#x27;ai plié ou déplié et l&#x27;endroit où j&#x27;étais reviennent après Edit ouvert ou fermé, un formulaire enregistré ou un autre onglet ; mes filtres reviennent quand je reviens sur l&#x27;écran, jusqu&#x27;à Clear filters">EX-120</a>, <a href="hc-exigences.html#EX-121" title="ne plus avoir d&#x27;onglet To do : le nombre de ce qui me reste à faire sur l&#x27;onglet My team, et au-dessus de la grille ce qu&#x27;elle ne montre pas (ce qu&#x27;on me dit, une position ou un transfert à confirmer, une demande ou un plug refusés)">EX-121</a>, <a href="hc-exigences.html#EX-122" title="que les filtres pays et type de ressource ne proposent que les valeurs de mon périmètre (les types seuls, sans les groupes Internal et External, consigne du 16/11/2026)">EX-122</a>, <a href="hc-exigences.html#EX-123" title="ne compter à expliquer (KPI Gaps to explain, pastilles des lignes, filtre To explain) que les écarts du dernier mois chargé : le passé non expliqué reste en couleur dans la grille, mais n&#x27;est plus demandé ; la finance centrale lit toujours tous les mois chargés">EX-123</a>, <a href="hc-exigences.html#EX-124" title="remplacer une personne qui part par un TBD dont le type de ressource peut rester TBD et la réquisition venir plus tard, ou par une personne connue choisie dans la liste de l&#x27;annuaire par son UID ou son nom, jamais par un nom tapé seul ; son nom et son type viennent de l&#x27;annuaire et de ses réels">EX-124</a>, <a href="hc-exigences.html#EX-125" title="prolonger une personne jusqu&#x27;à un mois de l&#x27;année suivante (un mois et une année), ou sans fin ; au-delà de ce que le slot a au budget, voir EX-149 (mise à jour du 04/11/2026)">EX-125</a>, <a href="hc-exigences.html#EX-126" title="voir les dates et heures de l&#x27;application à l&#x27;heure de Paris sur le serveur de la banque, heure d&#x27;été comprise, sans rien à régler chez l&#x27;intégrateur">EX-126</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 23</span>29 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-115--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-115" title="vider la base depuis Data copy (les personnes et toutes les données de HC Monitoring), après un avertissement qui dit ce qui part, le mot EMPTY tapé puis une confirmation, la base copiée avant, moi seul gardé avec les administrateurs techniques des réglages et le journal d&#x27;audit gardé, sans que Moves relise dans ce journal les mouvements d&#x27;avant le vidage (consigne du 05/11/2026) ; en production aussi, le temps de la première livraison, puis retiré une fois la production initialisée">EX-115</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 22</span>29 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-114--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-114" title="une base sans aucune donnée fictive, l&#x27;administrateur technique TECHADMIN seul (hc-monitoring seed-demo --empty, la base neuve de lancer-local.ps1), et repartir de cette base vide après une copie, même quand le fichier Clarity a déclaré des personnes (hc-monitoring reset --yes --empty, lancer-local.ps1 -Vide)">EX-114</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 21</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 20</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 19</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 18</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-113--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-113" title="lire l&#x27;organisation en arbre (chaque groupe, ses clusters, leurs équipes), chaque ligne avec son seul responsable et le nom que le fichier Clarity lui donne, et ranger une unité sous un autre parent dans l&#x27;application, le fichier suivant la retrouvant par ses propres noms là où elle est">EX-113</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 17</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-112--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-112" title="faire dans Settings &gt; Organisation un groupe de clusters (Infra au-dessus de IaaS, BaaS, SaaS...), lui donner un nom, ses clusters et la personne de People qui le dirige (le rôle Team Manager lui est donné), puis le changer ou le retirer ; le fichier suivant retrouve ses clusters sous le groupe">EX-112</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 16</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 15</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-110,EX-111--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-110" title="que les ajustements du fichier (TBD ADJ) forment une ligne « TBD plug » de leur équipe, mois par mois, comptée dans son réel, sans personne ni slot">EX-110</a>, <a href="hc-exigences.html#EX-111" title="que les managers de la colonne Manager (AO), retrouvés parmi les personnes du fichier par leur nom, soient déclarés dans People avec le rôle Team Manager et nommés sur l&#x27;équipe que ses lignes désignent le plus (un choix fait à la main gardé), que chaque personne garde son manager et qu&#x27;un manager voie les équipes des managers sous lui ; l&#x27;essai dit les noms introuvables, une annulation reprend les nominations">EX-111</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 14</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-105,EX-108,EX-109--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-105" title="ne charger pour l&#x27;instant que les réels (Act HC) de l&#x27;année en cours, lus dans les colonnes que la finance a données : équipes sur Cluster N-1 et N-2 Clarity (CB, CC : cluster et équipe, lot 15 ; OrgChart Lvl 4, 5 et 6 le matin), BAU ou projet sur Macro stream, nom sur First Name et Last Name ; Budget HC, Rofo HC et Baseline HC comptés et mis de côté, et l&#x27;essai qui dit les lignes de l&#x27;année mesure par mesure et les autres années">EX-105</a>, <a href="hc-exigences.html#EX-108" title="que les équipes du fichier viennent de Cluster N-1 Clarity (CB, le cluster) et Cluster N-2 Clarity (CC, l&#x27;équipe), sans sous-cluster, une ligne sans cluster ou sans équipe rangée sous « No team in Clarity » (mise à jour du 09/11/2026) et dite à l&#x27;essai ; qu&#x27;un réel sans personne (UID vide, TBD ADJ, TBD...) soit gardé à part, mois chargé par mois chargé, avec le fichier qui l&#x27;apporte et défait avec lui, sans compter dans le réel d&#x27;une équipe">EX-108</a>, <a href="hc-exigences.html#EX-109" title="lire dans l&#x27;onglet Data loaded les réels sans personne de l&#x27;année, tels que le fichier les écrit (cluster, équipe, UID, nom, pays, type, Macro stream, projet, shore, mois par mois, fichier et ligne), filtrés par cluster et par équipe, avec leur total par mois">EX-109</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 13</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-105,EX-106,EX-107--><p class="chrono-exig small">3 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-105" title="ne charger pour l&#x27;instant que les réels (Act HC) de l&#x27;année en cours, lus dans les colonnes que la finance a données : équipes sur Cluster N-1 et N-2 Clarity (CB, CC : cluster et équipe, lot 15 ; OrgChart Lvl 4, 5 et 6 le matin), BAU ou projet sur Macro stream, nom sur First Name et Last Name ; Budget HC, Rofo HC et Baseline HC comptés et mis de côté, et l&#x27;essai qui dit les lignes de l&#x27;année mesure par mesure et les autres années">EX-105</a>, <a href="hc-exigences.html#EX-106" title="que chaque ligne de réel garde le type de ressource, BAU ou projet (Macro stream, BU), le projet (FTE Repartition, R) et Onshore, Nearshore ou Offshore (BL) du fichier, que la région d&#x27;un pays vienne de Dept Region, et que la fin de mission d&#x27;une personne (Res Termination Date) soit gardée sur elle et lue dans My team, et qu&#x27;aucune projection ne la compte après le mois de sa fin de mission (mise à jour du 30/10/2026)">EX-106</a>, <a href="hc-exigences.html#EX-107" title="que l&#x27;application dise à /health/info, sans jeton ni compte, qu&#x27;elle est en marche, sa version, son ENVIRONMENT, si l&#x27;on y entre par le SSO et les versions de ses librairies, et donne ses détails (les contrôles de hc-monitoring check) à /health/details à qui présente le jeton de monitoring du serveur, ou à moi connecté, sans jamais renvoyer vers le SSO">EX-107</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 12</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-105,EX-106--><p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-105" title="ne charger pour l&#x27;instant que les réels (Act HC) de l&#x27;année en cours, lus dans les colonnes que la finance a données : équipes sur Cluster N-1 et N-2 Clarity (CB, CC : cluster et équipe, lot 15 ; OrgChart Lvl 4, 5 et 6 le matin), BAU ou projet sur Macro stream, nom sur First Name et Last Name ; Budget HC, Rofo HC et Baseline HC comptés et mis de côté, et l&#x27;essai qui dit les lignes de l&#x27;année mesure par mesure et les autres années">EX-105</a>, <a href="hc-exigences.html#EX-106" title="que chaque ligne de réel garde le type de ressource, BAU ou projet (Macro stream, BU), le projet (FTE Repartition, R) et Onshore, Nearshore ou Offshore (BL) du fichier, que la région d&#x27;un pays vienne de Dept Region, et que la fin de mission d&#x27;une personne (Res Termination Date) soit gardée sur elle et lue dans My team, et qu&#x27;aucune projection ne la compte après le mois de sa fin de mission (mise à jour du 30/10/2026)">EX-106</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 11</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-070,EX-072,EX-080,EX-101,EX-102,EX-103,EX-104--><p class="chrono-exig small">7 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-070" title="essayer le fichier Clarity de la banque (.xlsx) sans rien écrire : lignes lues, lignes d&#x27;une autre année ou d&#x27;une autre mesure mises de côté, chaque erreur avec son numéro de ligne, toutes les erreurs comptées par sorte, les valeurs lues avec un défaut plutôt que refusées, et les ajustements du fichier (lignes TBD ADJ, mois négatifs, plusieurs ETP sur une ligne sans personne) lus plutôt que refusés (mises à jour du 20/10/2026), les UID de remplacement (TBDPLUG-..., TBD_..., Attrition Plug, un UID suivi d&#x27;un nom) lus comme des lignes sans personne et la valeur d&#x27;un ETP refusé dite (mise à jour du 28/10/2026), et ce que le chargement écrirait">EX-070</a>, <a href="hc-exigences.html#EX-072" title="que le budget de l&#x27;année soit chargé une fois, par le premier fichier qui le porte, puis figé (ses lignes mises de côté ensuite, sans être contrôlées depuis le 28/10/2026)">EX-072</a>, <a href="hc-exigences.html#EX-080" title="choisir dans Edit ce qui arrive, rangé par familles : la ligne ajoutée, la personne part, elle reste, la position bouge, quelque chose est faux, le slot ; une grande tuile par cas, qui dit s&#x27;il est enregistré tout de suite ou envoyé à la finance centrale (EX-104)">EX-080</a>, <a href="hc-exigences.html#EX-101" title="qu&#x27;une ligne Rofo HC sans ResourceID (un besoin nouveau, un plug du Rofo) reçoive un slot à elle, ROFO- et un numéro tiré de son équipe, de son pays, de son UID et de son SubType, que la même ligne du fichier suivant retrouve, et que l&#x27;essai dise combien">EX-101</a>, <a href="hc-exigences.html#EX-102" title="lire les fichiers Clarity chargés de l&#x27;année, le dernier en premier : quand, par qui, ses mois de réels et ce qu&#x27;il a ajouté ; ceux chargés avant le lot 12 par leurs mois de réels">EX-102</a>, <a href="hc-exigences.html#EX-103" title="défaire le dernier fichier chargé, après une copie de la base : tout ce qu&#x27;il a ajouté supprimé (unités, pays, slots, personnes, affectations, budget, Rofo, réels), ses mois de réels rouverts, l&#x27;annulation tracée au journal ; refusé, avec sa raison, quand un fichier chargé après lui n&#x27;est pas défait, quand un changement a été fait dans l&#x27;application depuis ou quand une autre donnée s&#x27;appuie sur ce qu&#x27;il a ajouté">EX-103</a>, <a href="hc-exigences.html#EX-104" title="ouvrir d&#x27;un bouton Edit sur la ligne d&#x27;une personne (ou d&#x27;un slot sans personne) une fenêtre en deux temps : d&#x27;abord le cas, en grandes tuiles, puis le formulaire de ce cas seul, rangé sur deux colonnes, avec ce qui va se passer une fois enregistré et Back pour changer de cas, même quand il n&#x27;y en a qu&#x27;un ; depuis le 29/10/2026 plus aucun menu à côté : ajouter une ligne, demander à la finance centrale et retirer une ligne passent par Edit, un écart s&#x27;explique d&#x27;un clic sur sa case, un plug et ses lignes ont aussi leur Edit ; BAU ou projet faux dit l&#x27;autre nature sans la faire choisir">EX-104</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 10</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 9</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 8</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 7</span>21 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Fichier Clarity : mesures et colonnes, responsables des sous-clusters ; Budget : vision à date (consigne du 20/10/2026)</div>
+    <ul><li>Fichier Clarity : Act HC donne les réels, Budget HC le budget officiel de l&#x27;année (chargé une fois), Rofo HC sa révision, officielle dès qu&#x27;elle arrive : appliquée tout de suite comme référence de toutes les comparaisons (« Rofo26 Clarity ») ; Baseline HC n&#x27;est pas utilisé, mis de côté et compté (EX-096).</li><li>Fichier Clarity : Cluster N-1 Finance, Dept Cluster et Onshore/Offshore/Nearshore sont gardés sur le slot ; Macro stream dit BAU ou projet (Flagship Project seulement à défaut) ; Graduate et Trainee sont des types de ressource à part, comptés internes (EX-097).</li><li>Organisation &gt; Sub-cluster managers : le responsable de chaque sous-cluster (Cluster N-2 Clarity) se choisit parmi les personnes du fichier, en tapant le début de son prénom, de son nom ou de son UID (dix au plus dans la liste) ; il reçoit le rôle Team Manager dans People (EX-098).</li><li>Budget : Budget et Movements ne font plus qu&#x27;un onglet. En tête, le budget à date : budget initial, référence (le dernier Rofo du fichier, sinon le budget initial), réels du mois d&#x27;analyse (le dernier chargé, au choix), prévision de décembre et variation depuis le budget initial ; puis les budgets de l&#x27;année (B26, chaque Rofo) au mois d&#x27;analyse et en décembre (EX-099).</li><li>Budget : les variations cluster par cluster (Cluster N-1 Clarity), dépliables jusqu&#x27;au sous-cluster et à l&#x27;équipe, au mois d&#x27;analyse et en décembre, avec le poids des mouvements ; la comparaison mois par mois est repliée ; chaque mouvement suit, depuis le dernier Rofo ou sur toute l&#x27;année, avec son export (EX-100, EX-093, EX-094).</li><li>Budget : le gel de l&#x27;estimé en baseline (Freeze, Apply, Discard) est retiré, le Rofo officiel vient du fichier Clarity (EX-089 à EX-091 annulées). L&#x27;ancienne adresse Movements mène à Budget.</li><li>Base : une migration (0006) ajoute trois colonnes au slot, la base est copiée avant comme à chaque migration.</li></ul><!--hub:livrees:hc:EX-092,EX-094,EX-096,EX-097,EX-098,EX-099,EX-100--><p class="chrono-exig small">7 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-092" title="télécharger le fichier de chaque budget de l&#x27;année (le budget initial et chaque Rofo) : une ligne par slot et par plug avec ses douze mois, sous les colonnes du fichier Clarity">EX-092</a>, <a href="hc-exigences.html#EX-094" title="ne lire que les mouvements faits depuis que la référence a été chargée (le choix par défaut depuis le lot 11), ou ceux de toute l&#x27;année, et les exporter dans un fichier Excel">EX-094</a>, <a href="hc-exigences.html#EX-096" title="que le fichier se lise par sa mesure : Act HC les réels, Budget HC le budget officiel de l&#x27;année (chargé une fois), Rofo HC sa révision, officielle dès qu&#x27;elle arrive et appliquée tout de suite comme référence de toutes les comparaisons (une baseline « Rofo26 Clarity », une nouvelle seulement quand le Rofo du fichier change), Baseline HC mis de côté et compté (corrigé le 20/10/2026)">EX-096</a>, <a href="hc-exigences.html#EX-097" title="que le slot garde Cluster N-1 Finance, Dept Cluster et Onshore/Offshore/Nearshore, que Macro stream dise s&#x27;il est BAU ou projet (Flagship Project seulement à défaut), et que Graduate et Trainee soient des types de ressource à part">EX-097</a>, <a href="hc-exigences.html#EX-098" title="nommer le responsable de chaque sous-cluster (Cluster N-2 Clarity) parmi les personnes du fichier Clarity, trouvées en tapant le début de leur prénom, de leur nom ou de leur UID (dix au plus dans la liste), la personne choisie recevant le rôle de responsable d&#x27;équipe dans People quand elle ne l&#x27;a pas encore">EX-098</a>, <a href="hc-exigences.html#EX-099" title="lire les budgets de mon périmètre : les colonnes comparées, leur variation et le poids des mouvements, sans les réels, qui se lisent dans Teams ; puis les budgets de l&#x27;année (budget initial, chaque Rofo, le second n&#x27;écrasant pas le premier) en décembre, un budget non chargé dit « not loaded »">EX-099</a>, <a href="hc-exigences.html#EX-100" title="lire les variations cluster par cluster (Cluster N-1 Clarity), dépliables jusqu&#x27;au sous-cluster et à l&#x27;équipe : les colonnes comparées, leurs écarts et le poids des mouvements">EX-100</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 6</span>20 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-052,EX-053,EX-056,EX-057,EX-065,EX-078,EX-079,EX-080,EX-081,EX-082,EX-083,EX-084,EX-085,EX-086,EX-087,EX-088,EX-089,EX-090,EX-091,EX-092,EX-093,EX-094,EX-095--><p class="chrono-exig small">23 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-052" title="demander le changement du type de ressource (par « Change of status », un contractor embauché comme employé, nommé ainsi le 29/10/2026) ou de la nature (BAU ou projet) d&#x27;un slot, avec sa justification, rien ne changeant avant que la finance centrale accepte">EX-052</a>, <a href="hc-exigences.html#EX-053" title="demander que la position parte dans un autre pays à partir d&#x27;un mois à venir, avec sa justification ; acceptée, la personne s&#x27;arrête le mois d&#x27;avant, le slot rend son budget ici et le même budget s&#x27;ouvre dans l&#x27;autre pays avec une ligne TBD ; vers une autre équipe, voir EX-082">EX-053</a>, <a href="hc-exigences.html#EX-056" title="voir chaque plug accepté de mon équipe comme un slot à part, nommé « TBD plug +1 » ou « TBD plug -1 » pour ne pas le confondre avec un remplacement à nommer (son budget mois par mois s&#x27;ajoutant au budget de l&#x27;année), et remplir un plug plus avec des lignes comme un slot">EX-056</a>, <a href="hc-exigences.html#EX-057" title="solder un plug moins en choisissant les slots qui rendent leur budget à partir d&#x27;un mois à venir (leur budget baisse d&#x27;autant), le plug restant dans ma liste à faire tant qu&#x27;il n&#x27;est pas soldé, et revenir sur un slot choisi ; un départ non remplacé peut aussi compter pour lui (EX-088, lot 7)">EX-057</a>, <a href="hc-exigences.html#EX-065" title="poser sur une équipe un plug décidé par le management, cadre budgétaire (moins) ou ajout budgétaire (plus) : pays, du mois au mois (à venir), FTE, type de ressource, BAU ou projet avec le projet, et toujours un commentaire ; il entre tout de suite dans l&#x27;équipe, et je le retire tant que rien n&#x27;y est posé ; posé sur un cluster ou un sous-cluster, c&#x27;est son responsable qui le répartit (EX-086, lot 7)">EX-065</a>, <a href="hc-exigences.html#EX-078" title="lire la grille par personne quand je suis responsable, par slot quand je suis la finance centrale : le Budget ID en premier, la personne et son UID en second, « No budget slot » pour une personne des réels sans slot">EX-078</a>, <a href="hc-exigences.html#EX-079" title="voir une personne partie avant le dernier mois chargé pour l&#x27;histoire du slot, sans aucune action ni menu : seule la ligne présente s&#x27;édite">EX-079</a>, <a href="hc-exigences.html#EX-080" title="choisir dans Edit ce qui arrive, rangé par familles : la ligne ajoutée, la personne part, elle reste, la position bouge, quelque chose est faux, le slot ; une grande tuile par cas, qui dit s&#x27;il est enregistré tout de suite ou envoyé à la finance centrale (EX-104)">EX-080</a>, <a href="hc-exigences.html#EX-081" title="lire par défaut l&#x27;estimé du mois avec l&#x27;écart en petit dans le coin de la case, les autres lectures restant au choix">EX-081</a>, <a href="hc-exigences.html#EX-082" title="demander qu&#x27;une position parte dans un autre pays et une autre équipe, avec le premier mois et la justification ; après l&#x27;accord de la finance centrale, le responsable de l&#x27;équipe d&#x27;arrivée l&#x27;accepte ou la refuse avec sa raison depuis sa liste à faire ; acceptée, -1 dans mon équipe et +1 dans la sienne avec une ligne TBD ; le demandeur et la finance centrale sont prévenus">EX-082</a>, <a href="hc-exigences.html#EX-083" title="nommer par son UID une personne d&#x27;une équipe que je ne dirige pas : le transfert s&#x27;applique et le responsable de l&#x27;équipe qu&#x27;elle quitte le confirme ou le refuse avec sa raison depuis sa liste à faire ; refusé, la personne revient sur son slot et ma ligne redevient TBD ; je suis prévenu de la réponse ; nommée comme remplaçante connue, le transfert ne commence qu&#x27;après l&#x27;accord de la finance centrale (EX-148, mise à jour du 04/11/2026)">EX-083</a>, <a href="hc-exigences.html#EX-084" title="voir un badge « ! » devant le nom d&#x27;une ligne qui a un circuit en cours (une demande, un déplacement, un transfert), et au survol ce qui a été transmis, à qui et quand">EX-084</a>, <a href="hc-exigences.html#EX-085" title="voir en tête de ma liste à faire les informations des circuits (un déplacement qui arrive ou validé, un transfert à confirmer, une réponse) et les marquer vues ; les réponses que j&#x27;ai à donner comptent dans la pastille de To do">EX-085</a>, <a href="hc-exigences.html#EX-086" title="poser un plug sur un cluster ou un sous-cluster quand je ne sais pas encore quelle équipe le porte : seul le responsable de ce niveau (et ceux au-dessus) le voit, dans la page Plugs et dans sa liste à faire, pas les équipes en dessous">EX-086</a>, <a href="hc-exigences.html#EX-087" title="répartir un plug posé sur mon niveau, tout ou partie, vers une équipe ou un niveau en dessous, à partir du premier mois à venir ; ce qui n&#x27;est pas réparti reste à mon niveau ; la finance centrale est prévenue et le responsable qui le reçoit le trouve dans sa liste à faire">EX-087</a>, <a href="hc-exigences.html#EX-088" title="dire qu&#x27;un départ non remplacé compte pour un plug moins de mon équipe : le slot rend son budget au plug à partir du mois qui suit, dans la limite de ce que le plug demande encore">EX-088</a>, <a href="hc-exigences.html#EX-089" title="figer l&#x27;estimé de tous les slots (réels des mois chargés, puis projection) en une baseline brouillon que je nomme (RoFo26 Sep), sans les plugs ni les personnes sans slot ; ce que les slots ont rendu à un plug moins jusque-là est tenu par elle">EX-089</a>, <a href="hc-exigences.html#EX-090" title="lire avant d&#x27;appliquer le brouillon ses contrôles (écarts à expliquer, explications à valider, demandes en circuit, plugs à répartir ou à solder, budget que personne n&#x27;utilise, personnes sans slot), avec un lien vers chaque endroit, et la comparaison mois par mois et cluster par cluster avec le budget de l&#x27;année, les baselines appliquées, le budget d&#x27;aujourd&#x27;hui et l&#x27;estimé">EX-090</a>, <a href="hc-exigences.html#EX-091" title="appliquer le brouillon, sans retour : il devient la référence de toutes les comparaisons, les mois chargés sont réalignés sur les réels, le budget de l&#x27;année reste pour comparer ; ou le jeter, rien n&#x27;a changé">EX-091</a>, <a href="hc-exigences.html#EX-092" title="télécharger le fichier de chaque budget de l&#x27;année (le budget initial et chaque Rofo) : une ligne par slot et par plug avec ses douze mois, sous les colonnes du fichier Clarity">EX-092</a> et 3 autre(s)</p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 5</span>20 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-070--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-070" title="essayer le fichier Clarity de la banque (.xlsx) sans rien écrire : lignes lues, lignes d&#x27;une autre année ou d&#x27;une autre mesure mises de côté, chaque erreur avec son numéro de ligne, toutes les erreurs comptées par sorte, les valeurs lues avec un défaut plutôt que refusées, et les ajustements du fichier (lignes TBD ADJ, mois négatifs, plusieurs ETP sur une ligne sans personne) lus plutôt que refusés (mises à jour du 20/10/2026), les UID de remplacement (TBDPLUG-..., TBD_..., Attrition Plug, un UID suivi d&#x27;un nom) lus comme des lignes sans personne et la valeur d&#x27;un ETP refusé dite (mise à jour du 28/10/2026), et ce que le chargement écrirait">EX-070</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 4</span>20 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-070--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-070" title="essayer le fichier Clarity de la banque (.xlsx) sans rien écrire : lignes lues, lignes d&#x27;une autre année ou d&#x27;une autre mesure mises de côté, chaque erreur avec son numéro de ligne, toutes les erreurs comptées par sorte, les valeurs lues avec un défaut plutôt que refusées, et les ajustements du fichier (lignes TBD ADJ, mois négatifs, plusieurs ETP sur une ligne sans personne) lus plutôt que refusés (mises à jour du 20/10/2026), les UID de remplacement (TBDPLUG-..., TBD_..., Attrition Plug, un UID suivi d&#x27;un nom) lus comme des lignes sans personne et la valeur d&#x27;un ETP refusé dite (mise à jour du 28/10/2026), et ce que le chargement écrirait">EX-070</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 3</span>20 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-070--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-070" title="essayer le fichier Clarity de la banque (.xlsx) sans rien écrire : lignes lues, lignes d&#x27;une autre année ou d&#x27;une autre mesure mises de côté, chaque erreur avec son numéro de ligne, toutes les erreurs comptées par sorte, les valeurs lues avec un défaut plutôt que refusées, et les ajustements du fichier (lignes TBD ADJ, mois négatifs, plusieurs ETP sur une ligne sans personne) lus plutôt que refusés (mises à jour du 20/10/2026), les UID de remplacement (TBDPLUG-..., TBD_..., Attrition Plug, un UID suivi d&#x27;un nom) lus comme des lignes sans personne et la valeur d&#x27;un ETP refusé dite (mise à jour du 28/10/2026), et ce que le chargement écrirait">EX-070</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 2</span>20 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-077--><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-077" title="repartir des seules personnes fictives, sans l&#x27;année fictive (hc-monitoring seed-demo --replace --people-only, ou lancer-local.ps1 -SansAnnee), la base copiée avant">EX-077</a></p><!--/hub:livrees-->
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 1</span>20 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <!--hub:livrees:hc:EX-001,EX-002,EX-003,EX-004,EX-005,EX-006,EX-007,EX-008,EX-009,EX-010,EX-011,EX-012,EX-013,EX-014,EX-015,EX-016,EX-017,EX-018,EX-019,EX-020,EX-021,EX-022,EX-023,EX-024,EX-025,EX-026,EX-027,EX-028,EX-029,EX-030,EX-031,EX-032,EX-033,EX-034,EX-035,EX-036,EX-037,EX-038,EX-039,EX-040,EX-041,EX-042,EX-043,EX-044,EX-045,EX-046,EX-047,EX-048,EX-049,EX-050,EX-051,EX-052,EX-053,EX-054,EX-055,EX-056,EX-057,EX-058,EX-059,EX-060,EX-061,EX-062,EX-063,EX-064,EX-065,EX-066,EX-067,EX-068,EX-069,EX-070,EX-071,EX-072,EX-073,EX-074,EX-075,EX-076--><p class="chrono-exig small">76 exigence(s) livrée(s) : <a href="hc-exigences.html#EX-001" title="entrer par le SSO de la banque (OpenID Connect, librairie sso_cib du CTO Office) sans rien taper, et revenir sur la page que j&#x27;avais demandée">EX-001</a>, <a href="hc-exigences.html#EX-002" title="entrer directement, sans page de connexion ni de déconnexion, sous la première personne de la finance centrale, puis choisir sous quelle personne travailler dans la liste View as du menu du compte">EX-002</a>, <a href="hc-exigences.html#EX-003" title="que View as n&#x27;existe qu&#x27;en AUTH_MODE=choose, jamais avec le SSO quel que soit l&#x27;environnement, sauf pour l&#x27;administrateur technique que le SSO a reconnu, qui peut toujours revenir à lui-même">EX-003</a>, <a href="hc-exigences.html#EX-004" title="arriver par le SSO sur une page No access to HC Monitoring qui dit ce que le SSO a donné (UID, prénom, nom, email) et me propose Contact the team, le mail déjà rempli de ces informations et du nom d&#x27;utilisateur SSO, aussi quand on m&#x27;a retiré l&#x27;accès depuis ; une ancienne session que le SSO n&#x27;a pas donnée me renvoie vers le SSO">EX-004</a>, <a href="hc-exigences.html#EX-005" title="être reconnue à ma connexion par le SSO d&#x27;abord par mon UID de la banque, puis par l&#x27;identifiant du SSO, mon email ou les mots de mon nom (une seule personne devant correspondre), et prendre alors l&#x27;UID comme identifiant, l&#x27;email du SSO étant écrit s&#x27;il manquait, chaque changement journalisé">EX-005</a>, <a href="hc-exigences.html#EX-006" title="qu&#x27;un retour du SSO qui échoue relance tout seul la connexion, une fois, la page qui dit pourquoi ne venant qu&#x27;au second échec de suite">EX-006</a>, <a href="hc-exigences.html#EX-007" title="lire dans le menu du compte ce que le SSO a donné : nom d&#x27;utilisateur, UID, prénom et nom, email">EX-007</a>, <a href="hc-exigences.html#EX-008" title="voir le bandeau Fictive data tant que la base ne tient que les données fictives, hors production ; il disparaît dès qu&#x27;une vraie personne est déclarée">EX-008</a>, <a href="hc-exigences.html#EX-009" title="arriver sur l&#x27;écran de mon rôle et ne voir dans le menu que les écrans de mes rôles (finance centrale : Teams, Consolidation, Requests, People, Audit ; responsable d&#x27;équipe : My team, To do, Requests ; administrateur technique : Data loading, People, Audit, Logs), une adresse tapée à la main hors de mes droits étant refusée">EX-009</a>, <a href="hc-exigences.html#EX-010" title="voir le logo de la banque en tête de chaque écran, la date des données et la version livrée en bas, et écrire à l&#x27;équipe par Contact the team">EX-010</a>, <a href="hc-exigences.html#EX-011" title="la liste des personnes sur l&#x27;écran commun du kit (bnp_ui/droits.html) : une ligne par personne et rôle, son UID, les équipes d&#x27;un responsable, l&#x27;état Active ou Ended, qui l&#x27;a donné, que je cherche, filtre par rôle ou état et trie ; Tech Admin dit sous la liste, venu de TECH_ADMINS">EX-011</a>, <a href="hc-exigences.html#EX-012" title="donner un rôle à une personne (Central Finance, ou Team Manager et les unités qu&#x27;elle dirige, cherchées par leur nom), ouvrir une personne par un formulaire (jamais d&#x27;UID dans l&#x27;adresse) et changer les unités d&#x27;un responsable, un refus revenant avec sa raison ; Tech Admin n&#x27;est jamais proposé">EX-012</a>, <a href="hc-exigences.html#EX-013" title="retirer un rôle : la ligne est terminée et gardée, une personne sans plus aucun rôle ne peut plus entrer et sort de la liste View as">EX-013</a>, <a href="hc-exigences.html#EX-014" title="que l&#x27;UID d&#x27;un administrateur technique nommé dans TECH_ADMINS ne change que dans les réglages ; l&#x27;UID d&#x27;une personne déclarée avant le SSO est remplacé à sa connexion (EX-005), tout ce qu&#x27;elle tient la suivant, le changement journalisé (le changement d&#x27;UID à la main de People est retiré le 10/12/2026 avec l&#x27;écran commun)">EX-014</a>, <a href="hc-exigences.html#EX-015" title="que personne ne soit à la fois finance centrale et administrateur technique (People le refuse, hc-monitoring check signale qui tient encore les deux)">EX-015</a>, <a href="hc-exigences.html#EX-016" title="voir chaque nom écrit de la même façon sur tous les écrans, quelle que soit la saisie : le prénom avec sa première lettre en majuscule, le nom tout en majuscules">EX-016</a>, <a href="hc-exigences.html#EX-017" title="lire l&#x27;audit en phrases (qui a fait quoi, sur qui ou quoi, avant, après, pourquoi), filtré par thème, personne ou mot, les arrivées et les passages View as n&#x27;apparaissant que si je les demande">EX-017</a>, <a href="hc-exigences.html#EX-018" title="voir que le journal est intact, ou à quelle ligne il a été modifié, supprimé ou complété après coup (vérifié chaque heure, ou tout de suite par Check now)">EX-018</a>, <a href="hc-exigences.html#EX-019" title="trouver au journal chaque arrivée dans l&#x27;application et chaque passage à une autre personne par View as, avec, sous le SSO, qui s&#x27;était connu">EX-019</a>, <a href="hc-exigences.html#EX-020" title="être déclaré à chaque démarrage depuis TECH_ADMINS (identifiants du SSO), mon rôle rendu s&#x27;il m&#x27;a été retiré, de sorte qu&#x27;une base vide s&#x27;ouvre à moi">EX-020</a> et 56 autre(s)</p><!--/hub:livrees-->
+  </div>
+</li></ul></div></div></div><div class="env-partie env-prod"><!--hub:livraisons-prod:hc--><div class="card muted">Aucune mise en production enregistrée.</div><!--/hub:livraisons-prod--></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Relevé sur les dépôts le 11 décembre 2026</span>
+</div></footer>
+</body>
+</html>

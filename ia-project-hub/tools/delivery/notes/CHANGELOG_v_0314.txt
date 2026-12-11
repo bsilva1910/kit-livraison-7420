@@ -1,0 +1,7 @@
+Données : l'architecture revue autour d'une application Données
+- Données > Architecture des données : nouvelle version de la proposition (16/11/2026). Une application Données charge chaque source une seule fois et gère la donnée de l'intégration à la qualité et à l'usage.
+- La version complète décrit le dépôt groupé, la reconnaissance d'un fichier inconnu par le modèle de la banque, l'essai avant chargement, les lignes chargées et mises de côté avec leur raison, et la vue des deux ensembles de deux sources.
+- Elle décrit aussi l'ajout d'une source depuis l'écran (charger ou définir), la définition commune et la liaison propre à chaque environnement, et les abonnements des applications par champs et par lignes.
+- La vue d'ensemble est réécrite, en français et en anglais.
+> Données > Architecture des données : la vue d'ensemble parle de l'application Données.
+> Données > Architecture des données > Version complète : la proposition du 16/11/2026, avec ses questions à trancher.

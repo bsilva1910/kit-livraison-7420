@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Com&#x27;it - Livraisons</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Accueil</a><!--hub:projets--><details><summary class="active">Projets</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html" class="active">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Référentiel</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Méthode</div><a href="../methodologie.html">La méthodologie</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">Usage IA</a><div class="appbar-menu-group">Données</div><a href="../donnees.html">Architecture des données</a><a href="../donnees-sources.html">Sources déclarées</a><div class="appbar-menu-group">Présentations</div><a href="../presentation/strategie.html?lang=fr">Stratégie 2027</a><a href="../presentation/presentation.html?lang=fr">Présentation de la méthode</a><a href="../presentation/onboarding.html?lang=fr">Onboarding PO</a><a href="../presentation/donnees.html?lang=fr">Présentation des données</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>Plus</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>Com&#x27;it</h1><!--statut:comit--><span class="badge badge-neutral statut">En prototypage</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8806" data-adresse="com-it-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="com-it-proto" data-env="dev" data-garder-texte hidden target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="com-it-proto" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="com-it-proto" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Modifier les liens" aria-label="Modifier les liens">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/comit">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Adresse"><input type="url" class="input" name="proto:com-it-proto" data-adresse="com-it-proto" data-env="proto" value="http://localhost:8806" data-defaut="http://localhost:8806" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:com-it-proto" data-depot="com-it-proto" data-env-actif="proto" checked> Actif</label></td></tr><tr><td class="nowrap">Développement</td><td data-titre="Adresse"><input type="url" class="input" name="dev:com-it-proto" data-adresse="com-it-proto" data-env="dev" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:com-it-proto" data-depot="com-it-proto" data-env-actif="dev" checked> Actif</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Adresse"><input type="url" class="input" name="uat:com-it-proto" data-adresse="com-it-proto" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:com-it-proto" data-depot="com-it-proto" data-env-actif="uat" checked> Actif</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Adresse"><input type="url" class="input" name="prod:com-it-proto" data-adresse="com-it-proto" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:com-it-proto" data-depot="com-it-proto" data-env-actif="prod" checked> Actif</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Enregistrer</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">COM&#x27;IT, l&#x27;application où chaque équipe écrit et envoie ses campagnes de communication, revue avec un assistant de rédaction : rédaction depuis les champs du modèle, revue du texte, traduction, lecture dans sa langue.</p><nav class="tabs" aria-label="Com&#x27;it"><a href="comit.html">Résumé</a><details class="menu-local onglets-groupe"><summary>Spécifications</summary><div class="menu-local-liste" role="menu"><a href="comit-besoin.html">Besoin</a><a href="comit-ateliers.html">Ateliers</a><a href="comit-specs.html">Specs fonctionnelles</a><a href="comit-ksi.html">Indicateurs clés de succès</a><a href="comit-changement.html">Conduite du changement</a></div></details><a href="comit-exigences.html">Exigences</a><a href="comit-livraisons.html" class="active">Livraisons</a><!--hub:reserve--><a href="comit-usage.html">Usage IA</a><!--/hub:reserve--><!--hub:release-tab--><a href="comit-release.html">Release</a><!--/hub:release-tab--></nav><h2>Com&#x27;it Proto</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-com-it-proto" id="filtre-com-it-proto-metier" checked><label for="filtre-com-it-proto-metier">Métier <span class="nombre">2</span></label><input type="radio" class="filtre-technique" name="filtre-com-it-proto" id="filtre-com-it-proto-technique"><label for="filtre-com-it-proto-technique">Technique <span class="nombre">10</span></label><input type="radio" class="filtre-tout" name="filtre-com-it-proto" id="filtre-com-it-proto-tout"><label for="filtre-com-it-proto-tout">Tout <span class="nombre">12</span></label><ul class="chrono"><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 12</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 11</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">2 exigence(s) livrée(s) : <a href="comit-exigences.html#EX-050" title="que chaque page réponde aussi vite avec des centaines de campagnes et tout l&#x27;annuaire de la banque qu&#x27;avec la démonstration, et que l&#x27;assistant demande au modèle toutes les langues ou toutes les sections d&#x27;un coup, sans bloquer les autres auteurs pendant qu&#x27;il répond">EX-050</a>, <a href="comit-exigences.html#EX-051" title="parcourir mes campagnes en cours et leur historique par pages de cinquante, la plus récemment modifiée d&#x27;abord">EX-051</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 10</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 9</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">La fiche de santé que lit IA Project Hub</div>
+    <ul><li>/health/info répond la version, l&#x27;environnement et l&#x27;heure de démarrage : IA Project Hub voit ce prototype En service, comme une implémentation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 8</span>2 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 7</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="comit-exigences.html#EX-049" title="voir les dates et heures de l&#x27;application à l&#x27;heure de Paris sur le serveur de la banque, heure d&#x27;été comprise, sans rien à régler chez l&#x27;intégrateur">EX-049</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 6</span>28 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 5</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 4</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 3</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 2</span>22 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 1</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">47 exigence(s) livrée(s) : <a href="comit-exigences.html#EX-001" title="entrer dans COM&#x27;IT par l&#x27;authentification unique de la banque et n&#x27;y voir que les produits et les campagnes de mon rôle">EX-001</a>, <a href="comit-exigences.html#EX-002" title="passer d&#x27;une personne fictive à l&#x27;autre depuis le menu du compte (View as)">EX-002</a>, <a href="comit-exigences.html#EX-003" title="voir sur l&#x27;accueil mes campagnes en cours d&#x27;écriture, en attente d&#x27;approbation, planifiées et envoyées, et reprendre une campagne à l&#x27;étape où je l&#x27;ai laissée">EX-003</a>, <a href="comit-exigences.html#EX-005" title="voir dans le menu Actions le nombre de choses qui attendent mon geste (approbation à donner, campagne renvoyée, textes de l&#x27;assistant à relire) et les ouvrir">EX-005</a>, <a href="comit-exigences.html#EX-006" title="décrire en une phrase ce que je veux communiquer et recevoir le type de campagne proposé par l&#x27;assistant, avec la raison">EX-006</a>, <a href="comit-exigences.html#EX-007" title="créer la campagne sur un produit que je gère, avec son nom, son type de campagne et son type de communication">EX-007</a>, <a href="comit-exigences.html#EX-008" title="être averti quand le contenu ne correspond plus au type de campagne choisi, et changer de type d&#x27;un geste">EX-008</a>, <a href="comit-exigences.html#EX-009" title="parcourir les six étapes d&#x27;une campagne (Definition, Content, Audience, Scheduler, Approval, Summary) et revenir à une étape déjà faite">EX-009</a>, <a href="comit-exigences.html#EX-010" title="demander à l&#x27;assistant d&#x27;écrire tout le message depuis les champs du modèle (date, ce qui change, ce que ça apporte, les limites) et le contexte d&#x27;écriture du produit">EX-010</a>, <a href="comit-exigences.html#EX-011" title="voir chaque proposition de l&#x27;assistant à côté du texte, l&#x27;accepter, la refuser ou la modifier avant de l&#x27;accepter">EX-011</a>, <a href="comit-exigences.html#EX-012" title="demander la revue d&#x27;une section ou de tout le texte : jargon expliqué pour mes lecteurs, mots à éviter remplacés, formulation vague précisée, phrases longues coupées, avant et après côte à côte">EX-012</a>, <a href="comit-exigences.html#EX-013" title="voir comment un lecteur hors de l&#x27;équipe lira mon message (ce qu&#x27;il risque de ne pas comprendre)">EX-013</a>, <a href="comit-exigences.html#EX-014" title="voir d&#x27;où vient chaque texte (écrit par moi, rédigé, revu ou traduit par l&#x27;assistant) et ce que j&#x27;ai déjà relu">EX-014</a>, <a href="comit-exigences.html#EX-015" title="choisir les langues du message, sa langue de référence et leur ordre, les quatre langues de travail du groupe étant signalées">EX-015</a>, <a href="comit-exigences.html#EX-016" title="écrire dans la langue de référence et faire traduire par l&#x27;assistant toutes les sections dans les autres langues">EX-016</a>, <a href="comit-exigences.html#EX-017" title="marquer comme lus les textes traduits d&#x27;une langue, l&#x27;envoi restant bloqué tant qu&#x27;ils ne le sont pas">EX-017</a>, <a href="comit-exigences.html#EX-018" title="être averti quand une langue n&#x27;est plus à jour parce que le texte de référence a changé depuis sa traduction, et la retraduire">EX-018</a>, <a href="comit-exigences.html#EX-019" title="que les noms propres du produit (application, équipe) ne soient jamais traduits">EX-019</a>, <a href="comit-exigences.html#EX-020" title="chercher une bannière validée par des mots-clés et la choisir dans la galerie publique ou celle de mon produit">EX-020</a>, <a href="comit-exigences.html#EX-021" title="décrire en phrases la mise en page voulue (bandeau, deux colonnes texte et image, encadré, bouton) et recevoir une mise en page faite des composants validés du produit">EX-021</a> et 27 autre(s)</p>
+  </div>
+</li></ul></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Relevé sur les dépôts le 11 décembre 2026</span>
+</div></footer>
+</body>
+</html>

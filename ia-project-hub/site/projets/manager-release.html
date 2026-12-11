@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Manager Portal - Release</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Accueil</a><!--hub:projets--><details><summary class="active">Projets</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html" class="active">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Référentiel</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Méthode</div><a href="../methodologie.html">La méthodologie</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">Usage IA</a><div class="appbar-menu-group">Données</div><a href="../donnees.html">Architecture des données</a><a href="../donnees-sources.html">Sources déclarées</a><div class="appbar-menu-group">Présentations</div><a href="../presentation/strategie.html?lang=fr">Stratégie 2027</a><a href="../presentation/presentation.html?lang=fr">Présentation de la méthode</a><a href="../presentation/onboarding.html?lang=fr">Onboarding PO</a><a href="../presentation/donnees.html?lang=fr">Présentation des données</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>Plus</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>Manager Portal</h1><!--statut:manager--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8808" data-adresse="manager-portal" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="manager-portal" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="manager-portal" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Modifier les liens" aria-label="Modifier les liens">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/manager">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Développement</td><td data-titre="Adresse"><input type="url" class="input" name="dev:manager-portal" data-adresse="manager-portal" data-env="dev" value="http://localhost:8808" data-defaut="http://localhost:8808" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:manager-portal" data-depot="manager-portal" data-env-actif="dev" checked> Actif</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Adresse"><input type="url" class="input" name="uat:manager-portal" data-adresse="manager-portal" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:manager-portal" data-depot="manager-portal" data-env-actif="uat" checked> Actif</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Adresse"><input type="url" class="input" name="prod:manager-portal" data-adresse="manager-portal" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:manager-portal" data-depot="manager-portal" data-env-actif="prod" checked> Actif</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Enregistrer</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">Ce que chacun a à faire dans toutes les applications, au même endroit, avec les échéances.</p><nav class="tabs" aria-label="Manager Portal"><a href="manager.html">Résumé</a><details class="menu-local onglets-groupe"><summary>Spécifications</summary><div class="menu-local-liste" role="menu"><a href="manager-besoin.html">Besoin</a><a href="manager-ksi.html">Indicateurs clés de succès</a><a href="manager-changement.html">Conduite du changement</a></div></details><a href="manager-exigences.html">Exigences</a><a href="manager-livraisons.html">Livraisons</a><a href="manager-architecture.html">Architecture</a><!--hub:reserve--><a href="manager-usage.html">Usage IA</a><!--/hub:reserve--><!--hub:release-tab--><a href="manager-release.html" class="active">Release</a><!--/hub:release-tab--></nav><!--hub:release:manager--><div class="card muted">Servie par l'application, au tech admin.</div><!--/hub:release-->
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Relevé sur les dépôts le 11 décembre 2026</span>
+</div></footer>
+</body>
+</html>

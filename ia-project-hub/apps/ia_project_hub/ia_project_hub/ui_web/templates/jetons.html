@@ -1,0 +1,45 @@
+{# Les jetons personnels, écran du tech admin (24/11/2026, Bruno : Cockpit envoie le zip et demande le dev tout seul, à
+   son nom). Un jeton se montre une seule fois, juste après sa création : le hub n'en garde que l'empreinte. Chacun crée
+   les siens ; un tech admin révoque n'importe lequel. #}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Jetons personnels') }}</h1></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+{% if nouveau %}
+<div class="card jeton-nouveau">
+  <h2>{{ t(langue, 'Jeton créé : %s')|format(nouveau_nom) }}</h2>
+  <p>{{ t(langue, "Copier ce jeton maintenant : il ne sera plus jamais montré. Le hub n'en garde que l'empreinte.") }}</p>
+  <p><span class="code" data-jeton>{{ nouveau }}</span></p>
+  <p class="small muted">{{ t(langue, "Sur le poste, dans Cockpit : touche h (hub), puis a pour l'adresse du hub et j pour coller ce jeton, v pour le vérifier. Cockpit le garde dans sa configuration, hors de tout dépôt, et ne l'affiche jamais.") }}</p>
+</div>
+{% endif %}
+<p class="lead">{{ t(langue, "Un jeton personnel permet à un outil du poste (Cockpit) de déposer des zips et de les demander en dev à votre nom, sans navigateur : l'audit et les logs sont ceux d'un dépôt fait à la main, marqués « via Cockpit ».") }}</p>
+<div class="grid grid-2-1">
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ tn(langue, '%d jeton(s)', jetons|length) }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Jeton') }}</th><th>{{ t(langue, 'Personne') }}</th><th>{{ t(langue, 'Créé le') }}</th><th>{{ t(langue, 'Dernier usage') }}</th><th>{{ t(langue, 'État') }}</th><th></th></tr></thead>
+    <tbody>{% for x in jetons %}
+      <tr><td><strong>{{ x.libelle }}</strong><br><span class="code small">{{ x.debut }}...</span></td>
+        <td class="small">{{ x.nom }}<br><span class="code">{{ x.login }}</span></td>
+        <td class="nowrap small">{{ x.cree }}</td>
+        <td class="nowrap small">{{ x.utilise or '-' }}</td>
+        <td class="small">{% if x.revoque %}<span class="badge badge-neutral">{{ t(langue, 'Révoqué') }}</span><br><span class="muted">{{ t(langue, 'le %s par %s')|format(x.revoque, x.revoque_par) }}</span>{% else %}<span class="badge badge-success">{{ t(langue, 'Actif') }}</span>{% endif %}</td>
+        <td class="right nowrap">{% if not x.revoque %}<form method="post" action="{{ base }}/admin/jetons/{{ x.id }}/revoquer">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button type="submit" class="btn btn-danger btn-sm"
+            data-confirm-title="{{ t(langue, 'Révoquer %s ?')|format(x.libelle) }}"
+            data-confirm="{{ t(langue, "L'outil qui le présente sera refusé.") }}"
+            data-confirm-ok="{{ t(langue, 'Révoquer') }}">{{ t(langue, 'Révoquer') }}</button></form>{% endif %}</td></tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">{{ t(langue, 'Aucun jeton.') }}</td></tr>
+    {% endfor %}</tbody></table></div>
+</div>
+<form method="post" action="{{ base }}/admin/jetons" class="card form-section">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <h2>{{ t(langue, 'Créer un jeton') }}</h2>
+  <label class="field"><span class="field-required">{{ t(langue, 'Nom du jeton') }}</span>
+    <input class="input" name="libelle" maxlength="80" autocomplete="off" required placeholder="{{ t(langue, 'Cockpit du Mac') }}"></label>
+  <p class="small muted">{{ t(langue, 'Le jeton agit à votre nom (%s), avec vos droits de tech admin.')|format(moi) }}</p>
+  <div class="form-actions"><button type="submit" class="btn">{{ t(langue, 'Créer le jeton') }}</button></div>
+</form>
+</div>

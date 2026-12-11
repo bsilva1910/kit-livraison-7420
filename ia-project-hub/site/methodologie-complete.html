@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Méthodologie - version complète</title>
+<link rel="icon" href="assets/favicon.svg?v=646e212f">
+<script src="assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="assets/hub.css?v=8d0ecc24">
+<script src="assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="index.html">
+    <img src="assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='assets/logo.svg'">
+    <img src="assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="index.html">Accueil</a><!--hub:projets--><details><summary>Projets</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary class="active">Référentiel</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Méthode</div><a href="methodologie.html" class="active">La méthodologie</a><a href="architecture.html">Architecture</a><a href="design-system.html">Design system</a><a href="usage-ia.html">Usage IA</a><div class="appbar-menu-group">Données</div><a href="donnees.html">Architecture des données</a><a href="donnees-sources.html">Sources déclarées</a><div class="appbar-menu-group">Présentations</div><a href="presentation/strategie.html?lang=fr">Stratégie 2027</a><a href="presentation/presentation.html?lang=fr">Présentation de la méthode</a><a href="presentation/onboarding.html?lang=fr">Onboarding PO</a><a href="presentation/donnees.html?lang=fr">Présentation des données</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>Plus</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<h1>AI Product Engineering Methodology — Version 2.0</h1><nav class="segmented niveaux" aria-label="Niveau de détail"><a href="methodologie.html">Vue d'ensemble</a><a href="methodologie-complete.html" class="active">Version complète</a></nav><div class="methodo"><nav class="card sommaire"><ul><li class="t3"><a href="#1-objet">1. Objet</a></li><li class="t3"><a href="#2-philosophie-fondamentale">2. Philosophie fondamentale</a></li><li class="t3"><a href="#3-principe-fondateur">3. Principe fondateur</a></li><li class="t3"><a href="#4-ne-pas-industrialiser-lincertitude">4. Ne pas industrialiser l'incertitude</a></li><li class="t3"><a href="#5-pourquoi-litération-est-obligatoire">5. Pourquoi l'itération est obligatoire</a></li><li class="t3"><a href="#6-recueil-des-exigences-par-concrétisation-progressive">6. Recueil des exigences par concrétisation progressive</a></li><li class="t3"><a href="#7-le-principe-daffinage-des-exigences">7. Le principe d'affinage des exigences</a></li><li class="t3"><a href="#8-le-principe-du-pourquoi-itératif">8. Le principe du « pourquoi » itératif</a></li><li class="t3"><a href="#9-la-méthodologie-complète">9. La méthodologie complète</a></li><li class="t2"><a href="#phase-0-préparer">PHASE 0 — PRÉPARER</a></li><li class="t2"><a href="#phase-1-découvrir">PHASE 1 — DÉCOUVRIR</a></li><li class="t3"><a href="#10-résultat-métier">10. Résultat métier</a></li><li class="t3"><a href="#11-chaîne-de-valeur">11. Chaîne de valeur</a></li><li class="t3"><a href="#12-personas-initiaux">12. Personas initiaux</a></li><li class="t3"><a href="#13-découverte-initiale-des-données">13. Découverte initiale des données</a></li><li class="t3"><a href="#14-règles-métier-initiales">14. Règles métier initiales</a></li><li class="t3"><a href="#15-cas-réels-initiaux">15. Cas réels initiaux</a></li><li class="t2"><a href="#phase-2-structurer">PHASE 2 — STRUCTURER</a></li><li class="t3"><a href="#16-résultat-de-latelier-humain">16. Résultat de l'atelier humain</a></li><li class="t3"><a href="#17-modèle-produit-ia">17. Modèle produit IA</a></li><li class="t3"><a href="#18-modèle-de-statut-des-exigences">18. Modèle de statut des exigences</a></li><li class="t2"><a href="#phase-3-prototyper">PHASE 3 — PROTOTYPER</a></li><li class="t3"><a href="#19-objectifs-du-prototype">19. Objectifs du prototype</a></li><li class="t3"><a href="#20-fidélité-du-prototype">20. Fidélité du prototype</a></li><li class="t2"><a href="#phase-4-affinage-des-exigences-piloté-par-le-prototype">PHASE 4 — AFFINAGE DES EXIGENCES PILOTÉ PAR LE PROTOTYPE</a></li><li class="t3"><a href="#21-questions-de-revue-pour-les-participants">21. Questions de revue pour les participants</a></li><li class="t3"><a href="#22-ne-pas-demander-seulement-est-ce-que-ça-vous-plaît">22. Ne pas demander seulement « Est-ce que ça vous plaît ? »</a></li><li class="t3"><a href="#23-classification-des-retours">23. Classification des retours</a></li><li class="t2"><a href="#phase-5-requalifier-le-modèle-produit">PHASE 5 — REQUALIFIER LE MODÈLE PRODUIT</a></li><li class="t3"><a href="#24-requalification-du-modèle">24. Requalification du modèle</a></li><li class="t3"><a href="#25-analyse-dimpact-des-changements">25. Analyse d'impact des changements</a></li><li class="t3"><a href="#26-spécification-de-référence">26. Spécification de référence</a></li><li class="t2"><a href="#phase-6-implémentation-légère">PHASE 6 — IMPLÉMENTATION LÉGÈRE</a></li><li class="t3"><a href="#27-construction-dexploration">27. Construction d'exploration</a></li><li class="t3"><a href="#28-construction-de-validation">28. Construction de validation</a></li><li class="t3"><a href="#29-construction-de-production">29. Construction de production</a></li><li class="t3"><a href="#30-investissement-dingénierie-par-phase">30. Investissement d'ingénierie par phase</a></li><li class="t2"><a href="#phase-7-validation-métier">PHASE 7 — VALIDATION MÉTIER</a></li><li class="t3"><a href="#31-les-cas-réels-comme-tests-du-modèle">31. Les cas réels comme tests du modèle</a></li><li class="t3"><a href="#32-challenger-le-modèle-pas-seulement-lécran">32. Challenger le modèle, pas seulement l'écran</a></li><li class="t3"><a href="#33-rôle-de-lia-pendant-la-validation">33. Rôle de l'IA pendant la validation</a></li><li class="t2"><a href="#phase-8-jalon-de-stabilité-du-modèle">PHASE 8 — JALON DE STABILITÉ DU MODÈLE</a></li><li class="t3"><a href="#34-critères-de-stabilité">34. Critères de stabilité</a></li><li class="t3"><a href="#35-signal-de-stabilité">35. Signal de stabilité</a></li><li class="t3"><a href="#36-décision-du-jalon-de-stabilité-du-modèle">36. Décision du jalon de stabilité du modèle</a></li><li class="t2"><a href="#phase-9-gel-du-mvp">PHASE 9 — GEL DU MVP</a></li><li class="t3"><a href="#37-priorisation-des-capacités">37. Priorisation des capacités</a></li><li class="t3"><a href="#38-contrat-mvp">38. Contrat MVP</a></li><li class="t2"><a href="#phase-10-construction-de-production">PHASE 10 — CONSTRUCTION DE PRODUCTION</a></li><li class="t3"><a href="#39-plan-type-dapplication-standard">39. Plan type d'application standard</a></li><li class="t3"><a href="#40-api-de-capacités">40. API de capacités</a></li><li class="t2"><a href="#phase-11-valider-et-livrer">PHASE 11 — VALIDER ET LIVRER</a></li><li class="t2"><a href="#phase-12-itérer">PHASE 12 — ITÉRER</a></li><li class="t3"><a href="#41-guide-de-préparation-des-participants">41. Guide de préparation des participants</a></li><li class="t3"><a href="#42-ce-que-nous-attendons-des-participants">42. Ce que nous attendons des participants</a></li><li class="t3"><a href="#43-ce-que-les-participants-nont-pas-à-décider">43. Ce que les participants n'ont pas à décider</a></li><li class="t3"><a href="#44-concepts-clés-pour-les-participants">44. Concepts clés pour les participants</a></li><li class="t3"><a href="#45-comportement-en-atelier">45. Comportement en atelier</a></li><li class="t3"><a href="#46-règles-de-lanimateur">46. Règles de l'animateur</a></li><li class="t3"><a href="#47-copilote-ia-de-lanimateur">47. Copilote IA de l'animateur</a></li><li class="t3"><a href="#48-livrables-de-latelier">48. Livrables de l'atelier</a></li><li class="t3"><a href="#49-modèle-de-journal-des-changements">49. Modèle de journal des changements</a></li><li class="t3"><a href="#50-traçabilité">50. Traçabilité</a></li><li class="t3"><a href="#51-hiérarchie-des-artefacts-produit">51. Hiérarchie des artefacts produit</a></li><li class="t3"><a href="#52-artefacts-de-travail-et-artefacts-de-production">52. Artefacts de travail et artefacts de production</a></li><li class="t3"><a href="#53-boucle-de-livraison-cible">53. Boucle de livraison cible</a></li><li class="t3"><a href="#54-pourquoi-lia-change-léconomie">54. Pourquoi l'IA change l'économie</a></li><li class="t3"><a href="#55-indicateurs-de-succès-de-la-méthodologie">55. Indicateurs de succès de la méthodologie</a></li><li class="t3"><a href="#56-principes-clés-de-la-méthodologie">56. Principes clés de la méthodologie</a></li><li class="t3"><a href="#57-synthèse">57. Synthèse</a></li></ul></nav><div class="card doc-corps"><h3 id="1-objet">1. Objet</h3><p>L'AI Product Engineering Methodology est conçue pour raccourcir radicalement le chemin entre un problème métier et un produit opérationnel.</p><p>Son objectif n'est pas simplement d'utiliser l'IA pour développer du logiciel plus vite.</p><p>Son objectif est de réduire le coût et le délai pour :</p><ul><li>comprendre le besoin métier ;</li><li>clarifier les exigences incomplètes ;</li><li>hypothèses de test ;</li><li>challenger le modèle produit ;</li><li>concevoir l'expérience ;</li><li>développer la solution ;</li><li>valider que le produit livré résout réellement le problème métier.</li></ul><p>La méthodologie utilise l'IA tout au long du cycle de vie du produit pour transformer progressivement la connaissance métier en :</p><p>Business Model → Prototype → Validated Product Model → MVP → Production Software</p><h3 id="2-philosophie-fondamentale">2. Philosophie fondamentale</h3><p>La livraison traditionnelle suppose souvent que les exigences peuvent être suffisamment comprises avant que le produit soit montré aux utilisateurs.</p><p>En pratique, de nombreuses exigences métier restent implicites tant que les utilisateurs ne peuvent pas réagir à quelque chose de tangible.</p><p>Par conséquent :</p><p>La première expression d'une exigence ne doit jamais être considérée comme l'exigence définitive.</p><p>Les premières exigences sont des hypothèses à clarifier progressivement par la discussion, les exemples, les prototypes et le logiciel opérationnel.</p><p>La méthodologie permet volontairement plusieurs boucles de retour courtes avant la stabilisation du modèle produit.</p><h3 id="3-principe-fondateur">3. Principe fondateur</h3><p>Prototype Early. Learn Fast. Stabilise the Model. Productionise Only What Is Understood.</p><p>L'IA rend les prototypes et les implémentations légères suffisamment peu coûteux pour les utiliser comme outils de recueil des exigences.</p><p>L'objectif du logiciel produit tôt n'est donc pas nécessairement de devenir un logiciel de production.</p><p>Son premier objectif peut simplement être d'aider les utilisateurs à comprendre et à exprimer ce dont ils ont réellement besoin.</p><h3 id="4-ne-pas-industrialiser-lincertitude">4. Ne pas industrialiser l'incertitude</h3><p>L'une des règles centrales de cette méthodologie est :</p><p>Ne pas industrialiser l'incertitude.</p><p>Lorsque des éléments importants sont encore instables, tels que :</p><ul><li>personas ;</li><li>périmètres ;</li><li>objets métier ;</li><li>responsabilités ;</li><li>règles métier ;</li><li>parcours ;</li><li>propriété des données ;</li><li>frontières d'intégration ;</li></ul><p>l'implémentation doit rester volontairement légère.</p><p>L'ingénierie de production ne commence que lorsque le modèle sous-jacent a atteint une stabilité suffisante.</p><h3 id="5-pourquoi-litération-est-obligatoire">5. Pourquoi l'itération est obligatoire</h3><p>Les utilisateurs expriment rarement des exigences complètes lors du premier atelier.</p><p>Ils mélangent souvent :</p><ul><li>besoins ;</li><li>préférences ;</li><li>processus actuel ;</li><li>applications existantes ;</li><li>solutions proposées ;</li><li>idées d'interface ;</li><li>rôles organisationnels ;</li><li>périmètre des données ;</li><li>permissions ;</li><li>règles métier.</li></ul><p>Cette ambiguïté est normale.</p><p>La méthodologie doit donc permettre plusieurs cycles de clarification.</p><p>Une évolution typique peut être :</p><pre>Énoncé initial
+↓
+Première interprétation
+↓
+Prototype
+↓
+Réaction de l&#x27;utilisateur
+↓
+Besoin sous-jacent découvert
+↓
+Modèle corrigé
+↓
+Nouveau prototype
+↓
+Clarification supplémentaire</pre><p>Ce n'est pas du travail refait.</p><p>C'est un apprentissage structuré.</p><h3 id="6-recueil-des-exigences-par-concrétisation-progressive">6. Recueil des exigences par concrétisation progressive</h3><p>La méthodologie utilise des artefacts de plus en plus concrets pour améliorer la qualité des exigences.</p><p>La séquence est :</p><pre>Conversation
+↓
+Modèle métier structuré
+↓
+Maquette
+↓
+Prototype interactif
+↓
+Implémentation fonctionnelle légère
+↓
+Cas métier réels
+↓
+Modèle produit stable</pre><p>Chaque niveau de concrétisation supplémentaire permet aux utilisateurs de découvrir des problèmes qu'ils ne pouvaient pas formuler auparavant.</p><h3 id="7-le-principe-daffinage-des-exigences">7. Le principe d'affinage des exigences</h3><p>Chaque fois qu'un participant demande quelque chose, la première formulation doit être considérée comme une Observed Request, et non immédiatement comme une exigence.</p><p>Exemple :</p><p>« Il nous faut un tableau. »</p><p>Le facilitateur doit déterminer le besoin sous-jacent.</p><p>Exploration possible :</p><pre>Demande observée :
+Il nous faut un tableau.
+
+Pourquoi ?
+J&#x27;ai 300 contrats.
+
+Pourquoi la vue actuelle ne suffit-elle pas ?
+Je ne peux pas les comparer rapidement.
+
+Que devez-vous faire ?
+Trier, filtrer et repérer les exceptions.
+
+Exigence sous-jacente :
+Analyser efficacement un portefeuille volumineux.
+
+Solution possible :
+Grille de données / tableau.</pre><p>L'exigence est la capacité à analyser efficacement le portefeuille.</p><p>Le tableau est une implémentation.</p><h3 id="8-le-principe-du-pourquoi-itératif">8. Le principe du « pourquoi » itératif</h3><p>La méthodologie adapte la logique des « 5 pourquoi / 7 pourquoi ».</p><p>Pour chaque exigence ou réaction significative, explorer de façon répétée :</p><ul><li>Pourquoi ?</li><li>Pour qui ?</li><li>Dans quelle situation ?</li><li>Quelle décision cela permet-il de prendre ?</li><li>Que se passe-t-il ensuite ?</li><li>Et si cela manque ?</li><li>Que se passe-t-il en cas d'exception ?</li></ul><p>L'objectif n'est pas nécessairement de demander « pourquoi » sept fois au sens littéral.</p><p>L'objectif est de passer de :</p><p>solution exprimée</p><p>vers :</p><p>résultat métier sous-jacent.</p><h3 id="9-la-méthodologie-complète">9. La méthodologie complète</h3><p>La méthodologie comprend les phases suivantes :</p><pre>0. PRÉPARER
+
+1. DÉCOUVRIR
+
+2. STRUCTURER
+
+3. PROTOTYPER
+
+4. AFFINER LES EXIGENCES
+
+5. REQUALIFIER LE MODÈLE PRODUIT
+
+6. IMPLÉMENTATION LÉGÈRE
+
+7. VALIDATION MÉTIER
+
+8. PORTE DE STABILITÉ DU MODÈLE
+
+9. GEL DU MVP
+
+10. CONSTRUCTION DE PRODUCTION
+
+11. VALIDER ET LIVRER
+
+12. ITÉRER</pre><p>Plusieurs boucles peuvent avoir lieu entre les phases 3 et 7.</p><h2 id="phase-0-préparer">PHASE 0 — PRÉPARER</h2><h4>Objectif</h4><p>Donner à l'atelier suffisamment de contexte pour être productif sans concevoir prématurément la solution.</p><h4>Entrées</h4><p>Lorsqu'ils sont disponibles :</p><ul><li>documentation existante des processus ;</li><li>captures d'écran ;</li><li>applications existantes ;</li><li>procédures actuelles ;</li><li>systèmes sources ;</li><li>références réglementaires ;</li><li>tableurs ;</li><li>exemples de contrats/fichiers ;</li><li>irritants connus ;</li><li>cas historiques réels.</li></ul><h4>Rôle de l'IA</h4><p>L'IA peut analyser les éléments disponibles et préparer :</p><ul><li>terminologie ;</li><li>chaîne de valeur probable ;</li><li>personas possibles ;</li><li>systèmes connus ;</li><li>sources de données candidates ;</li><li>questions ;</li><li>ambiguïtés potentielles.</li></ul><p>Elles restent des hypothèses.</p><p>Statut :</p><p>TO CONFIRM</p><h4>Sortie</h4><p>Workshop Preparation Pack</p><h2 id="phase-1-découvrir">PHASE 1 — DÉCOUVRIR</h2><h4>Objectif</h4><p>Construire une première compréhension du problème métier.</p><p>L'objectif n'est pas l'exhaustivité.</p><p>L'objectif est de créer le premier modèle explicite qui puisse être challengé.</p><h3 id="10-résultat-métier">10. Résultat métier</h3><p>Demander :</p><ul><li>Pourquoi ce processus existe-t-il ?</li><li>Quel résultat doit-il produire ?</li><li>Qu'est-ce qui échoue aujourd'hui ?</li><li>Qu'est-ce qui prend trop de temps ?</li><li>Qu'est-ce qui est manuel ?</li><li>Qu'est-ce qui crée du risque ?</li><li>Qu'est-ce qui crée de la frustration ?</li><li>À quoi ressemblerait le succès ?</li></ul><p>Livrable :</p><p>Business Outcome Statement</p><h3 id="11-chaîne-de-valeur">11. Chaîne de valeur</h3><p>Décrire le processus de bout en bout indépendamment des frontières applicatives actuelles.</p><p>Modèle :</p><pre>Déclencheur
+↓
+Activité
+↓
+Décision
+↓
+Action
+↓
+Résultat</pre><p>Pour chaque étape, recueillir :</p><ul><li>persona ;</li><li>objectif ;</li><li>entrées ;</li><li>décision ;</li><li>règle ;</li><li>action ;</li><li>sortie.</li></ul><p>Les applications existantes ne définissent pas la frontière du processus.</p><h3 id="12-personas-initiaux">12. Personas initiaux</h3><p>Pour chaque type d'utilisateur, identifier :</p><ul><li>Qui ?</li><li>Objectif ?</li><li>Déclencheur ?</li><li>Tâches ?</li><li>Décisions ?</li><li>Information ?</li><li>Actions ?</li><li>Résultat ?</li></ul><p>À ce stade, les personas sont provisoires.</p><p>Il est acceptable d'avoir :</p><ul><li>deux personas appelées à n'en former plus qu'une ;</li><li>un persona se scinde ensuite en plusieurs ;</li><li>des rôles appelés à devenir des périmètres ;</li><li>des différences d'interface disparaissent ;</li><li>des permissions soient dissociées de la définition des personas.</li></ul><h3 id="13-découverte-initiale-des-données">13. Découverte initiale des données</h3><p>Identifier :</p><ul><li>information nécessaire ;</li><li>emplacement actuel ;</li><li>responsable ;</li><li>source de vérité ;</li><li>qualité ;</li><li>identifiant ;</li><li>la fréquence de rafraîchissement ;</li><li>mode d'accès.</li></ul><p>Ne pas encore concevoir les intégrations, sauf si c'est nécessaire à la compréhension.</p><h3 id="14-règles-métier-initiales">14. Règles métier initiales</h3><p>Formaliser explicitement les règles connues.</p><p>Structure recommandée :</p><pre>BR-001
+
+ÉTANT DONNÉ
+...
+
+QUAND
+...
+
+ALORS
+...</pre><p>Consigner également :</p><ul><li>responsable ;</li><li>source ;</li><li>exceptions ;</li><li>état de validation.</li></ul><h3 id="15-cas-réels-initiaux">15. Cas réels initiaux</h3><p>Recueillir des exemples réels.</p><p>Privilégier :</p><ul><li>cas nominal ;</li><li>cas difficile ;</li><li>cas incomplet ;</li><li>cas limite ;</li><li>échec passé.</li></ul><p>Ils serviront ensuite à tester à la fois le modèle et le logiciel.</p><h2 id="phase-2-structurer">PHASE 2 — STRUCTURER</h2><h4>Objectif</h4><p>Transformer la discussion brute en modèle structuré.</p><p>L'IA produit deux artefacts différents.</p><h3 id="16-résultat-de-latelier-humain">16. Résultat de l'atelier humain</h3><p>Public :</p><p>Participants métier.</p><p>Objectif :</p><p>Validation.</p><p>Structure :</p><ul><li>résultat métier ;</li><li>chaîne de valeur ;</li><li>personas ;</li><li>capacités principales ;</li><li>règles ;</li><li>sources de données ;</li><li>décisions ;</li><li>questions ouvertes ;</li><li>périmètre proposé.</li></ul><p>Le garder court et compréhensible.</p><h3 id="17-modèle-produit-ia">17. Modèle produit IA</h3><p>Public :</p><p>IA, Produit, Design, Architecture et Ingénierie.</p><p>Contient des objets structurés :</p><pre>Résultat métier
+Chaînes de valeur
+Personas
+Périmètres
+Capacités
+Règles métier
+Entités de données
+Sources
+Parcours
+Cas de test
+Questions ouvertes</pre><p>Chaque objet possède :</p><ul><li>identifiant ;</li><li>statut ;</li><li>source ;</li><li>niveau de confiance ;</li><li>dépendances ;</li><li>traçabilité.</li></ul><h3 id="18-modèle-de-statut-des-exigences">18. Modèle de statut des exigences</h3><p>Toute information doit être classée.</p><h4>CONFIRMED</h4><p>Explicitement validé.</p><h4>TO CONFIRM</h4><p>Discuté mais non résolu.</p><h4>INFERRED</h4><p>Déduit des informations disponibles.</p><h4>OBSERVED REQUEST</h4><p>Demande directe exprimée par un participant avant requalification.</p><h4>SOLUTION IDEA</h4><p>Implémentation possible proposée par un participant.</p><h4>AI PROPOSAL</h4><p>Suggéré par l'IA.</p><h4>LATER</h4><p>Périmètre futur potentiel.</p><h4>OUT</h4><p>Explicitement exclu.</p><p>L'IA ne doit jamais promouvoir silencieusement un statut non confirmé en CONFIRMED.</p><h2 id="phase-3-prototyper">PHASE 3 — PROTOTYPER</h2><h4>Objectif</h4><p>Créer quelque chose de tangible le plus tôt possible.</p><p>Le prototype n'est pas un simple artefact de design visuel.</p><p>C'est un instrument de compréhension du métier.</p><h3 id="19-objectifs-du-prototype">19. Objectifs du prototype</h3><p>Le prototype doit aider les participants à répondre à :</p><ul><li>Est-ce vraiment mon travail ?</li><li>Est-ce mon périmètre ?</li><li>Est-ce la bonne information ?</li><li>Manque-t-il quelque chose ?</li><li>Est-ce que je comprends quelle action entreprendre ?</li><li>Cela représente-t-il le processus réel ?</li><li>Que se passe-t-il dans les cas d'exception ?</li><li>Cet objet métier est-il correctement modélisé ?</li></ul><h3 id="20-fidélité-du-prototype">20. Fidélité du prototype</h3><p>Le prototype ne doit être détaillé qu'autant que nécessaire pour susciter des retours utiles.</p><p>Éviter d'investir lourdement dans :</p><ul><li>la finition visuelle ;</li><li>design au pixel près ;</li><li>systèmes de composants étendus ;</li><li>des animations superflues.</li></ul><p>Prioriser :</p><ul><li>des informations réalistes ;</li><li>des exemples réalistes ;</li><li>processus correct ;</li><li>états différents ;</li><li>des cas limites réalistes.</li></ul><h2 id="phase-4-affinage-des-exigences-piloté-par-le-prototype">PHASE 4 — AFFINAGE DES EXIGENCES PILOTÉ PAR LE PROTOTYPE</h2><h4>Objectif</h4><p>Utiliser les réactions des participants pour découvrir de meilleures exigences.</p><p>C'est une composante formelle de la méthodologie.</p><p>Ce n'est pas simplement une revue d'interface.</p><h3 id="21-questions-de-revue-pour-les-participants">21. Questions de revue pour les participants</h3><p>Pour chaque parcours ou écran, demander :</p><h4>Objectif</h4><p>Pouvez-vous accomplir ce dont vous avez besoin ?</p><h4>Déclencheur</h4><p>Pourquoi arriveriez-vous ici ?</p><h4>Information</h4><p>Disposez-vous des informations nécessaires pour agir ?</p><h4>Décision</h4><p>Quelle décision êtes-vous censé prendre ?</p><h4>Action</h4><p>Pouvez-vous effectuer l'action suivante ?</p><h4>Responsabilité</h4><p>Est-ce vraiment de votre responsabilité ?</p><h4>Périmètre</h4><p>Voyez-vous le bon périmètre ?</p><h4>Règle métier</h4><p>Qu'est-ce qui détermine ce qui doit se passer ?</p><h4>Exception</h4><p>Que se passe-t-il dans un cas non standard ?</p><h4>Résultat</h4><p>Comment savez-vous que le travail est terminé ?</p><h3 id="22-ne-pas-demander-seulement-est-ce-que-ça-vous-plaît">22. Ne pas demander seulement « Est-ce que ça vous plaît ? »</h3><p>La préférence visuelle est secondaire.</p><p>Les commentaires utiles portent sur les comportements.</p><p>Remplacer :</p><p>« Je n'aime pas cet écran. »</p><p>par :</p><p>« Je n'arrive pas à comprendre quel élément requiert mon attention. »</p><p>Remplacer :</p><p>« J'ai besoin d'un autre tableau de bord. »</p><p>par :</p><p>« J'ai besoin de comparer le statut entre mes régions. »</p><h3 id="23-classification-des-retours">23. Classification des retours</h3><p>L'IA ou le facilitateur classe chaque retour.</p><p>Catégories possibles :</p><h4>UI_CHANGE</h4><p>Présentation uniquement.</p><h4>JOURNEY_CHANGE</h4><p>Changements de workflow ou de séquence.</p><h4>PERSONA_CHANGE</h4><p>Changements de définition des utilisateurs.</p><h4>SCOPE_CHANGE</h4><p>Changements de périmètre de données ou métier.</p><h4>BUSINESS_RULE_CHANGE</h4><p>Changements de logique comportementale.</p><h4>DATA_MODEL_CHANGE</h4><p>Changements d'objets ou de relations métier.</p><h4>DATA_REQUIREMENT_CHANGE</h4><p>Nouvelle information requise.</p><h4>INTEGRATION_CHANGE</h4><p>Changements d'interaction entre systèmes.</p><h4>PERMISSION_CHANGE</h4><p>Changements d'autorisation.</p><h4>NEW_CAPABILITY</h4><p>Besoin fonctionnel non identifié jusque-là.</p><p>Ce classement est essentiel.</p><p>Une correction du modèle de domaine ne doit pas être traitée comme une modification cosmétique d'écran.</p><h2 id="phase-5-requalifier-le-modèle-produit">PHASE 5 — REQUALIFIER LE MODÈLE PRODUIT</h2><h4>Objectif</h4><p>Mettre à jour le Product Model après les retours sur le prototype.</p><p>Le design ne change pas simplement.</p><p>Le modèle sous-jacent est reconsidéré.</p><h3 id="24-requalification-du-modèle">24. Requalification du modèle</h3><p>Pour chaque retour important, demander :</p><ul><li>Cela change-t-il le persona ?</li><li>Cela change-t-il seulement le périmètre ?</li><li>Est-ce vraiment une permission ?</li><li>Est-ce un nouvel objet ?</li><li>Est-ce une nouvelle relation ?</li><li>Est-ce une règle métier ?</li><li>S'agit-il simplement d'une autre interface ?</li><li>Cela change-t-il la chaîne de valeur ?</li></ul><h3 id="25-analyse-dimpact-des-changements">25. Analyse d'impact des changements</h3><p>Chaque changement structurel doit en identifier les impacts.</p><p>Exemple :</p><pre>DEC-021
+
+Avant :
+GOC / ROC / LOC considérés comme des personas distincts.
+
+Nouvelle décision :
+Même modèle de persona, avec des périmètres différents.
+
+Impacts :
+- navigation ;
+- autorisations ;
+- filtrage ;
+- cockpit ;
+- reporting ;
+- requêtes de données ;
+- cas de test.</pre><h3 id="26-spécification-de-référence">26. Spécification de référence</h3><p>Après chaque cycle d'affinage, le Product Model courant est consolidé dans la Reference Specification.</p><p>La Reference Specification devient la source de vérité courante.</p><p>Ordre de priorité :</p><pre>Spécification de référence
+&gt;
+Dernier Workshop Outcome validé
+&gt;
+Outcomes précédents
+&gt;
+Hypothèses du prototype
+&gt;
+Transcription brute</pre><p>Si des éléments antérieurs contredisent la Reference Specification courante, la Reference Specification prévaut.</p><h2 id="phase-6-implémentation-légère">PHASE 6 — IMPLÉMENTATION LÉGÈRE</h2><h4>Objectif</h4><p>Utiliser le logiciel opérationnel comme outil supplémentaire de recueil des exigences.</p><p>L'IA permet de commencer l'implémentation avant que l'ensemble des exigences ne soit figé.</p><p>Cette implémentation reste toutefois volontairement légère.</p><h3 id="27-construction-dexploration">27. Construction d'exploration</h3><p>La première implémentation fonctionnelle est une Exploration Build.</p><p>Elle peut utiliser :</p><ul><li>données simulées ;</li><li>état local ;</li><li>des API simulées ;</li><li>une authentification simplifiée ;</li><li>logique métier partielle ;</li><li>des composants temporaires ;</li><li>intégration incomplète ;</li><li>code jetable.</li></ul><p>Son but est :</p><p>Rendre le produit suffisamment réaliste pour que les utilisateurs puissent découvrir les exigences manquantes.</p><p>Definition of Done :</p><p>Les utilisateurs peuvent effectuer et challenger des parcours représentatifs.</p><p>Et non :</p><p>Prêt pour la production.</p><h3 id="28-construction-de-validation">28. Construction de validation</h3><p>Après un ou plusieurs cycles, produire une Validation Build.</p><p>Il doit comprendre :</p><ul><li>un modèle de domaine représentatif ;</li><li>des jeux de données réalistes ;</li><li>règles métier clés ;</li><li>principaux parcours utilisateur ;</li><li>cas limites ;</li><li>intégrations partielles ou simulées.</li></ul><p>Son but est de valider le modèle du MVP.</p><h3 id="29-construction-de-production">29. Construction de production</h3><p>L'ingénierie de production commence une fois le modèle suffisamment stable.</p><p>Il comprend :</p><ul><li>architecture de production ;</li><li>sécurité ;</li><li>IAM réel ;</li><li>API réelles ;</li><li>résilience des intégrations ;</li><li>observabilité ;</li><li>journalisation ;</li><li>persistance des données ;</li><li>performance ;</li><li>CI/CD ;</li><li>tests complets ;</li><li>support opérationnel.</li></ul><h3 id="30-investissement-dingénierie-par-phase">30. Investissement d'ingénierie par phase</h3><h4>Construction d'exploration</h4><p>Optimiser pour :</p><p>vitesse d'apprentissage</p><h4>Construction de validation</h4><p>Optimiser pour :</p><p>exactitude fonctionnelle</p><h4>Construction de production</h4><p>Optimiser pour :</p><p>qualité, sécurité, scalabilité et exploitabilité</p><p>Ne pas appliquer un investissement d'ingénierie de niveau production à un modèle métier qui pourrait être abandonné la semaine suivante.</p><h2 id="phase-7-validation-métier">PHASE 7 — VALIDATION MÉTIER</h2><h4>Objectif</h4><p>Tester le modèle et l'implémentation sur des cas métier réels.</p><h3 id="31-les-cas-réels-comme-tests-du-modèle">31. Les cas réels comme tests du modèle</h3><p>Chaque cas réel devient un test structuré.</p><p>Exemple :</p><pre>CASE-007
+
+Situation :
+Fournisseur avec deux relations contractuelles indépendantes.
+
+Comportement attendu :
+Deux univers contractuels.
+
+Conformité attendue :
+Calculée indépendamment.
+
+Contrôle attendu :
+Permanent Control cible le bon univers.</pre><p>Le but est de tester :</p><ul><li>modèle de domaine ;</li><li>workflow ;</li><li>UX ;</li><li>règles ;</li><li>logiciel.</li></ul><h3 id="32-challenger-le-modèle-pas-seulement-lécran">32. Challenger le modèle, pas seulement l'écran</h3><p>Pour chaque cas de test, demander :</p><ul><li>Le modèle peut-il représenter cela ?</li><li>Le bon persona est-il impliqué ?</li><li>Le périmètre se comporte-t-il correctement ?</li><li>Les relations nécessaires sont-elles disponibles ?</li><li>Les règles sont-elles correctes ?</li><li>L'utilisateur peut-il mener le processus à son terme ?</li><li>Le résultat est-il compréhensible ?</li></ul><h3 id="33-rôle-de-lia-pendant-la-validation">33. Rôle de l'IA pendant la validation</h3><p>L'IA doit :</p><ul><li>recueillir les retours ;</li><li>classer les changements ;</li><li>identifier les contradictions ;</li><li>mettre à jour les questions ouvertes ;</li><li>détecter les objets impactés ;</li><li>proposer des modifications de la spécification de référence ;</li><li>identifier les risques de régression ;</li><li>proposer de nouveaux cas de test.</li></ul><h2 id="phase-8-jalon-de-stabilité-du-modèle">PHASE 8 — JALON DE STABILITÉ DU MODÈLE</h2><h4>Objectif</h4><p>Déterminer si une implémentation exploratoire reste nécessaire ou si l'industrialisation peut commencer.</p><h3 id="34-critères-de-stabilité">34. Critères de stabilité</h3><p>Le modèle n'a pas besoin d'être parfait.</p><p>Mais les éléments suivants doivent être suffisamment stables :</p><h4>Résultat métier</h4><p>Stable.</p><h4>Chaîne de valeur</h4><p>Grandes étapes stables.</p><h4>Personas centraux</h4><p>Stable.</p><h4>Persona ou périmètre</h4><p>Clairement séparés.</p><h4>Objets métier centraux</h4><p>Stable.</p><h4>Relations</h4><p>Stable.</p><h4>Règles métier critiques</h4><p>Connues.</p><h4>Données critiques</h4><p>Connues.</p><h4>Principales sources de vérité</h4><p>Connues.</p><h4>Parcours principaux</h4><p>Stable.</p><h4>Périmètre du MVP</h4><p>Claire.</p><h4>Cas représentatifs</h4><p>Validé.</p><h3 id="35-signal-de-stabilité">35. Signal de stabilité</h3><p>Un indicateur utile :</p><p>Si plusieurs cycles de retours consécutifs produisent principalement :</p><ul><li>changements d'interface ;</li><li>des changements de formulation ;</li><li>changements mineurs de mise en page ;</li><li>de petits ajouts de données ;</li></ul><p>plutôt que :</p><ul><li>nouveaux personas ;</li><li>nouveaux objets métier ;</li><li>changements majeurs de workflow ;</li><li>nouvelles règles fondamentales ;</li></ul><p>le modèle approche de la stabilité.</p><h3 id="36-décision-du-jalon-de-stabilité-du-modèle">36. Décision du jalon de stabilité du modèle</h3><p>Résultats possibles :</p><h4>CONTINUE DISCOVERY</h4><p>Une ambiguïté structurelle majeure subsiste.</p><h4>CONTINUE LIGHT ITERATION</h4><p>Modèle globalement stable, mais les parcours clés doivent encore être testés.</p><h4>MVP READY</h4><p>Suffisamment stable pour le gel du MVP.</p><h2 id="phase-9-gel-du-mvp">PHASE 9 — GEL DU MVP</h2><h4>Objectif</h4><p>Définir exactement ce qui sera industrialisé.</p><h3 id="37-priorisation-des-capacités">37. Priorisation des capacités</h3><p>Chaque capacité est classée :</p><h4>MVP</h4><p>Nécessaire pour exécuter le processus cible.</p><h4>NEXT</h4><p>Important juste après le MVP.</p><h4>LATER</h4><p>Potentiel futur.</p><h4>OUT</h4><p>Exclusion explicite.</p><p>Test :</p><p>Si cette capacité est absente, le processus cible peut-il tout de même être exécuté avec succès ?</p><h3 id="38-contrat-mvp">38. Contrat MVP</h3><p>Le MVP Contract contient :</p><ul><li>résultat métier ;</li><li>chaîne de valeur ;</li><li>personas ;</li><li>périmètres ;</li><li>capacités ;</li><li>parcours ;</li><li>règles métier ;</li><li>modèle de données ;</li><li>contrats de source ;</li><li>API ;</li><li>permissions ;</li><li>UX ;</li><li>tests d'acceptation ;</li><li>exigences non fonctionnelles ;</li><li>hors périmètre ;</li><li>Definition of Done.</li></ul><p>Cela devient l'entrée formelle de l'ingénierie de production.</p><h2 id="phase-10-construction-de-production">PHASE 10 — CONSTRUCTION DE PRODUCTION</h2><h4>Objectif</h4><p>Transformer le Product Model validé en logiciel de qualité production.</p><h3 id="39-plan-type-dapplication-standard">39. Plan type d'application standard</h3><p>L'accélération de la production doit venir de la standardisation.</p><p>Définir une seule fois :</p><ul><li>architecture frontend ;</li><li>design system ;</li><li>standards d'API ;</li><li>authentification ;</li><li>autorisation ;</li><li>audit ;</li><li>journalisation ;</li><li>gestion des erreurs ;</li><li>supervision ;</li><li>secrets ;</li><li>passerelle LLM ;</li><li>CI/CD ;</li><li>tests ;</li><li>persistance ;</li><li>observabilité.</li></ul><p>L'IA doit utiliser ce modèle de référence plutôt que réinventer l'architecture à chaque projet.</p><h3 id="40-api-de-capacités">40. API de capacités</h3><p>Privilégier des capacités orientées métier.</p><p>Au lieu de concevoir autour des systèmes existants :</p><pre>SharePoint API
+Risk360 API
+PWise API</pre><p>Exposer les capacités métier lorsque c'est pertinent :</p><pre>getProvider()
+getContractualUniverse()
+getComplianceStatus()
+getObligations()
+getEvidence()
+createRemediation()</pre><p>L'implémentation peut orchestrer plusieurs systèmes sous-jacents.</p><h2 id="phase-11-valider-et-livrer">PHASE 11 — VALIDER ET LIVRER</h2><h4>Validation automatisée</h4><p>Inclure :</p><ul><li>tests unitaires ;</li><li>tests des règles ;</li><li>tests d'intégration ;</li><li>tests d'API ;</li><li>tests de non-régression ;</li><li>tests d'acceptation.</li></ul><h4>Validation métier</h4><p>Valider avec les mêmes scénarios réels recueillis pendant la discovery.</p><p>Cela boucle la traçabilité :</p><pre>Exemple métier
+↓
+Exigence
+↓
+Modèle
+↓
+Implémentation
+↓
+Test d&#x27;acceptation</pre><h2 id="phase-12-itérer">PHASE 12 — ITÉRER</h2><p>La production ne met pas fin à l'apprentissage.</p><p>L'usage réel peut faire émerger de nouveaux besoins.</p><p>La même méthodologie peut être réutilisée pour les évolutions :</p><pre>Observer
+↓
+Prototyper
+↓
+Affiner
+↓
+Mettre à jour le modèle produit
+↓
+Construire</pre><h3 id="41-guide-de-préparation-des-participants">41. Guide de préparation des participants</h3><p>Avant le premier atelier, chaque participant reçoit un guide court.</p><p>Son but est d'aider les participants à comprendre ce que l'on attend d'eux.</p><h3 id="42-ce-que-nous-attendons-des-participants">42. Ce que nous attendons des participants</h3><p>Les participants doivent se concentrer sur :</p><ul><li>ce qu'ils cherchent à accomplir ;</li><li>ce qui déclenche leur travail ;</li><li>de quelles informations ils ont besoin ;</li><li>quelles décisions ils prennent ;</li><li>quelles actions s'ensuivent ;</li><li>ce qui peut mal tourner ;</li><li>quelles exceptions existent ;</li><li>quels éléments de preuve sont nécessaires ;</li><li>ce que « terminé » signifie.</li></ul><p>Les exemples réels sont vivement encouragés.</p><h3 id="43-ce-que-les-participants-nont-pas-à-décider">43. Ce que les participants n'ont pas à décider</h3><p>Les participants n'ont pas besoin de savoir :</p><ul><li>quelle application doit stocker l'information ;</li><li>quelle API doit être créée ;</li><li>si la solution doit être une tuile, un tableau ou un tableau de bord ;</li><li>quelle technologie doit être utilisée.</li></ul><p>Ils peuvent suggérer des solutions.</p><p>Le facilitateur distinguera ces idées du besoin sous-jacent.</p><h3 id="44-concepts-clés-pour-les-participants">44. Concepts clés pour les participants</h3><h4>Persona</h4><p>Un type d'utilisateur ayant un objectif ou un comportement de travail distinct.</p><h4>Périmètre</h4><p>Le périmètre dont l'utilisateur a l'autorisation ou la responsabilité.</p><h4>Permission</h4><p>Ce que l'utilisateur est techniquement autorisé à faire.</p><h4>Exigence</h4><p>Ce que le produit doit permettre.</p><h4>Règle métier</h4><p>Logique qui détermine le comportement attendu.</p><h4>Idée de solution</h4><p>Une manière possible de satisfaire l'exigence.</p><h4>Données</h4><p>Informations requises.</p><h4>Source</h4><p>Où l'information se trouve actuellement.</p><p>On n'attend pas des participants qu'ils classent eux-mêmes tout correctement.</p><p>Le facilitateur et l'IA aident à réaliser ce classement.</p><h3 id="45-comportement-en-atelier">45. Comportement en atelier</h3><p>Les participants doivent se sentir autorisés à :</p><ul><li>changer d'avis ;</li><li>remettre en cause les hypothèses précédentes ;</li><li>rejeter des éléments du prototype ;</li><li>identifier les concepts manquants ;</li><li>suggérer des exceptions ;</li><li>découvrir de nouvelles exigences.</li></ul><p>Un avis qui change après avoir vu le prototype est une information utile.</p><p>Ce n'est pas de l'incohérence.</p><h3 id="46-règles-de-lanimateur">46. Règles de l'animateur</h3><p>Le facilitateur doit suivre plusieurs règles.</p><h4>Règle 1</h4><p>Ne jamais accepter une solution proposée sans comprendre le besoin sous-jacent.</p><h4>Règle 2</h4><p>Ne jamais forcer les participants à utiliser une terminologie produit qu'ils ne comprennent pas.</p><h4>Règle 3</h4><p>Utiliser des exemples réels dès que la discussion devient abstraite.</p><h4>Règle 4</h4><p>Lorsque deux rôles semblent similaires, vérifier si la différence relève en réalité du périmètre.</p><h4>Règle 5</h4><p>Lorsque de nouveaux écrans sont demandés, déterminer s'il s'agit :</p><ul><li>nouvel objectif ;</li><li>nouveau parcours ;</li><li>périmètre différent ;</li><li>besoin de données supplémentaire ;</li><li>représentation différente.</li></ul><h4>Règle 6</h4><p>Ne pas chercher à traiter toutes les questions en un seul atelier.</p><p>Les questions ouvertes sont des livrables légitimes.</p><h3 id="47-copilote-ia-de-lanimateur">47. Copilote IA de l'animateur</h3><p>Un facilitateur IA peut accompagner les ateliers en temps réel.</p><p>Il doit surveiller :</p><pre>RÉSULTAT MÉTIER
+✓
+
+CHAÎNE DE VALEUR
+✓
+
+PERSONAS
+△
+
+PÉRIMÈTRES
+?
+
+RÈGLES
+△
+
+DONNÉES
+✓
+
+SOURCE DE VÉRITÉ
+?
+
+CAS RÉELS
+3 / 5
+
+QUESTIONS OUVERTES
+12</pre><p>Il peut suggérer :</p><p>GOC et ROC ont actuellement des objectifs identiques. Clarifier s'il s'agit d'une seule persona avec des périmètres différents.</p><p>ou :</p><p>Le participant a demandé un tableau de bord, mais la décision sous-jacente n'a pas encore été identifiée.</p><h3 id="48-livrables-de-latelier">48. Livrables de l'atelier</h3><p>Après chaque atelier, l'IA génère :</p><h4>Résultat de l'atelier</h4><p>Lisible par un humain.</p><h4>Journal des changements</h4><p>Ce qui a changé par rapport au modèle précédent.</p><h4>Écart de la spécification de référence</h4><p>Quelles sections de la Reference Specification doivent être mises à jour.</p><h4>Questions ouvertes</h4><p>Sujets non résolus.</p><h4>Modèle produit</h4><p>Modèle structuré lisible par une machine.</p><h4>Nouveaux cas de test</h4><p>Exemples recueillis pendant la discussion.</p><h3 id="49-modèle-de-journal-des-changements">49. Modèle de journal des changements</h3><p>Chaque décision importante doit être tracée.</p><p>Exemple :</p><pre>DEC-034
+
+Type :
+DATA_MODEL_CHANGE
+
+Modèle précédent :
+Le fournisseur contient directement les contrats.
+
+Nouveau modèle :
+Le fournisseur contient des univers contractuels qui contiennent les documents.
+
+Motif :
+Des cas métier réels ont révélé plusieurs relations contractuelles indépendantes.
+
+Impact :
+- modèle de données
+- navigation
+- conformité
+- contrôle
+- reporting
+
+Statut :
+CONFIRMED</pre><h3 id="50-traçabilité">50. Traçabilité</h3><p>Chaque capacité de production importante doit à terme être traçable.</p><p>Exemple :</p><pre>Énoncé d&#x27;atelier
+↓
+Besoin métier
+↓
+Capacité
+↓
+Parcours
+↓
+Règle métier
+↓
+Écran/API
+↓
+Test d&#x27;acceptation</pre><p>Cela permet de répondre à :</p><p>Pourquoi cette fonctionnalité existe-t-elle ?</p><h3 id="51-hiérarchie-des-artefacts-produit">51. Hiérarchie des artefacts produit</h3><p>La méthodologie s'appuie sur une hiérarchie claire d'artefacts.</p><h4>Sources brutes</h4><ul><li>transcriptions ;</li><li>fichiers ;</li><li>captures d'écran des applications actuelles ;</li><li>documents sources.</li></ul><h4>Résultats de l'atelier</h4><p>Interprétation des ateliers à un instant donné.</p><h4>Journal des changements</h4><p>Décisions historiques.</p><h4>Spécification de référence</h4><p>Source de vérité actuelle.</p><h4>Contrat MVP</h4><p>Périmètre de production figé.</p><h4>Application et tests</h4><p>Implémentation exécutable.</p><h3 id="52-artefacts-de-travail-et-artefacts-de-production">52. Artefacts de travail et artefacts de production</h3><p>Une distinction essentielle :</p><h4>Artefacts de travail</h4><p>Peuvent changer rapidement.</p><p>Exemples :</p><ul><li>prototype ;</li><li>construction d'exploration ;</li><li>ébauche de modèle de domaine ;</li><li>API simulée ;</li><li>interface provisoire.</li></ul><h4>Artefacts de référence</h4><p>Doivent rester maîtrisés.</p><p>Exemples :</p><ul><li>spécification de référence ;</li><li>journal des décisions ;</li><li>règles métier validées ;</li><li>contrat MVP.</li></ul><p>Cela permet une expérimentation rapide sans perdre la gouvernance.</p><h3 id="53-boucle-de-livraison-cible">53. Boucle de livraison cible</h3><p>La boucle centrale est :</p><pre>Discussion métier
+        ↓
+Modèle produit initial
+        ↓
+Prototype IA / construction exploratoire
+        ↓
+Réaction humaine
+        ↓
+Requalification des exigences
+        ↓
+Modèle produit mis à jour
+        ↓
+Prototype mis à jour
+        ↺</pre><p>Cette boucle se poursuit jusqu'à ce que :</p><pre>STABILITÉ DU MODÈLE</pre><p>Puis :</p><pre>Gel du MVP
+↓
+Construction de production
+↓
+Validation automatisée
+↓
+Validation métier
+↓
+Livraison</pre><h3 id="54-pourquoi-lia-change-léconomie">54. Pourquoi l'IA change l'économie</h3><p>Historiquement, construire des prototypes réalistes et des itérations fonctionnelles pouvait exiger un investissement de développement important.</p><p>Cela créait une pression pour stabiliser les exigences avant l'implémentation.</p><p>L'IA change cette économie.</p><p>Si un prototype fonctionnel peut être créé en quelques heures plutôt qu'en plusieurs semaines, le logiciel lui-même devient partie intégrante du processus de discovery.</p><p>L'organisation peut se permettre de :</p><ul><li>construire ;</li><li>challenger ;</li><li>jeter ;</li><li>régénérer ;</li><li>comparer ;</li><li>apprendre ;</li></ul><p>avant de s'engager sur l'implémentation définitive.</p><p>Par conséquent :</p><p>Jeter une Exploration Build n'est pas du gaspillage si cela a évité d'industrialiser le mauvais produit.</p><h3 id="55-indicateurs-de-succès-de-la-méthodologie">55. Indicateurs de succès de la méthodologie</h3><p>La méthodologie doit en définitive être évaluée sur davantage que la vitesse de développement.</p><p>Indicateurs potentiels :</p><h4>Discovery</h4><ul><li>délai entre l'atelier initial et le premier prototype ;</li><li>nombre de questions critiques non résolues ;</li><li>pourcentage d'exigences étayées par des exemples réels.</li></ul><h4>Affinage</h4><ul><li>nombre de changements structurels du modèle par itération ;</li><li>taux de convergence entre itérations ;</li><li>nombre d'hypothèses invalidées avant la production.</li></ul><h4>Construction</h4><ul><li>délai entre le gel du MVP et le produit opérationnel ;</li><li>la réutilisation de composants standard ;</li><li>part d'implémentation générée par l'IA lorsque c'est pertinent.</li></ul><h4>Qualité</h4><ul><li>taux de réussite des tests d'acceptation ;</li><li>couverture des règles métier ;</li><li>défauts dus à des exigences mal comprises ;</li><li>corrections d'exigences après mise en production.</li></ul><h4>Valeur</h4><ul><li>délai entre l'idée et l'usage métier ;</li><li>la réduction du travail manuel ;</li><li>amélioration du KPI métier cible.</li></ul><h3 id="56-principes-clés-de-la-méthodologie">56. Principes clés de la méthodologie</h3><ol><li>Le processus métier avant les frontières applicatives.</li><li>Le besoin avant la solution.</li><li>La première exigence est une hypothèse.</li><li>Prototyper le plus tôt possible.</li><li>Utiliser les prototypes pour découvrir les exigences, pas seulement pour valider le design.</li><li>Permettre aux utilisateurs de changer d'avis.</li><li>Séparer Persona / Scope / Permission / UI.</li><li>Les exemples réels sont des spécifications exécutables.</li><li>Les règles métier sont des objets produit à part entière.</li><li>Le prototype et le code peuvent être jetables.</li><li>Ne pas industrialiser l'incertitude.</li><li>Stabiliser le modèle de domaine avant un investissement d'ingénierie lourd.</li><li>Maintenir une Reference Specification unique et vivante.</li><li>Utiliser l'IA pour réduire la traduction entre le métier et le logiciel.</li><li>N'industrialiser que ce qui a mérité de devenir un logiciel de production.</li></ol><h3 id="57-synthèse">57. Synthèse</h3><p>La méthodologie remplace un modèle de livraison largement séquentiel :</p><pre>Exigences
+↓
+Spécifications
+↓
+Conception
+↓
+Développement
+↓
+Tests</pre><p>par un modèle d'apprentissage itératif :</p><pre>Problème métier
+↓
+Découverte par l&#x27;IA
+↓
+Modèle produit structuré
+↓
+Prototype rapide
+↓
+Réaction du métier
+↓
+Affinage des exigences
+↓
+Construction IA légère
+↓
+Validation sur cas réels
+↺</pre><p>jusqu'à ce que le modèle devienne suffisamment stable.</p><p>Puis :</p><pre>Porte de stabilité du modèle
+↓
+Gel du MVP
+↓
+Construction de production
+↓
+Validation automatisée et métier
+↓
+Livraison</pre><p>Le changement fondamental est :</p><p>Le logiciel n'est plus seulement le résultat du recueil des exigences.</p><p>Le logiciel produit tôt devient l'un des outils utilisés pour recueillir de meilleures exigences.</p><p>Et le principe directeur de la méthodologie est :</p><p>Prototyper tôt.</p><p>Apprendre vite.</p><p>Challenger le modèle.</p><p>Itérer sans crainte.</p><p>Stabiliser ce qui compte.</p><p>Ne pas industrialiser l'incertitude.</p><p>Puis construire pour de vrai.</p></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Relevé sur les dépôts le 11 décembre 2026</span>
+</div></footer>
+</body>
+</html>

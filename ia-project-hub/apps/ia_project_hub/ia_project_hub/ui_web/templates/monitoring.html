@@ -1,0 +1,46 @@
+{# La page Monitoring, pour le tech admin : l'état de chaque implémentation des projets (leurs liens) et de
+   HUB_MONITORING, lu à son /health/details, sinon sa fiche /health/info, ouverte à tous (flotte.py, 28/10/2026). #}
+{% set ton = {'ok': 'success', 'warning': 'warning', 'error': 'danger', 'unknown': 'neutral'} %}
+{% set mot = {'ok': 'OK', 'warning': t(langue, 'Attention'), 'error': t(langue, 'Erreur'), 'unknown': t(langue, 'Pas de monitoring')} %}
+{% from "etat_detail.html" import etat with context %}
+{% macro quand(valeur) %}{% if valeur %}{{ valeur[8:10] }}/{{ valeur[5:7] }}/{{ valeur[0:4] }} {{ valeur[11:16] }}{% endif %}{% endmacro %}
+<div class="page-head">
+  <div><h1 class="page-title">{{ t(langue, 'Applications') }}</h1></div>
+  <nav class="toolbar">
+    <div class="segmented" role="group" aria-label="{{ t(langue, 'Environnement') }}">
+      {% for valeur, libelle in [('', t(langue, 'Tous')), ('dev', 'Dev'), ('uat', 'UAT'), ('prod', 'Prod')] %}<a href="{{ base }}/monitoring.html{% if valeur %}?env={{ valeur }}{% endif %}"{% if valeur == filtre %} class="active" aria-current="true"{% endif %}>{{ libelle }}</a>{% endfor %}
+    </div>
+    {% if lignes %}<span class="badge badge-{{ ton[etat] }}">{{ mot[etat] }}</span>{% endif %}
+  </nav>
+</div>
+<section class="card">
+  <div class="table-scroll"><table class="table monitoring-flotte"><thead><tr>
+    <th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Environnement') }}</th><th>{{ t(langue, 'État') }}</th><th>Version</th>
+    <th>ENVIRONMENT</th><th>{{ t(langue, 'Connexion') }}</th><th>{{ t(langue, 'Librairies') }}</th><th>{{ t(langue, 'Démarrée le') }}</th>
+    <th>{{ t(langue, 'Modèle IA') }}</th><th>{{ t(langue, 'Connecteurs') }}</th><th>Sources</th><th>{{ t(langue, 'Erreurs 24 h') }}</th><th>{{ t(langue, 'Lu le') }}</th><th><span class="sr-only">{{ t(langue, 'Actions') }}</span></th></tr></thead>
+    <tbody>{% for x in lignes %}
+      {% set cle = (x.project or x.remote.name)|urlencode %}{% set logs = base ~ '/admin/logs?appli=' ~ cle ~ '&env=' ~ {'Dev': 'dev', 'UAT': 'uat', 'Prod': 'prod'}.get(x.where, '') %}
+      <tr><td class="nowrap"><a href="{{ x.remote.url.rstrip('/') }}/monitoring">{{ x.remote.name }}</a></td>
+        <td class="nowrap">{{ x.where }}</td>
+        <td>{{ etat(x, 'detail-' ~ loop.index, cle, {'Dev': 'dev', 'UAT': 'uat', 'Prod': 'prod'}.get(x.where, '')) }}</td>
+        {% if x.remote.report %}
+        <td class="nowrap">{{ x.version }}</td><td class="nowrap">{% if x.wrong %}<span class="badge badge-danger" title="{{ t(langue, "Cette application ne tourne pas dans l'environnement de ce lien : ENVIRONMENT n'arrive pas dans son conteneur (il se règle dans le fichier que nomme env_file du compose, jamais dans .env).") }}">ENVIRONMENT={{ x.wrong }}</span>{% else %}{{ x.env }}{% endif %}</td>
+        <td class="nowrap">{% if x.sso %}<span class="badge badge-info">SSO</span>{% elif x.auth == 'choose' %}<span class="badge badge-neutral">View as</span>{% elif x.auth %}{{ x.auth }}{% else %}<span class="small muted">{{ t(langue, 'non dit') }}</span>{% endif %}</td>
+        <td class="small">{% for nom, version in x.libraries[:3] %}<span class="nowrap">{{ nom|replace('_', '-') }} {{ version }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}
+          {% if x.libraries|length > 3 %}<details class="librairies"><summary>{{ tn(langue, '%d de plus', x.libraries|length - 3) }}</summary>
+            {% for nom, version in x.libraries[3:] %}<span class="nowrap">{{ nom }} {{ version }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</details>{% endif %}
+          {% if not x.libraries %}<span class="muted">{{ t(langue, 'non dit') }}</span>{% endif %}</td>
+        <td class="nowrap small">{% if x.started %}{{ quand(x.started) }}{% else %}<span class="muted">{{ t(langue, 'non dit') }}</span>{% endif %}
+          {% if x.remote.report.get('built_at') %}<br><span class="muted" title="{{ t(langue, "Heure de construction de l'image") }}">{{ t(langue, 'Image du %s') % quand(x.remote.report.built_at) }}</span>{% endif %}</td>
+        {% if x.detailed %}
+        <td class="nowrap">{% if x.model == 'off' %}<span class="badge badge-neutral" title="{{ x.model_detail }}">{{ t(langue, 'Éteint') }}</span>{% elif x.model == 'ok' %}<span class="badge badge-success" title="{{ x.model_detail }}">{{ t(langue, 'Allumé') }}</span>{% elif x.model %}<span class="badge badge-{{ ton.get(x.model, 'danger') }}" title="{{ x.model_detail }}">{{ t(langue, 'Pas prêt') }}</span>{% else %}<span class="small muted">{{ t(langue, 'non dit') }}</span>{% endif %}</td>
+        <td class="nowrap">{{ x.connectors }}{% if x.failing %} <span class="badge badge-warning">{{ tn(langue, '%d à surveiller', x.failing) }}</span>{% endif %}</td>
+        <td class="nowrap">{{ x.sources }}{% if x.late %} <span class="badge badge-warning">{{ tn(langue, '%d en retard', x.late) }}</span>{% endif %}</td>
+        <td class="nowrap">{% set erreurs = x.remote.report.get('errors_24h') %}{% if erreurs is none %}<span class="small muted">{{ t(langue, 'non dit') }}</span>{% elif erreurs %}<a class="badge badge-danger" href="{{ base }}/admin/logs?appli={{ (x.project or x.remote.name)|urlencode }}&amp;env={{ {'Dev': 'dev', 'UAT': 'uat', 'Prod': 'prod'}.get(x.where, '') }}&amp;erreurs=1#lu" title="{% if x.remote.report.last_error %}{{ quand(x.remote.report.last_error.at) }} : {{ x.remote.report.last_error.text }}{% endif %}">{{ erreurs }}</a>{% else %}<span class="badge badge-success">0</span>{% endif %}</td>
+        {% else %}<td colspan="4" class="small muted" title="{{ x.remote.note }}">{{ t(langue, 'Détails non lus : %s') % probleme(langue, x.remote.note) }}</td>{% endif %}
+        <td class="nowrap small">{{ quand(x.at) }}</td>
+        {% else %}<td colspan="10" class="small muted" title="{{ x.remote.problem }}">{{ probleme(langue, x.remote.problem) }}</td>{% endif %}
+        <td class="nowrap monitoring-actions"><a class="btn btn-secondary btn-sm" href="{{ logs }}">Logs</a>
+          <a class="btn btn-secondary btn-sm" href="{{ base }}/admin/logs/reglages?appli={{ cle }}" title="{{ t(langue, "Variables d'environnement") }}">{{ t(langue, 'Variables') }}</a></td></tr>
+    {% else %}<tr><td colspan="14" class="muted">{{ t(langue, 'Aucune application déclarée.') }}</td></tr>{% endfor %}</tbody></table></div>
+</section>

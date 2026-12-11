@@ -1,0 +1,84 @@
+/* Deux portes du calendrier de l'avent : l'élection (11) et son podium, Vrai ou faux : l'IA (23). Les couleurs sont
+   celles d'avent.css. */
+.avent-election, .avent-podium { margin: 0 0 var(--space-7); padding: clamp(20px, 2.4vw, 40px); border-radius: 22px; border: 3px solid var(--or); color: var(--neige);
+  box-shadow: 0 0 0 6px var(--nuit), 0 0 0 7px color-mix(in srgb, var(--or) 55%, transparent), 0 40px 80px -30px #000;
+  background: linear-gradient(165deg, var(--houx-fonce), color-mix(in srgb, var(--houx-fonce) 45%, var(--nuit))); }
+.avent-podium { background: radial-gradient(60% 90% at 50% 0%, color-mix(in srgb, var(--or) 24%, transparent), transparent 75%), linear-gradient(180deg, var(--nuit-haute), var(--nuit)); }
+.avent-election h2, .avent-podium h2 { margin: var(--space-2) 0 0; font-family: var(--titre); font-weight: 800; font-size: clamp(30px, 3vw, 46px); line-height: 1.05; letter-spacing: -0.02em; color: var(--neige); }
+.election-jour { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-semibold); letter-spacing: .12em; text-transform: uppercase; color: var(--or-pale); }
+.election-promesse { margin: var(--space-3) 0; font-family: var(--titre); font-style: italic; font-size: clamp(18px, 1.5vw, 22px); color: var(--or-pale); }
+.election-compte { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.election-compte a { color: var(--or-pale); }
+.election-jauge { display: inline-flex; gap: 4px; }
+.election-refus { margin: 0 0 var(--space-4); padding: 10px 14px; border-radius: 10px; color: var(--neige); background: var(--houx); }
+.election-coeur { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--or-pale); stroke-width: 1.8; transition: fill .2s var(--sortie), scale .3s var(--sortie); }
+.election-coeur.election-plein { fill: var(--or); stroke: var(--or); }
+.election-portes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.election-porte { display: flex; align-items: center; gap: var(--space-3); min-height: 68px; padding: 8px 10px 8px 14px; border-radius: 14px; color: var(--encre);
+  background: radial-gradient(120% 120% at 30% 0%, var(--neige), var(--carton)); }
+.election-choisie { box-shadow: 0 0 0 3px var(--or); }
+.election-numero { flex: none; min-width: 2.9em; font-family: var(--titre); font-weight: 900; font-size: 24px; color: var(--houx); white-space: nowrap; }
+.election-nom { flex: 1; min-width: 0; font-weight: var(--fw-semibold); line-height: 1.25; overflow-wrap: anywhere; }
+.election-porte form { margin: 0; }
+.election-bouton { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.election-porte .election-coeur { width: 30px; height: 30px; stroke: var(--houx); }
+.election-porte .election-coeur.election-plein { fill: var(--houx); stroke: var(--houx); }
+.election-bouton:hover:not(:disabled) { background: color-mix(in srgb, var(--houx) 14%, transparent); }
+.election-bouton:hover:not(:disabled) .election-coeur { scale: 1.12; }
+.election-bouton:focus-visible { outline: 3px solid var(--houx); outline-offset: 2px; }
+.election-bouton:disabled { cursor: not-allowed; opacity: .35; }
+
+/* Le podium : la première marche au milieu, plus haute */
+.avent-podium h2 { text-align: center; }
+.podium-marches { list-style: none; margin: var(--space-5) auto 0; padding: 0; max-width: 980px; display: flex; justify-content: center; align-items: flex-end; gap: var(--space-3); }
+.podium-marche { flex: 1 1 0; min-width: 0; max-width: 320px; display: flex; flex-direction: column; }
+.podium-marche:nth-child(1) { order: 2; }
+.podium-marche:nth-child(2) { order: 1; }
+.podium-marche:nth-child(3) { order: 3; }
+.podium-portes { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-2); text-align: center; }
+.podium-portes li { display: grid; justify-items: center; gap: 6px; font-family: var(--titre); font-weight: 700; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+.podium-portes li:not(:only-child) { font-size: 17px; }
+.podium-jour { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 999px; font-weight: 900; color: var(--encre);
+  background: radial-gradient(circle at 35% 30%, var(--or-pale), var(--or) 55%, var(--or-fonce)); }
+.podium-socle { display: grid; align-content: start; justify-items: center; gap: 4px; padding: var(--space-3); border-radius: 14px 14px 0 0; color: var(--neige); background: linear-gradient(180deg, var(--marche), color-mix(in srgb, var(--marche) 55%, var(--nuit))); }
+.podium-socle strong { font-family: var(--titre); font-weight: 900; font-size: 56px; line-height: 1; }
+.podium-1 .podium-socle { --marche: var(--houx); min-height: 190px; }
+.podium-2 .podium-socle { --marche: var(--sapin-clair); min-height: 140px; }
+.podium-3 .podium-socle { --marche: var(--sapin); min-height: 110px; }
+
+/* Vrai ou faux : l'IA */
+.vf { max-width: 860px; margin: var(--space-5) auto; padding: clamp(24px, 4vw, 56px); border-radius: 22px; border: 3px solid var(--or); color: var(--neige);
+  background: radial-gradient(700px 380px at 80% -10%, color-mix(in srgb, var(--or) 18%, transparent), transparent 70%), linear-gradient(180deg, var(--nuit-haute), var(--nuit)); }
+.vf h1 { margin: var(--space-2) 0 var(--space-4); font-family: var(--titre); font-weight: 800; font-size: clamp(36px, 4vw, 58px); line-height: 1; letter-spacing: -0.03em; color: var(--neige); }
+.vf-retour { margin: 0; }
+.vf a:not(.btn) { color: var(--or-pale); text-underline-offset: 3px; }
+.vf-avance { margin: 0 0 var(--space-2); font-weight: var(--fw-semibold); color: var(--or-pale); }
+.vf-jauge { display: block; width: 100%; height: 10px; border: 0; border-radius: 999px; overflow: hidden; appearance: none; -webkit-appearance: none; background: color-mix(in srgb, var(--neige) 18%, transparent); }
+.vf-jauge::-webkit-progress-bar { background: transparent; }
+.vf-jauge::-webkit-progress-value { border-radius: 999px; background: var(--or); }
+.vf-jauge::-moz-progress-bar { background: var(--or); }
+.vf-carte { margin-top: var(--space-5); padding: clamp(20px, 3vw, 36px); border-radius: 18px; color: var(--encre); background: radial-gradient(120% 90% at 50% 0%, var(--neige), var(--carton)); }
+.vf-texte { margin: 0 0 var(--space-5); font-family: var(--titre); font-weight: 700; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; text-wrap: balance; color: var(--encre); }
+.vf-verdict { margin: 0 0 var(--space-3); padding: 10px 14px; border-radius: 10px; font-size: var(--fs-20); color: var(--neige); }
+.vf-verdict.vf-juste { background: var(--sapin); }
+.vf-verdict.vf-rate { background: var(--houx); }
+.vf-pourquoi { margin: 0 0 var(--space-3); font-size: var(--fs-16); line-height: 1.5; }
+.vf-part { margin: 0 0 var(--space-4); color: var(--encre-douce); }
+.vf-boutons { display: flex; gap: var(--space-3); margin: 0; }
+.vf-carte .btn { min-width: 120px; justify-content: center; background: var(--houx); border-color: var(--houx); color: var(--neige); border-radius: 999px; }
+.vf-carte .btn:hover { background: var(--houx-fonce); border-color: var(--houx-fonce); }
+.vf-carte .btn[value="vrai"] { background: var(--sapin); border-color: var(--sapin); }
+.vf-carte .btn[value="vrai"]:hover { background: var(--nuit-haute); }
+.vf-score { margin: 0; font-family: var(--titre); font-size: 40px; color: var(--or-pale); }
+.vf-score strong { font-weight: 900; font-size: 96px; line-height: 1; }
+.vf-promesse { margin: 0 0 var(--space-5); font-family: var(--titre); font-style: italic; font-size: 22px; color: var(--or-pale); }
+.vf-bilan { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-3); }
+.vf-bilan li { padding: 14px 18px; border-radius: 12px; border-left: 6px solid var(--sapin); color: var(--encre); background: var(--neige); }
+.vf-bilan li.vf-rate { border-left-color: var(--houx); }
+.vf-bilan p { margin: 0 0 4px; }
+.vf-bilan-texte { font-weight: var(--fw-semibold); }
+.vf-bilan-dit { color: var(--encre-douce); }
+.vf-bilan summary { cursor: pointer; width: fit-content; font-weight: var(--fw-semibold); color: var(--houx); }
+
+@media (max-width: 1279px) { .election-portes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .election-coeur { transition: none; } }

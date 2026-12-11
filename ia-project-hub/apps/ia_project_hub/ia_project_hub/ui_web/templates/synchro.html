@@ -1,0 +1,103 @@
+{# La synchronisation des exigences entre deux hubs, écran du tech admin (26/10/2026, Bruno : des exigences saisies sur le
+   hub de dev pour GovCo à reporter sur celui de prod, « de manière sécurisée »). Les deux serveurs ne se parlent pas :
+   exporter sur l'un un fichier signé par HUB_SYNC_KEY, le déposer sur l'autre, relire l'aperçu, cocher, importer.
+   Un conflit (l'exigence a aussi changé ici) n'est jamais coché d'office. Chaque export et import reste dans le journal. #}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Synchronisation des exigences') }}</h1></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+{% if not pret %}
+<div class="alert alert-warning">{{ t(langue, "La clé HUB_SYNC_KEY n'est pas réglée sur ce serveur : la même clé, d'au moins 32 caractères, sur les deux serveurs (ia-project-hub new-secret en tire une), puis relancer l'application.") }}</div>
+{% endif %}
+
+{% if apercu %}
+<form method="post" action="{{ base }}/admin/synchro/importer" class="table-card synchro-apercu">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="fichier" value="{{ apercu.bundle.raw }}">
+  <div class="table-bar">
+    <h2 class="table-bar-title">{{ t(langue, 'Aperçu') }}</h2>
+    <div class="table-bar-end small muted">{{ t(langue, 'Export de %s, le %s par %s')|format(apercu.bundle.source, exporte, apercu.bundle.exported_by) }}</div>
+  </div>
+  {% if apercu.unknown_projects %}<div class="alert alert-warning">{{ t(langue, 'Projets inconnus ici, laissés de côté : %s')|format(apercu.unknown_projects|join(', ')) }}</div>{% endif %}
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th></th><th>{{ t(langue, 'Projet') }}</th><th>{{ t(langue, 'N°') }}</th><th>{{ t(langue, 'Changement') }}</th><th>{{ t(langue, 'Dans le fichier') }}</th><th>{{ t(langue, 'Ici') }}</th></tr></thead>
+    <tbody>{% for x in lignes %}
+      <tr>
+        <td>{% if x.cochable %}<input type="checkbox" name="choix" value="{{ x.cle }}" aria-label="{{ x.numero }}"{% if x.coche %} checked{% endif %}>{% endif %}</td>
+        <td class="nowrap">{{ x.projet }}</td>
+        <td class="nowrap"><span class="code">{{ x.cible }}</span>{% if x.cible != x.numero %}<br><span class="small muted">{{ t(langue, '%s là-bas')|format(x.numero) }}</span>{% endif %}</td>
+        <td class="nowrap"><span class="badge badge-{{ x.ton }}">{{ x.type }}</span></td>
+        <td class="small">{% if x.persona %}<span class="muted">{{ x.persona }}</span><br>{% endif %}{{ (x.veux or '-')|mise_en_forme }}
+          {% if x.annulee %}<br><span class="badge badge-neutral">{{ t(langue, 'Annulée') }}</span> {{ x.annulee }}{% endif %}
+          {% if x.validee %}<br><span class="badge badge-success">{{ t(langue, 'Validée') }}</span>{% endif %}
+          <br><span class="muted">{{ x.par }}, {{ x.le }}</span></td>
+        <td class="small">{% if x.ici_par %}{{ (x.ici_veux or '-')|mise_en_forme }}<br><span class="muted">{{ x.ici_par }}, {{ x.ici_le }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="muted">{{ t(langue, 'Aucune exigence modifiée dans ce fichier.') }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="form-actions">
+    <span class="btn-group">
+      <button type="button" class="btn btn-ghost btn-sm" data-cocher="choix" value="1">{{ t(langue, 'Tout sélectionner') }}</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-cocher="choix" value="0">{{ t(langue, 'Tout désélectionner') }}</button>
+    </span>
+    <a class="btn btn-secondary" href="{{ base }}/admin/synchro">{{ t(langue, 'Annuler') }}</a>
+    {% if apercu.count('conflict') %}<span class="small muted">{{ tn(langue, "%d conflit(s) : cochée, l'exigence du fichier remplace celle d'ici.", apercu.count('conflict')) }}</span>{% endif %}
+    <button class="btn"
+      data-confirm-title="{{ t(langue, 'Importer les exigences cochées ?') }}"
+      data-confirm="{{ t(langue, 'Elles sont écrites sur ce serveur, avec leur historique.') }}"
+      data-confirm-ok="{{ t(langue, 'Importer') }}"
+      data-confirm-warning="{{ t(langue, 'Attention : cette action ne se défait pas.') }}"
+      data-confirm-cancel="{{ t(langue, 'Annuler') }}" data-confirm-close="{{ t(langue, 'Fermer') }}">{{ t(langue, 'Importer') }}</button>
+  </div>
+</form>
+{% endif %}
+
+{% if pret %}
+<div class="grid grid-2">
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Exporter depuis ce serveur') }}</h2></div>
+  <form method="post" action="{{ base }}/admin/synchro/exporter" data-no-busy>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p class="small muted">{{ t(langue, 'Ce serveur : %s')|format(source) }}</p>
+    <div class="form-section">
+      <div class="acces-projets-tete">
+        <h3 class="form-section-title">{{ t(langue, 'Projets') }} <span class="muted" data-compte="projets" data-modele="{{ t(langue, '%d / %d projets') }}">{{ t(langue, '%d / %d projets') % (0, projets|length) }}</span></h3>
+        <span class="btn-group">
+          <button type="button" class="btn btn-ghost btn-sm" data-cocher="projets" value="1">{{ t(langue, 'Tout sélectionner') }}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-cocher="projets" value="0">{{ t(langue, 'Tout désélectionner') }}</button>
+        </span>
+      </div>
+      <div class="checks acces-choix">
+        {% for cle, nom in projets.items() %}<label><input type="checkbox" name="projets" value="{{ cle }}"> {{ nom }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="form-actions"><button class="btn">{{ t(langue, 'Télécharger le fichier signé') }}</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Importer sur ce serveur') }}</h2></div>
+  <form method="post" action="{{ base }}/admin/synchro/apercu" enctype="multipart/form-data" class="depot-zip" data-depot-zip
+        data-envoi="{{ t(langue, 'Envoi de %s...') }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="depot-zone">
+      <label class="btn file-pick">{{ t(langue, "Choisir l'export") }}<input type="file" name="fichier" accept=".json" required></label>
+      <span class="small muted">{{ t(langue, 'ou le glisser ici') }}</span>
+      <span class="file-pick-name" aria-live="polite"></span>
+    </div>
+    <p class="small muted">{{ t(langue, "Rien n'est écrit avant l'aperçu : signature vérifiée, export de moins de %d jours, puis chaque exigence à cocher.")|format(jours) }}</p>
+  </form>
+</div>
+</div>
+{% endif %}
+
+<div class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Journal') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Sens') }}</th><th>{{ t(langue, 'Le') }}</th><th>{{ t(langue, 'Par') }}</th><th>{{ t(langue, 'Export') }}</th><th>{{ t(langue, 'Projets') }}</th><th>{{ t(langue, 'Détail') }}</th></tr></thead>
+    <tbody>{% for x in journal %}
+      <tr><td class="nowrap">{{ x.sens }}</td><td class="nowrap small">{{ x.le }}</td><td class="nowrap">{{ x.par }}</td>
+        <td class="small">{{ x.source }}<br><span class="muted">{{ x.exporte }}, {{ x.exporte_par }}</span><br><span class="code" title="SHA-256">{{ x.empreinte }}</span></td>
+        <td class="small">{{ x.projets }}</td><td class="small">{{ x.detail }}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">{{ t(langue, 'Aucune synchronisation.') }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>

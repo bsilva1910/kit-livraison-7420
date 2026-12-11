@@ -1,0 +1,159 @@
+{# Les incidents des applications, écran du tech admin (23/11/2026, Bruno : « des trucs sont tombés sans qu'on le
+   sache »). Le veilleur lancé par Jenkins (deploy/veilleur) contrôle le hub puis chaque application, redémarre ce
+   qui est tombé et prévient l'équipe dans Teams ; il envoie ici ce qu'il a vu (incidents.py). Les maintenances
+   déclarées ici le font taire. Depuis le 07/12/2026 (incidents_suivi.py) : les propositions à valider, les incidents en
+   cours par priorité, l'historique ; chaque incident a sa fiche. #}
+{% set ton_nature = {'serveur': 'danger', 'hub': 'danger', 'appli': 'warning', 'modele': 'info'} %}
+{% set ton_priorite = {1: 'danger', 2: 'danger', 3: 'warning', 4: 'neutral', 5: 'neutral'} %}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Incidents') }}</h1>
+  <div class="page-actions"><button type="button" class="btn" data-dialog-open="incident-ouvrir">{{ t(langue, 'Ouvrir un incident') }}</button></div></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+
+<div class="tiles tiles-4">
+  <div class="tile{% if tuiles.ouverts %} tile-danger{% endif %}"><span class="tile-label">{{ t(langue, 'En cours') }}</span><span class="tile-value">{{ tuiles.ouverts }}</span></div>
+  <div class="tile"><span class="tile-label">{{ t(langue, 'Incidents sur 30 jours') }}</span><span class="tile-value">{{ tuiles.mois }}</span></div>
+  <div class="tile"><span class="tile-label">{{ t(langue, 'Rétablissement moyen') }}</span><span class="tile-value">{{ retablissement or '-' }}</span></div>
+  <div class="tile{% if passage.late %} tile-warning{% endif %}"><span class="tile-label">{{ t(langue, 'Dernier passage du veilleur') }}</span>
+    <span class="tile-value">{{ t(langue, 'il y a %s')|format(passage_depuis) if passage_le else t(langue, 'Jamais') }}</span>
+    <span class="tile-sub">{% if passage_le %}{{ passage_le }} - {% endif %}{% if passage.late %}{{ t(langue, 'En retard : Jenkins tourne-t-il ?') }}{% else %}{{ tn(langue, '%d application(s) contrôlée(s)', passage.checks) }}{% endif %}</span></div>
+</div>
+
+<section id="propositions" class="incident-section">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Propositions à valider') }} <span class="badge badge-info">{{ propositions|length }}</span></h2></div>
+  {% if propositions %}<div class="card-grid">
+  {% for l in propositions %}{% set x = l.x %}
+  <article class="card incident-carte">
+    <div class="card-head"><h3 class="card-title"><a href="{{ base }}/admin/incidents/{{ x.id }}">{{ x.title or x.name }}</a></h3>
+      <span class="badge badge-neutral">{{ t(langue, categories.get(x.category, x.category)) }}</span></div>
+    <p class="note">{{ choix.get(x.project, x.name) }}{% if x.env %} {{ x.env|upper }}{% endif %} - {{ t(langue, origines.get(x.origin, x.origin)) }} - {{ l.debut }}</p>
+    {% if x.detail %}<p class="incident-detail">{{ x.detail|truncate(220, True, '...') }}</p>{% endif %}
+    <form method="post" action="{{ base }}/admin/incidents/{{ x.id }}/valider" class="incident-gestes">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="field"><span>{{ t(langue, 'Catégorie') }}</span>
+        <select class="input" name="categorie">{% for cle, nom in categories.items() %}<option value="{{ cle }}"{% if cle == x.category %} selected{% endif %}>{{ t(langue, nom) }}</option>{% endfor %}</select></label>
+      <div class="card-foot">
+        <button type="submit" class="btn btn-secondary btn-sm" formaction="{{ base }}/admin/incidents/{{ x.id }}/reclasser">{{ t(langue, 'Reclasser') }}</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-dialog-open="incident-ecarter-{{ x.id }}">{{ t(langue, 'Écarter') }}</button>
+        <button type="submit" class="btn btn-sm">{{ t(langue, 'Valider') }}</button>
+      </div>
+    </form>
+  </article>
+  <dialog class="modal" id="incident-ecarter-{{ x.id }}" aria-labelledby="incident-ecarter-{{ x.id }}-titre">
+    <div class="drawer-head"><h2 id="incident-ecarter-{{ x.id }}-titre">{{ t(langue, 'Pas un incident') }}</h2>
+      <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+    <form class="drawer-body form-grid" method="post" action="{{ base }}/admin/incidents/{{ x.id }}/ecarter">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="field wide"><span class="field-required">{{ t(langue, "Ce que c'était") }}</span>
+        <select class="input" name="code" required>{% for cle, nom in codes_pas.items() %}<option value="{{ cle }}">{{ t(langue, nom) }}</option>{% endfor %}</select></label>
+      <label class="field wide"><span class="field-required">{{ t(langue, 'Raison') }}</span>
+        <textarea class="input" name="note" rows="3" required></textarea></label>
+      <div class="form-actions wide"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+        <button class="btn">{{ t(langue, 'Écarter') }}</button></div>
+    </form>
+  </dialog>
+  {% endfor %}</div>
+  {% else %}<div class="card"><p class="muted">{{ t(langue, 'Aucune proposition.') }}</p></div>{% endif %}
+</section>
+
+<section id="en-cours" class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Incidents en cours') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'N°') }}</th><th>{{ t(langue, 'Priorité') }}</th><th>{{ t(langue, 'Incident') }}</th><th>{{ t(langue, 'Catégorie') }}</th>
+      <th>{{ t(langue, 'État') }}</th><th>{{ t(langue, 'Origine') }}</th><th>{{ t(langue, 'Assigné à') }}</th><th>{{ t(langue, 'Depuis') }}</th></tr></thead>
+    <tbody>{% for l in en_cours %}{% set x = l.x %}
+      <tr><td><a href="{{ base }}/admin/incidents/{{ x.id }}">{{ x.id }}</a></td>
+        <td><span class="badge badge-{{ ton_priorite.get(x.priority, 'neutral') }}">P{{ x.priority }}</span></td>
+        <td class="incident-titre"><a href="{{ base }}/admin/incidents/{{ x.id }}"><strong>{{ x.title or x.name }}</strong></a><br><span class="muted small">{{ choix.get(x.project, x.name) }}{% if x.env %} {{ x.env|upper }}{% endif %}{% if x.cause %} - {{ t(langue, causes.get(x.cause, x.cause)) }}{% endif %}</span></td>
+        <td>{{ t(langue, categories.get(x.category, x.category)) }}</td>
+        <td><span class="badge badge-warning">{{ t(langue, etats.get(x.state, x.state)) }}</span></td>
+        <td class="small">{{ t(langue, origines.get(x.origin, x.origin)) }}{% if x.origin == 'utilisateur' %}<br><span class="muted">{{ x.opened_by_name }}</span>{% endif %}</td>
+        <td class="small">{{ x.assigned_name or '-' }}</td>
+        <td class="small">{{ l.debut }}<br><span class="muted">{{ l.duree }}</span></td></tr>
+    {% else %}<tr><td colspan="8" class="muted">{{ t(langue, 'Aucun incident en cours.') }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section id="historique" class="table-card">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Historique') }}</h2></div>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Incident') }}</th><th>{{ t(langue, 'Début') }}</th><th>{{ t(langue, 'Durée') }}</th>
+      <th>{{ t(langue, 'Ce que le veilleur a fait') }}</th><th>{{ t(langue, 'État') }}</th></tr></thead>
+    <tbody>{% for l in historique %}{% set x = l.x %}
+      <tr>
+        <td class="incident-titre"><a href="{{ base }}/admin/incidents/{{ x.id }}"><strong>{{ x.title or x.name }}</strong></a>{% if x.env %} <span class="muted">{{ x.env|upper }}</span>{% endif %}<br>
+          <span class="badge badge-{{ ton_nature.get(x.kind, 'neutral') }}">{{ t(langue, natures.get(x.kind, x.kind)) }}</span>
+          <span class="badge badge-neutral">{{ t(langue, categories.get(x.category, x.category)) }}</span>
+          {% if x.cause %}<span class="muted small">{{ t(langue, causes.get(x.cause, x.cause)) }}</span>{% endif %}</td>
+        <td class="small">{{ l.debut }}{% if l.fin %}<br><span class="muted">{{ t(langue, 'fin : %s')|format(l.fin) }}</span>{% endif %}</td>
+        <td class="small nowrap">{{ l.duree }}</td>
+        <td class="small">{% for a in l.actions %}<div><span class="badge badge-{{ 'success' if a.ok else 'danger' }}">{{ t(langue, actions_dites.get(a.quoi, a.quoi)) }}</span> <span class="muted">{{ a.le[11:16] }}</span>{% if a.detail %} <span class="muted">{{ a.detail }}</span>{% endif %}</div>{% endfor %}
+          {% for m in l.teams %}<div>{{ t(langue, teams_dits.get(m.quoi, m.quoi)) }} <span class="muted">{{ m.le[11:16] }}</span></div>{% endfor %}
+          {% if not l.actions and not l.teams %}<span class="muted">-</span>{% endif %}</td>
+        <td class="small incident-titre"><span class="badge badge-{{ 'neutral' if x.state == 'pas_un_incident' else 'success' }}">{{ t(langue, etats.get(x.state, x.state)) }}</span>
+          {% if x.resolution_code %}<br>{{ t(langue, codes_resolu.get(x.resolution_code) or codes_pas.get(x.resolution_code, x.resolution_code)) }}{% endif %}
+          {% if x.resolved_by %}<br><span class="muted">{{ x.resolved_by }}</span>{% endif %}
+          {% if x.resolution_note %}<br><span class="muted">{{ x.resolution_note }}</span>{% endif %}</td>
+      </tr>
+    {% else %}<tr><td colspan="5" class="muted">{{ t(langue, 'Aucun incident.') }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<dialog class="modal modal-wide" id="incident-ouvrir" aria-labelledby="incident-ouvrir-titre"{% if ouvrir %} data-open-on-load data-close-url="{{ base }}/admin/incidents"{% endif %}>
+  <div class="drawer-head"><h2 id="incident-ouvrir-titre">{{ t(langue, 'Ouvrir un incident') }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form class="drawer-body form-grid" method="post" action="{{ base }}/admin/incidents/ouvrir">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field wide"><span class="field-required">{{ t(langue, 'Titre') }}</span><input class="input" name="titre" maxlength="200" required></label>
+    <label class="field"><span class="field-required">{{ t(langue, 'Application') }}</span>
+      <select class="input" name="appli" required>{% for cle, nom in choix.items() %}<option value="{{ cle }}">{{ nom }}</option>{% endfor %}</select></label>
+    <label class="field"><span>{{ t(langue, 'Environnement') }}</span>
+      <select class="input" name="env">{% for cle, nom in envs %}<option value="{{ cle }}"{% if cle == 'prod' %} selected{% endif %}>{{ nom }}</option>{% endfor %}</select></label>
+    <label class="field"><span class="field-required">{{ t(langue, 'Catégorie') }}</span>
+      <select class="input" name="categorie" required>{% for cle, nom in categories.items() %}<option value="{{ cle }}">{{ t(langue, nom) }}</option>{% endfor %}</select></label>
+    <label class="field"><span>{{ t(langue, 'Début') }}</span><input class="input" type="datetime-local" name="debut" value="{{ maintenant }}" max="{{ maintenant }}"></label>
+    <label class="field"><span class="field-required">{{ t(langue, 'Impact') }}</span>
+      <select class="input" name="impact">{% for n in (1, 2, 3) %}<option value="{{ n }}"{% if n == 2 %} selected{% endif %}>{{ t(langue, ('Haut', 'Moyen', 'Bas')[n - 1]) }}</option>{% endfor %}</select></label>
+    <label class="field"><span class="field-required">{{ t(langue, 'Urgence') }}</span>
+      <select class="input" name="urgence">{% for n in (1, 2, 3) %}<option value="{{ n }}"{% if n == 2 %} selected{% endif %}>{{ t(langue, ('Haute', 'Moyenne', 'Basse')[n - 1]) }}</option>{% endfor %}</select></label>
+    <label class="field wide"><span>{{ t(langue, 'Description') }}</span><textarea class="input" name="detail" rows="4"></textarea></label>
+    <div class="form-actions wide"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+      <button class="btn">{{ t(langue, 'Ouvrir') }}</button></div>
+  </form>
+</dialog>
+
+<div class="grid grid-2-1">
+  <div class="table-card">
+    <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Maintenances') }}</h2></div>
+    <div class="table-scroll"><table class="table">
+      <thead><tr><th>{{ t(langue, 'Application') }}</th><th>{{ t(langue, 'Environnement') }}</th><th>{{ t(langue, 'Du') }}</th><th>{{ t(langue, 'Au') }}</th><th>{{ t(langue, 'Raison') }}</th><th></th></tr></thead>
+      <tbody>{% for p in plages %}{% set m = p.x %}
+        <tr><td class="nowrap">{{ t(langue, 'Toutes') if m.key == '*' else choix.get(m.key, m.key) }}</td>
+          <td>{{ m.env|upper if m.env else t(langue, 'Tous') }}</td>
+          <td class="nowrap small">{{ p.debut }}</td><td class="nowrap small">{{ p.fin }}</td>
+          <td class="small">{{ m.reason }}<br><span class="muted">{{ m.by }}</span></td>
+          <td>{% if p.en_cours %}<span class="badge badge-warning">{{ t(langue, 'En cours') }}</span>{% elif p.finie %}<span class="badge badge-neutral">{{ t(langue, 'Finie') }}</span>{% endif %}
+            {% if not p.finie %}<form method="post" action="{{ base }}/admin/incidents/maintenance/{{ m.id }}/annuler" class="inline-form">
+              <input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="btn btn-sm btn-secondary">{{ t(langue, 'Annuler') }}</button></form>{% endif %}</td></tr>
+      {% else %}<tr><td colspan="6" class="muted">{{ t(langue, 'Aucune maintenance déclarée.') }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </div>
+  <form method="post" action="{{ base }}/admin/incidents/maintenance" class="card form-grid">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h2 class="card-title wide">{{ t(langue, 'Déclarer une maintenance') }}</h2>
+    <p class="note wide">{{ t(langue, 'Pendant ce temps, le veilleur ne redémarre rien et ne prévient personne.') }}</p>
+    <label class="field wide"><span class="field-required">{{ t(langue, 'Application') }}</span>
+      <select class="input" name="appli" required><option value="*">{{ t(langue, 'Toutes') }}</option>
+        {% for cle, nom in choix.items() %}<option value="{{ cle }}">{{ nom }}</option>{% endfor %}</select></label>
+    <label class="field"><span>{{ t(langue, 'Environnement') }}</span>
+      <select class="input" name="env"><option value="">{{ t(langue, 'Tous') }}</option>
+        {% for cle, nom in envs %}<option value="{{ cle }}">{{ nom }}</option>{% endfor %}</select></label>
+    <label class="field"><span class="field-required">{{ t(langue, 'Du') }}</span>
+      <input class="input" type="datetime-local" name="debut" value="{{ maintenant }}" required></label>
+    <label class="field"><span class="field-required">{{ t(langue, 'Au') }}</span>
+      <input class="input" type="datetime-local" name="fin" min="{{ maintenant }}" required></label>
+    <label class="field wide"><span>{{ t(langue, 'Raison') }}</span>
+      <input class="input" name="raison" maxlength="500"></label>
+    <div class="form-actions wide"><button type="submit" class="btn">{{ t(langue, 'Enregistrer') }}</button></div>
+  </form>
+</div>

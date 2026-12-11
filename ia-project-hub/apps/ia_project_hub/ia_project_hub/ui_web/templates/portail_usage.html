@@ -1,0 +1,22 @@
+{#- L'usage des applications (porte 21 du calendrier de l'avent) : le tableau de bord du CTO Office Portal. Des nombres
+   seulement, remontés par chaque application dans ses détails de monitoring ; jamais qui. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% set actif, retour = 'usage', base ~ '/portal/usage' %}{% include "portail_entete.html" %}
+<main class="page portail-page">
+  <div class="page-head usage-tete"><h1 class="page-title">{{ t(langue, 'Usage des applications') }}</h1></div>
+  {% if apercu %}<div class="alert alert-info">{{ t(langue, 'Aperçu : visible de tous le %s')|format(jour('2026-12-21')) }}</div>{% endif %}
+  {% if not lignes %}<div class="card muted">{{ t(langue, "Aucune application en production pour l'instant.") }}</div>
+  {% else %}<div class="table-card"><div class="table-scroll"><table class="table">
+    <thead><tr><th>{{ t(langue, 'Application') }}</th><th class="num">{{ t(langue, "Personnes aujourd'hui") }}</th><th class="num">{{ t(langue, 'Personnes sur 30 jours') }}</th><th class="num">{{ t(langue, 'Revenues') }}</th><th>{{ t(langue, 'Les 14 derniers jours') }}</th></tr></thead>
+    <tbody>{% for app, u in lignes %}<tr><td><img src="{{ base }}/{{ app.icone }}" alt="" class="portail-icone-petite"> {{ app.nom }}</td>
+      {% if u %}<td class="num">{{ u.today }}</td><td class="num">{{ u.users }}</td><td class="num">{{ u.returning }}</td>
+      <td><span class="usage-barres" role="img" aria-label="{% for d, n, h in u.bars %}{{ jour(d) }} : {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}">{% for d, n, h in u.bars %}<span title="{{ jour(d) }} : {{ n }}"><span style="height: {{ h }}%"></span></span>{% endfor %}</span></td>
+      {% else %}<td class="muted" colspan="4">{{ t(langue, "L'application ne remonte pas encore son usage.") }}</td>{% endif %}</tr>{% endfor %}</tbody>
+  </table></div></div>{% endif %}
+</main>
+<footer class="foot"><div class="foot-inner"><span class="foot-date">CTO Office Portal</span></div></footer>
+</body>
+</html>

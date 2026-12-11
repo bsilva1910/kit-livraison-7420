@@ -1,0 +1,57 @@
+{# Mes exigences à valider (atelier du 21/10/2026, 00:37:16 : le PO, ou un co-PO, voit tous les requirements à valider
+   par lui) : par projet, celles livrées en dev qui l'attendent et celles qu'il a renvoyées à revoir ; il les valide ou
+   les renvoie d'ici, comme depuis l'onglet Exigences ou Livraisons. 26/10/2026 (Damien) : l'avant / après de chaque
+   exigence sous sa phrase (exigences.avant_apres, échappé). 30/10/2026 (Bruno) : le numéro ouvre la fiche figée de
+   l'exigence dans une fenêtre ; la barre « Valider la sélection » ne paraît qu'une fois une case cochée.
+   03/12/2026 (audit) : la grille du kit par projet, regroupée par écran, comme l'onglet Exigences. #}
+<div class="page-head"><h1 class="page-title">{{ t(langue, "Mes exigences à valider") }}</h1></div>
+{% if notice %}<div class="alert alert-success">{{ notice }}</div>{% endif %}
+{% if not groupes %}
+<div class="card muted">{{ t(langue, "Aucune exigence n'attend votre validation.") }}</div>
+{% endif %}
+{% for g in groupes %}
+<section class="card exig-mes">
+  <div class="card-head">
+    <h2 class="card-title"><a href="{{ base }}/projets/{{ g.cle }}-exigences.html">{{ g.nom }}</a></h2>
+    <span class="badge badge-neutral">{{ tn(langue, "%d exigence(s)", g.lignes|length) }}</span>
+  </div>
+  <div class="form-actions exig-outils">{{ g.formulaire|safe }}</div>
+  {% set grille = "mes-" ~ g.cle %}
+  <div class="datagrid-bar exig-barre" data-datagrid-bar="{{ grille }}">
+    <input class="input input-search exig-recherche" type="search" data-datagrid-filter="{{ grille }}" data-col="*"
+      placeholder="{{ t(langue, 'Rechercher : n°, texte, personne') }}" aria-label="{{ t(langue, 'Rechercher : n°, texte, personne') }}">
+    <select class="input" data-datagrid-filter="{{ grille }}" data-col="1" aria-label="{{ t(langue, 'Écran') }}"><option value="">{{ t(langue, 'Tous les écrans') }}</option></select>
+    <select class="input" data-datagrid-filter="{{ grille }}" data-col="5" aria-label="{{ t(langue, 'État') }}"><option value="">{{ t(langue, 'Tous les états') }}</option></select>
+    <select class="input" data-datagrid-group="{{ grille }}" aria-label="{{ t(langue, 'Grouper par') }}"><option value="">{{ t(langue, 'Sans regroupement') }}</option>
+      <option value="1">{{ t(langue, 'Par écran') }}</option><option value="2">{{ t(langue, 'Par persona') }}</option></select>
+    <button type="button" class="btn btn-secondary" data-datagrid-clear="{{ grille }}" disabled>{{ t(langue, 'Effacer les filtres') }}</button>
+    <span class="btn-group exig-replier"><button type="button" class="btn btn-ghost btn-sm" data-replier="{{ grille }}" value="0">{{ t(langue, 'Tout déplier') }}</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-replier="{{ grille }}" value="1">{{ t(langue, 'Tout replier') }}</button></span>
+  </div>
+  <table class="table datagrid exigences exig-grille" id="{{ grille }}" data-datagrid="full -move -pin -columns -density" data-groupe-defaut="1">
+    <thead><tr>
+      <th><button type="button" class="datagrid-col" data-col="0" data-kind="text" data-type="code">{{ t(langue, 'N°') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="1" data-kind="list">{{ t(langue, 'Écran') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="2" data-kind="list">{{ t(langue, 'Persona') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="3" data-kind="text">{{ t(langue, 'Exigence') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="4" data-kind="number">{{ t(langue, 'Livraison') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="5" data-kind="list">{{ t(langue, 'État') }}</button></th>
+      <th data-type="actions"></th>
+    </tr></thead>
+    <tbody>
+    {% for x in g.lignes %}
+    <tr data-datagrid-row data-search="{{ x.recherche }}">
+      <td class="nowrap small"><a class="code" href="{{ base }}/exigences/{{ g.cle }}/{{ x.numero }}" data-fiche="{{ base }}/exigences/{{ g.cle }}/{{ x.numero }}/fiche">{{ x.numero }}</a></td>
+      <td class="small">{{ x.ecran }}</td>
+      <td class="small">{{ x.persona }}</td>
+      <td data-sort="{{ x.texte }}">{{ x.phrase|safe }}{{ x.captures|safe }}</td>
+      <td class="nowrap small muted">{{ x.livraison or "" }}</td>
+      <td class="nowrap"><span class="badge badge-{{ x.ton }}" title="{{ x.detail }}">{{ x.etat }}</span></td>
+      <td class="nowrap exig-actions"><label class="exig-coche" title="{{ t(langue, aide_coche) }}"><input type="checkbox" name="numeros" value="{{ x.numero }}" form="{{ g.id }}"
+          aria-label="{{ t(langue, 'Valider %s')|format(x.numero) }}"><span>{{ t(langue, "Valider") }}</span></label></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}

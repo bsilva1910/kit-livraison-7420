@@ -1,0 +1,107 @@
+{# La fiche d'un incident (07/12/2026, incidents_suivi.py) : tout ce qu'on en sait, ses notes et ses changements. Le tech
+   admin y fait chaque geste ; le PO du projet la lit (lecture : aucun formulaire). Rien ne s'efface. Refaite le même jour
+   avec les pièces du kit (Bruno : « ça ne ressemble à rien ») : les gestes d'état en tête, le classement en .form-grid. #}
+{% set x = l.x %}
+{% set ton_priorite = {1: 'danger', 2: 'danger', 3: 'warning', 4: 'neutral', 5: 'neutral'} %}
+{% set ton_etat = {'propose': 'info', 'nouveau': 'warning', 'en_cours': 'warning', 'en_attente': 'neutral', 'resolu': 'success', 'clos': 'success', 'pas_un_incident': 'neutral'} %}
+{% set gerer = not lecture and x.state != 'clos' %}
+{% set suivants = {'nouveau': ['en_cours'], 'en_cours': ['en_attente'], 'en_attente': ['en_cours'], 'resolu': ['en_cours']}.get(x.state, []) %}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Incident n° %d')|format(x.id) }} : {{ x.title or x.name }}</h1>
+  <div class="page-actions">
+    {% if not lecture %}<a class="btn btn-secondary" href="{{ base }}/admin/incidents">{{ t(langue, 'Tous les incidents') }}</a>{% endif %}
+    {% if gerer %}
+    {% if x.state != 'pas_un_incident' %}<button type="button" class="btn btn-secondary" data-dialog-open="incident-pas">{{ t(langue, 'Pas un incident') }}</button>{% endif %}
+    {% for etat in suivants %}
+    <form method="post" action="{{ base }}/admin/incidents/{{ x.id }}/etat" class="inline-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="etat" value="{{ etat }}">
+      <button class="btn btn-secondary">{{ t(langue, 'Rouvrir') if x.state == 'resolu' else t(langue, 'Passer à : %s')|format(t(langue, etats[etat])) }}</button></form>
+    {% endfor %}
+    {% if x.state in ('nouveau', 'en_cours', 'en_attente') %}<button type="button" class="btn" data-dialog-open="incident-resoudre">{{ t(langue, 'Résoudre') }}</button>{% endif %}
+    {% if x.state == 'propose' %}
+    <form method="post" action="{{ base }}/admin/incidents/{{ x.id }}/valider" class="inline-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="categorie" value="{{ x.category }}">
+      <button class="btn">{{ t(langue, 'Valider') }}</button></form>
+    {% endif %}
+    {% endif %}
+  </div></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+<p class="incident-badges">
+  <span class="badge badge-{{ ton_etat.get(x.state, 'neutral') }}">{{ t(langue, etats.get(x.state, x.state)) }}</span>
+  <span class="badge badge-{{ ton_priorite.get(x.priority, 'neutral') }}">P{{ x.priority }}</span>
+  <span class="badge badge-neutral">{{ t(langue, categories.get(x.category, x.category)) }}</span>
+</p>
+<div class="grid grid-2-1">
+  <div class="card">
+    <dl class="kv">
+      <dt>{{ t(langue, 'Application') }}</dt><dd>{{ x.name }}{% if x.env %} <span class="muted">{{ x.env|upper }}</span>{% endif %}</dd>
+      <dt>{{ t(langue, 'Origine') }}</dt><dd>{{ t(langue, origines.get(x.origin, x.origin)) }}{% if x.opened_by_name %} ({{ x.opened_by_name }}){% endif %}</dd>
+      <dt>{{ t(langue, 'Assigné à') }}</dt><dd>{{ x.assigned_name or '-' }}</dd>
+      <dt>{{ t(langue, 'Impact / urgence') }}</dt><dd>{{ x.impact }} / {{ x.urgency }}</dd>
+      <dt>{{ t(langue, 'Début') }}</dt><dd>{{ l.debut }}</dd>
+      <dt>{{ t(langue, 'Fin') }}</dt><dd>{{ l.fin or '-' }}{% if l.fin %} <span class="muted">({{ l.duree }})</span>{% endif %}</dd>
+      {% if x.validated_by %}<dt>{{ t(langue, 'Validée par') }}</dt><dd>{{ x.validated_by }}, {{ moment(x.validated_at) }}</dd>{% endif %}
+      {% if x.resolution_code %}<dt>{{ t(langue, 'Résolution') }}</dt><dd>{{ t(langue, codes_resolu.get(x.resolution_code) or codes_pas.get(x.resolution_code, x.resolution_code)) }}{% if x.resolved_by %}, {{ x.resolved_by }}, {{ moment(x.resolved_at) }}{% endif %}{% if x.resolution_note %}<br>{{ x.resolution_note }}{% endif %}</dd>{% endif %}
+      {% if x.path %}<dt>{{ t(langue, 'Écran') }}</dt><dd class="code">{{ x.path }}</dd>{% endif %}
+      {% if x.version %}<dt>{{ t(langue, 'Version') }}</dt><dd>{{ x.version }}</dd>{% endif %}
+      {% if x.cause %}<dt>{{ t(langue, 'Cause') }}</dt><dd>{{ t(langue, causes.get(x.cause, x.cause)) }}</dd>{% endif %}
+    </dl>
+    {% if x.detail %}<h2 class="form-section-title incident-intertitre">{{ t(langue, 'Description') }}</h2><p class="incident-detail">{{ x.detail }}</p>{% endif %}
+    {% if l.actions or l.teams %}<h2 class="form-section-title incident-intertitre">{{ t(langue, 'Ce que le veilleur a fait') }}</h2>
+      {% for a in l.actions %}<div><span class="badge badge-{{ 'success' if a.ok else 'danger' }}">{{ t(langue, actions_dites.get(a.quoi, a.quoi)) }}</span> <span class="muted">{{ a.le[:16]|replace('T', ' ') }}</span></div>{% endfor %}
+      {% for m in l.teams %}<div>{{ t(langue, teams_dits.get(m.quoi, m.quoi)) }} <span class="muted">{{ m.le[:16]|replace('T', ' ') }}</span></div>{% endfor %}{% endif %}
+  </div>
+  <div class="card">
+    <h2 class="card-title">{{ t(langue, 'Notes de travail') }}</h2>
+    {% if not lecture %}
+    <form method="post" action="{{ base }}/admin/incidents/{{ x.id }}/note" class="form-section">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="field"><span>{{ t(langue, 'Note') }}</span><textarea class="input" name="texte" rows="3" maxlength="4000" required></textarea></label>
+      <div class="form-actions"><button class="btn btn-sm">{{ t(langue, 'Ajouter la note') }}</button></div></form>
+    {% endif %}
+    {% for e in notes %}<div class="incident-note"><span class="muted small">{{ e.le }} - {{ e.n.by }}</span>
+      <div>{% if e.n.kind == 'note' %}{{ e.n.text }}{% else %}<span class="muted">{{ e.n.text }}</span>{% endif %}</div></div>
+    {% else %}<p class="muted">{{ t(langue, 'Aucune note.') }}</p>{% endfor %}
+  </div>
+</div>
+{% if gerer %}
+<form method="post" action="{{ base }}/admin/incidents/{{ x.id }}/champs" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <h2 class="card-title">{{ t(langue, 'Qualification') }}</h2>
+  <div class="form-grid incident-classement">
+    <label class="field"><span>{{ t(langue, 'Catégorie') }}</span>
+      <select class="input" name="categorie">{% for cle, nom in categories.items() %}<option value="{{ cle }}"{% if cle == x.category %} selected{% endif %}>{{ t(langue, nom) }}</option>{% endfor %}</select></label>
+    <label class="field"><span>{{ t(langue, 'Assigné à') }}</span>
+      <select class="input" name="assigne"><option value="">-</option>{% for uid, nom in admins.items() %}<option value="{{ uid }}"{% if uid == x.assigned_to %} selected{% endif %}>{{ nom }}</option>{% endfor %}</select></label>
+    <label class="field"><span>{{ t(langue, 'Impact') }}</span>
+      <select class="input" name="impact">{% for n in (1, 2, 3) %}<option value="{{ n }}"{% if n == x.impact %} selected{% endif %}>{{ t(langue, ('Haut', 'Moyen', 'Bas')[n - 1]) }}</option>{% endfor %}</select></label>
+    <label class="field"><span>{{ t(langue, 'Urgence') }}</span>
+      <select class="input" name="urgence">{% for n in (1, 2, 3) %}<option value="{{ n }}"{% if n == x.urgency %} selected{% endif %}>{{ t(langue, ('Haute', 'Moyenne', 'Basse')[n - 1]) }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="form-actions"><button class="btn btn-secondary">{{ t(langue, 'Enregistrer') }}</button></div>
+</form>
+<dialog class="modal" id="incident-resoudre" aria-labelledby="incident-resoudre-titre">
+  <div class="drawer-head"><h2 id="incident-resoudre-titre">{{ t(langue, 'Résoudre') }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form class="drawer-body form-grid" method="post" action="{{ base }}/admin/incidents/{{ x.id }}/resoudre">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field wide"><span class="field-required">{{ t(langue, 'Résolution') }}</span>
+      <select class="input" name="code" required>{% for cle, nom in codes_resolu.items() %}<option value="{{ cle }}">{{ t(langue, nom) }}</option>{% endfor %}</select></label>
+    <label class="field wide"><span>{{ t(langue, 'Ce qui a été fait') }}</span><textarea class="input" name="note" rows="3"></textarea></label>
+    <div class="form-actions wide"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+      <button class="btn">{{ t(langue, 'Résoudre') }}</button></div>
+  </form>
+</dialog>
+<dialog class="modal" id="incident-pas" aria-labelledby="incident-pas-titre">
+  <div class="drawer-head"><h2 id="incident-pas-titre">{{ t(langue, 'Pas un incident') }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button></div>
+  <form class="drawer-body form-grid" method="post" action="{{ base }}/admin/incidents/{{ x.id }}/pas-un-incident">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field wide"><span class="field-required">{{ t(langue, "Ce que c'était") }}</span>
+      <select class="input" name="code" required>{% for cle, nom in codes_pas.items() %}<option value="{{ cle }}">{{ t(langue, nom) }}</option>{% endfor %}</select></label>
+    <label class="field wide"><span class="field-required">{{ t(langue, 'Raison') }}</span><textarea class="input" name="note" rows="3" required></textarea></label>
+    <div class="form-actions wide"><button type="button" class="btn btn-secondary" data-dialog-close>{{ t(langue, 'Annuler') }}</button>
+      <button class="btn">{{ t(langue, 'Requalifier') }}</button></div>
+  </form>
+</dialog>
+{% endif %}

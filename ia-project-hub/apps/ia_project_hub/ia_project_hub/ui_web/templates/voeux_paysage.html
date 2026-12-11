@@ -1,0 +1,97 @@
+{#- Le paysage de la carte de vœux : nuit d'hiver, lac gelé, les lumières de 2027 au loin, le sapin et ses vraies boules,
+   les têtes au pied (ou, sans elles, un bonhomme de neige). Dessin original. Toutes les couleurs sont en attributs :
+   l'image enregistrée par voeux.js n'a pas de feuille de style ; data-hors-image n'y va pas. -#}
+<svg class="voeux-paysage" data-voeux-paysage viewBox="0 0 800 860" role="img" aria-label="{{ t(langue, 'Une nuit d’hiver : le sapin de l’IA Factory et ses boules, les lumières de 2027 au loin.') }}" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="v-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071B24"/><stop offset=".55" stop-color="#113C44"/><stop offset=".85" stop-color="#2C6660"/><stop offset="1" stop-color="#C9A05A"/></linearGradient>
+    <linearGradient id="v-lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E8A62"/><stop offset=".25" stop-color="#2E6262"/><stop offset="1" stop-color="#12363F"/></linearGradient>
+    <linearGradient id="v-neige" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF7EF"/><stop offset="1" stop-color="#AEC6CF"/></linearGradient>
+    <linearGradient id="v-neige-loin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7D8DB"/><stop offset="1" stop-color="#6E959B"/></linearGradient>
+    <linearGradient id="v-mont" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C6C74"/><stop offset="1" stop-color="#1B4A4F"/></linearGradient>
+    <linearGradient id="v-branches" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7A5A"/><stop offset=".55" stop-color="#1D5C43"/><stop offset="1" stop-color="#0E3B2A"/></linearGradient>
+    <linearGradient id="v-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D48C"/><stop offset=".55" stop-color="#E0B04F"/><stop offset="1" stop-color="#9A6E1C"/></linearGradient>
+    <linearGradient id="v-aurore" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4FBF8A" stop-opacity=".5"/><stop offset="1" stop-color="#4FBF8A" stop-opacity="0"/></linearGradient>
+    <radialGradient id="v-halo"><stop offset="0" stop-color="#F3D48C" stop-opacity=".85"/><stop offset=".35" stop-color="#E0B04F" stop-opacity=".35"/><stop offset="1" stop-color="#E0B04F" stop-opacity="0"/></radialGradient>
+    <radialGradient id="v-lune"><stop offset="0" stop-color="#FBF7EF"/><stop offset="1" stop-color="#E7DCC6"/></radialGradient>
+    {% for cle, teinte in teintes.items() %}<radialGradient id="v-boule-{{ cle }}" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".3" stop-color="{{ teinte }}"/><stop offset="1" stop-color="{{ teinte }}" stop-opacity=".82"/></radialGradient>
+    {% endfor %}
+  </defs>
+  <rect width="800" height="860" fill="url(#v-ciel)"/>
+  <rect y="0" width="800" height="{{ horizon }}" fill="url(#v-ciel)"/>
+  <g>{% for e in etoiles %}<circle class="voeux-etoile" style="--i: {{ e.rang }}" cx="{{ e.x }}" cy="{{ e.y }}" r="{{ e.r }}" fill="#FBF7EF" opacity=".85"/>{% endfor %}</g>
+  <g class="voeux-aurore">
+    <path d="M-20 250 C120 130 220 260 360 150 S620 190 830 70 L830 0 C640 100 520 30 370 70 S140 60 -20 130Z" fill="url(#v-aurore)"/>
+    <path d="M-20 300 C160 220 260 310 420 210 S660 220 830 140 L830 90 C660 170 520 110 400 150 S160 170 -20 220Z" fill="url(#v-aurore)" opacity=".6"/>
+  </g>
+  <circle cx="146" cy="120" r="84" fill="url(#v-halo)" opacity=".5"/>
+  <circle cx="146" cy="120" r="40" fill="url(#v-lune)"/>
+  <g fill="#D9CBAE" opacity=".6"><circle cx="134" cy="112" r="8"/><circle cx="160" cy="130" r="6"/><circle cx="150" cy="99" r="4"/></g>
+
+  <g class="voeux-plan" style="--p: 0">
+    <path d="M0 {{ horizon }} L0 418 L64 404 L118 412 L190 392 L262 402 L330 350 L370 378 L486 258 L566 350 L640 290 L716 356 L800 304 L800 {{ horizon }}Z" fill="url(#v-mont)"/>
+    <path d="M486 258 L450 297 L474 290 L492 304 L526 303Z M640 290 L612 315 L634 310 L648 319 L668 313Z" fill="#DDE8EA" opacity=".8"/>
+  </g>
+  <g class="voeux-plan" style="--p: 1">
+    <ellipse cx="180" cy="366" rx="230" ry="130" fill="url(#v-halo)" opacity=".7"/>
+    {#- la ville de 2027, au bord du lac #}
+    <path d="M0 {{ horizon }} V428 H22 V416 H44 V434 H60 V422 L72 412 L84 422 V436 H108 V418 H128 V434 H150 V426 H176 V438 H196 V414 H204 V404 H208 V414 H216 V436 H240 V424 H262 V438 H284 V420 L296 410 L308 420 V434 H330 V428 H352 V438 H380 V430 H404 V442 H440 V{{ horizon }}Z" fill="#0E3038"/>
+    <g fill="#F3D48C">{% for i in range(34) %}<rect x="{{ 6 + i * 12.4 }}" y="{{ 431 + (i * 7) % 3 * 5 }}" width="3.4" height="3" opacity="{{ [1, 0.55, 0.85][i % 3] }}"/>{% endfor %}</g>
+    <path d="M30 400 V444 M128 400 V444 M188 400 V444 M262 400 V444 M30 400 H310 M304 400 V444" stroke="#0E3038" stroke-width="2.5" fill="none"/>
+    {% for l in lumieres %}<g class="voeux-lumiere" style="--i: {{ l.rang }}"><circle cx="{{ l.x }}" cy="{{ l.y }}" r="8" fill="#E0B04F" opacity=".28"/><circle cx="{{ l.x }}" cy="{{ l.y }}" r="3.8" fill="#FFF1C9"/></g>{% endfor %}
+    <path d="M0 {{ horizon }} V446 C200 436 360 448 800 418 V{{ horizon }}Z" fill="url(#v-neige-loin)" opacity=".9"/>
+  </g>
+  <rect y="{{ horizon }}" width="800" height="408" fill="url(#v-lac)"/>
+  {#- le reflet des lumières sur la glace #}
+  <g class="voeux-reflet" fill="#F3D48C">{% for l in lumieres %}<ellipse cx="{{ l.x }}" cy="{{ '%.1f'|format(horizon + (horizon - l.y) * 0.8) }}" rx="5.4" ry="1.5" opacity=".3"/>{% endfor %}</g>
+  <path d="M0 520 C120 512 200 530 330 518 M60 566 C180 556 260 574 400 560 M420 500 C520 492 640 506 800 494" stroke="#DDE8EA" stroke-width="1.2" fill="none" opacity=".28"/>
+
+  <g class="voeux-plan" style="--p: 2">
+    <path d="M0 620 C130 570 250 626 380 590 S650 540 800 572 V860 H0Z" fill="url(#v-neige-loin)"/>
+    <g fill="#123F36">{% for x, y, k in [(30, 612, 1.1), (78, 604, 0.8), (126, 600, 0.95), (250, 606, 0.6), (770, 580, 1.2), (730, 570, 0.8)] %}<g transform="translate({{ x }} {{ y }}) scale({{ k }})"><path d="M0 -92 L22 -54 H10 L30 -22 H14 L36 8 H-36 L-14 -22 H-30 L-10 -54 H-22Z"/><path d="M0 -92 L10 -75 L0 -79 L-10 -75Z" fill="#DDE8EA"/></g>{% endfor %}</g>
+  </g>
+  <g class="voeux-plan" style="--p: 3">
+    <path d="M0 694 C160 640 300 712 470 664 S700 640 800 668 V860 H0Z" fill="url(#v-neige)"/>
+    {#- le chemin vers 2027 et ses lanternes #}
+    <path d="M300 860 C250 800 120 780 150 722 C166 690 236 668 206 634 C196 622 180 614 170 604 L178 602 C194 610 226 622 236 640 C256 674 214 700 208 724 C200 760 350 790 420 860Z" fill="#8FB0BA" opacity=".55"/>
+    {% for x, y, k in [(232, 636, 0.55), (246, 690, 0.75)] + ([] if tetes else [(232, 752, 0.95)]) %}<g transform="translate({{ x }} {{ y }}) scale({{ k }})"><circle class="voeux-lueur" cx="0" cy="-32" r="38" fill="url(#v-halo)"/><path d="M-2 0 V-22 H2 V0Z M-11 -22 H11 L8 -44 H-8Z M-11 -44 H11 L0 -54Z" fill="#13261E"/><path d="M-7 -25 H7 L5 -41 H-5Z" fill="#F3D48C"/></g>{% endfor %}
+  </g>
+
+  {#- le sapin de la porte 5, aux mêmes coordonnées (600 x 700) pour que chaque boule soit à sa place #}
+  <g class="voeux-plan voeux-sapin" style="--p: 4"><g transform="translate(300 232) scale(.8)">
+    <ellipse cx="300" cy="668" rx="230" ry="20" fill="#5E8792" opacity=".5"/>
+    <circle class="voeux-halo" cx="300" cy="300" r="380" fill="url(#v-halo)" opacity=".28"/>
+    <rect x="276" y="590" width="48" height="74" rx="6" fill="#5A3A22"/>
+    {% for d, n in [
+      ("M300 300 L565 600 Q520 586 485 604 Q450 584 410 606 Q370 586 330 608 Q300 590 270 608 Q230 586 190 606 Q150 584 115 604 Q80 586 35 600Z", "M35 600 Q80 586 115 604 Q150 584 190 606 Q230 586 270 608 Q300 590 330 608 Q370 586 410 606 Q450 584 485 604 Q520 586 565 600 Q520 595 485 614 Q450 594 410 616 Q370 596 330 618 Q300 600 270 618 Q230 596 190 616 Q150 594 115 614 Q80 595 35 600Z"),
+      ("M300 160 L495 420 Q455 408 420 426 Q385 406 345 428 Q300 410 255 428 Q215 406 180 426 Q145 408 105 420Z", "M105 420 Q145 408 180 426 Q215 406 255 428 Q300 410 345 428 Q385 406 420 426 Q455 408 495 420 Q455 417 420 436 Q385 416 345 438 Q300 420 255 438 Q215 416 180 436 Q145 417 105 420Z"),
+      ("M300 70 L425 250 Q392 240 362 256 Q330 238 300 258 Q270 238 238 256 Q208 240 175 250Z", "M175 250 Q208 240 238 256 Q270 238 300 258 Q330 238 362 256 Q392 240 425 250 Q392 249 362 265 Q330 248 300 268 Q270 248 238 265 Q208 249 175 250Z")] %}
+    <path d="{{ d }}" fill="url(#v-branches)"/><path d="{{ n }}" fill="#FBF7EF" opacity=".92"/>{% endfor %}
+    <g fill="none" stroke="#F3D48C" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 12"><path d="M214 196 Q300 236 380 186"/><path d="M168 330 Q300 392 440 318"/><path d="M104 488 Q300 566 500 474"/></g>
+    {% for b in boules %}<g{% if not b.mienne %} class="voeux-boule" style="--i: {{ loop.index0 % 11 }}"{% endif %}><circle cx="{{ b.x }}" cy="{{ b.y }}" r="19" fill="{{ b.teinte }}" opacity=".25"/><rect x="{{ b.x - 3.5 }}" y="{{ b.y - 17 }}" width="7" height="6" rx="1.5" fill="#E0B04F"/><circle cx="{{ b.x }}" cy="{{ b.y }}" r="12" fill="url(#v-boule-{{ b.couleur }})"/>{% if b.mienne %}<circle data-hors-image class="voeux-mienne" cx="{{ b.x }}" cy="{{ b.y }}" r="19" fill="none" stroke="#F3D48C" stroke-width="2.5" stroke-dasharray="5 4"><title>{{ t(langue, 'Votre boule') }}</title></circle>{% endif %}</g>{% endfor %}
+    <circle class="voeux-halo" cx="300" cy="52" r="72" fill="url(#v-halo)"/>
+    <path class="voeux-cime" fill="url(#v-or)" d="M300 10 L312 41 L344 43 L319 63 L328 94 L300 76 L272 94 L281 63 L256 43 L288 41Z"/>
+  </g></g>
+
+  <g class="voeux-plan" style="--p: 5">
+    {% if not tetes %}<g transform="translate(470 704)">
+      <rect x="0" y="22" width="66" height="50" rx="4" fill="#B01E32"/><path d="M28 22 H39 V72 H28Z M0 40 H66 V50 H0Z" fill="url(#v-or)"/><path d="M33 22 C18 2 8 12 33 22 C58 12 48 2 33 22Z" fill="#E0B04F"/>
+      <rect x="74" y="34" width="50" height="38" rx="4" fill="#E0B04F"/><path d="M94 34 H104 V72 H94Z M74 49 H124 V57 H74Z" fill="#7E1222"/>
+      <rect x="132" y="28" width="42" height="44" rx="4" fill="#FBF7EF"/><path d="M149 28 H157 V72 H149Z M132 45 H174 V53 H132Z" fill="#B01E32"/>
+    </g>{% endif %}
+    <path d="M0 800 C140 762 300 800 470 776 S720 764 800 786 V860 H0Z" fill="#FBF7EF" opacity="{{ '.75' if tetes else '1' }}"/>
+  </g>
+  {% if tetes %}<g class="voeux-tetes">{% for tete in tetes %}<g class="voeux-tete-une" style="--i: {{ tete.rang }}"><ellipse cx="{{ tete.x + tete.taille / 2 }}" cy="{{ tete.y + tete.taille * 0.97 }}" rx="{{ tete.taille * 0.36 }}" ry="{{ tete.taille * 0.07 }}" fill="#5E8792" opacity=".45"/><svg x="{{ tete.x }}" y="{{ tete.y }}" width="{{ tete.taille }}" height="{{ tete.taille }}" viewBox="0 0 100 100">{{ tete.dessin|safe }}</svg></g>{% endfor %}</g>
+  {% else %}<g class="voeux-plan" style="--p: 6" data-voeux-sans-tetes>
+    {#- un bonhomme de neige qui regarde vers 2027 #}
+    <g transform="translate(112 690)">
+      <ellipse cx="0" cy="134" rx="62" ry="9" fill="#8FB0BA" opacity=".6"/>
+      <g fill="#FBF7EF" stroke="#AEC6CF" stroke-width="2"><circle cx="0" cy="92" r="44"/><circle cx="0" cy="34" r="30"/></g>
+      <path d="M-28 50 C-10 62 12 62 28 50 L30 60 C12 72 -12 72 -30 60Z M14 60 L30 62 L38 100 L22 98Z" fill="#B01E32"/>
+      <g fill="#13261E"><circle cx="4" cy="28" r="3.2"/><circle cx="20" cy="27" r="3.2"/><circle cx="4" cy="84" r="3.4"/><circle cx="5" cy="102" r="3.4"/><path d="M-32 12 C-12 2 14 2 34 10 L32 16 C12 9 -12 9 -30 18Z M-20 8 L-18 -26 C-6 -32 12 -32 22 -27 L24 6 C10 1 -8 2 -20 8Z"/></g>
+      <path d="M-20 4 L-20 -5 C-8 -11 10 -11 23 -7 L24 2 C10 -2 -8 -1 -20 4Z" fill="#E0B04F"/>
+      <path d="M12 34 L44 38 L12 42Z" fill="#D9822B"/>
+      <path d="M40 74 C58 62 66 50 78 34 M66 50 L80 50 M-40 78 L-66 64 M-56 70 L-60 56" stroke="#5A3A22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>{% endif %}
+  <g fill="#FBF7EF">{% for e in etoiles[:38] %}<circle class="voeux-flocon" style="--i: {{ loop.index0 }}" cx="{{ e.y * 2.3 }}" cy="{{ e.x }}" r="{{ e.r + 0.8 }}" opacity=".75"/>{% endfor %}</g>
+</svg>

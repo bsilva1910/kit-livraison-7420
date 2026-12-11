@@ -1,0 +1,28 @@
+{# Le thème de saison, écran du tech admin (30/10/2026, Bruno : « on pourrait assigner le thème dans les settings d'IA
+   Hub pour définir le thème associé à seasonal pour tout le monde »). Chacun choisit Saison dans le menu du compte ; ce
+   qu'il montre se règle ici, pour le hub et pour chaque application, qui le lisent dans /saison.json. #}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Thème de saison') }}</h1></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+<p class="lead">{{ t(langue, "Le thème Saison habille l'en-tête pour la saison du jour (seize sur l'année), sur le fond qu'elle conseille ; le contenu des écrans ne change pas.") }}
+  {{ t(langue, "Chacun le choisit dans le menu du compte ; la saison qu'il montre se règle ici, pour tout le monde.") }}</p>
+<form method="post" action="{{ base }}/admin/saison" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <h2>{{ t(langue, 'Saison montrée par le thème Saison') }}</h2>
+  <div class="checks">
+    {% for valeur, libelle in choix %}
+    <label><input type="radio" name="saison" value="{{ valeur }}"{% if valeur == choisi %} checked{% endif %}>
+      {% if valeur == 'auto' %}{{ t(langue, 'Automatique (calendrier du kit)') }} <span class="muted">- {{ t(langue, "aujourd'hui : %s")|format(aujourd_hui) }}</span>
+      {% elif valeur == 'none' %}{{ t(langue, 'Aucune : le thème clair') }}
+      {% else %}{{ libelle }}{% endif %}</label>
+    {% endfor %}
+  </div>
+  {% if par %}<p class="small muted">{{ t(langue, 'Réglé le %s par %s')|format(le, par) }}</p>{% endif %}
+  <p class="small muted">{{ t(langue, "Les pages déjà ouvertes suivent dans le quart d'heure.") }}</p>
+  <div class="form-actions"><button type="submit" class="btn">{{ t(langue, 'Enregistrer') }}</button></div>
+</form>
+<div class="card">
+  <h2>{{ t(langue, 'Aperçu') }}</h2>
+  <p class="small muted">{{ t(langue, "Ouvre l'accueil avec une saison, sans rien changer pour personne.") }}</p>
+  <p class="toolbar">{% for valeur, libelle in saisons %}<a class="btn btn-secondary" href="{{ base }}/?season={{ valeur }}" target="_blank" rel="noopener">{{ libelle }}</a>{% endfor %}</p>
+</div>

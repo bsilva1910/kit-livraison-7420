@@ -1,0 +1,104 @@
+{# La page Modèles IA (07/12/2026, Bruno : « la page sert à voir ce qui est disponible et à choisir un modèle selon le cas
+   d'usage ») : ce que la passerelle IA de la banque propose, pour toute personne connectée (passerelle.catalogue). Le tech
+   admin remplit la fiche de chaque modèle dans une fenêtre du kit (passerelle_fiche.html). Rien de technique : ni texte
+   d'erreur, ni adresse, ni motif d'une lecture. Le filtre des cas d'usage est une
+   liste du kit dans la barre du tableau, en CSS seul (.passerelle-filtre), qui ne propose que les cas qu'un modèle porte. #}
+{# Une valeur absente : un tiret à l'écran (onze colonnes tiennent à 1024 px), les mots en infobulle et au lecteur d'écran. #}
+{% set nr = t(langue, 'non renseigné') %}
+{% macro vide(mot) %}<span class="muted" title="{{ mot }}"><span aria-hidden="true">-</span><span class="sr-only">{{ mot }}</span></span>{% endmacro %}
+{# Une valeur proposée par la référence (passerelle.card_of, sources publiques) est en gris, avec la source en infobulle :
+   le tech admin la confirme ou la corrige dans la fiche. #}
+{% macro pr(x, cle) %}{% if cle in x.proposes %} class="propose" title="{{ t(langue, "Proposé d'après les sources publiques, lues le %s : %s")|format(reference_le, x.source) }}"{% endif %}{% endmacro %}
+<div class="page-head"><h1 class="page-title">{{ t(langue, 'Modèles IA') }}</h1></div>
+{% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+{% if erreur and not edition %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+{% if not vu.lue %}<div class="alert alert-info">{{ t(langue, "La passerelle IA n'est pas lue par ce serveur : aucune latence n'est mesurée.") }}</div>{% endif %}
+
+<section class="tiles tiles-4" data-tuiles aria-label="{{ t(langue, 'En bref') }}">
+  <div class="tile"><span class="tile-label">{{ t(langue, 'Modèles disponibles') }}</span><span class="tile-value">{{ vu.tuiles.disponibles }}</span></div>
+  <div class="tile"><span class="tile-label">{{ t(langue, 'Utilisés par nos applications') }}</span><span class="tile-value">{{ vu.tuiles.utilises }}</span></div>
+  <div class="tile"><span class="tile-label">{{ t(langue, 'Liste des modèles (médiane 24 h)') }}</span>
+    <span class="tile-value">{{ duree(vu.tuiles.liste) if vu.tuiles.liste is not none else t(langue, 'non lu') }}</span></div>
+  <div class="tile"><span class="tile-label">{{ t(langue, 'Changements sur 7 jours') }}</span><span class="tile-value">{{ vu.tuiles.changements }}</span></div>
+</section>
+
+{% set portes = vu.lignes|map(attribute='usages')|sum(start=[]) %}
+<div class="table-card passerelle-filtre">
+  <div class="table-bar"><h2 class="table-bar-title">{{ t(langue, 'Les modèles de la passerelle') }}</h2>
+    {% if portes %}<div class="table-bar-end filters passerelle-usages">
+      <select class="input" data-usage-filtre aria-label="{{ t(langue, "Cas d'usage") }}" autocomplete="off">
+        <option value="">{{ t(langue, "Cas d'usage") }}</option>
+        {% for u in usages if u in portes %}<option value="{{ u }}">{{ t(langue, libelles[u]) }}</option>{% endfor %}
+      </select></div>{% endif %}
+  </div>
+  <div class="table-scroll">
+  <table class="table datagrid table-fit" id="passerelle-modeles" data-datagrid="list">
+    <thead><tr>
+      <th><button type="button" class="datagrid-col" data-col="0" data-kind="text">{{ t(langue, 'Modèle') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="1" data-kind="list">{{ t(langue, 'Type') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="2" data-kind="text">{{ t(langue, "Cas d'usage") }}</button></th>
+      <th class="num"><button type="button" class="datagrid-col" data-col="3" data-kind="number">{{ t(langue, 'Contexte') }}</button></th>
+      <th class="num"><button type="button" class="datagrid-col" data-col="4" data-kind="number">{{ t(langue, 'Taille') }}</button></th>
+      <th class="num"><button type="button" class="datagrid-col" data-col="5" data-kind="number">{{ t(langue, 'Score IA') }}</button></th>
+      <th class="num"><button type="button" class="datagrid-col" data-col="6" data-kind="number">{{ t(langue, 'Latence 24 h') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="7" data-kind="text">{{ t(langue, 'Utilisé par') }}</button></th>
+      <th data-type="date"><button type="button" class="datagrid-col" data-col="8" data-kind="text">{{ t(langue, 'Présent depuis') }}</button></th>
+      <th><button type="button" class="datagrid-col" data-col="9" data-kind="text">{{ t(langue, 'Cut-off') }}</button></th>
+      {% if peut %}<th data-type="actions"></th>{% endif %}
+    </tr></thead>
+    <tbody>
+    {% for x in vu.lignes %}
+    <tr data-datagrid-row data-modele="{{ x.nom }}" data-usages="{{ x.usages|join(' ') }}">
+      <td><strong>{{ x.nom }}</strong>{% if x.commentaire %}<div class="small muted"><span{{ pr(x, 'commentaire') }}>{{ x.commentaire }}</span></div>{% endif %}</td>
+      <td>{% if x.type %}<span{{ pr(x, 'type') }}>{{ t(langue, libelles.get(x.type, x.type)) }}</span>{% else %}{{ vide(nr) }}{% endif %}
+        {% if x.modalites %}<div class="small"><span{{ pr(x, 'modalites') }}>{% for m in x.modalites %}{{ t(langue, modalites_libelles[m]) }}{% if not loop.last %}, {% endif %}{% endfor %}</span></div>{% endif %}</td>
+      <td>{% if x.usages %}<span{% if 'usages' in x.proposes %} class="chips propose" title="{{ t(langue, "Proposé d'après les sources publiques, lues le %s : %s")|format(reference_le, x.source) }}"{% else %} class="chips"{% endif %}>{% for u in x.usages %}<span class="chip">{{ t(langue, libelles[u]) }}</span>{% endfor %}</span>{% else %}{{ vide(nr) }}{% endif %}</td>
+      <td class="num nowrap" data-sort="{{ x.contexte if x.contexte is not none else '' }}">{% if x.contexte is not none %}<span{{ pr(x, 'contexte') }}>{{ contexte(x.contexte) }}</span>{% else %}{{ vide(nr) }}{% endif %}</td>
+      <td class="num nowrap" data-sort="{{ x.taille if x.taille is not none else '' }}">{% if x.taille is not none %}<span{{ pr(x, 'taille') }}>{{ nombre(x.taille) }} B</span>{% if x.actifs is not none %}<div class="small muted">{{ t(langue, '%s B actifs')|format(nombre(x.actifs)) }}</div>{% endif %}{% else %}{{ vide(nr) }}{% endif %}</td>
+      <td class="num nowrap" data-sort="{{ x.note if x.note is not none else '' }}">{% if x.note is not none %}<span{{ pr(x, 'note') }}>{{ nombre(x.note) }}</span>{% else %}{{ vide(nr) }}{% endif %}</td>
+      <td class="num nowrap" data-sort="{{ x.latence if x.latence is not none else '' }}">{% if x.latence is not none %}{{ duree(x.latence) }}{% else %}<span class="muted">{{ t(langue, latences[x.latence_dite]) }}</span>{% endif %}</td>
+      <td>{{ x.applis|join(', ') if x.applis else '-' }}</td>
+      <td class="nowrap" data-sort="{{ x.depuis.strftime('%Y-%m-%d') }}">{{ jour(x.depuis) }}</td>
+      <td class="nowrap">{% if x.cutoff %}<span{{ pr(x, 'cutoff') }}>{{ x.cutoff }}</span>{% else %}{{ vide(nr) }}{% endif %}</td>
+      {% if peut %}<td class="nowrap"><button type="button" class="btn btn-secondary btn-sm" data-dialog-open="fiche-{{ loop.index }}">{{ t(langue, 'Modifier') }}<span class="sr-only"> {{ x.nom }}</span></button></td>{% endif %}
+    </tr>
+    {% else %}
+    <tr><td colspan="{{ 11 if peut else 10 }}" class="muted">{{ t(langue, "Aucun modèle relevé pour l'instant.") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if vu.reference_le %}<p class="small muted passerelle-legende" data-legende>{{ t(langue, "En gris : valeurs proposées d'après les sources publiques (fiches des éditeurs, Artificial Analysis), lues le %s, à confirmer dans la fiche. Score IA : Artificial Analysis Intelligence Index.")|format(reference_le) }}</p>{% endif %}
+  {% if vu.retires %}<p class="small muted passerelle-retires" data-retires>{{ t(langue, 'Retirés :') }}
+    {% for r in vu.retires %}{{ t(langue, '%s, retiré le %s')|format(r.nom, jour(r.le)) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+</div>
+
+{% if vu.courbes %}
+<section class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Latence des modèles utilisés') }}</h2></div>
+  <div class="passerelle-courbes">
+  {% for c in vu.courbes %}
+    <div class="passerelle-courbe meteo-base" data-courbe="{{ c.nom }}">
+      <h3 class="small">{{ c.nom }}</h3>
+      {% for cle, titre in (('jour', '24 h'), ('semaine', '7 j')) %}
+      <svg class="meteo-courbe" viewBox="0 0 240 48" preserveAspectRatio="none" role="img" aria-label="{{ t(langue, 'Latence de %s sur %s, au plus %s')|format(c.nom, t(langue, titre), duree(c.plus_haut)) }}">
+        <path class="meteo-courbe-aire" d="{{ c[cle].aire }}"/><path class="meteo-courbe-ligne" d="{{ c[cle].ligne }}"/>
+      </svg>
+      <p class="meteo-courbe-legende"><span>{{ t(langue, titre) }}</span><span>{{ t(langue, 'maintenant') }}</span></p>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if vu.journal %}
+<section class="card">
+  <div class="card-head"><h2 class="card-title">{{ t(langue, 'Journal') }}</h2></div>
+  <ul class="passerelle-journal">
+  {% for e in vu.journal %}<li><span class="muted small">{{ jour(e.le) }}</span> {{ t(langue, evenements.get(e.quoi, '%s'))|format(e.nom) }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if peut %}{% for x in vu.lignes %}{% set n = loop.index %}{% include "passerelle_fiche.html" %}{% endfor %}{% endif %}

@@ -1,0 +1,37 @@
+{#- L'élection, la porte 11 du calendrier (election.py) : trois coeurs par personne, à donner aux portes déjà ouvertes et à
+   déplacer jusqu'au 18 décembre ; aucun total, aucun vote d'un autre. Sans script, chaque coeur est un formulaire ;
+   avent-jeux.js redessine la section sans recharger la page. -#}
+<section class="avent-election" id="election" aria-labelledby="election-titre">
+  <p class="election-jour">{{ t(langue, 'Porte %s')|format(11) }}</p>
+  <h2 id="election-titre">{{ t(langue, "L'élection") }}{% if essai %} <span class="badge badge-warning">{{ t(langue, 'Essai') }}</span>{% endif %}</h2>
+  <p class="election-promesse">{% if ouvert %}{{ t(langue, 'Trois coeurs pour vos portes préférées, à déplacer jusqu’au vendredi 18 au soir.') }}{% else %}{{ t(langue, 'Le vote est clos. Le podium, lundi 21 décembre.') }}{% endif %}</p>
+  {% if connecte %}
+  <p class="election-compte" role="status">
+    <span class="election-jauge" aria-hidden="true">{% for i in range(coeurs) %}<svg class="election-coeur{% if i < restent %} election-plein{% endif %}" viewBox="0 0 24 24"><path d="M12 21 C 4 15 2 11 2 7.6 A 5.2 5.2 0 0 1 12 6 A 5.2 5.2 0 0 1 22 7.6 C 22 11 20 15 12 21 Z"/></svg>{% endfor %}</span>
+    {% if ouvert %}{% if restent %}{{ t(langue, 'Il vous reste un coeur.') if restent == 1 else t(langue, 'Il vous reste %d coeurs.')|format(restent) }}{% else %}{{ t(langue, 'Vos trois coeurs sont donnés. Reprenez-en un pour le donner ailleurs.') }}{% endif %}{% else %}{% set donnes = coeurs - restent %}{% if donnes == 0 %}{{ t(langue, 'Vous n’avez donné aucun coeur.') }}{% elif donnes == 1 %}{{ t(langue, 'Vous avez donné un coeur.') }}{% else %}{{ t(langue, 'Vous avez donné %d coeurs.')|format(donnes) }}{% endif %}{% endif %}
+  </p>
+  {% if erreur %}<p class="election-refus" role="alert">{{ erreur }}</p>{% endif %}
+  {% else %}
+  <p class="election-compte">{{ t(langue, 'Connectez-vous pour voter.') }} <a href="{{ se_connecter }}">{{ t(langue, 'Se connecter') }}</a></p>
+  {% endif %}
+  <ul class="election-portes">
+    {% for porte in portes %}
+    {% set mien = porte.jour in miens %}
+    <li class="election-porte{% if mien %} election-choisie{% endif %}">
+      <span class="election-numero" aria-hidden="true">{{ porte.numero }}</span>
+      <span class="election-nom">{{ porte.titre }}</span>
+      {% if connecte and ouvert %}
+      <form method="post" action="{{ base }}/adventcalendar/election" data-election>
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="porte" value="{{ porte.jour }}">
+        <input type="hidden" name="geste" value="{{ 'reprendre' if mien else 'donner' }}">
+        {% if apercu %}<input type="hidden" name="apercu" value="1">{% endif %}
+        <button type="submit" class="election-bouton" data-election-porte="{{ porte.jour }}"{% if not mien and not restent %} disabled{% endif %}
+          aria-label="{{ (t(langue, 'Reprendre mon coeur à la porte %s, %s') if mien else t(langue, 'Donner un coeur à la porte %s, %s'))|format(porte.numero, porte.titre) }}">
+          <svg class="election-coeur{% if mien %} election-plein{% endif %}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C 4 15 2 11 2 7.6 A 5.2 5.2 0 0 1 12 6 A 5.2 5.2 0 0 1 22 7.6 C 22 11 20 15 12 21 Z"/></svg>
+        </button>
+      </form>
+      {% elif mien %}<svg class="election-coeur election-plein" viewBox="0 0 24 24" role="img" aria-label="{{ t(langue, 'Votre coeur') }}"><path d="M12 21 C 4 15 2 11 2 7.6 A 5.2 5.2 0 0 1 12 6 A 5.2 5.2 0 0 1 22 7.6 C 22 11 20 15 12 21 Z"/></svg>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>

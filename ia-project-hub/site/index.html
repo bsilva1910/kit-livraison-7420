@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Accueil</title>
+<link rel="icon" href="assets/favicon.svg?v=646e212f">
+<script src="assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="assets/hub.css?v=8d0ecc24">
+<script src="assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="index.html">
+    <img src="assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='assets/logo.svg'">
+    <img src="assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="index.html" class="active">Accueil</a><!--hub:projets--><details><summary>Projets</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Référentiel</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Méthode</div><a href="methodologie.html">La méthodologie</a><a href="architecture.html">Architecture</a><a href="design-system.html">Design system</a><a href="usage-ia.html">Usage IA</a><div class="appbar-menu-group">Données</div><a href="donnees.html">Architecture des données</a><a href="donnees-sources.html">Sources déclarées</a><div class="appbar-menu-group">Présentations</div><a href="presentation/strategie.html?lang=fr">Stratégie 2027</a><a href="presentation/presentation.html?lang=fr">Présentation de la méthode</a><a href="presentation/onboarding.html?lang=fr">Onboarding PO</a><a href="presentation/donnees.html?lang=fr">Présentation des données</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>Plus</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<h1 class="sr-only">IA Project Hub</h1>
+<div class="accueil">
+<!--hub:tuiles--><input type="radio" name="filtre-statut" id="filtre-statut-tout" class="filtre-statut" checked><input type="radio" name="filtre-statut" id="filtre-statut-prototypage" class="filtre-statut"><input type="radio" name="filtre-statut" id="filtre-statut-developpement" class="filtre-statut"><input type="radio" name="filtre-statut" id="filtre-statut-recette" class="filtre-statut"><input type="radio" name="filtre-statut" id="filtre-statut-production" class="filtre-statut"><div class="tiles tiles-5"><label class="tile tuile-filtre" for="filtre-statut-tout"><span class="tile-label">Portefeuille</span><span class="tile-value">14</span></label><label class="tile tuile-filtre" for="filtre-statut-prototypage"><span class="tile-label">En prototypage</span><span class="tile-value">3</span></label><label class="tile tuile-filtre" for="filtre-statut-developpement"><span class="tile-label">En développement</span><span class="tile-value">11</span></label><label class="tile tuile-filtre" for="filtre-statut-recette"><span class="tile-label">En recette</span><span class="tile-value">0</span></label><label class="tile tuile-filtre" for="filtre-statut-production"><span class="tile-label">En production</span><span class="tile-value">0</span></label></div><!--/hub:tuiles-->
+<!--hub:projets--><h2>Les projets</h2>
+<div class="projets"><!--projet:tprm--><article class="projet" data-statut="developpement" data-projet="tprm">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/tprm.html">TPRM</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8796" data-adresse="tprm-platform-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a href="http://localhost:8797" data-adresse="tprm-platform" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="tprm-platform" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="tprm-platform" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:tprm--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="303 / 316 exigences couvertes par un test, 0 validées">Avancement 95,8 %</span></span>
+  <p class="projet-sujet">Gestion du risque tiers : contrats fournisseurs, conformité DORA, actifs logiciels.</p>
+  <p>Le prototype a servi à faire parler le métier sur l&#x27;analyse des contrats fournisseurs, clause par clause. Il est figé depuis l&#x27;atelier. L&#x27;implémentation reprend ces fonctions module par module, dans l&#x27;environnement de la banque et avec ses vraies sources de données.</p>
+  <dl class="chiffres-carte"><div title="Coordinateurs (GOC, ROC, LOC), Contract Owner, Contrôle permanent, Administrateur fonctionnel"><dt>Personas</dt><dd>4</dd></div><div><dt>Couverture des tests</dt><dd>96 %</dd></div><div title="303 exigences en dev, à valider par le PO, sur 316"><dt>Exig. à valider</dt><dd>303 <span class="sur">/ 316</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 17 septembre 2026 (85 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/tprm.html">Ouvrir</a></div>
+</article><!--/projet:tprm--><!--projet:e2e--><article class="projet" data-statut="developpement" data-projet="e2e">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/e2e.html">E2E Mapping</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8798" data-adresse="e2e-mapping-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a href="http://localhost:8795" data-adresse="e2e-mapping" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="e2e-mapping" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="e2e-mapping" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:e2e--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="17 / 97 exigences couvertes par un test, 0 validées">Avancement 17,5 %</span></span>
+  <p class="projet-sujet">Cartographie et gouvernance des services informatiques, de bout en bout.</p>
+  <p>Prototype d&#x27;une couche de gouvernance qui chaîne les services et leurs composants. Il sert à montrer le produit à de vrais interlocuteurs métier : on clique, on modifie, on valide, on refuse, et on voit ce que ça change. L&#x27;implémentation a commencé le 25 septembre 2026 par les briques, leurs instances et leur chargement en masse depuis Excel.</p>
+  <dl class="chiffres-carte"><div title="Gestionnaires de briques et d&#x27;instances (BB Manager, IBB Manager), Service Component Manager, Intragroup Contract Manager, Gardiens (GoldenServ Manager - Gatekeeper, Domain Gatekeeper), Catalogue Administrator, ITOP Beneficiary, Functional Admin"><dt>Personas</dt><dd>7</dd></div><div><dt>Couverture des tests</dt><dd>98 %</dd></div><div title="17 exigences en dev, à valider par le PO, sur 97"><dt>Exig. à valider</dt><dd>17 <span class="sur">/ 97</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 23 septembre 2026 (79 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/e2e.html">Ouvrir</a></div>
+</article><!--/projet:e2e--><!--projet:govco--><article class="projet" data-statut="developpement" data-projet="govco">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/govco.html">GovCo</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8012" data-adresse="govco" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="govco" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="govco" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:govco--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="282 / 283 exigences couvertes par un test, 0 validées">Avancement 99,6 %</span></span>
+  <p class="projet-sujet">Pilotage trimestriel de la production informatique.</p>
+  <p>Le pilotage vit aujourd&#x27;hui dans un fichier partagé et une présentation. Le prototype de l&#x27;atelier a montré ce que deviendrait la collecte des indicateurs ; l&#x27;application la tient pour de bon, avec le contrôle du format et des écarts, et les tableaux de fin de trimestre.</p>
+  <dl class="chiffres-carte"><div title="Contributeur KPI, Propriétaire de management indicators, Propriétaire de domaine, Lecteur du comité, Administrateur"><dt>Personas</dt><dd>5</dd></div><div><dt>Couverture des tests</dt><dd>97 %</dd></div><div title="282 exigences en dev, à valider par le PO, sur 283"><dt>Exig. à valider</dt><dd>282 <span class="sur">/ 283</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 23 septembre 2026 (79 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/govco.html">Ouvrir</a></div>
+</article><!--/projet:govco--><!--projet:snow--><article class="projet" data-statut="developpement" data-projet="snow">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/snow.html">Snow Certif</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8800" data-adresse="snow-certif-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a href="http://localhost:8799" data-adresse="snow-certif" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="snow-certif" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="snow-certif" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:snow--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="101 / 101 exigences couvertes par un test, 0 validées">Avancement 100 %</span></span>
+  <p class="projet-sujet">Recertification annuelle du catalogue de services ServiceNow.</p>
+  <p>Applications web qui complètent les rapports Power BI ServiceNow : là où le rapport montre la situation, l&#x27;application permet d&#x27;agir (répondre, valider, relancer) et garde la trace de tout.</p>
+  <dl class="chiffres-carte"><div title="Propriétaire d&#x27;un article, Responsable de domaine, Équipe catalogue, Gestionnaire du catalogue, Support de production (APS)"><dt>Personas</dt><dd>5</dd></div><div><dt>Couverture des tests</dt><dd>98 %</dd></div><div title="101 exigences en dev, à valider par le PO, sur 101"><dt>Exig. à valider</dt><dd>101 <span class="sur">/ 101</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 17 septembre 2026 (85 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/snow.html">Ouvrir</a></div>
+</article><!--/projet:snow--><!--projet:hc--><article class="projet" data-statut="developpement" data-projet="hc">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/hc.html">HC Monitoring</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8802" data-adresse="hc-monitoring-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a href="http://localhost:8794" data-adresse="hc-monitoring" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="hc-monitoring" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="hc-monitoring" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:hc--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="268 / 269 exigences couvertes par un test, 0 validées">Avancement 99,6 %</span></span>
+  <p class="projet-sujet">Suivi mensuel des effectifs de CTO OFFICE - Finance : écarts au budget, mouvements, plans de localisation.</p>
+  <p>Chaque mois, la finance centrale charge les réels ; chaque manager explique les écarts de son équipe face au budget, annonce ses départs, arrivées et relocalisations ; la finance locale et la finance centrale valident les nouveaux postes ; la finance suit l&#x27;atterrissage de fin d&#x27;année et prépare le forecast et le budget suivant.</p>
+  <dl class="chiffres-carte"><div title="Finance centrale et administrateur technique, Responsable d&#x27;équipe (V2), Finance centrale (V2), Données de la V2"><dt>Personas</dt><dd>4</dd></div><div><dt>Couverture des tests</dt><dd>97 %</dd></div><div title="268 exigences en dev, à valider par le PO, sur 269"><dt>Exig. à valider</dt><dd>268 <span class="sur">/ 269</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 29 septembre 2026 (73 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/hc.html">Ouvrir</a></div>
+</article><!--/projet:hc--><!--projet:po--><article class="projet" data-statut="prototypage" data-projet="po">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/po.html">Purchase Order Management</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8803" data-adresse="purchase-order-management-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="purchase-order-management-proto" data-env="dev" data-garder-texte hidden target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="purchase-order-management-proto" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="purchase-order-management-proto" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:po--><span class="badge badge-neutral statut">En prototypage</span><!--/statut--></span>
+  <p class="projet-sujet">Commandes d&#x27;achat de CTO OFFICE - Finance, de la demande au paiement : circuit de validation selon le montant, factures rapprochées de leur commande, dossiers d&#x27;écart suivis.</p>
+  <p>Le manager saisit sa demande et voit tout de suite son circuit de validation ; la finance la contrôle, le comité et la direction décident selon le montant ; la commande part au fournisseur. Les factures de l&#x27;extrait One CAPP sont rapprochées de leur commande en trois paniers ; chaque écart devient un dossier suivi jusqu&#x27;à sa résolution, et les écarts s&#x27;additionnent par fournisseur pour en corriger les causes.</p>
+  <dl class="chiffres-carte"><div title="Demandeur, Contrôleur des commandes (finance), Analyste du rapprochement (et contrôleur des commandes), Planification financière, Président du comité et direction"><dt>Personas</dt><dd>5</dd></div><div><dt>Couverture des tests</dt><dd>97 %</dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 29 septembre 2026 (73 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/po.html">Ouvrir</a></div>
+</article><!--/projet:po--><!--projet:ito--><article class="projet" data-statut="developpement" data-projet="ito">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/ito.html">ITO Production Service management</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8804" data-adresse="ito-production-service-management-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a href="http://localhost:8809" data-adresse="ito-production-service-management" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="ito-production-service-management" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="ito-production-service-management" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:ito--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="96 / 107 exigences couvertes par un test, 0 validées">Avancement 89,7 %</span></span>
+  <p class="projet-sujet">Les services de production d&#x27;ITO Production vendus aux entités du groupe : catalogue, contrats et services réellement souscrits, facturation, KPI, revues avec les bénéficiaires, plans d&#x27;action des Service Owners.</p>
+  <p>Le BPE tient le catalogue et le registre des contrats ; chaque service d&#x27;un contrat est une ligne datée, relisible à n&#x27;importe quelle date, qui porte la facturation. Les KPI contractuels sont mesurés par bénéficiaire et publiés chaque trimestre ; les revues annuelles, leurs documents et les plans d&#x27;action des Service Owners se suivent au même endroit, avec les rappels de chacun dans l&#x27;application.</p>
+  <dl class="chiffres-carte"><div title="BPE et administrateur technique, Métier (atelier du 10/12/2026)"><dt>Personas</dt><dd>2</dd></div><div><dt>Couverture des tests</dt><dd>96 %</dd></div><div title="96 exigences en dev, à valider par le PO, sur 107"><dt>Exig. à valider</dt><dd>96 <span class="sur">/ 107</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 29 septembre 2026 (73 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/ito.html">Ouvrir</a></div>
+</article><!--/projet:ito--><!--projet:workforce--><article class="projet" data-statut="prototypage" data-projet="workforce">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/workforce.html">Workforce Report</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8805" data-adresse="workforce-report-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="workforce-report-proto" data-env="dev" data-garder-texte hidden target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="workforce-report-proto" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="workforce-report-proto" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:workforce--><span class="badge badge-neutral statut">En prototypage</span><!--/statut--></span>
+  <p class="projet-sujet">La revue trimestrielle des effectifs de la production, domaine par domaine : volet informatif, alertes qui appellent une action, plans d&#x27;action suivis jusqu&#x27;à leur date d&#x27;engagement, synthèse au CTO.</p>
+  <p>Une page toujours à jour remplace le support préparé à la main pour chaque domaine, de la production jusqu&#x27;à l&#x27;équipe. Les alertes (jours consécutifs, plafonds de jours des prestataires, jours exceptionnels, ancienneté, fournisseurs hors PSL, job codes) appellent un plan d&#x27;action avec un porteur et une date d&#x27;engagement qui ne change pas ; les rappels, les preuves, les retards répétés et les revues trimestrielles se suivent au même endroit.</p>
+  <dl class="chiffres-carte"><div title="Workforce Governance Lead, Team Manager"><dt>Personas</dt><dd>2</dd></div><div><dt>Couverture des tests</dt><dd>99 %</dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 30 septembre 2026 (72 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/workforce.html">Ouvrir</a></div>
+</article><!--/projet:workforce--><!--projet:comit--><article class="projet" data-statut="prototypage" data-projet="comit">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/comit.html">Com&#x27;it</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8806" data-adresse="com-it-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="com-it-proto" data-env="dev" data-garder-texte hidden target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="com-it-proto" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="com-it-proto" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:comit--><span class="badge badge-neutral statut">En prototypage</span><!--/statut--></span>
+  <p class="projet-sujet">COM&#x27;IT, l&#x27;application où chaque équipe écrit et envoie ses campagnes de communication, revue avec un assistant de rédaction : rédaction depuis les champs du modèle, revue du texte, traduction, lecture dans sa langue.</p>
+  <p>Ce n&#x27;est pas une nouvelle application : le prototype reprend l&#x27;apparence et le parcours de COM&#x27;IT et y ajoute l&#x27;assistance par l&#x27;IA. L&#x27;assistant rédige le message depuis les champs du modèle, revoit un texte (jargon, mots à éviter, formulations vagues), le traduit dans les langues de l&#x27;audience et met en page le mode expert ; l&#x27;auteur garde le dernier mot et chaque proposition retouchée apprend où le modèle manque. Le produit porte une audience habituelle, pré-remplie dans chaque campagne, et un contexte d&#x27;écriture.</p>
+  <dl class="chiffres-carte"><div title="Auteur d&#x27;une campagne, Responsable d&#x27;un produit (product owner et ses backups), Équipe de communication (administrateur), Lecteur d&#x27;un message"><dt>Personas</dt><dd>4</dd></div><div><dt>Couverture des tests</dt><dd>99 %</dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 13 octobre 2026 (59 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/comit.html">Ouvrir</a></div>
+</article><!--/projet:comit--><!--projet:powerbi--><article class="projet" data-statut="developpement" data-projet="powerbi">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/powerbi.html">Power BI</a></span>
+    
+  </div>
+  <span class="etiquettes"><!--statut:powerbi--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="0 / 49 exigences couvertes par un test, 0 validées">Avancement 0 %</span><span class="tag">Rapports Power BI</span></span>
+  <p class="projet-sujet">Rapports Power BI Report Server construits par configuration.</p>
+  <p>Un mode opératoire pas à pas (thème, mesures DAX, groupe de calcul, visuels, filtres) et les rapports construits avec lui. Chaque rapport se recrée sur le poste par un script ; sa page ici décrit son modèle de données.</p>
+  <dl class="chiffres-carte"><div title="Personne qui monte le gabarit, Personne qui fabrique un rapport, Personne qui ajoute un rapport au kit, Lecteur d&#x27;un rapport"><dt>Personas</dt><dd>4</dd></div><div title="0 exigences en dev, à valider par le PO, sur 49"><dt>Exig. à valider</dt><dd>0 <span class="sur">/ 49</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">5 rapport(s) réalisé(s)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/powerbi.html">Ouvrir</a></div>
+</article><!--/projet:powerbi--><!--projet:hub--><article class="projet" data-statut="developpement" data-projet="hub">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/hub.html">IA Project Hub</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8801" data-adresse="ia-project-hub" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="ia-project-hub" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="ia-project-hub" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:hub--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="268 / 289 exigences couvertes par un test, 0 validées">Avancement 92,7 %</span></span>
+  <p class="projet-sujet">Le portail des projets conduits avec l&#x27;IA : ce qui a été demandé, ce qui a été construit, ce qui tourne.</p>
+  <p>Pour chaque projet, ce qui a été demandé, ce qui a été construit, ce qui tourne et où. Les chiffres et la chronologie sont relevés sur les dépôts, jamais saisis à la main ; les exigences se modifient sur le portail, et une nouvelle exigence peut être challengée par l&#x27;IA avec les specs du projet.</p>
+  <dl class="chiffres-carte"><div title="PO, Personne qui présente le portail, Intégrateur, Personne qui tient le portail"><dt>Personas</dt><dd>4</dd></div><div><dt>Couverture des tests</dt><dd>97 %</dd></div><div title="268 exigences en dev, à valider par le PO, sur 289"><dt>Exig. à valider</dt><dd>268 <span class="sur">/ 289</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 24 septembre 2026 (78 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/hub.html">Ouvrir</a></div>
+</article><!--/projet:hub--><!--projet:data--><article class="projet" data-statut="developpement" data-projet="data">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/data.html">Data</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8807" data-adresse="bnp-data" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="bnp-data" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="bnp-data" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:data--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="138 / 138 exigences couvertes par un test, 0 validées">Avancement 100 %</span></span>
+  <p class="projet-sujet">Les données de la banque chargées une seule fois et gérées de l&#x27;intégration à la qualité et à l&#x27;usage.</p>
+  <p>Chaque source est chargée une fois et rangée en objets métier, par univers de données. Propriétaires, glossaire et certification les gouvernent ; la qualité est mesurée après chaque chargement ; chaque application s&#x27;abonne aux seuls champs et lignes dont elle a besoin.</p>
+  <dl class="chiffres-carte"><div title="Data steward, Personne qui charge les données, Application qui lit les données, Application qui envoie des données, Support de production, Personne qui installe, Personne qui présente l&#x27;application"><dt>Personas</dt><dd>7</dd></div><div><dt>Couverture des tests</dt><dd>96 %</dd></div><div title="138 exigences en dev, à valider par le PO, sur 138"><dt>Exig. à valider</dt><dd>138 <span class="sur">/ 138</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 12 novembre 2026 (29 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/data.html">Ouvrir</a></div>
+</article><!--/projet:data--><!--projet:manager--><article class="projet" data-statut="developpement" data-projet="manager">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/manager.html">Manager Portal</a></span>
+    <details class="menu-local acces-env"><summary class="btn btn-secondary btn-sm">Accéder à...</summary><div class="menu-local-liste" role="menu"><a href="http://localhost:8808" data-adresse="manager-portal" data-env="dev" data-garder-texte target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="manager-portal" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a data-adresse="manager-portal" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a></div></details>
+  </div>
+  <span class="etiquettes"><!--statut:manager--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="35 / 35 exigences couvertes par un test, 0 validées">Avancement 100 %</span></span>
+  <p class="projet-sujet">Ce que chacun a à faire dans toutes les applications, au même endroit, avec les échéances.</p>
+  <p>Chaque application dit ce que chaque personne a encore à y faire ; le portail en garde une copie et la montre sur deux niveaux : une vue d&#x27;ensemble qui ne grossit pas, puis la liste à la demande et le calendrier des échéances. Chaque action renvoie à l&#x27;application qui la porte.</p>
+  <dl class="chiffres-carte"><div title="Toute personne, Application qui publie ses tâches, Intégrateur"><dt>Personas</dt><dd>3</dd></div><div><dt>Couverture des tests</dt><dd>99 %</dd></div><div title="35 exigences en dev, à valider par le PO, sur 35"><dt>Exig. à valider</dt><dd>35 <span class="sur">/ 35</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">Démarré le 17 novembre 2026 (24 jours)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/manager.html">Ouvrir</a></div>
+</article><!--/projet:manager--><!--projet:socle--><article class="projet" data-statut="developpement" data-projet="socle">
+  <div class="projet-head">
+    <span class="projet-nom"><a href="projets/socle.html">Socle commun (bnp-shared)</a></span>
+    
+  </div>
+  <span class="etiquettes"><!--statut:socle--><span class="badge badge-info statut">En développement</span><!--/statut--><span class="badge badge-neutral" title="126 / 129 exigences couvertes par un test, 0 validées">Avancement 97,6 %</span><span class="tag">Projet technique</span></span>
+  <p class="projet-sujet">La librairie technique commune des applications : réglages, connexion, droits, journaux, accès aux données, diagnostic.</p>
+  <p>Ce qui doit marcher de la même façon dans toutes les applications, et qui ne bouge presque jamais, vit ici une seule fois. Chaque application en porte une copie exacte et ne change de version que si elle en a besoin.</p>
+  <dl class="chiffres-carte"><div title="Développeur d&#x27;une application, Intégrateur, Support de production (APS)"><dt>Personas</dt><dd>3</dd></div><div title="126 exigences en dev, à valider par le PO, sur 129"><dt>Exig. à valider</dt><dd>126 <span class="sur">/ 129</span></dd></div></dl>
+  <div class="projet-pied"><span class="small muted">39 version(s) publiée(s)</span>
+    <a class="btn btn-secondary btn-sm" href="projets/socle.html">Ouvrir</a></div>
+</article><!--/projet:socle--></div><!--/hub:projets-->
+</div>
+
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Relevé sur les dépôts le 11 décembre 2026</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{#- Porte 15 (15/12/2026) : le bouton du CTO Office Portal qui ouvre l'entretien avec Bruno, version de poche (agent.py,
+   bonhomme.py ; hub.js, data-agent-bouton). Personne de connecté : il passe par le SSO et revient, fenêtre ouverte. -#}
+<section class="portail-bonhomme" aria-labelledby="portail-bonhomme-titre">
+  <span class="portail-bonhomme-tete" aria-hidden="true"><img src="{{ base }}/assets/bonhomme-tete.png" alt=""></span>
+  <div class="portail-bonhomme-texte"><h2 id="portail-bonhomme-titre">{{ t(langue, "Une idée d'application ?") }}</h2>
+    <p>{{ t(langue, 'Quelques questions, et ton idée devient un projet.') }}</p></div>
+  {% if bonhomme.apercu %}<span class="badge badge-info">{{ t(langue, 'Aperçu : visible de tous le 15 décembre 2026') }}</span>{% endif %}
+  {% if bonhomme.connexion %}<a class="btn" href="{{ bonhomme.connexion }}">{{ t(langue, 'Parler à Bruno') }}</a>
+  {% else %}<button type="button" class="btn" data-agent-bouton aria-haspopup="dialog">{{ t(langue, 'Parler à Bruno') }}</button>{% endif %}
+</section>

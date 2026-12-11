@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Methodology - full version</title>
+<link rel="icon" href="assets/favicon.svg?v=646e212f">
+<script src="assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="assets/hub.css?v=8d0ecc24">
+<script src="assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="index.html">
+    <img src="assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='assets/logo.svg'">
+    <img src="assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="index.html">Home</a><!--hub:projets--><details><summary>Projects</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="projets/workforce.html">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary class="active">Reference</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Method</div><a href="methodologie.html" class="active">The methodology</a><a href="architecture.html">Architecture</a><a href="design-system.html">Design system</a><a href="usage-ia.html">AI usage</a><div class="appbar-menu-group">Data</div><a href="donnees.html">Data architecture</a><a href="donnees-sources.html">Declared sources</a><div class="appbar-menu-group">Presentations</div><a href="presentation/strategie.html?lang=en">Strategy 2027</a><a href="presentation/presentation.html?lang=en">Methodology presentation</a><a href="presentation/onboarding.html?lang=en">PO onboarding</a><a href="presentation/donnees.html?lang=en">Data presentation</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>More</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<h1>AI Product Engineering Methodology — Version 2.0</h1><nav class="segmented niveaux" aria-label="Level of detail"><a href="methodologie.html">Overview</a><a href="methodologie-complete.html" class="active">Full version</a></nav><div class="methodo"><nav class="card sommaire"><ul><li class="t3"><a href="#1-purpose">1. Purpose</a></li><li class="t3"><a href="#2-core-philosophy">2. Core Philosophy</a></li><li class="t3"><a href="#3-foundational-principle">3. Foundational Principle</a></li><li class="t3"><a href="#4-do-not-productionise-uncertainty">4. Do Not Productionise Uncertainty</a></li><li class="t3"><a href="#5-why-iteration-is-mandatory">5. Why Iteration Is Mandatory</a></li><li class="t3"><a href="#6-requirement-elicitation-through-progressive-concretisation">6. Requirement Elicitation Through Progressive Concretisation</a></li><li class="t3"><a href="#7-the-requirement-refinement-principle">7. The Requirement Refinement Principle</a></li><li class="t3"><a href="#8-the-iterative-why-principle">8. The Iterative Why Principle</a></li><li class="t3"><a href="#9-the-full-methodology">9. The Full Methodology</a></li><li class="t2"><a href="#phase-0-prepare">PHASE 0 — PREPARE</a></li><li class="t2"><a href="#phase-1-discover">PHASE 1 — DISCOVER</a></li><li class="t3"><a href="#10-business-outcome">10. Business Outcome</a></li><li class="t3"><a href="#11-value-stream">11. Value Stream</a></li><li class="t3"><a href="#12-initial-personas">12. Initial Personas</a></li><li class="t3"><a href="#13-initial-data-discovery">13. Initial Data Discovery</a></li><li class="t3"><a href="#14-initial-business-rules">14. Initial Business Rules</a></li><li class="t3"><a href="#15-initial-real-cases">15. Initial Real Cases</a></li><li class="t2"><a href="#phase-2-structure">PHASE 2 — STRUCTURE</a></li><li class="t3"><a href="#16-human-workshop-outcome">16. Human Workshop Outcome</a></li><li class="t3"><a href="#17-ai-product-model">17. AI Product Model</a></li><li class="t3"><a href="#18-requirement-status-model">18. Requirement Status Model</a></li><li class="t2"><a href="#phase-3-prototype">PHASE 3 — PROTOTYPE</a></li><li class="t3"><a href="#19-prototype-objectives">19. Prototype Objectives</a></li><li class="t3"><a href="#20-prototype-fidelity">20. Prototype Fidelity</a></li><li class="t2"><a href="#phase-4-prototype-driven-requirement-refinement">PHASE 4 — PROTOTYPE-DRIVEN REQUIREMENT REFINEMENT</a></li><li class="t3"><a href="#21-participant-review-questions">21. Participant Review Questions</a></li><li class="t3"><a href="#22-do-not-ask-only-do-you-like-it">22. Do Not Ask Only "Do You Like It?"</a></li><li class="t3"><a href="#23-feedback-classification">23. Feedback Classification</a></li><li class="t2"><a href="#phase-5-requalify-product-model">PHASE 5 — REQUALIFY PRODUCT MODEL</a></li><li class="t3"><a href="#24-model-requalification">24. Model Requalification</a></li><li class="t3"><a href="#25-change-impact-analysis">25. Change Impact Analysis</a></li><li class="t3"><a href="#26-reference-specification">26. Reference Specification</a></li><li class="t2"><a href="#phase-6-light-implementation">PHASE 6 — LIGHT IMPLEMENTATION</a></li><li class="t3"><a href="#27-exploration-build">27. Exploration Build</a></li><li class="t3"><a href="#28-validation-build">28. Validation Build</a></li><li class="t3"><a href="#29-production-build">29. Production Build</a></li><li class="t3"><a href="#30-engineering-investment-by-phase">30. Engineering Investment by Phase</a></li><li class="t2"><a href="#phase-7-business-validation">PHASE 7 — BUSINESS VALIDATION</a></li><li class="t3"><a href="#31-real-cases-as-model-tests">31. Real Cases as Model Tests</a></li><li class="t3"><a href="#32-challenge-the-model-not-only-the-screen">32. Challenge the Model, Not Only the Screen</a></li><li class="t3"><a href="#33-ai-role-during-validation">33. AI Role During Validation</a></li><li class="t2"><a href="#phase-8-model-stability-gate">PHASE 8 — MODEL STABILITY GATE</a></li><li class="t3"><a href="#34-stability-criteria">34. Stability Criteria</a></li><li class="t3"><a href="#35-stability-signal">35. Stability Signal</a></li><li class="t3"><a href="#36-model-stability-gate-decision">36. Model Stability Gate Decision</a></li><li class="t2"><a href="#phase-9-mvp-freeze">PHASE 9 — MVP FREEZE</a></li><li class="t3"><a href="#37-capability-prioritisation">37. Capability Prioritisation</a></li><li class="t3"><a href="#38-mvp-contract">38. MVP Contract</a></li><li class="t2"><a href="#phase-10-production-build">PHASE 10 — PRODUCTION BUILD</a></li><li class="t3"><a href="#39-standard-application-blueprint">39. Standard Application Blueprint</a></li><li class="t3"><a href="#40-capability-apis">40. Capability APIs</a></li><li class="t2"><a href="#phase-11-validate-amp-release">PHASE 11 — VALIDATE &amp; RELEASE</a></li><li class="t2"><a href="#phase-12-iterate">PHASE 12 — ITERATE</a></li><li class="t3"><a href="#41-participant-preparation-guide">41. Participant Preparation Guide</a></li><li class="t3"><a href="#42-what-we-need-from-participants">42. What We Need From Participants</a></li><li class="t3"><a href="#43-what-participants-do-not-need-to-decide">43. What Participants Do Not Need to Decide</a></li><li class="t3"><a href="#44-key-concepts-for-participants">44. Key Concepts for Participants</a></li><li class="t3"><a href="#45-workshop-behaviour">45. Workshop Behaviour</a></li><li class="t3"><a href="#46-facilitator-rules">46. Facilitator Rules</a></li><li class="t3"><a href="#47-ai-facilitator-copilot">47. AI Facilitator Copilot</a></li><li class="t3"><a href="#48-workshop-outputs">48. Workshop Outputs</a></li><li class="t3"><a href="#49-change-log-model">49. Change Log Model</a></li><li class="t3"><a href="#50-traceability">50. Traceability</a></li><li class="t3"><a href="#51-product-artefact-hierarchy">51. Product Artefact Hierarchy</a></li><li class="t3"><a href="#52-working-vs-production-artefacts">52. Working vs Production Artefacts</a></li><li class="t3"><a href="#53-target-delivery-loop">53. Target Delivery Loop</a></li><li class="t3"><a href="#54-why-ai-changes-the-economics">54. Why AI Changes the Economics</a></li><li class="t3"><a href="#55-success-metrics-for-the-methodology">55. Success Metrics for the Methodology</a></li><li class="t3"><a href="#56-key-methodology-principles">56. Key Methodology Principles</a></li><li class="t3"><a href="#57-executive-summary">57. Executive Summary</a></li></ul></nav><div class="card doc-corps"><h3 id="1-purpose">1. Purpose</h3><p>The AI Product Engineering Methodology is designed to dramatically shorten the path between a business problem and a working product.</p><p>Its objective is not simply to use AI to develop software faster.</p><p>Its objective is to reduce the cost and delay of:</p><ul><li>understanding the business need;</li><li>clarifying incomplete requirements;</li><li>testing assumptions;</li><li>challenging the product model;</li><li>designing the experience;</li><li>developing the solution;</li><li>validating that the delivered product actually solves the business problem.</li></ul><p>The methodology uses AI throughout the product lifecycle to turn business knowledge progressively into:</p><p>Business Model → Prototype → Validated Product Model → MVP → Production Software</p><h3 id="2-core-philosophy">2. Core Philosophy</h3><p>Traditional delivery often assumes that requirements can be sufficiently understood before the product is shown to users.</p><p>In practice, many business requirements remain implicit until users can react to something tangible.</p><p>Therefore:</p><p>The first expression of a requirement should never be considered the final requirement.</p><p>Early requirements are hypotheses to be progressively clarified through conversation, examples, prototypes and working software.</p><p>The methodology intentionally allows several short feedback loops before the product model is stabilised.</p><h3 id="3-foundational-principle">3. Foundational Principle</h3><p>Prototype Early. Learn Fast. Stabilise the Model. Productionise Only What Is Understood.</p><p>AI makes prototypes and lightweight implementations inexpensive enough to use them as requirement elicitation tools.</p><p>The objective of early software is therefore not necessarily to become production software.</p><p>Its first objective may simply be to help users understand and express what they actually need.</p><h3 id="4-do-not-productionise-uncertainty">4. Do Not Productionise Uncertainty</h3><p>One of the central rules of this methodology is:</p><p>Do not productionise uncertainty.</p><p>When important elements are still unstable, such as:</p><ul><li>personas;</li><li>scopes;</li><li>business objects;</li><li>responsibilities;</li><li>business rules;</li><li>journeys;</li><li>data ownership;</li><li>integration boundaries;</li></ul><p>the implementation should remain deliberately lightweight.</p><p>Production engineering begins only when the underlying model has reached sufficient stability.</p><h3 id="5-why-iteration-is-mandatory">5. Why Iteration Is Mandatory</h3><p>Users rarely express complete requirements during the first workshop.</p><p>They often mix:</p><ul><li>needs;</li><li>preferences;</li><li>current process;</li><li>existing applications;</li><li>proposed solutions;</li><li>UI ideas;</li><li>organisational roles;</li><li>data scope;</li><li>permissions;</li><li>business rules.</li></ul><p>This ambiguity is normal.</p><p>The methodology must therefore support several rounds of clarification.</p><p>A typical evolution can be:</p><pre>Initial statement
+↓
+First interpretation
+↓
+Prototype
+↓
+User reaction
+↓
+Underlying need discovered
+↓
+Model corrected
+↓
+New prototype
+↓
+Further clarification</pre><p>This is not rework.</p><p>It is structured learning.</p><h3 id="6-requirement-elicitation-through-progressive-concretisation">6. Requirement Elicitation Through Progressive Concretisation</h3><p>The methodology uses progressively more concrete artefacts to improve requirement quality.</p><p>The sequence is:</p><pre>Conversation
+↓
+Structured Business Model
+↓
+Wireframe
+↓
+Interactive Prototype
+↓
+Light Functional Implementation
+↓
+Real Business Cases
+↓
+Stable Product Model</pre><p>Each additional level of concreteness allows users to discover issues they could not previously articulate.</p><h3 id="7-the-requirement-refinement-principle">7. The Requirement Refinement Principle</h3><p>Whenever a participant requests something, the first formulation should be considered an Observed Request, not immediately a requirement.</p><p>Example:</p><p>"We need a table."</p><p>The facilitator must determine the underlying need.</p><p>Possible exploration:</p><pre>Observed request:
+We need a table.
+
+Why?
+I have 300 contracts.
+
+Why is the current view insufficient?
+I cannot compare them quickly.
+
+What do you need to do?
+Sort, filter and identify exceptions.
+
+Underlying requirement:
+Efficiently analyse a high-volume portfolio.
+
+Possible solution:
+Data grid / table.</pre><p>The requirement is the ability to efficiently analyse the portfolio.</p><p>The table is one implementation.</p><h3 id="8-the-iterative-why-principle">8. The Iterative Why Principle</h3><p>The methodology adapts the logic of the "5 Whys / 7 Whys".</p><p>For every significant requirement or reaction, repeatedly explore:</p><ul><li>Why?</li><li>For whom?</li><li>In what situation?</li><li>What decision does this enable?</li><li>What happens next?</li><li>What if this is missing?</li><li>What happens in an exception?</li></ul><p>The objective is not necessarily to ask "why" seven times literally.</p><p>The objective is to move from:</p><p>expressed solution</p><p>towards:</p><p>underlying business outcome.</p><h3 id="9-the-full-methodology">9. The Full Methodology</h3><p>The methodology contains the following phases:</p><pre>0. PREPARE
+
+1. DISCOVER
+
+2. STRUCTURE
+
+3. PROTOTYPE
+
+4. REQUIREMENT REFINEMENT
+
+5. REQUALIFY PRODUCT MODEL
+
+6. LIGHT IMPLEMENTATION
+
+7. BUSINESS VALIDATION
+
+8. MODEL STABILITY GATE
+
+9. MVP FREEZE
+
+10. PRODUCTION BUILD
+
+11. VALIDATE &amp; RELEASE
+
+12. ITERATE</pre><p>Several loops may occur between phases 3 and 7.</p><h2 id="phase-0-prepare">PHASE 0 — PREPARE</h2><h4>Objective</h4><p>Give the workshop enough context to be productive without prematurely designing the solution.</p><h4>Inputs</h4><p>When available:</p><ul><li>existing process documentation;</li><li>screenshots;</li><li>existing applications;</li><li>current procedures;</li><li>source systems;</li><li>regulatory references;</li><li>spreadsheets;</li><li>sample contracts/files;</li><li>known pain points;</li><li>real historical cases.</li></ul><h4>AI Role</h4><p>AI can analyse available material and prepare:</p><ul><li>terminology;</li><li>likely value stream;</li><li>possible personas;</li><li>known systems;</li><li>candidate data sources;</li><li>questions;</li><li>potential ambiguities.</li></ul><p>These remain hypotheses.</p><p>Status:</p><p>TO CONFIRM</p><h4>Output</h4><p>Workshop Preparation Pack</p><h2 id="phase-1-discover">PHASE 1 — DISCOVER</h2><h4>Objective</h4><p>Build an initial understanding of the business problem.</p><p>The goal is not completeness.</p><p>The goal is to create the first explicit model that can be challenged.</p><h3 id="10-business-outcome">10. Business Outcome</h3><p>Ask:</p><ul><li>Why does this process exist?</li><li>What result must it produce?</li><li>What currently fails?</li><li>What takes too long?</li><li>What is manual?</li><li>What causes risk?</li><li>What creates frustration?</li><li>What would success look like?</li></ul><p>Output:</p><p>Business Outcome Statement</p><h3 id="11-value-stream">11. Value Stream</h3><p>Describe the end-to-end process independently from current application boundaries.</p><p>Model:</p><pre>Trigger
+↓
+Activity
+↓
+Decision
+↓
+Action
+↓
+Outcome</pre><p>For each stage capture:</p><ul><li>persona;</li><li>goal;</li><li>inputs;</li><li>decision;</li><li>rule;</li><li>action;</li><li>output.</li></ul><p>Existing applications do not define the process boundary.</p><h3 id="12-initial-personas">12. Initial Personas</h3><p>For each user type identify:</p><ul><li>Who?</li><li>Goal?</li><li>Trigger?</li><li>Jobs?</li><li>Decisions?</li><li>Information?</li><li>Actions?</li><li>Outcome?</li></ul><p>At this stage personas are provisional.</p><p>It is acceptable for:</p><ul><li>two personas to later become one;</li><li>one persona to later split into several;</li><li>roles to become scopes;</li><li>UI differences to disappear;</li><li>permissions to be separated from persona definitions.</li></ul><h3 id="13-initial-data-discovery">13. Initial Data Discovery</h3><p>Identify:</p><ul><li>information needed;</li><li>current location;</li><li>owner;</li><li>Source of Truth;</li><li>quality;</li><li>identifier;</li><li>refresh frequency;</li><li>access mechanism.</li></ul><p>Do not design integrations yet unless required for understanding.</p><h3 id="14-initial-business-rules">14. Initial Business Rules</h3><p>Capture known rules explicitly.</p><p>Recommended structure:</p><pre>BR-001
+
+GIVEN
+...
+
+WHEN
+...
+
+THEN
+...</pre><p>Also record:</p><ul><li>owner;</li><li>source;</li><li>exceptions;</li><li>validation state.</li></ul><h3 id="15-initial-real-cases">15. Initial Real Cases</h3><p>Collect actual examples.</p><p>Prefer:</p><ul><li>normal case;</li><li>difficult case;</li><li>incomplete case;</li><li>edge case;</li><li>historical failure.</li></ul><p>These will later be used to test both the model and the software.</p><h2 id="phase-2-structure">PHASE 2 — STRUCTURE</h2><h4>Objective</h4><p>Turn raw discussion into a structured model.</p><p>AI produces two different artefacts.</p><h3 id="16-human-workshop-outcome">16. Human Workshop Outcome</h3><p>Audience:</p><p>Business participants.</p><p>Purpose:</p><p>Validation.</p><p>Structure:</p><ul><li>Business Outcome;</li><li>Value Stream;</li><li>Personas;</li><li>Main Capabilities;</li><li>Rules;</li><li>Data Sources;</li><li>Decisions;</li><li>Open Questions;</li><li>Proposed Scope.</li></ul><p>Keep it short and understandable.</p><h3 id="17-ai-product-model">17. AI Product Model</h3><p>Audience:</p><p>AI, Product, Design, Architecture and Engineering.</p><p>Contains structured objects:</p><pre>Business Outcome
+Value Streams
+Personas
+Scopes
+Capabilities
+Business Rules
+Data Entities
+Sources
+Journeys
+Test Cases
+Open Questions</pre><p>Each object has:</p><ul><li>ID;</li><li>status;</li><li>source;</li><li>confidence;</li><li>dependencies;</li><li>traceability.</li></ul><h3 id="18-requirement-status-model">18. Requirement Status Model</h3><p>All information must be classified.</p><h4>CONFIRMED</h4><p>Explicitly validated.</p><h4>TO CONFIRM</h4><p>Discussed but unresolved.</p><h4>INFERRED</h4><p>Derived from available information.</p><h4>OBSERVED REQUEST</h4><p>Direct request expressed by a participant before requalification.</p><h4>SOLUTION IDEA</h4><p>Possible implementation proposed by a participant.</p><h4>AI PROPOSAL</h4><p>Suggested by AI.</p><h4>LATER</h4><p>Potential future scope.</p><h4>OUT</h4><p>Explicitly excluded.</p><p>AI must not silently promote any non-confirmed status to CONFIRMED.</p><h2 id="phase-3-prototype">PHASE 3 — PROTOTYPE</h2><h4>Objective</h4><p>Create something tangible as early as possible.</p><p>The prototype is not merely a visual design artefact.</p><p>It is a business understanding instrument.</p><h3 id="19-prototype-objectives">19. Prototype Objectives</h3><p>The prototype should help participants answer:</p><ul><li>Is this really my job?</li><li>Is this my scope?</li><li>Is this the correct information?</li><li>Is something missing?</li><li>Do I understand what action to take?</li><li>Does this represent the real process?</li><li>What happens in exceptions?</li><li>Is this business object correctly modelled?</li></ul><h3 id="20-prototype-fidelity">20. Prototype Fidelity</h3><p>The prototype should be only as detailed as required to provoke useful feedback.</p><p>Avoid investing heavily in:</p><ul><li>visual polish;</li><li>pixel-perfect design;</li><li>extensive component systems;</li><li>unnecessary animations.</li></ul><p>Prioritise:</p><ul><li>realistic information;</li><li>realistic examples;</li><li>correct process;</li><li>different states;</li><li>realistic edge cases.</li></ul><h2 id="phase-4-prototype-driven-requirement-refinement">PHASE 4 — PROTOTYPE-DRIVEN REQUIREMENT REFINEMENT</h2><h4>Objective</h4><p>Use participant reactions to discover better requirements.</p><p>This is a formal part of the methodology.</p><p>It is not simply a UI review.</p><h3 id="21-participant-review-questions">21. Participant Review Questions</h3><p>For every journey or screen ask:</p><h4>Goal</h4><p>Can you achieve what you need?</p><h4>Trigger</h4><p>Why would you arrive here?</p><h4>Information</h4><p>Do you have the information necessary to act?</p><h4>Decision</h4><p>What decision are you expected to make?</p><h4>Action</h4><p>Can you perform the next action?</p><h4>Responsibility</h4><p>Is this really your responsibility?</p><h4>Scope</h4><p>Are you seeing the correct perimeter?</p><h4>Business Rule</h4><p>What determines what should happen?</p><h4>Exception</h4><p>What happens in a non-standard case?</p><h4>Outcome</h4><p>How do you know the work is finished?</p><h3 id="22-do-not-ask-only-do-you-like-it">22. Do Not Ask Only "Do You Like It?"</h3><p>Visual preference is secondary.</p><p>Useful comments are behavioural.</p><p>Replace:</p><p>"I don't like this screen."</p><p>with:</p><p>"I cannot understand which item needs my attention."</p><p>Replace:</p><p>"I need another dashboard."</p><p>with:</p><p>"I need to compare the status across my regions."</p><h3 id="23-feedback-classification">23. Feedback Classification</h3><p>AI or facilitator classifies each piece of feedback.</p><p>Possible categories:</p><h4>UI_CHANGE</h4><p>Presentation only.</p><h4>JOURNEY_CHANGE</h4><p>Workflow or sequence changes.</p><h4>PERSONA_CHANGE</h4><p>User definition changes.</p><h4>SCOPE_CHANGE</h4><p>Data/business perimeter changes.</p><h4>BUSINESS_RULE_CHANGE</h4><p>Behavioural logic changes.</p><h4>DATA_MODEL_CHANGE</h4><p>Business object or relationship changes.</p><h4>DATA_REQUIREMENT_CHANGE</h4><p>New required information.</p><h4>INTEGRATION_CHANGE</h4><p>System interaction changes.</p><h4>PERMISSION_CHANGE</h4><p>Authorisation changes.</p><h4>NEW_CAPABILITY</h4><p>Previously unidentified functional need.</p><p>This classification is critical.</p><p>A domain-model correction must not be treated like a cosmetic screen change.</p><h2 id="phase-5-requalify-product-model">PHASE 5 — REQUALIFY PRODUCT MODEL</h2><h4>Objective</h4><p>Update the Product Model after prototype feedback.</p><p>The design does not simply change.</p><p>The underlying model is reconsidered.</p><h3 id="24-model-requalification">24. Model Requalification</h3><p>For every material feedback ask:</p><ul><li>Does this change the persona?</li><li>Does this change only the scope?</li><li>Is this really a permission?</li><li>Is this a new object?</li><li>Is this a new relationship?</li><li>Is this a business rule?</li><li>Is this merely a different UI?</li><li>Does this change the value stream?</li></ul><h3 id="25-change-impact-analysis">25. Change Impact Analysis</h3><p>Each structural change must identify impacts.</p><p>Example:</p><pre>DEC-021
+
+Previous:
+GOC / ROC / LOC considered separate personas.
+
+New decision:
+Same persona model with different scopes.
+
+Impacts:
+- navigation;
+- authorisation;
+- filtering;
+- cockpit;
+- reporting;
+- data queries;
+- test cases.</pre><h3 id="26-reference-specification">26. Reference Specification</h3><p>After each refinement cycle, the current Product Model is consolidated into the Reference Specification.</p><p>The Reference Specification becomes the current source of truth.</p><p>Precedence:</p><pre>Reference Specification
+&gt;
+Latest validated Workshop Outcome
+&gt;
+Previous Outcomes
+&gt;
+Prototype assumptions
+&gt;
+Raw transcript</pre><p>If earlier material conflicts with the current Reference Specification, the Reference Specification wins.</p><h2 id="phase-6-light-implementation">PHASE 6 — LIGHT IMPLEMENTATION</h2><h4>Objective</h4><p>Use working software as an additional requirement elicitation tool.</p><p>AI allows implementation to begin before the complete requirement set is frozen.</p><p>However this implementation remains deliberately lightweight.</p><h3 id="27-exploration-build">27. Exploration Build</h3><p>The first working implementation is an Exploration Build.</p><p>It may use:</p><ul><li>mocked data;</li><li>local state;</li><li>simulated APIs;</li><li>simplified authentication;</li><li>partial business logic;</li><li>temporary components;</li><li>incomplete integration;</li><li>disposable code.</li></ul><p>Its purpose is:</p><p>Make the product sufficiently realistic that users can discover missing requirements.</p><p>Definition of Done:</p><p>Users can perform and challenge representative journeys.</p><p>Not:</p><p>Production ready.</p><h3 id="28-validation-build">28. Validation Build</h3><p>After one or several cycles, produce a Validation Build.</p><p>It should include:</p><ul><li>representative domain model;</li><li>realistic datasets;</li><li>key business rules;</li><li>main user journeys;</li><li>edge cases;</li><li>partial or simulated integrations.</li></ul><p>Its purpose is to validate the MVP model.</p><h3 id="29-production-build">29. Production Build</h3><p>Production engineering begins after sufficient model stability.</p><p>It includes:</p><ul><li>production architecture;</li><li>security;</li><li>real IAM;</li><li>real APIs;</li><li>integration resilience;</li><li>observability;</li><li>logging;</li><li>data persistence;</li><li>performance;</li><li>CI/CD;</li><li>full testing;</li><li>operational support.</li></ul><h3 id="30-engineering-investment-by-phase">30. Engineering Investment by Phase</h3><h4>Exploration Build</h4><p>Optimise for:</p><p>learning speed</p><h4>Validation Build</h4><p>Optimise for:</p><p>functional correctness</p><h4>Production Build</h4><p>Optimise for:</p><p>quality, security, scalability and operability</p><p>Do not apply production-level engineering investment to a business model that may be discarded next week.</p><h2 id="phase-7-business-validation">PHASE 7 — BUSINESS VALIDATION</h2><h4>Objective</h4><p>Test the model and implementation against actual business cases.</p><h3 id="31-real-cases-as-model-tests">31. Real Cases as Model Tests</h3><p>Each real case becomes a structured test.</p><p>Example:</p><pre>CASE-007
+
+Situation:
+Provider with two independent contractual relationships.
+
+Expected behaviour:
+Two Contractual Universes.
+
+Expected compliance:
+Calculated independently.
+
+Expected control:
+Permanent Control targets the correct universe.</pre><p>The purpose is to test:</p><ul><li>domain model;</li><li>workflow;</li><li>UX;</li><li>rules;</li><li>software.</li></ul><h3 id="32-challenge-the-model-not-only-the-screen">32. Challenge the Model, Not Only the Screen</h3><p>For every test case ask:</p><ul><li>Can the model represent this?</li><li>Is the right persona involved?</li><li>Does scope behave correctly?</li><li>Are required relationships available?</li><li>Are rules correct?</li><li>Can the user complete the process?</li><li>Is the result understandable?</li></ul><h3 id="33-ai-role-during-validation">33. AI Role During Validation</h3><p>AI should:</p><ul><li>capture feedback;</li><li>classify changes;</li><li>identify contradictions;</li><li>update open questions;</li><li>detect impacted objects;</li><li>propose Reference Spec changes;</li><li>identify regression risks;</li><li>propose new test cases.</li></ul><h2 id="phase-8-model-stability-gate">PHASE 8 — MODEL STABILITY GATE</h2><h4>Objective</h4><p>Determine whether continued exploratory implementation is still needed or whether productionisation can begin.</p><h3 id="34-stability-criteria">34. Stability Criteria</h3><p>The model does not need to be perfect.</p><p>But the following must be sufficiently stable:</p><h4>Business Outcome</h4><p>Stable.</p><h4>Value Stream</h4><p>Major stages stable.</p><h4>Core Personas</h4><p>Stable.</p><h4>Persona vs Scope</h4><p>Clearly separated.</p><h4>Core Domain Objects</h4><p>Stable.</p><h4>Relationships</h4><p>Stable.</p><h4>Critical Business Rules</h4><p>Known.</p><h4>Critical Data</h4><p>Known.</p><h4>Main Sources of Truth</h4><p>Known.</p><h4>Primary Journeys</h4><p>Stable.</p><h4>MVP Boundary</h4><p>Clear.</p><h4>Representative Cases</h4><p>Validated.</p><h3 id="35-stability-signal">35. Stability Signal</h3><p>One useful indicator:</p><p>If several consecutive feedback cycles mainly produce:</p><ul><li>UI changes;</li><li>wording changes;</li><li>minor layout changes;</li><li>small data additions;</li></ul><p>rather than:</p><ul><li>new personas;</li><li>new business objects;</li><li>major workflow changes;</li><li>new fundamental rules;</li></ul><p>the model is approaching stability.</p><h3 id="36-model-stability-gate-decision">36. Model Stability Gate Decision</h3><p>Possible results:</p><h4>CONTINUE DISCOVERY</h4><p>Major structural ambiguity remains.</p><h4>CONTINUE LIGHT ITERATION</h4><p>Model mostly stable but key journeys still need testing.</p><h4>MVP READY</h4><p>Sufficiently stable for MVP freeze.</p><h2 id="phase-9-mvp-freeze">PHASE 9 — MVP FREEZE</h2><h4>Objective</h4><p>Define exactly what will be productionised.</p><h3 id="37-capability-prioritisation">37. Capability Prioritisation</h3><p>Every capability is classified:</p><h4>MVP</h4><p>Required to execute the target process.</p><h4>NEXT</h4><p>Important immediately after MVP.</p><h4>LATER</h4><p>Future potential.</p><h4>OUT</h4><p>Explicit exclusion.</p><p>Test:</p><p>If this capability is absent, can the target process still be successfully executed?</p><h3 id="38-mvp-contract">38. MVP Contract</h3><p>The MVP Contract contains:</p><ul><li>Business Outcome;</li><li>Value Stream;</li><li>Personas;</li><li>Scopes;</li><li>Capabilities;</li><li>Journeys;</li><li>Business Rules;</li><li>Data Model;</li><li>Source Contracts;</li><li>APIs;</li><li>Permissions;</li><li>UX;</li><li>Acceptance Tests;</li><li>Non-functional Requirements;</li><li>Out of Scope;</li><li>Definition of Done.</li></ul><p>This becomes the formal input to production engineering.</p><h2 id="phase-10-production-build">PHASE 10 — PRODUCTION BUILD</h2><h4>Objective</h4><p>Turn the validated Product Model into production-grade software.</p><h3 id="39-standard-application-blueprint">39. Standard Application Blueprint</h3><p>Production acceleration should come from standardisation.</p><p>Define once:</p><ul><li>frontend architecture;</li><li>design system;</li><li>API standards;</li><li>authentication;</li><li>authorisation;</li><li>audit;</li><li>logging;</li><li>error handling;</li><li>monitoring;</li><li>secrets;</li><li>LLM gateway;</li><li>CI/CD;</li><li>testing;</li><li>persistence;</li><li>observability.</li></ul><p>AI should use this blueprint rather than reinvent architecture for every project.</p><h3 id="40-capability-apis">40. Capability APIs</h3><p>Prefer business-oriented capabilities.</p><p>Instead of designing around existing systems:</p><pre>SharePoint API
+Risk360 API
+PWise API</pre><p>Expose business capabilities where appropriate:</p><pre>getProvider()
+getContractualUniverse()
+getComplianceStatus()
+getObligations()
+getEvidence()
+createRemediation()</pre><p>The implementation may orchestrate several underlying systems.</p><h2 id="phase-11-validate-amp-release">PHASE 11 — VALIDATE &amp; RELEASE</h2><h4>Automated Validation</h4><p>Include:</p><ul><li>unit tests;</li><li>rule tests;</li><li>integration tests;</li><li>API tests;</li><li>regression tests;</li><li>acceptance tests.</li></ul><h4>Business Validation</h4><p>Validate with the same real scenarios captured during discovery.</p><p>This closes the traceability loop:</p><pre>Business Example
+↓
+Requirement
+↓
+Model
+↓
+Implementation
+↓
+Acceptance Test</pre><h2 id="phase-12-iterate">PHASE 12 — ITERATE</h2><p>Production does not end learning.</p><p>Real usage may expose new needs.</p><p>The same methodology can be reused for extensions:</p><pre>Observe
+↓
+Prototype
+↓
+Refine
+↓
+Update Product Model
+↓
+Build</pre><h3 id="41-participant-preparation-guide">41. Participant Preparation Guide</h3><p>Before the first workshop, every participant receives a short guide.</p><p>Its goal is to help participants understand what is expected from them.</p><h3 id="42-what-we-need-from-participants">42. What We Need From Participants</h3><p>Participants should focus on:</p><ul><li>what they are trying to accomplish;</li><li>what triggers their work;</li><li>which information they need;</li><li>which decisions they make;</li><li>what actions follow;</li><li>what can go wrong;</li><li>what exceptions exist;</li><li>what evidence is needed;</li><li>what "finished" means.</li></ul><p>Real examples are strongly encouraged.</p><h3 id="43-what-participants-do-not-need-to-decide">43. What Participants Do Not Need to Decide</h3><p>Participants do not need to know:</p><ul><li>which application should store the information;</li><li>which API should be created;</li><li>whether the solution should be a tile, table or dashboard;</li><li>which technology should be used.</li></ul><p>They can suggest solutions.</p><p>The facilitator will separate those ideas from the underlying need.</p><h3 id="44-key-concepts-for-participants">44. Key Concepts for Participants</h3><h4>Persona</h4><p>A type of user with a distinct objective or working behaviour.</p><h4>Scope</h4><p>The perimeter the user is authorised or responsible for.</p><h4>Permission</h4><p>What the user is technically allowed to do.</p><h4>Requirement</h4><p>What the product must enable.</p><h4>Business Rule</h4><p>Logic that determines expected behaviour.</p><h4>Solution Idea</h4><p>A possible way of satisfying the requirement.</p><h4>Data</h4><p>Information required.</p><h4>Source</h4><p>Where the information currently resides.</p><p>Participants are not expected to classify everything correctly themselves.</p><p>The facilitator and AI help perform this classification.</p><h3 id="45-workshop-behaviour">45. Workshop Behaviour</h3><p>Participants should feel authorised to:</p><ul><li>change their mind;</li><li>challenge previous assumptions;</li><li>reject prototype elements;</li><li>identify missing concepts;</li><li>suggest exceptions;</li><li>discover new requirements.</li></ul><p>A changed opinion after seeing the prototype is useful information.</p><p>It is not inconsistency.</p><h3 id="46-facilitator-rules">46. Facilitator Rules</h3><p>The facilitator should follow several rules.</p><h4>Rule 1</h4><p>Never accept a proposed solution without understanding the underlying need.</p><h4>Rule 2</h4><p>Never force participants to use product terminology they do not understand.</p><h4>Rule 3</h4><p>Use real examples whenever discussion becomes abstract.</p><h4>Rule 4</h4><p>When two roles appear similar, test whether the difference is actually scope.</p><h4>Rule 5</h4><p>When new screens are requested, identify whether this is a:</p><ul><li>new goal;</li><li>new journey;</li><li>different scope;</li><li>additional data need;</li><li>different representation.</li></ul><h4>Rule 6</h4><p>Do not attempt to finish every question in one workshop.</p><p>Open questions are legitimate outputs.</p><h3 id="47-ai-facilitator-copilot">47. AI Facilitator Copilot</h3><p>An AI facilitator can support workshops in real time.</p><p>It should monitor:</p><pre>BUSINESS OUTCOME
+✓
+
+VALUE STREAM
+✓
+
+PERSONAS
+△
+
+SCOPES
+?
+
+RULES
+△
+
+DATA
+✓
+
+SOURCE OF TRUTH
+?
+
+REAL CASES
+3 / 5
+
+OPEN QUESTIONS
+12</pre><p>It can suggest:</p><p>GOC and ROC currently have identical goals. Clarify whether this is one persona with different scopes.</p><p>or:</p><p>The participant requested a dashboard, but the underlying decision has not yet been identified.</p><h3 id="48-workshop-outputs">48. Workshop Outputs</h3><p>After every workshop AI generates:</p><h4>Workshop Outcome</h4><p>Human-readable.</p><h4>Change Log</h4><p>What changed from the previous model.</p><h4>Reference Spec Delta</h4><p>Which Reference Specification sections require updates.</p><h4>Open Questions</h4><p>Unresolved topics.</p><h4>Product Model</h4><p>Structured machine-readable model.</p><h4>New Test Cases</h4><p>Examples captured during discussion.</p><h3 id="49-change-log-model">49. Change Log Model</h3><p>Each material decision should be tracked.</p><p>Example:</p><pre>DEC-034
+
+Type:
+DATA_MODEL_CHANGE
+
+Previous model:
+Provider directly contains contracts.
+
+New model:
+Provider contains Contractual Universes containing documents.
+
+Reason:
+Real business cases revealed multiple independent contractual relationships.
+
+Impact:
+- data model
+- navigation
+- compliance
+- control
+- reporting
+
+Status:
+CONFIRMED</pre><h3 id="50-traceability">50. Traceability</h3><p>Every important production capability should eventually be traceable.</p><p>Example:</p><pre>Workshop Statement
+↓
+Business Need
+↓
+Capability
+↓
+Journey
+↓
+Business Rule
+↓
+Screen/API
+↓
+Acceptance Test</pre><p>This makes it possible to answer:</p><p>Why does this feature exist?</p><h3 id="51-product-artefact-hierarchy">51. Product Artefact Hierarchy</h3><p>The methodology uses a clear artefact hierarchy.</p><h4>Raw Sources</h4><ul><li>transcripts;</li><li>files;</li><li>current application screenshots;</li><li>source documents.</li></ul><h4>Workshop Outcomes</h4><p>Point-in-time interpretation of workshops.</p><h4>Change Log</h4><p>Historical decisions.</p><h4>Reference Specification</h4><p>Current source of truth.</p><h4>MVP Contract</h4><p>Frozen production scope.</p><h4>Application &amp; Tests</h4><p>Executable implementation.</p><h3 id="52-working-vs-production-artefacts">52. Working vs Production Artefacts</h3><p>A critical distinction:</p><h4>Working artefacts</h4><p>Can change rapidly.</p><p>Examples:</p><ul><li>prototype;</li><li>Exploration Build;</li><li>draft domain model;</li><li>mock API;</li><li>provisional UI.</li></ul><h4>Reference artefacts</h4><p>Must stay controlled.</p><p>Examples:</p><ul><li>Reference Specification;</li><li>decision log;</li><li>validated business rules;</li><li>MVP Contract.</li></ul><p>This enables fast experimentation without losing governance.</p><h3 id="53-target-delivery-loop">53. Target Delivery Loop</h3><p>The core loop is:</p><pre>Business Discussion
+        ↓
+Initial Product Model
+        ↓
+AI Prototype / Exploration Build
+        ↓
+Human Reaction
+        ↓
+Requirement Requalification
+        ↓
+Updated Product Model
+        ↓
+Updated Prototype
+        ↺</pre><p>This loop continues until:</p><pre>MODEL STABILITY</pre><p>Then:</p><pre>MVP Freeze
+↓
+Production Build
+↓
+Automated Validation
+↓
+Business Validation
+↓
+Release</pre><h3 id="54-why-ai-changes-the-economics">54. Why AI Changes the Economics</h3><p>Historically, building realistic prototypes and functional iterations could require significant development investment.</p><p>This created pressure to stabilise requirements before implementation.</p><p>AI changes this economics.</p><p>If a working prototype can be created in hours rather than weeks, software itself becomes part of the discovery process.</p><p>The organisation can afford to:</p><ul><li>build;</li><li>challenge;</li><li>discard;</li><li>regenerate;</li><li>compare;</li><li>learn;</li></ul><p>before committing to the final implementation.</p><p>Therefore:</p><p>Throwing away an Exploration Build is not waste if it prevented the productionisation of the wrong product.</p><h3 id="55-success-metrics-for-the-methodology">55. Success Metrics for the Methodology</h3><p>The methodology should ultimately be measured on more than development speed.</p><p>Potential indicators:</p><h4>Discovery</h4><ul><li>time from initial workshop to first prototype;</li><li>number of unresolved critical questions;</li><li>percentage of requirements supported by real examples.</li></ul><h4>Refinement</h4><ul><li>number of structural model changes per iteration;</li><li>convergence rate between iterations;</li><li>number of assumptions invalidated before production.</li></ul><h4>Build</h4><ul><li>time from MVP freeze to working product;</li><li>reuse of standard components;</li><li>AI-generated implementation ratio where meaningful.</li></ul><h4>Quality</h4><ul><li>acceptance test pass rate;</li><li>business-rule coverage;</li><li>defects caused by misunderstood requirements;</li><li>post-release requirement corrections.</li></ul><h4>Value</h4><ul><li>time from idea to business usage;</li><li>reduction in manual work;</li><li>improvement in target business KPI.</li></ul><h3 id="56-key-methodology-principles">56. Key Methodology Principles</h3><ol><li>Business process before application boundaries.</li><li>Need before solution.</li><li>The first requirement is a hypothesis.</li><li>Prototype as early as possible.</li><li>Use prototypes to discover requirements, not only validate design.</li><li>Allow users to change their minds.</li><li>Separate Persona / Scope / Permission / UI.</li><li>Real examples are executable specifications.</li><li>Business rules are first-class product objects.</li><li>Prototype and code can be disposable.</li><li>Do not productionise uncertainty.</li><li>Stabilise the domain model before heavy engineering investment.</li><li>Maintain one living Reference Specification.</li><li>Use AI to reduce translation between business and software.</li><li>Productionise only what has earned the right to become production software.</li></ol><h3 id="57-executive-summary">57. Executive Summary</h3><p>The methodology replaces a largely sequential delivery model:</p><pre>Requirements
+↓
+Specifications
+↓
+Design
+↓
+Development
+↓
+Testing</pre><p>with an iterative learning model:</p><pre>Business Problem
+↓
+AI Discovery
+↓
+Structured Product Model
+↓
+Rapid Prototype
+↓
+Business Reaction
+↓
+Requirement Refinement
+↓
+Light AI Build
+↓
+Real Case Validation
+↺</pre><p>until the model becomes sufficiently stable.</p><p>Then:</p><pre>Model Stability Gate
+↓
+MVP Freeze
+↓
+Production Build
+↓
+Automated &amp; Business Validation
+↓
+Release</pre><p>The fundamental shift is:</p><p>Software is no longer only the result of requirement gathering.</p><p>Early software becomes one of the tools used to gather better requirements.</p><p>And the guiding statement of the methodology is:</p><p>Prototype early.</p><p>Learn fast.</p><p>Challenge the model.</p><p>Iterate without fear.</p><p>Stabilise what matters.</p><p>Do not productionise uncertainty.</p><p>Then build for real.</p></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Surveyed from the repositories on 11 December 2026</span>
+</div></footer>
+</body>
+</html>

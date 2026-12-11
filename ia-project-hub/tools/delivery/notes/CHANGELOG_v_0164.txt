@@ -1,0 +1,6 @@
+Trois liens par projet : Proto, Dev et Int (Prod)
+- Onglet Réglages d'un projet : trois lignes, Proto (le prototype), Dev (l'implémentation sur le serveur de dev) et Int (Prod) (l'implémentation sur l'environnement d'intégration de la banque, qui tient lieu de production), une adresse chacune ; plus d'adresse de dev et de prod par livrable. Proto et Dev partent de localhost, Int (Prod) est vide tant qu'il n'y en a pas.
+- Onglet Infos : une ligne « Liens » avec Proto, Dev et Int (Prod) (celui-ci dès qu'il est réglé), à la place de « Lien », « Lien de dev » et « Lien de prod ». Les badges Prototype et Implémentation de l'accueil ouvrent Proto et Dev.
+- Les adresses déjà réglées sont gardées : l'ancienne adresse de prod devient Int (Prod), celle du prototype devient Proto, celle de l'implémentation reste Dev (migration 0005, faite au démarrage).
+> Onglet Réglages de TPRM : trois lignes Proto / Dev / Int (Prod) ; régler Int (Prod), enregistrer : le lien Int (Prod) apparaît sur l'onglet Infos.
+> Une adresse de prod réglée avant cette livraison se retrouve dans Int (Prod) après la mise à jour.

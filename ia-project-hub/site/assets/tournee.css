@@ -1,0 +1,83 @@
+/* La tournée des livraisons (porte 12-13 du calendrier de l'avent) : le jeu et son classement, dans le monde d'avent.css
+   (chargé avant), dont il reprend les couleurs et la Fraunces. Page à part : rien ici ne sert ailleurs. */
+
+.tournee [hidden] { display: none; }
+.tournee-tete { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); padding: var(--space-4) 0; }
+.tournee-tete h1 { white-space: nowrap; margin: var(--space-1) 0 0; font-family: var(--titre); font-weight: 800; font-size: clamp(32px, 3vw, 46px); line-height: 1; letter-spacing: -0.02em; color: var(--neige); }
+.tournee-plateau { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; gap: var(--space-5); padding-bottom: var(--space-6); }
+/* la toile entière tient à l'écran sous l'en-tête */
+.tournee-jeu { width: 100%; max-width: max(660px, calc((100vh - 300px) * 1.875)); justify-self: center; min-width: 0; border-radius: 18px; border: 3px solid var(--or); overflow: hidden; background: var(--nuit);
+  box-shadow: 0 0 0 5px var(--nuit), 0 0 0 6px color-mix(in srgb, var(--or) 55%, transparent), 0 36px 70px -30px #000; }
+
+.tournee-tableau { display: flex; align-items: center; gap: var(--space-6); min-height: 56px; padding: var(--space-2) var(--space-5); color: var(--neige);
+  background: linear-gradient(180deg, var(--sapin), color-mix(in srgb, var(--sapin) 60%, var(--nuit))); }
+.tournee-mesure { margin: 0; display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--fs-13); color: color-mix(in srgb, var(--neige) 85%, var(--sapin)); }
+.tournee-mesure strong { font-family: var(--titre); font-weight: 800; font-size: 26px; line-height: 1; color: var(--or-pale); font-variant-numeric: tabular-nums; min-width: 2.4ch; }
+.tournee-mesure:has(.tournee-bord) { align-items: center; }
+.tournee-bord { display: inline-flex; gap: 6px; }
+.tournee-pause { margin-left: auto; background: transparent; border-color: color-mix(in srgb, var(--neige) 55%, transparent); color: var(--neige); border-radius: 999px; }
+.tournee-pause:hover { background: color-mix(in srgb, var(--neige) 16%, transparent); color: var(--neige); }
+
+/* Un paquet : sa couleur et son signe, les mêmes que dans la toile */
+.tournee-paquet { flex: none; width: 26px; height: 26px; display: inline-block; border-radius: 5px; border: 1.5px dashed color-mix(in srgb, var(--neige) 35%, transparent); position: relative; }
+.tournee-paquet[data-couleur] { border: 0; background: var(--fond); box-shadow: inset 0 -4px 0 color-mix(in srgb, #000 28%, transparent); }
+.tournee-paquet[data-couleur]::before { content: ""; position: absolute; inset: 4px 4px 7px; background: var(--signe); clip-path: var(--dessin); }
+.tournee-paquet[data-couleur="0"] { --fond: var(--houx); --signe: var(--neige); --dessin: polygon(50% 0, 62% 36%, 100% 36%, 69% 58%, 81% 100%, 50% 74%, 19% 100%, 31% 58%, 0 36%, 38% 36%); }
+.tournee-paquet[data-couleur="1"] { --fond: var(--or); --signe: var(--houx-fonce); --dessin: polygon(50% 100%, 4% 50%, 0 24%, 12% 4%, 32% 0, 50% 18%, 68% 0, 88% 4%, 100% 24%, 96% 50%); }
+.tournee-paquet[data-couleur="2"] { --fond: var(--sapin-clair); --signe: var(--or-pale); --dessin: polygon(50% 0, 88% 55%, 66% 55%, 100% 100%, 0 100%, 34% 55%, 12% 55%); }
+
+.tournee-scene { position: relative; }
+.tournee-toile { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 640; touch-action: none; outline: none; }
+.tournee-annonce { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; margin: 0; padding: 6px 16px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--titre); font-style: italic; font-size: var(--fs-18, 18px); color: var(--neige); background: color-mix(in srgb, var(--nuit) 82%, transparent); pointer-events: none; }
+.tournee-annonce:empty { display: none; }
+
+.tournee-carte { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(460px, calc(100% - 48px)); padding: var(--space-5) var(--space-6); border-radius: 16px; color: var(--encre);
+  background: radial-gradient(120% 90% at 50% 0%, var(--neige), var(--carton)); box-shadow: 0 30px 60px -20px #000; }
+.tournee-carte h2 { margin: 0 0 var(--space-3); font-family: var(--titre); font-weight: 800; font-size: 28px; line-height: 1.05; color: var(--encre); }
+.tournee-carte ul { margin: 0 0 var(--space-3); padding-left: 1.1em; display: grid; gap: 6px; line-height: 1.45; }
+.tournee-carte li::marker { color: var(--houx); }
+.tournee-carte p { margin: 0 0 var(--space-2); }
+.tournee-touches { color: var(--encre-douce); }
+.tournee-touches kbd { display: inline-block; min-width: 22px; margin-right: 2px; padding: 1px 4px; text-align: center; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--encre) 35%, transparent); border-bottom-width: 2px; background: var(--neige); font: inherit; font-size: var(--fs-13); color: var(--encre); }
+.tournee-note { color: var(--houx-fonce); font-weight: var(--fw-semibold); }
+.tournee-choix { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.tournee-choix .btn { border-radius: 999px; }
+.tournee-partir { background: var(--houx); border-color: var(--houx); color: var(--neige); }
+.tournee-partir:hover { background: var(--houx-fonce); border-color: var(--houx-fonce); color: var(--neige); }
+.tournee-second { background: transparent; border-color: color-mix(in srgb, var(--encre) 55%, transparent); color: var(--encre); }
+.tournee-second:hover { background: color-mix(in srgb, var(--encre) 10%, transparent); color: var(--encre); }
+.tournee-carte .btn:focus-visible { outline: 3px solid var(--or-fonce); outline-offset: 3px; }
+.tournee-fin { left: auto; right: 24px; translate: 0 -50%; width: 330px; }  /* à droite : la trace de la nuit reste visible */
+.tournee-carte .tournee-total { display: flex; align-items: baseline; gap: var(--space-2); margin: 0; }
+.tournee-total strong { font-family: var(--titre); font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -0.03em; color: var(--houx); }
+
+/* La version calme : les lieux, en boutons, sous une toile plus petite pour tout voir d'un coup */
+.tournee-calme .tournee-scene { max-width: max(480px, calc((100vh - 590px) * 1.875)); margin-inline: auto; }
+.tournee-lieux { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; padding: var(--space-3); }
+.tournee-lieu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-2); align-content: start; padding: 5px 10px; text-align: left; font: inherit; font-size: var(--fs-13); cursor: pointer; border-radius: 10px;
+  color: var(--neige); background: color-mix(in srgb, var(--neige) 8%, transparent); border: 1px solid color-mix(in srgb, var(--neige) 22%, transparent); }
+.tournee-lieu:hover { background: color-mix(in srgb, var(--neige) 16%, transparent); }
+.tournee-lieu:focus-visible { outline: 3px solid var(--or-pale); outline-offset: 2px; }
+.tournee-lieu-nom { font-family: var(--titre); font-weight: 700; font-size: 16px; }
+.tournee-lieu-route { grid-column: 2; grid-row: 1; align-self: baseline; color: var(--or-pale); }
+.tournee-lieu-voeu { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-2); min-height: 34px; line-height: 1.25; }
+.tournee-lieu-pret { border-color: var(--or); box-shadow: inset 0 0 0 1px var(--or); }
+.tournee-lieu-ici { background: color-mix(in srgb, var(--sapin-clair) 70%, transparent); }
+
+.tournee-classement { padding: var(--space-5); border-radius: 18px; color: var(--encre); background: radial-gradient(120% 60% at 50% 0%, var(--neige), var(--carton)); box-shadow: 0 30px 60px -30px #000; }
+.tournee-classement h2 { margin: 0 0 var(--space-3); font-family: var(--titre); font-weight: 800; font-size: 24px; color: var(--encre); }
+.tournee-classement ol { list-style: none; margin: 0; padding: 0; }
+.tournee-classement li { display: flex; align-items: center; gap: var(--space-2); padding: 7px 8px; border-bottom: 1px solid color-mix(in srgb, var(--encre) 14%, transparent); }
+.tournee-classement li strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.tournee-rang { flex: none; width: 26px; font-family: var(--titre); font-weight: 800; color: var(--houx); }
+.tournee-nom { min-width: 0; overflow-wrap: anywhere; }
+.tournee-moi { border-radius: 8px; background: color-mix(in srgb, var(--or) 38%, transparent); font-weight: var(--fw-semibold); }
+.tournee-lune { flex: none; width: 13px; height: 13px; border-radius: 50%; box-shadow: inset -4px -1px 0 0 var(--encre-douce); }  /* une partie en version calme */
+.tournee-vide, .tournee-place { margin: var(--space-3) 0 0; color: var(--encre-douce); }
+.tournee-place { color: var(--encre); }
+
+@media (max-width: 1279px) {
+  .tournee-plateau { grid-template-columns: minmax(0, 1fr); }
+  .tournee-classement { width: 100%; max-width: 660px; justify-self: center; }
+}

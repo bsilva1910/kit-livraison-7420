@@ -1,0 +1,7 @@
+Le portail devient une application, comme les autres
+- IA Project Hub se lance comme les autres applications (lancer-local, port 8801) et se déploie sur le serveur avec la même recette Docker (Python 3.13, uv sync) ; les pages restent les mêmes.
+- Les anciennes pages posées à la racine du dossier sont retirées ; le logo de la banque passe dans config\branding.
+- Design system intégré au portail : le sommaire de ses sections à gauche, une bascule clair / sombre, plus de cadre dans la page.
+- Pages Exigences sur téléphone : la jauge passe sous son nom et son chiffre.
+> Lancer le portail avec lancer-local : les pages s'affichent comme avant, avec le logo de la banque.
+> Ouvrir le Design system : sommaire à gauche, bascule Clair / Sombre en haut à droite.

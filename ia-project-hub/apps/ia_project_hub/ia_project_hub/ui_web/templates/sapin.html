@@ -1,0 +1,16 @@
+{#- Le sapin de l'IA Factory, porte 5 du calendrier de l'avent, sur sa page depuis le 07/12/2026 (Bruno : « il serait
+   mieux sur une page dédiée et le rajouter au menu en haut du calendrier ») : le sapin lui-même est avent_sapin.html. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail avent">
+{{ entete }}
+<main class="page avent-page sapin-page">
+  <canvas class="avent-ciel" aria-hidden="true" data-avent-ciel></canvas>
+  <p class="sapin-fil"><a href="{{ base }}/adventcalendar">{{ t(langue, "Calendrier de l'avent") }}</a> <span>{{ t(langue, 'Porte 5') }}</span>{% if apercu %} <span class="badge badge-warning">{{ t(langue, 'Aperçu') }}</span>{% endif %}</p>
+  {% include "avent_sapin.html" %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>{{ t(langue, "Le calendrier de l'avent de l'IA Factory") }}</span> <div class="foot-actions"><a href="{{ base }}/index.html">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+<script src="{{ base }}/assets/avent.js?v={{ v_ciel }}" defer></script>
+</body>
+</html>

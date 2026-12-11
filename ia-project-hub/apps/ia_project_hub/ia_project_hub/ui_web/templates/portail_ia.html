@@ -1,0 +1,67 @@
+{#- L'IA à la banque (porte du 18 décembre 2026, outils_ia.py) : les outils, les règles d'or et nos applications qui
+   utilisent l'IA. Tout ce qui est dit des outils et des règles est saisi par le tech admin (/admin/ia) ; vide sinon. -#}
+<!doctype html>
+<html lang="{{ langue }}">
+{{ head }}
+<body class="portail">
+{% set actif = 'ia' %}{% include "portail_entete.html" %}
+<main class="page portail-page">
+  <section class="portail-tete">
+    <div class="portail-tete-texte">
+      <h1>{{ t(langue, "L'IA à la banque") }} <span class="portail-sous-titre">{{ t(langue, 'Le bon outil, pour le bon usage.') }}</span></h1>
+    </div>
+    {% if user.is_tech_admin %}<a class="btn btn-secondary" href="{{ base }}/admin/ia">{{ t(langue, 'Modifier la page') }}</a>{% endif %}
+  </section>
+  {% if apercu %}<p class="portail-avis-apercu"><span class="badge badge-info">{{ t(langue, 'Aperçu : visible de tous le %s')|format(apercu) }}</span></p>{% endif %}
+
+  <section aria-labelledby="ia-outils">
+    <h2 id="ia-outils" class="meteo-section">{{ t(langue, 'Les outils') }}</h2>
+    {% if besoins %}
+    <nav class="segmented journal-filtre" aria-label="{{ t(langue, 'Besoins') }}">
+      <a href="{{ base }}/portal/ia"{% if not besoin %} class="active" aria-current="true"{% endif %}>{{ t(langue, 'Tous') }}</a>
+      {% for code, nom in besoins.items() %}<a href="{{ base }}/portal/ia?besoin={{ code }}"{% if code == besoin %} class="active" aria-current="true"{% endif %}>{{ t(langue, nom) }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+    {% if not outils %}<div class="card muted">{{ t(langue, 'Aucun outil ne répond à ce besoin.') if total else t(langue, "Les outils arrivent : la liste n'est pas encore remplie.") }}</div>{% endif %}
+    <div class="ia-outils">
+      {% for x in outils %}
+      <article class="card ia-outil">
+        <h3>{{ x.name }}</h3>
+        {% set mes_besoins = besoins_de(x) %}
+        {% if mes_besoins %}<p class="chips">{% for code in mes_besoins %}<span class="chip">{{ t(langue, noms_besoins[code]) }}</span>{% endfor %}</p>{% endif %}
+        <p class="ia-lignes">{{ dit(x, 'purpose') }}</p>
+        <dl class="ia-fiche">
+          {% for champ, nom in champs.items() if champ != 'purpose' and dit(x, champ) %}<dt>{{ t(langue, nom) }}</dt><dd class="ia-lignes ia-{{ champ }}">{{ dit(x, champ) }}</dd>{% endfor %}
+        </dl>
+        {% if x.link %}<p class="ia-lien"><a class="btn btn-secondary" href="{{ x.link }}" target="_blank" rel="noopener">{{ t(langue, 'Ouvrir %s')|format(x.name) }} <span aria-hidden="true">&#8599;</span><span class="sr-only"> {{ t(langue, '(nouvel onglet)') }}</span></a></p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if regles %}
+  <section aria-labelledby="ia-regles">
+    <h2 id="ia-regles" class="meteo-section">{{ t(langue, "Les règles d'or") }}</h2>
+    <ol class="card ia-regles">
+      {% for x in regles %}<li><span class="ia-lignes">{{ dit(x, 'text') }}</span>{% if x.link %} <a href="{{ x.link }}" target="_blank" rel="noopener">{{ t(langue, 'Lire la règle') }}<span class="sr-only"> {{ loop.index }} {{ t(langue, '(nouvel onglet)') }}</span></a>{% endif %}</li>{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if applis_ia %}
+  <section aria-labelledby="ia-applis">
+    <h2 id="ia-applis" class="meteo-section">{{ t(langue, "Nos applications qui utilisent déjà l'IA") }}</h2>
+    <div class="ia-outils">
+      {% for x in applis_ia %}
+      <article class="card journal-entree">
+        <img src="{{ base }}/{{ x.app.icone }}" alt="" class="portail-icone">
+        <div class="journal-texte"><h3><a href="{{ base }}/portal/{{ x.app.cle }}">{{ x.app.nom }}</a></h3><p class="ia-lignes">{{ x.said }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+<footer class="foot"><div class="foot-inner"><span>CTO Office Portal</span> <div class="foot-actions"><a href="{{ hub }}">{{ t(langue, 'Tenu à jour par IA Project Hub') }}</a></div></div></footer>
+</body>
+</html>

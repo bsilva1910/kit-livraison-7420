@@ -1,0 +1,318 @@
+/* Le calendrier de l'avent de l'IA Factory (30/11/2026, /adventcalendar). Bruno : « un truc superbe en HTML5 avec de
+   l'animation et des couleurs de Noël ». Une page à son propre monde, chargée par elle seule : hub.css reste aux jetons du
+   kit. La nuit d'hiver, la neige qui tombe (avent.js), une guirlande qui scintille ; un plateau de sapin cerclé d'or où
+   chaque porte est un papier cadeau ; la porte s'ouvre sur sa charnière, montre son dos de carton et la nouveauté du
+   jour, des paillettes d'or en jaillissent. Le 24 est une double porte nouée d'un ruban. Fraunces (OFL), servie ici. */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/fraunces-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/fraunces-italic-latin.woff2") format("woff2");
+}
+
+.avent {
+  --nuit: #0A2A1F;
+  --nuit-haute: #12402F;
+  --sapin: #1D5C43;
+  --sapin-clair: #2F7A5A;
+  --houx: #B01E32;
+  --houx-fonce: #7E1222;
+  --or: #E0B04F;
+  --or-pale: #F3D48C;
+  --or-fonce: #9A6E1C;
+  --neige: #FBF7EF;
+  --carton: #E7DCC6;
+  --encre: #13261E;
+  --encre-douce: #4A5B52;
+  --titre: "Fraunces", Georgia, serif;
+  --sortie: cubic-bezier(.16, 1, .3, 1);
+  background: var(--nuit);
+}
+.avent ::selection { background: var(--or); color: var(--encre); }
+.avent .page.avent-page {
+  position: relative; padding-top: 0; color: var(--neige);
+  background:
+    radial-gradient(1100px 520px at 78% -10%, color-mix(in srgb, var(--or) 16%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 0% 30%, color-mix(in srgb, var(--sapin-clair) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--nuit-haute), var(--nuit) 520px);
+}
+.avent-ciel { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.avent-page > :not(.avent-ciel):not(dialog) { position: relative; z-index: 1; }
+
+/* La guirlande : un fil en trois festons, une ampoule sur chaque point, chacune scintille à son tour */
+.avent-guirlande { position: relative; height: 64px; margin: 0 calc(-1 * var(--space-5)); }
+.avent-guirlande svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.avent-guirlande path { fill: none; stroke: color-mix(in srgb, var(--neige) 30%, var(--nuit)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.avent-ampoule { position: absolute; width: 12px; height: 18px; margin-left: -6px; border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+  background: var(--c); box-shadow: 0 0 14px 3px color-mix(in srgb, var(--c) 70%, transparent);
+  animation: avent-scintille 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.37s); }
+.avent-ampoule::before { content: ""; position: absolute; left: 3px; top: -5px; width: 6px; height: 6px; border-radius: 2px; background: color-mix(in srgb, var(--neige) 45%, var(--nuit)); }
+.avent-ampoule:nth-child(4n+1) { --c: var(--houx); }
+.avent-ampoule:nth-child(4n+2) { --c: var(--or); }
+.avent-ampoule:nth-child(4n+3) { --c: #4FBF8A; }
+.avent-ampoule:nth-child(4n+4) { --c: var(--neige); }
+@keyframes avent-scintille {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  45% { opacity: .35; filter: brightness(.7); box-shadow: 0 0 4px 0 color-mix(in srgb, var(--c) 40%, transparent); }
+}
+
+/* L'en-tête : le titre en Fraunces, la promesse en italique d'or */
+.avent-tete { padding: var(--space-3) 0 var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-6); }
+.avent-tete h1 { margin: 0; max-width: 17ch; font-family: var(--titre); font-weight: 800; font-size: clamp(40px, 4.6vw, 72px);
+  line-height: .98; letter-spacing: -0.03em; color: var(--neige); text-wrap: balance; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.avent-sous-titre { margin: var(--space-4) 0 var(--space-4); font-family: var(--titre); font-style: italic; font-weight: 500; font-size: clamp(20px, 2vw, 28px); color: var(--or-pale); }
+.avent-statut { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--fs-16); color: color-mix(in srgb, var(--neige) 88%, var(--nuit)); }
+.avent-statut a { color: var(--or-pale); text-underline-offset: 3px; }
+.avent-statut .badge { background: var(--or); color: var(--encre); border-color: transparent; }
+
+/* Le compte à rebours : un médaillon de cire */
+.avent-medaillon { width: 168px; aspect-ratio: 1; display: grid; place-content: center; text-align: center; border-radius: 50%;
+  color: var(--neige); background: radial-gradient(circle at 34% 28%, #D2384C, var(--houx) 48%, var(--houx-fonce));
+  box-shadow: 0 18px 40px -12px color-mix(in srgb, #000 70%, transparent), inset 0 -6px 14px color-mix(in srgb, #000 30%, transparent),
+    inset 0 0 0 6px color-mix(in srgb, var(--houx-fonce) 60%, transparent); rotate: -6deg; margin-inline: 10px; /* sa boîte, tournée, déborde de 8 px */ }
+.avent-medaillon strong { font-family: var(--titre); font-weight: 900; font-size: 64px; line-height: .9; letter-spacing: -0.04em; color: var(--or-pale); }
+.avent-medaillon strong.avent-deux-jours { font-size: 44px; }
+.avent-medaillon span { font-size: var(--fs-13); max-width: 11ch; margin: var(--space-1) auto 0; line-height: 1.25; }
+
+.avent-patience { min-height: 1.6em; margin: 0 0 var(--space-3); font-family: var(--titre); font-style: italic; font-size: var(--fs-20); color: var(--or-pale); text-align: center; }
+
+/* Le plateau : du sapin, un semis d'étoiles, un double filet d'or */
+.avent-plateau { list-style: none; margin: 0 0 var(--space-7); padding: clamp(16px, 2vw, 28px); display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 178px; grid-auto-flow: dense; gap: clamp(12px, 1.3vw, 18px);
+  border-radius: 22px; border: 3px solid var(--or);
+  box-shadow: 0 0 0 6px var(--nuit), 0 0 0 7px color-mix(in srgb, var(--or) 55%, transparent), 0 40px 80px -30px #000;
+  background:
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--or-pale) 35%, transparent) 0 1.2px, transparent 1.8px) 0 0 / 54px 54px,
+    radial-gradient(circle at 70% 75%, color-mix(in srgb, var(--neige) 22%, transparent) 0 1px, transparent 1.6px) 0 0 / 37px 37px,
+    linear-gradient(165deg, var(--sapin), color-mix(in srgb, var(--sapin) 55%, var(--nuit))); }
+.avent-porte { position: relative; perspective: 1200px; min-width: 0; }
+.avent-large { grid-column: span 2; }
+.avent-grande { grid-column: span 2; grid-row: span 2; }
+
+/* Le dedans : un papier de neige, la nouveauté du jour */
+.avent-dedans { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 14px 16px; overflow: hidden; border-radius: 10px; color: var(--encre);
+  background: radial-gradient(120% 90% at 50% 0%, var(--neige), var(--carton));
+  box-shadow: inset 0 4px 14px color-mix(in srgb, var(--encre) 35%, transparent); }
+.avent-dedans-vide { background: color-mix(in srgb, var(--nuit) 70%, var(--sapin)); }
+.avent-dedans-jour { margin: 0; font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--houx); }
+.avent-dedans h2 { margin: 0; font-family: var(--titre); font-weight: 700; font-size: 19px; line-height: 1.1; color: var(--encre); text-wrap: balance; }
+.avent-dedans-accroche { margin: 0; font-size: var(--fs-13); line-height: 1.4; color: var(--encre-douce);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.avent-porte:not(.avent-large):not(.avent-grande) .avent-dedans-accroche { display: none; }
+.avent-dedans .btn { margin-top: auto; background: var(--houx); border-color: var(--houx); color: var(--neige); border-radius: 999px; }
+.avent-dedans .btn:hover { background: var(--houx-fonce); border-color: var(--houx-fonce); }
+.avent-dedans .btn:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.avent-grande .avent-dedans { padding: 28px; gap: 10px; justify-content: center; text-align: left;
+  background: radial-gradient(90% 70% at 50% 20%, var(--neige), var(--carton)); }
+.avent-grande .avent-dedans h2 { font-size: clamp(30px, 2.6vw, 42px); font-weight: 900; letter-spacing: -0.02em; }
+.avent-grande .avent-dedans-accroche { font-size: var(--fs-16); -webkit-line-clamp: 4; }
+.avent-grande .avent-dedans .btn { margin-top: var(--space-3); }
+
+/* Le battant : un papier cadeau devant, son carton derrière */
+.avent-battant { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+  transform-origin: left center; transform-style: preserve-3d; transition: transform 1.1s var(--sortie); }
+.avent-droite .avent-battant { transform-origin: right center; }
+.avent-face, .avent-dos { position: absolute; inset: 0; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.avent-face { display: grid; place-items: center; overflow: hidden; background: var(--papier); color: var(--chiffre);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, #000 70%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 25%, transparent);
+  transition: box-shadow .3s var(--sortie), filter .3s var(--sortie); }
+.avent-face::before { content: ""; position: absolute; inset: 7px; border-radius: 6px; border: 1.5px dashed color-mix(in srgb, var(--chiffre) 45%, transparent); pointer-events: none; }
+.avent-face::after { content: ""; position: absolute; top: 50%; right: 12px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--or-pale), var(--or-fonce)); box-shadow: 0 1px 2px #0006; }
+.avent-droite .avent-face::after { right: auto; left: 12px; }
+.avent-dos { transform: rotateY(180deg); background:
+  repeating-linear-gradient(90deg, color-mix(in srgb, var(--or-fonce) 10%, transparent) 0 2px, transparent 2px 7px), var(--carton); }
+
+/* Quatre papiers cadeaux */
+.avent-porte:nth-child(4n+1) { --papier: repeating-linear-gradient(135deg, var(--houx) 0 14px, color-mix(in srgb, var(--houx) 82%, var(--houx-fonce)) 14px 16px, var(--houx) 16px 28px, color-mix(in srgb, var(--or) 70%, var(--houx)) 28px 29.5px); --chiffre: var(--or-pale); }
+.avent-porte:nth-child(4n+2) { --papier: radial-gradient(circle, color-mix(in srgb, var(--neige) 85%, transparent) 0 2.5px, transparent 3px) 0 0 / 22px 22px,
+  radial-gradient(circle, color-mix(in srgb, var(--neige) 55%, transparent) 0 1.5px, transparent 2px) 11px 11px / 22px 22px, var(--sapin-clair); --chiffre: var(--neige); }
+.avent-porte:nth-child(4n+3) { --papier: repeating-linear-gradient(-45deg, var(--neige) 0 10px, color-mix(in srgb, var(--houx) 85%, var(--neige)) 10px 20px); --chiffre: var(--houx-fonce); }
+.avent-porte:nth-child(4n+4) { --papier: radial-gradient(130% 120% at 30% 20%, var(--or-pale), var(--or) 45%, var(--or-fonce)); --chiffre: var(--nuit); }
+.avent-porte:nth-child(4n+3) .avent-numero { -webkit-text-stroke: 6px var(--neige); paint-order: stroke fill; }
+
+.avent-numero { position: relative; z-index: 1; font-family: var(--titre); font-weight: 900; font-size: clamp(46px, 4.4vw, 70px); line-height: 1;
+  letter-spacing: -0.04em; font-variant-numeric: lining-nums; text-shadow: 0 3px 0 color-mix(in srgb, #000 22%, transparent); }
+.avent-battant:hover:not([aria-disabled="true"]) { transform: rotateY(-14deg); }
+.avent-droite .avent-battant:hover:not([aria-disabled="true"]) { transform: rotateY(14deg); }
+.avent-battant:hover .avent-face { filter: brightness(1.06); }
+.avent-battant:focus-visible { outline: none; }
+.avent-battant:focus-visible .avent-face { box-shadow: 0 0 0 3px var(--nuit), 0 0 0 6px var(--or); }
+.avent-battant[aria-disabled="true"] { cursor: default; }
+
+/* La porte du jour : un sceau de cire, et un halo qui respire */
+.avent-du-jour .avent-face { box-shadow: 0 0 0 2px var(--or), 0 0 28px 4px color-mix(in srgb, var(--or) 55%, transparent); animation: avent-halo 2.6s ease-in-out infinite; }
+@keyframes avent-halo { 50% { box-shadow: 0 0 0 2px var(--or-pale), 0 0 44px 10px color-mix(in srgb, var(--or) 40%, transparent); } }
+.avent-sceau { position: absolute; z-index: 2; bottom: 10px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 47% 53% 50% 50%;
+  background: radial-gradient(circle at 36% 30%, #E25668, var(--houx) 50%, var(--houx-fonce)); box-shadow: 0 2px 4px #0007, inset 0 0 0 3px color-mix(in srgb, var(--houx-fonce) 60%, transparent); }
+.avent-sceau::after { content: ""; position: absolute; inset: 9px; background: var(--or-pale);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* Le 24 : une double porte, un ruban d'or et son noeud */
+.avent-grande { --papier: repeating-linear-gradient(135deg, var(--houx) 0 18px, color-mix(in srgb, var(--houx) 80%, var(--houx-fonce)) 18px 36px) !important; --chiffre: var(--or-pale) !important; }
+.avent-grande .avent-battant-gauche { right: 50%; }
+.avent-grande .avent-battant-droit { left: 50%; transform-origin: right center; }
+.avent-grande .avent-battant-gauche .avent-face { border-radius: 10px 0 0 10px; }
+.avent-grande .avent-battant-droit .avent-face, .avent-grande .avent-battant-droit .avent-dos { border-radius: 0 10px 10px 0; }
+.avent-grande .avent-face::after { display: none; }
+.avent-grande .avent-battant-gauche .avent-face::before { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+.avent-grande .avent-battant-droit .avent-face::before { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+.avent-ruban-v, .avent-ruban-h { position: absolute; background: linear-gradient(90deg, var(--or-fonce), var(--or-pale) 45%, var(--or) 60%, var(--or-fonce)); }
+.avent-ruban-h { left: 0; right: 0; top: 50%; height: 26px; margin-top: -13px; background: linear-gradient(180deg, var(--or-fonce), var(--or-pale) 45%, var(--or) 60%, var(--or-fonce)); }
+.avent-ruban-v { top: 0; bottom: 0; width: 13px; }
+.avent-battant-gauche .avent-ruban-v { right: 0; }
+.avent-battant-droit .avent-ruban-v { left: 0; }
+.avent-noeud { position: absolute; z-index: 3; left: 50%; top: 50%; width: 150px; margin: -62px 0 0 -75px; pointer-events: none;
+  filter: drop-shadow(0 6px 8px #0008); transition: opacity .35s var(--sortie), transform .6s var(--sortie); }
+.avent-grande .avent-numero { position: absolute; z-index: 4; left: 50%; bottom: 6%; translate: -50% 0; pointer-events: none;
+  font-size: clamp(80px, 8vw, 128px); color: var(--or-pale); -webkit-text-stroke: 0; transition: opacity .35s var(--sortie); }
+.avent-grande.avent-du-jour .avent-battant .avent-face { animation: none; box-shadow: none; }
+.avent-grande.avent-du-jour .avent-numero { text-shadow: 0 0 30px var(--or); }
+
+/* Ouverte : le battant pivote et montre son carton ; le noeud se défait */
+.avent-porte.est-ouverte .avent-battant { transform: rotateY(-118deg); pointer-events: none; }
+.avent-droite.est-ouverte .avent-battant, .avent-porte.est-ouverte .avent-battant-droit { transform: rotateY(118deg); }
+.avent-porte.est-ouverte .avent-face { animation: none; }
+.avent-porte.est-ouverte .avent-noeud { opacity: 0; transform: translateY(-30px) scale(1.3) rotate(-10deg); }
+.avent-porte.est-ouverte > .avent-numero { opacity: 0; }
+.avent-porte.est-ouverte .avent-dedans { animation: avent-lumiere 1.2s var(--sortie); }
+@keyframes avent-lumiere { from { filter: brightness(1.35) saturate(.8); } }
+.avent-porte.sans-elan .avent-battant, .avent-porte.sans-elan .avent-noeud, .avent-porte.sans-elan > .avent-numero { transition: none; }
+.avent-porte.sans-elan .avent-dedans { animation: none; }
+/* Ouverte, elle se referme d'un clic sur son dedans ; refermée, un repère dit qu'elle a déjà été ouverte */
+.avent-porte.est-ouverte .avent-dedans[data-avent-refermer] { cursor: pointer; }
+.avent-deja { position: absolute; z-index: 5; top: 8px; left: 50%; translate: -50% 0; padding: 2px 10px; border-radius: 999px;
+  font-size: var(--fs-12); font-weight: var(--fw-semibold); white-space: nowrap; pointer-events: none;
+  background: color-mix(in srgb, var(--nuit) 78%, transparent); color: var(--or-pale); opacity: 0; transition: opacity .4s var(--sortie); }
+.avent-porte.deja-vue:not(.est-ouverte) .avent-deja { opacity: 1; transition-delay: .6s; }
+
+/* Fermée : elle tremble */
+.avent-porte.avent-secoue .avent-battant { animation: avent-secoue .5s var(--sortie); }
+@keyframes avent-secoue { 0%, 100% { translate: 0; } 15% { translate: -6px; rotate: -1deg; } 35% { translate: 5px; rotate: .8deg; } 55% { translate: -3px; } 75% { translate: 2px; } }
+
+/* La fenêtre d'une nouveauté */
+.avent-fenetre { padding: 0; overflow: hidden; border: 0; border-radius: 18px; }
+.avent-fenetre .drawer-head { padding: var(--space-5) var(--space-5) var(--space-4); color: var(--neige); border: 0;
+  background: repeating-linear-gradient(135deg, var(--houx) 0 18px, color-mix(in srgb, var(--houx) 82%, var(--houx-fonce)) 18px 36px); }
+.avent-fenetre .drawer-head h2 { flex: 1; display: flex; align-items: center; gap: var(--space-3); margin: 0; font-family: var(--titre); font-weight: 800; font-size: 28px; color: var(--neige); }
+.avent-fenetre .drawer-head .btn { color: var(--neige); }
+.avent-fenetre-jour { display: inline-grid; place-items: center; flex: none; min-width: 48px; height: 48px; padding: 0 var(--space-2); border-radius: 999px; font-size: 22px; font-weight: 900;
+  color: var(--encre); background: radial-gradient(circle at 35% 30%, var(--or-pale), var(--or) 55%, var(--or-fonce)); }
+.avent-fenetre .drawer-body { padding: var(--space-5); }
+.avent-etapes { margin: 0 0 var(--space-4); padding-left: var(--space-5); display: grid; gap: var(--space-2); line-height: 1.45; }
+.avent-etapes li::marker { font-weight: 800; color: var(--houx); }
+.avent-fenetre-accroche { margin-top: 0; font-family: var(--titre); font-style: italic; font-size: 22px; line-height: 1.3; color: var(--text-heading); }
+.avent-fenetre .form-actions .btn:not(.avent-fermer-bas) { background: var(--houx); border-color: var(--houx); color: var(--neige); }
+.avent-fermer { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 2px solid var(--neige); border-radius: 50%;
+  background: transparent; color: var(--neige); font-size: 26px; line-height: 1; cursor: pointer; }
+.avent-fermer:hover, .avent-fermer:focus-visible { background: var(--neige); color: var(--text-heading); }
+
+/* Le sapin de l'IA Factory (porte 5, à partir du 5 décembre) : un grand sapin à étages enneigés, une étoile d'or qui
+   respire ; chaque boule s'allume à son tour, brille doucement et dit au survol (ou au clavier) le vœu et son prénom.
+   À côté, la boîte à vœux : la forme, puis les vœux accrochés. */
+.avent-sapin { margin: 0 0 var(--space-7); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr); gap: clamp(24px, 3vw, 56px);
+  align-items: start; padding: clamp(20px, 2.4vw, 40px); border-radius: 22px; border: 3px solid var(--or);
+  box-shadow: 0 0 0 6px var(--nuit), 0 0 0 7px color-mix(in srgb, var(--or) 55%, transparent), 0 40px 80px -30px #000;
+  background:
+    radial-gradient(60% 55% at 30% 45%, color-mix(in srgb, var(--or) 18%, transparent), transparent 70%),
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--neige) 30%, transparent) 0 1px, transparent 1.6px) 0 0 / 41px 41px,
+    linear-gradient(180deg, color-mix(in srgb, var(--nuit-haute) 85%, #1A3550), var(--nuit)); }
+.sapin-scene { position: relative; }
+.sapin-arbre { position: relative; width: min(100%, 620px); margin: 0 auto; aspect-ratio: 600 / 700; }
+.sapin-dessin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 24px 30px #0009); }
+.sapin-sol { fill: color-mix(in srgb, var(--neige) 85%, transparent); }
+.sapin-neige { fill: var(--neige); opacity: .92; }
+.sapin-guirlande { fill: none; stroke: var(--or); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 9; opacity: .9; }
+.sapin-etoile { transform-box: fill-box; transform-origin: center; animation: sapin-etoile 4s ease-in-out infinite; }
+.sapin-etoile-halo { animation: sapin-halo 4s ease-in-out infinite; }
+@keyframes sapin-etoile { 50% { transform: scale(1.08) rotate(4deg); } }
+@keyframes sapin-halo { 50% { opacity: .55; } }
+
+.sapin-boule { position: absolute; z-index: 1; width: clamp(18px, 2.2vw, 30px); aspect-ratio: 1; padding: 0; translate: -50% -50%;
+  border: 0; border-radius: 50%; cursor: pointer; color: inherit; font: inherit;
+  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, #fff 75%, var(--teinte)) 0 8%, var(--teinte) 42%, color-mix(in srgb, var(--teinte) 55%, #000));
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--teinte) 55%, transparent), 0 3px 5px #0008;
+  opacity: 0; animation: sapin-allume 1.4s var(--sortie) forwards, sapin-brille 3.6s ease-in-out infinite;
+  --pas: calc(min(var(--ordre), 30) * 80ms);  /* toutes allumées en moins de quatre secondes, quel que soit leur nombre */
+  animation-delay: var(--pas), calc(var(--pas) + 1.4s + var(--ordre) * -0.53s); }
+.sapin-boule::before { content: ""; position: absolute; left: 50%; top: -22%; width: 34%; height: 24%; translate: -50% 0; border-radius: 2px;
+  background: linear-gradient(90deg, var(--or-fonce), var(--or-pale), var(--or-fonce)); }
+.sapin-mienne { outline: 2px dashed var(--or-pale); outline-offset: 4px; }
+@keyframes sapin-allume { from { opacity: 0; scale: .2; filter: brightness(2.2); } to { opacity: 1; scale: 1; filter: none; } }
+@keyframes sapin-brille { 50% { box-shadow: 0 0 22px 6px color-mix(in srgb, var(--teinte) 70%, transparent), 0 3px 5px #0008; } }
+.sapin-boule:hover, .sapin-boule:focus { z-index: 3; scale: 1.25; }
+.sapin-boule:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+.sapin-bulle { position: absolute; left: 50%; bottom: calc(100% + 14px); translate: -50% 6px; width: max-content; max-width: 260px;
+  padding: 10px 14px; border-radius: 12px; text-align: left; white-space: normal; pointer-events: none;
+  font-size: var(--fs-14); line-height: 1.35; color: var(--encre); background: var(--neige); box-shadow: 0 12px 28px -8px #000a;
+  opacity: 0; visibility: hidden; transition: opacity .2s var(--sortie), translate .3s var(--sortie), visibility .2s; }
+.sapin-bulle::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -8px; border: 8px solid transparent; border-top-color: var(--neige); }
+.sapin-bulle q { font-family: var(--titre); font-style: italic; font-size: var(--fs-16); }
+.sapin-boule:hover .sapin-bulle, .sapin-boule:focus .sapin-bulle { opacity: 1; visibility: visible; translate: -50% 0; }
+.sapin-qui { display: block; margin-top: 4px; font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--houx); }
+
+.sapin-cote { color: var(--neige); min-width: 0; }
+.sapin-jour { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-semibold); letter-spacing: .12em; text-transform: uppercase; color: var(--or); }
+.sapin-cote h2 { margin: var(--space-2) 0 0; font-family: var(--titre); font-weight: 800; font-size: clamp(32px, 3vw, 48px); line-height: 1.02; letter-spacing: -0.02em; color: var(--neige); }
+.sapin-promesse { margin: var(--space-3) 0 var(--space-2); font-family: var(--titre); font-style: italic; font-size: clamp(18px, 1.5vw, 22px); color: var(--or-pale); }
+.sapin-compte { margin: 0 0 var(--space-4); color: color-mix(in srgb, var(--neige) 80%, var(--nuit)); }
+.sapin-etat { margin: 0 0 var(--space-4); padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--sapin-clair) 55%, var(--nuit)); }
+.sapin-refus { background: color-mix(in srgb, var(--houx) 70%, var(--nuit)); }
+.sapin-forme { display: grid; gap: var(--space-4); padding: var(--space-5); border-radius: 16px; color: var(--encre);
+  background: radial-gradient(120% 90% at 50% 0%, var(--neige), var(--carton)); }
+.sapin-couleurs { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.sapin-couleurs legend { padding: 0; margin-bottom: var(--space-2); font-weight: var(--fw-semibold); font-size: var(--fs-14); }
+.sapin-pastille { position: relative; display: inline-grid; cursor: pointer; }
+.sapin-pastille input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sapin-pastille-rond { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 -4px 8px #0004, 0 2px 4px #0003;
+  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, #fff 70%, var(--teinte)) 0 10%, var(--teinte) 45%, color-mix(in srgb, var(--teinte) 60%, #000)); }
+.sapin-pastille input:checked + .sapin-pastille-rond { box-shadow: 0 0 0 3px var(--neige), 0 0 0 5px var(--encre); }
+.sapin-pastille input:focus-visible + .sapin-pastille-rond { outline: 3px solid var(--houx); outline-offset: 5px; }
+.sapin-champ { display: grid; gap: var(--space-1); font-weight: var(--fw-semibold); font-size: var(--fs-14); }
+.sapin-reste { font-weight: 400; color: var(--encre-douce); }
+.sapin-forme .form-actions { margin: 0; }
+.sapin-forme .btn, .sapin-se-connecter { background: var(--houx); border-color: var(--houx); color: var(--neige); border-radius: 999px; }
+.sapin-forme .btn:hover, .sapin-se-connecter:hover { background: var(--houx-fonce); border-color: var(--houx-fonce); color: var(--neige); }
+.sapin-connexion { margin: 0 0 var(--space-3); }
+.sapin-liste-titre { margin: var(--space-6) 0 var(--space-3); font-family: var(--titre); font-weight: 700; font-size: 22px; color: var(--or-pale); }
+.sapin-liste { list-style: none; margin: 0; padding: 0 var(--space-2) 0 0; display: grid; gap: var(--space-2); max-height: 360px; overflow-y: auto; }
+.sapin-liste li { display: flex; align-items: center; gap: var(--space-3); padding: 10px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--neige) 8%, transparent); border: 1px solid color-mix(in srgb, var(--neige) 14%, transparent); }
+.sapin-liste-rond { flex: none; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff8 0 15%, var(--teinte) 50%); }
+.sapin-liste-texte { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sapin-liste q { font-family: var(--titre); font-style: italic; }
+.sapin-liste .sapin-qui { color: var(--or-pale); font-weight: var(--fw-semibold); }
+.sapin-liste form { margin: 0; }
+.sapin-retirer { color: var(--neige); }
+.sapin-essais { margin: 0 0 var(--space-3); }
+.sapin-liste .badge { margin-left: var(--space-1); }
+
+@media (max-width: 1279px) {
+  .avent-sapin { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); }
+}
+
+@media (max-width: 1279px) {
+  .avent-plateau { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .avent-grande { grid-row: span 3; }  /* le plateau reste plein : 32 cases sur quatre colonnes */
+  .avent-medaillon { width: 136px; }
+  .avent-medaillon strong { font-size: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avent-ampoule, .avent-du-jour .avent-face, .avent-porte.avent-secoue .avent-battant, .avent-porte.est-ouverte .avent-dedans { animation: none; }
+  .avent-battant, .avent-noeud, .avent-grande .avent-numero { transition: none; }
+  .avent-ciel { display: none; }
+  .sapin-boule { opacity: 1; animation: none; }
+  .sapin-etoile, .sapin-etoile-halo { animation: none; }
+  .sapin-bulle { transition: none; }
+}

@@ -1,0 +1,19 @@
+{#- Les incidents d'un projet sur son Résumé (07/12/2026) : en lecture pour son PO, chacun mène à sa fiche ; le tech admin
+   les gère depuis son écran Incidents. -#}
+{% macro tableau(lignes) -%}
+<table class="table">
+  <thead><tr><th>{{ t(langue, 'N°') }}</th><th>{{ t(langue, 'Priorité') }}</th><th>{{ t(langue, 'Catégorie') }}</th><th>{{ t(langue, 'Incident') }}</th><th>{{ t(langue, 'État') }}</th><th>{{ t(langue, 'Depuis le') }}</th></tr></thead>
+  <tbody>{% for x in lignes %}<tr>
+    <td class="nowrap"><a href="{{ lien }}{{ x.id }}">{{ x.id }}</a></td>
+    <td><span class="badge badge-{{ 'danger' if x.priority <= 2 else 'warning' if x.priority == 3 else 'neutral' }}">P{{ x.priority }}</span></td>
+    <td>{{ t(langue, categories.get(x.category, x.category)) }}</td>
+    <td class="avis-mot">{{ x.title or x.name }}</td>
+    <td><span class="badge badge-{{ 'warning' if x.state in ouverts else 'success' }}">{{ t(langue, etats.get(x.state, x.state)) }}</span></td>
+    <td class="nowrap">{{ moment(x.started_at) }}</td></tr>{% endfor %}</tbody>
+</table>
+{%- endmacro %}
+<h2 id="incidents">{{ t(langue, 'Incidents') }}</h2>
+<div class="card">
+  {% if en_cours %}{{ tableau(en_cours) }}{% else %}<p class="muted">{{ t(langue, 'Aucun incident en cours.') }}</p>{% endif %}
+  {% if passes %}<h3>{{ t(langue, 'Derniers incidents résolus') }}</h3>{{ tableau(passes) }}{% endif %}
+</div>

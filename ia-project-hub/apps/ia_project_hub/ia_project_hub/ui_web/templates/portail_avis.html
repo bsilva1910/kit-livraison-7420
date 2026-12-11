@@ -1,0 +1,49 @@
+{#- Votre avis en un clic (porte 8 du calendrier de l'avent, 8 décembre 2026 ; avis.py) : sur la carte d'une application,
+   pouce levé ou baissé, enregistré au clic ; puis, si l'on veut, un mot dans une fenêtre. avis : ce que le portail en
+   sait (miens, jeton, message), None quand il ne se montre pas. -#}
+{% macro pouce(haut) -%}
+<svg class="avis-pouce" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{% if not haut %} transform="rotate(180)"{% endif %}><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 7.9a2 2 0 0 1-2 1.8H7"/></svg>
+{%- endmacro %}
+
+{% macro ligne(app, avis) -%}
+{% set mien = avis.miens.get(app.cle) %}
+<div class="portail-avis" id="avis-{{ app.cle }}">
+  {% if avis.jeton %}
+  <form method="post" action="{{ base }}/portal/{{ app.cle }}/avis" class="portail-avis-choix" aria-label="{{ t(langue, 'Votre avis sur %s')|format(app.nom) }}">
+    <input type="hidden" name="csrf" value="{{ avis.jeton }}">
+    <span class="portail-avis-titre">{{ t(langue, 'Votre avis') }}</span>
+    <button class="btn btn-secondary btn-sm avis-bouton" name="pouce" value="haut" aria-pressed="{{ 'true' if mien and mien.up else 'false' }}" title="{{ t(langue, "J'aime") }}">{{ pouce(true) }}<span class="sr-only">{{ t(langue, "J'aime") }}</span></button>
+    <button class="btn btn-secondary btn-sm avis-bouton" name="pouce" value="bas" aria-pressed="{{ 'true' if mien and not mien.up else 'false' }}" title="{{ t(langue, "Je n'aime pas") }}">{{ pouce(false) }}<span class="sr-only">{{ t(langue, "Je n'aime pas") }}</span></button>
+    {% if mien %}<button type="button" class="btn btn-ghost btn-sm" data-dialog-open="avis-mot-{{ app.cle }}">{{ t(langue, 'Modifier mon mot') if mien.word else t(langue, 'Ajouter un mot') }}</button>{% endif %}
+  </form>
+  {% if avis.appli == app.cle and avis.message %}<p class="portail-avis-message" role="status">{{ avis.message }}</p>{% endif %}
+  {% if avis.appli == app.cle and avis.erreur %}<p class="field-error" role="alert">{{ avis.erreur }}</p>{% endif %}
+  {% else %}
+  <p class="portail-avis-message"><a href="{{ avis.connexion }}">{{ t(langue, 'Connectez-vous pour donner votre avis.') }}</a></p>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro fenetre(app, avis) -%}
+{% set mien = avis.miens[app.cle] %}
+<dialog class="modal" id="avis-mot-{{ app.cle }}" aria-labelledby="avis-mot-{{ app.cle }}-titre">
+  <div class="drawer-head">
+    <h2 id="avis-mot-{{ app.cle }}-titre">{{ t(langue, 'Votre avis sur %s')|format(app.nom) }}</h2>
+    <button type="button" class="btn btn-ghost" data-dialog-close>{{ t(langue, 'Fermer') }}</button>
+  </div>
+  <form method="post" action="{{ base }}/portal/{{ app.cle }}/avis" class="drawer-body">
+    <input type="hidden" name="csrf" value="{{ avis.jeton }}">
+    <div class="checks avis-choix-fenetre">
+      <label><input type="radio" name="pouce" value="haut" required{% if mien.up %} checked{% endif %}> {{ pouce(true) }} {{ t(langue, "J'aime") }}</label>
+      <label><input type="radio" name="pouce" value="bas" required{% if not mien.up %} checked{% endif %}> {{ pouce(false) }} {{ t(langue, "Je n'aime pas") }}</label>
+    </div>
+    <label class="field"><span>{{ t(langue, 'Un mot (facultatif)') }}</span>
+      <textarea class="input" name="mot" rows="3" maxlength="{{ avis.mot_max }}">{{ mien.word }}</textarea>
+      <span class="field-help">{{ t(langue, '%d caractères au plus.')|format(avis.mot_max) }} {{ t(langue, "Lu par le PO de l'application et le tech admin, avec votre nom.") }}</span></label>
+    <div class="form-actions">
+      <button class="btn btn-secondary form-delete" formaction="{{ base }}/portal/{{ app.cle }}/avis/retirer" formnovalidate>{{ t(langue, 'Retirer mon avis') }}</button>
+      <button class="btn">{{ t(langue, 'Enregistrer') }}</button>
+    </div>
+  </form>
+</dialog>
+{%- endmacro %}

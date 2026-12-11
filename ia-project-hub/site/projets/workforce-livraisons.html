@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Project Hub - Workforce Report - Livraisons</title>
+<link rel="icon" href="../assets/favicon.svg?v=646e212f">
+<script src="../assets/theme.js?v=80da0487"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=d4bf38d1">
+<link rel="stylesheet" href="../assets/components.css?v=a48615ca">
+<link rel="stylesheet" href="../assets/hub.css?v=8d0ecc24">
+<script src="../assets/hub.js?v=7aaed0e3" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-brand" href="../index.html">
+    <img src="../assets/logo-banque.png" alt="Logo" class="appbar-logo appbar-logo-light" onerror="this.onerror=null;this.src='../assets/logo.svg'">
+    <img src="../assets/logo-banque-dark.png" alt="Logo" class="appbar-logo appbar-logo-dark" onerror="this.onerror=null;this.src='../assets/logo-dark.svg'">
+    <span class="appbar-name">IA Project Hub</span>
+  </a>
+  <nav class="appbar-nav" aria-label="Menu"><a href="../index.html">Accueil</a><!--hub:projets--><details><summary class="active">Projets</summary><div class="appbar-menu" role="menu"><!--projet:tprm--><a href="../projets/tprm.html">TPRM</a><!--/projet:tprm--><!--projet:e2e--><a href="../projets/e2e.html">E2E Mapping</a><!--/projet:e2e--><!--projet:govco--><a href="../projets/govco.html">GovCo</a><!--/projet:govco--><!--projet:snow--><a href="../projets/snow.html">Snow Certif</a><!--/projet:snow--><!--projet:hc--><a href="../projets/hc.html">HC Monitoring</a><!--/projet:hc--><!--projet:po--><a href="../projets/po.html">Purchase Order Management</a><!--/projet:po--><!--projet:ito--><a href="../projets/ito.html">ITO Production Service management</a><!--/projet:ito--><!--projet:workforce--><a href="../projets/workforce.html" class="active">Workforce Report</a><!--/projet:workforce--><!--projet:comit--><a href="../projets/comit.html">Com&#x27;it</a><!--/projet:comit--><!--projet:powerbi--><a href="../projets/powerbi.html">Power BI</a><!--/projet:powerbi--><!--projet:hub--><a href="../projets/hub.html">IA Project Hub</a><!--/projet:hub--><!--projet:data--><a href="../projets/data.html">Data</a><!--/projet:data--><!--projet:manager--><a href="../projets/manager.html">Manager Portal</a><!--/projet:manager--><!--projet:socle--><a href="../projets/socle.html">Socle commun (bnp-shared)</a><!--/projet:socle--></div></details><!--/hub:projets--><details><summary>Référentiel</summary><div class="appbar-menu" role="menu"><div class="appbar-menu-group">Méthode</div><a href="../methodologie.html">La méthodologie</a><a href="../architecture.html">Architecture</a><a href="../design-system.html">Design system</a><a href="../usage-ia.html">Usage IA</a><div class="appbar-menu-group">Données</div><a href="../donnees.html">Architecture des données</a><a href="../donnees-sources.html">Sources déclarées</a><div class="appbar-menu-group">Présentations</div><a href="../presentation/strategie.html?lang=fr">Stratégie 2027</a><a href="../presentation/presentation.html?lang=fr">Présentation de la méthode</a><a href="../presentation/onboarding.html?lang=fr">Onboarding PO</a><a href="../presentation/donnees.html?lang=fr">Présentation des données</a></div></details><!--hub:admin--><details class="appbar-more" hidden><summary>Plus</summary><div class="appbar-menu"></div></details></nav>
+  <!--hub:user-->
+</header>
+<main class="page">
+<div class="projet-entete"><h1>Workforce Report</h1><!--statut:workforce--><span class="badge badge-neutral statut">En prototypage</span><!--/statut--><span class="projet-envs"><a class="btn btn-secondary btn-sm" href="http://localhost:8805" data-adresse="workforce-report-proto" data-env="proto" data-garder-texte target="_blank" rel="noopener">Prototype <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="workforce-report-proto" data-env="dev" data-garder-texte hidden target="_blank" rel="noopener">Développement <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="workforce-report-proto" data-env="uat" data-garder-texte hidden target="_blank" rel="noopener">UAT <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><a class="btn btn-secondary btn-sm" data-adresse="workforce-report-proto" data-env="prod" data-garder-texte hidden target="_blank" rel="noopener">Production <span class="tag-fleche" aria-hidden="true">&#8599;</span></a><!--hub:reglages--><details class="menu-local reglages-crayon"><summary class="btn btn-ghost btn-sm" title="Modifier les liens" aria-label="Modifier les liens">&#9998;</summary>
+<form class="menu-local-liste reglages" id="reglages" method="post" action="../reglages/workforce">
+<!--hub:csrf--><input type="hidden" name="actifs" value="1">
+<table class="reglages-table"><tr><td class="nowrap">Prototype</td><td data-titre="Adresse"><input type="url" class="input" name="proto:workforce-report-proto" data-adresse="workforce-report-proto" data-env="proto" value="http://localhost:8805" data-defaut="http://localhost:8805" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:proto:workforce-report-proto" data-depot="workforce-report-proto" data-env-actif="proto" checked> Actif</label></td></tr><tr><td class="nowrap">Développement</td><td data-titre="Adresse"><input type="url" class="input" name="dev:workforce-report-proto" data-adresse="workforce-report-proto" data-env="dev" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:dev:workforce-report-proto" data-depot="workforce-report-proto" data-env-actif="dev" checked> Actif</label></td></tr><tr><td class="nowrap">UAT</td><td data-titre="Adresse"><input type="url" class="input" name="uat:workforce-report-proto" data-adresse="workforce-report-proto" data-env="uat" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:uat:workforce-report-proto" data-depot="workforce-report-proto" data-env-actif="uat" checked> Actif</label></td></tr><tr><td class="nowrap">Production</td><td data-titre="Adresse"><input type="url" class="input" name="prod:workforce-report-proto" data-adresse="workforce-report-proto" data-env="prod" value="" data-defaut="" placeholder="https://" spellcheck="false"></td><td class="nowrap"><label class="reglages-actif"><input type="checkbox" name="actif:prod:workforce-report-proto" data-depot="workforce-report-proto" data-env-actif="prod" checked> Actif</label></td></tr></table>
+<div class="form-actions">
+  <button type="submit" class="btn btn-sm">Enregistrer</button>
+  <span class="small muted" id="etat"></span>
+</div>
+</form></details><!--/hub:reglages--></span></div><p class="lead">La revue trimestrielle des effectifs de la production, domaine par domaine : volet informatif, alertes qui appellent une action, plans d&#x27;action suivis jusqu&#x27;à leur date d&#x27;engagement, synthèse au CTO.</p><nav class="tabs" aria-label="Workforce Report"><a href="workforce.html">Résumé</a><details class="menu-local onglets-groupe"><summary>Spécifications</summary><div class="menu-local-liste" role="menu"><a href="workforce-besoin.html">Besoin</a><a href="workforce-ateliers.html">Ateliers</a><a href="workforce-specs.html">Specs fonctionnelles</a><a href="workforce-ksi.html">Indicateurs clés de succès</a><a href="workforce-changement.html">Conduite du changement</a></div></details><a href="workforce-exigences.html">Exigences</a><a href="workforce-livraisons.html" class="active">Livraisons</a><!--hub:reserve--><a href="workforce-usage.html">Usage IA</a><!--/hub:reserve--><!--hub:release-tab--><a href="workforce-release.html">Release</a><!--/hub:release-tab--></nav><h2>Workforce Report Proto</h2><div class="card"><div class="chrono-filtre"><input type="radio" class="filtre-metier" name="filtre-workforce-report-proto" id="filtre-workforce-report-proto-metier" checked><label for="filtre-workforce-report-proto-metier">Métier <span class="nombre">7</span></label><input type="radio" class="filtre-technique" name="filtre-workforce-report-proto" id="filtre-workforce-report-proto-technique"><label for="filtre-workforce-report-proto-technique">Technique <span class="nombre">13</span></label><input type="radio" class="filtre-tout" name="filtre-workforce-report-proto" id="filtre-workforce-report-proto-tout"><label for="filtre-workforce-report-proto-tout">Tout <span class="nombre">20</span></label><ul class="chrono"><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 20</span>2 décembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">7 exigence(s) livrée(s) : <a href="workforce-exigences.html#EX-066" title="ouvrir l&#x27;application sur la Global picture de la production : un bloc RH (effectif, ratio interne, ratio de femmes, JAD accuracy), avec la tendance, la cible et la place face aux domaines, puis un bloc des effectifs et un bloc France, l&#x27;un au-dessus de l&#x27;autre, sans rien à y modifier">EX-066</a>, <a href="workforce-exigences.html#EX-067" title="ouvrir mon rapport sur la Global picture de mon domaine, la même page que celle de la production, chaque chiffre face au reste de la production, puis la synthèse en deuxième onglet">EX-067</a>, <a href="workforce-exigences.html#EX-068" title="ouvrir la répartition de chaque chiffre par région, par pays et par unité de mon périmètre dans une fenêtre (camembert pour l&#x27;effectif, barre face à la cible pour un ratio), et filtrer toute la page par région ou par pays">EX-068</a>, <a href="workforce-exigences.html#EX-069" title="voir les dépassements de jours consécutifs (internes et externes, période la plus longue), les jours exceptionnels et les jours travaillés face au plafond de l&#x27;année des prestataires, chacun avec ses alertes ouvertes en rouge">EX-069</a>, <a href="workforce-exigences.html#EX-070" title="obtenir les personnes derrière chaque chiffre de la Global picture dans un fichier Excel, dans la région ou le pays choisi, ou les voir dans l&#x27;onglet du rapport">EX-070</a>, <a href="workforce-exigences.html#EX-071" title="voir, pour la France, les prestataires de plus de 3 ans avec la part de ceux qui ont un plan de succession, et l&#x27;usage de la PSL face à ses cibles">EX-071</a>, <a href="workforce-exigences.html#EX-072" title="écrire, pour la production et pour chaque domaine, où en sont les internalisations et le suivi des graduates en France (texte libre pour le moment)">EX-072</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 19</span>30 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 18</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 17</span>27 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 16</span>25 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 15</span>3 novembre 2026</div>
+  <div>
+    <div class="chrono-titre">La fiche de santé que lit IA Project Hub</div>
+    <ul><li>/health/info répond la version, l&#x27;environnement et l&#x27;heure de démarrage : IA Project Hub voit ce prototype En service, comme une implémentation.</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 14</span>2 novembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 13</span>30 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="workforce-exigences.html#EX-065" title="voir les dates et heures de l&#x27;application à l&#x27;heure de Paris sur le serveur de la banque, heure d&#x27;été comprise, sans rien à régler chez l&#x27;intégrateur">EX-065</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 12</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 11</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 10</span>26 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 9</span>13 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Premières remarques de la propriétaire du processus : Overview par région, tendances, comités</div>
+    <ul><li>Overview : filtre par région (FR/UK, EMEA excl. FR/UK, APAC, India, AMER, Canada) puis par pays, appliqué à toute la page ; chaque région, ou chaque pays de la région choisie, avec sa barre interne / externe.</li><li>Overview : ratio de femmes à côté du ratio interne ; l&#x27;évolution depuis le trimestre précédent ne s&#x27;affiche que quand elle compte (2 points, ou 2 % de l&#x27;effectif).</li><li>Overview : l&#x27;année glissante par trimestre (quatre trimestres, une courbe par chiffre) ; les plans en retard et les retards répétés s&#x27;ouvrent dans une fenêtre depuis la tuile Plans late.</li><li>Rapport : liste des unités et domaine précédent / suivant, sur l&#x27;onglet ouvert. Tenure : prestataires en France approchant des 3 ans, de plus de 3 ans, de plus de 5 ans. Ancienneté et fournisseurs (PSL) comptés en France seulement.</li><li>Les revues s&#x27;appellent Committees (avant-dernière rubrique) ; un mois avant un comité, ses acteurs reçoivent une notification sans que personne ne l&#x27;envoie.</li><li>Notifications dans le menu du compte, plus dans la barre. Reference data : la région de chaque pays, et une phrase sous les onglets dit à quoi sert chacun.</li><li>Tableaux (kit UI 0.10.0) : chaque colonne s&#x27;aligne selon ce qu&#x27;elle contient, les chiffres à droite, les textes et les états à gauche ; un double clic sur le bord d&#x27;un titre ajuste la colonne à son contenu.</li></ul><p class="chrono-exig small">8 exigence(s) livrée(s) : <a href="workforce-exigences.html#EX-057" title="voir l&#x27;Overview par région (FR/UK, EMEA hors FR/UK, APAC, Inde, AMER, Canada), puis les pays d&#x27;une région, et filtrer toute la page par région ou par pays">EX-057</a>, <a href="workforce-exigences.html#EX-058" title="voir sur l&#x27;Overview le ratio de femmes avec le ratio interne, et l&#x27;évolution depuis le trimestre précédent seulement quand elle compte (2 points, ou 2 % de l&#x27;effectif)">EX-058</a>, <a href="workforce-exigences.html#EX-059" title="comparer les chiffres de la production sur l&#x27;année glissante, trimestre par trimestre, avec un petit graphique par chiffre">EX-059</a>, <a href="workforce-exigences.html#EX-060" title="ouvrir les plans en retard et les retards répétés dans une fenêtre, depuis la tuile Plans late">EX-060</a>, <a href="workforce-exigences.html#EX-061" title="passer d&#x27;un domaine à l&#x27;autre dans le rapport (liste des unités, domaine précédent et suivant), sur l&#x27;onglet ouvert">EX-061</a>, <a href="workforce-exigences.html#EX-062" title="voir les prestataires en France par ancienneté : approchant des 3 ans, plus de 3 ans, plus de 5 ans ; et les fournisseurs (PSL) comptés en France seulement">EX-062</a>, <a href="workforce-exigences.html#EX-063" title="être prévenu un mois avant le comité de mon domaine, comme les responsables et les gestionnaires d&#x27;équipe dessous, sans que personne ne l&#x27;envoie">EX-063</a>, <a href="workforce-exigences.html#EX-064" title="rattacher chaque pays à une région, et lire sous chaque onglet des référentiels à quoi il sert">EX-064</a></p>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 8</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Kit UI 0.9.1 : les tableaux se travaillent comme dans un tableur</div>
+    <ul><li>Tableaux : un clic sur le titre d&#x27;une colonne la trie (croissant, puis décroissant, puis l&#x27;ordre de la page) ; l&#x27;entonnoir à côté du titre filtre la colonne.</li><li>Quand une colonne manque de place, son titre passe sur deux lignes et les icônes de tri et de filtre dessous.</li><li>Une colonne se déplace en tirant son titre et s&#x27;élargit en tirant son bord ; ordre et largeurs restent pour la fois suivante.</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 7</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    <p class="chrono-exig small">15 exigence(s) livrée(s) : <a href="workforce-exigences.html#EX-042" title="ouvrir la synthèse de mon périmètre : un thème par ligne, l&#x27;état de l&#x27;année écrit depuis les chiffres et les plans ouverts en prochaines étapes, chaque thème menant à son détail">EX-042</a>, <a href="workforce-exigences.html#EX-043" title="voir le ratio interne face à sa cible globale et à celle du pays choisi, avec son évolution depuis le trimestre précédent">EX-043</a>, <a href="workforce-exigences.html#EX-044" title="voir le ratio hommes / femmes sur tout l&#x27;effectif et sur les internes seuls, les non renseignés à part, face à la cible de l&#x27;ensemble">EX-044</a>, <a href="workforce-exigences.html#EX-045" title="voir les domaines de la production côte à côte (internes, externes, total, ratio interne), mon domaine mis en avant, au global et pour un pays">EX-045</a>, <a href="workforce-exigences.html#EX-046" title="voir le taux de codes de mission autorisés des externes du périmètre face à sa cible">EX-046</a>, <a href="workforce-exigences.html#EX-047" title="voir pour chaque prestataire les jours faits depuis le début de l&#x27;année, la cible à date, les jours restants avant le plafond et la projection de fin d&#x27;année, ceux qui dépasseront le plafond en tête">EX-047</a>, <a href="workforce-exigences.html#EX-048" title="voir la part de la main-d&#x27;œuvre externe en PSL 1 et en PSL 1 et 2, face aux cibles de 80 % et 90 %">EX-048</a>, <a href="workforce-exigences.html#EX-049" title="voir la conformité des prestataires en France de plus de 3 ans aux règles R04 (une prolongation de 6 mois au plus) et R04a (dérogation du CTO au-delà de 3,5 ans hors PSL)">EX-049</a>, <a href="workforce-exigences.html#EX-050" title="voir les internalisations en cours en France et au Royaume-Uni">EX-050</a>, <a href="workforce-exigences.html#EX-051" title="voir sous chaque bloc du rapport la source des chiffres et leur date">EX-051</a>, <a href="workforce-exigences.html#EX-052" title="tenir la table des règles (R01 à R05) : cible, population, zone géographique, ensemble exclu">EX-052</a>, <a href="workforce-exigences.html#EX-053" title="classer chaque fournisseur en PSL 1, PSL 2 ou hors PSL">EX-053</a>, <a href="workforce-exigences.html#EX-054" title="tenir les codes de mission autorisés et les cibles du volet informatif (ratio interne global et par pays, ratio de femmes par ensemble)">EX-054</a>, <a href="workforce-exigences.html#EX-055" title="accorder une dérogation à un prestataire en France de plus de 3,5 ans hors PSL, avec sa justification">EX-055</a>, <a href="workforce-exigences.html#EX-056" title="enregistrer la prolongation d&#x27;un prestataire de plus de 3 ans de mon domaine, avec sa nouvelle date de fin">EX-056</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 6</span>12 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Version de l&#x27;application dans le menu du compte</div>
+    <ul><li>En bas du menu du compte (badge rond) : la version du kit UI et celle de l&#x27;application, puis la livraison ; la version de l&#x27;application est son numéro de livraison (0.&lt;livraison&gt;.0, aussi dans pyproject.toml pour l&#x27;intégrateur).</li></ul>
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 5</span>10 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Prototype au kit UI 0.8.0 : grilles, fenêtres</div>
+    <ul><li>Écrans au kit UI 0.8.0 (celui de GovCo) : les listes sont des grilles avec toutes les lignes (tri et filtre par le titre des colonnes, recherche sur toutes les valeurs, listes, Group by, Columns) ; filtres sans libellé ni « All », Clear filters toujours là ; New et Edit dans une fenêtre ; ce qui ne se défait pas demande confirmation dans une fenêtre ; bouton de fichier du kit ; phrases d&#x27;explication sous les titres retirées.</li><li>Tuiles Without a plan et Plans late : la grille s&#x27;ouvre filtrée ; plans en onglets Plans et Repeated delays.</li><li>New supplier, New job code et Edit d&#x27;un pays dans une fenêtre ; preuves d&#x27;un plan par le bouton de fichier du kit.</li><li>Zip pour l&#x27;intégrateur : plus de vérification des paquets dans l&#x27;Artifactory, donc plus d&#x27;identifiant ni de jeton demandés ; le fichier VARIABLES-A-REPORTER.txt dit à l&#x27;intégrateur les variables nouvelles ou retirées depuis le zip précédent et les valeurs sans secret de ton .env à recopier.</li><li>Lanceur du poste : il affiche le chemin du .env, la commande pour l&#x27;ouvrir dans notepad et celle pour relancer l&#x27;appli après un changement.</li></ul><p class="chrono-exig small">1 exigence(s) livrée(s) : <a href="workforce-exigences.html#EX-041" title="parcourir chaque liste (alertes, plans d&#x27;action, revues, pays, fournisseurs, job codes) dans la page : toutes ses lignes, tri et filtre par le titre de colonne (règle, domaine, unité, pays, présence d&#x27;un plan, statut...), recherche et listes au-dessus, regroupement, choix et ordre des colonnes d&#x27;une liste large">EX-041</a></p>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 4</span>7 octobre 2026</div>
+  <div>
+    <div class="chrono-titre">Zip pour l&#x27;intégrateur : un paquet refusé (403) n&#x27;arrête plus le zip ; avertissement --native-tls retiré du lanceur</div>
+    <ul><li>Zip pour l&#x27;intégrateur : un paquet que l&#x27;Artifactory refuse à ce jeton (403) alors que le dépôt sert les autres est signalé « accès refusé », sans arrêter le zip ; seul un dépôt qui refuse tout arrête, comme avant (jeton refusé).</li><li>Lanceur du poste : plus d&#x27;avertissement de uv sur --native-tls (--system-certs quand le uv du poste le connaît).</li></ul>
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 3</span>1er octobre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="technique">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 2</span>30 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li><li class="metier">
+  <div class="chrono-quand"><span class="chrono-num">Livraison 1</span>30 septembre 2026</div>
+  <div>
+    <div class="chrono-titre vide">Apport non consigné</div>
+    
+  </div>
+</li></ul></div></div>
+</main>
+<footer class="foot"><div class="foot-inner">
+  <span>Relevé sur les dépôts le 11 décembre 2026</span>
+</div></footer>
+</body>
+</html>

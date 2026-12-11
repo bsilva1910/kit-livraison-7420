@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2300432A%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%226%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%233FC98A%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22%2300915A%22%2F%3E%3C%2Fsvg%3E">
+<title>Avant l'atelier — onboarding Product Owner</title>
+<style>
+:root{
+  color-scheme: light;
+  --vert:#00915A; --vert-f:#00623D; --vert-c:#EDF6F1; --vert-t:#C7E3D7; --vert-v:#3FC98A;
+  --encre:#15211B; --encre-2:#48584F; --encre-3:#6F7F76;
+  --trait:#E3E9E5;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#002718;color:#fff;
+  font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+.diapo{position:fixed;inset:0;display:none;flex-direction:column;justify-content:flex-start;
+  padding:9vmin 8vmin 12vmin;overflow-x:hidden;overflow-y:auto}
+.diapo.on{display:flex;animation:entree .42s cubic-bezier(.22,.61,.36,1) both}
+@keyframes entree{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.diapo.sombre{background:linear-gradient(158deg,#00623D 0%,#00432A 48%,#002718 100%);color:#fff}
+.diapo.sombre::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:7vmin 7vmin;
+  -webkit-mask-image:radial-gradient(70vmin 60vmin at 82% -6%,#000,transparent 72%);
+          mask-image:radial-gradient(70vmin 60vmin at 82% -6%,#000,transparent 72%)}
+.diapo.clair{background:#fff;color:var(--encre)}
+.dw{position:relative;z-index:1;width:100%;max-width:150vmin;margin:auto}
+
+.dk{font:700 1.55vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--vert-v);margin:0 0 3.2vmin;display:flex;align-items:center;gap:1.6vmin}
+.dk::after{content:"";height:1px;width:14vmin;background:currentColor;opacity:.4}
+.clair .dk{color:var(--vert-f)}
+.dh{font:400 clamp(28px,5.6vmin,68px)/1.1 var(--serif);letter-spacing:-.018em;margin:0;
+  max-width:22em}
+.ds{margin:2.6vmin 0 0;font:400 clamp(18px,3vmin,36px)/1.32 var(--serif);color:var(--vert-v)}
+.clair .ds{color:var(--vert-f)}
+.dp{margin:4vmin 0 0;font:600 1.7vmin/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.5)}
+.clair .dp{color:var(--encre-3)}
+.dsur{margin:0 0 3vmin;font:600 1.7vmin/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.45)}
+
+/* devise */
+.dev{margin:0;padding:0 0 0 3.4vmin;border-left:.5vmin solid var(--vert-v);list-style:none}
+.dev li{margin:0 0 1.4vmin;font:400 clamp(22px,4.3vmin,54px)/1.28 var(--serif)}
+.dev li:last-child{margin:2.6vmin 0 0;color:var(--vert-v)}
+
+/* liste a puces */
+.dl{margin:4.6vmin 0 0;padding:0;list-style:none;max-width:60em}
+.dl li{position:relative;padding:2.4vmin 0 2.4vmin 4.4vmin;
+  font:400 clamp(18px,2.9vmin,34px)/1.4 var(--sans);border-top:1px solid var(--trait)}
+.sombre .dl li{border-top-color:rgba(255,255,255,.18)}
+.dl li::before{content:"";position:absolute;left:0;top:3.6vmin;width:2.4vmin;height:.35vmin;
+  background:var(--vert)}
+.sombre .dl li::before{background:var(--vert-v)}
+
+/* chiffres */
+.dch{display:grid;grid-template-columns:repeat(4,1fr);gap:4vmin;margin:6vmin 0 0}
+.dch .v{display:block;font:600 clamp(44px,10.5vmin,128px)/.95 var(--sans);letter-spacing:-.045em}
+.dch .l{display:block;margin-top:1.6vmin;font:600 clamp(13px,1.9vmin,23px)/1.3 var(--sans);
+  color:var(--vert-v)}
+
+/* deux colonnes */
+.d2{display:grid;grid-template-columns:1fr 1fr;gap:6vmin;margin:5vmin 0 0}
+.d2 h3{margin:0 0 2.2vmin;font:600 clamp(15px,2.2vmin,26px)/1.3 var(--sans)}
+.d2 ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.d2 li{counter-increment:n;padding:1.7vmin 0;font:400 clamp(15px,2.4vmin,29px)/1.3 var(--sans);
+  border-top:1px solid var(--trait);display:flex;gap:1.8vmin;align-items:baseline}
+.d2 li::before{content:counter(n);font:600 1.6vmin/1 var(--sans);color:var(--vert);min-width:2vmin}
+.d2 .pale{opacity:.42}
+.dchute{margin:5vmin 0 0;font:400 clamp(17px,2.7vmin,32px)/1.35 var(--serif);color:var(--vert-f)}
+.sombre .dchute{color:var(--vert-v)}
+
+/* citation */
+.dcite{margin:0;font:400 clamp(26px,5.2vmin,62px)/1.2 var(--serif);letter-spacing:-.015em;
+  padding-left:3.4vmin;border-left:.5vmin solid var(--vert-v);max-width:24em}
+
+/* projet */
+.d3{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:5vmin;margin:5vmin 0 0}
+.d3 h3{margin:0 0 2vmin;font:700 1.55vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vert-f)}
+.d3 p{margin:0;font:400 clamp(16px,2.5vmin,30px)/1.36 var(--serif);color:var(--encre)}
+.d3 ul{margin:0;padding:0;list-style:none}
+.d3 li{padding:1.5vmin 0;font:400 clamp(14px,2.05vmin,24px)/1.35 var(--sans);
+  border-top:1px solid var(--trait);color:var(--encre-2)}
+.d3 li:first-child{border-top:0;padding-top:0}
+.d3 .q{display:block;font:700 1.5vmin/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--vert);margin-bottom:.5vmin}
+.dgenre{display:inline-block;margin:0 0 2.4vmin;padding:.9vmin 2vmin;border-radius:99px;
+  background:var(--vert-c);color:var(--vert-f);font:700 1.5vmin/1 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase}
+
+/* couches */
+.dcq{margin:5vmin 0 0;display:grid;gap:1.6vmin;max-width:110vmin}
+.dcq div{display:grid;grid-template-columns:24vmin 1fr;gap:3vmin;align-items:center;
+  padding:2.4vmin 3vmin;border:1px solid rgba(255,255,255,.25);border-radius:1.4vmin}
+.dcq div:last-child{background:rgba(63,201,138,.14);border-color:rgba(63,201,138,.5)}
+.dcq b{font:600 clamp(14px,2.2vmin,26px)/1.2 SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--vert-v)}
+.dcq span{font:400 clamp(15px,2.4vmin,28px)/1.3 var(--sans)}
+
+/* chapo : la phrase qui dit pourquoi la diapositive est la */
+.dchapo{margin:2.4vmin 0 0;font:400 clamp(15px,2.35vmin,27px)/1.42 var(--sans);
+  color:var(--encre-2);max-width:52em}
+.sombre .dchapo{color:rgba(255,255,255,.74)}
+
+/* plan de la presentation */
+.dplan{margin:4.4vmin 0 0;padding:0;list-style:none;counter-reset:pl;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vmin}
+@media (max-width:820px){.dplan{grid-template-columns:1fr 1fr}}
+.dplan li{counter-increment:pl;padding:2.4vmin 2.8vmin;border:1px solid var(--trait);
+  border-radius:1.4vmin}
+.dplan li::before{content:counter(pl,decimal-leading-zero);display:block;margin-bottom:1.2vmin;
+  font:700 1.5vmin/1 var(--sans);letter-spacing:.14em;color:var(--vert-f)}
+.dplan b{display:block;font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans);color:var(--encre)}
+.dplan span{display:block;margin-top:.9vmin;font:400 clamp(13px,1.95vmin,22px)/1.4 var(--sans);
+  color:var(--encre-2)}
+
+/* tableau */
+.dtab{margin:4.2vmin 0 0;border-collapse:collapse;width:100%}
+.dtab th,.dtab td{text-align:left;padding:1.9vmin 2.2vmin;border-top:1px solid var(--trait);
+  font:400 clamp(13px,2.05vmin,24px)/1.36 var(--sans);vertical-align:top}
+.dtab thead th{border-top:0;font:700 1.5vmin/1.3 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--vert-f);padding-bottom:1.2vmin}
+.dtab tbody th{font-weight:600;color:var(--encre);width:26%}
+.dtab tbody td{color:var(--encre-2)}
+.dtab tbody td:last-child{background:var(--vert-c);color:var(--encre)}
+.sombre .dtab th,.sombre .dtab td{border-top-color:rgba(255,255,255,.18)}
+.sombre .dtab thead th{color:var(--vert-v)}
+.sombre .dtab tbody th{color:#fff}
+.sombre .dtab tbody td{color:rgba(255,255,255,.8)}
+.sombre .dtab tbody td:last-child{background:rgba(63,201,138,.14);color:#fff}
+
+/* ce que la demonstration couvre, ce qu'elle ne dit pas */
+.dbornes{display:grid;grid-template-columns:1fr 1fr;gap:5vmin;margin:4.4vmin 0 0}
+.dbornes h3{margin:0 0 2vmin;padding-left:2.6vmin;position:relative;
+  font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans)}
+.dbornes h3::before{content:"";position:absolute;left:0;top:.9vmin;width:1.3vmin;height:1.3vmin;
+  border-radius:50%}
+.dbornes .oui h3::before{background:var(--vert)}
+.dbornes .non h3::before{background:#9C4C17}
+.dbornes ul{margin:0;padding:0;list-style:none}
+.dbornes li{padding:1.6vmin 0;border-top:1px solid var(--trait);
+  font:400 clamp(13px,2.05vmin,24px)/1.36 var(--sans);color:var(--encre-2)}
+.dbornes li:first-child{border-top:0}
+.dbornes .oui{border-top:.4vmin solid var(--vert);padding-top:2.4vmin}
+.dbornes .non{border-top:.4vmin solid #9C4C17;padding-top:2.4vmin}
+
+/* repartition par projet */
+.dleg{display:flex;flex-wrap:wrap;gap:3vmin;margin:4vmin 0 0}
+.dleg span{display:inline-flex;align-items:center;gap:1.1vmin;
+  font:400 clamp(12px,1.85vmin,21px)/1 var(--sans);color:var(--encre-2)}
+.dleg i{width:1.5vmin;height:1.5vmin;border-radius:.4vmin;flex:none}
+.dleg i.p1,.dbar i.p1{background:#00734A}
+.dleg i.p2,.dbar i.p2{background:#5B3FA8}
+.dleg i.p3,.dbar i.p3{background:#9C4C17}
+.dmesures{display:grid;grid-template-columns:repeat(auto-fit,minmax(40vmin,1fr));
+  gap:3vmin 5vmin;margin:2.6vmin 0 0}
+.dmes h3{margin:0 0 1.4vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.13em;
+  text-transform:uppercase;color:var(--encre-3)}
+.dbar{display:grid;grid-template-columns:minmax(14vmin,auto) 1fr auto;align-items:center;
+  gap:1.6vmin;padding:.6vmin 0}
+.dbar .q{font:400 clamp(12px,1.8vmin,21px)/1.2 var(--sans);color:var(--encre-2)}
+.dbar .piste{display:block;height:1.4vmin;background:#EEF2F0;border-radius:.45vmin;overflow:hidden}
+.dbar i{display:block;height:100%;border-radius:0 .45vmin .45vmin 0;min-width:.5vmin}
+.dbar b{font:600 clamp(13px,2vmin,23px)/1 var(--sans);color:var(--encre)}
+
+/* etapes numerotees */
+.detapes{margin:4.4vmin 0 0;padding:0;list-style:none;counter-reset:e;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3vmin}
+@media (max-width:900px){.detapes{grid-template-columns:1fr 1fr}}
+.detapes li{counter-increment:e;position:relative;padding-top:2.2vmin;
+  border-top:.4vmin solid var(--vert-t)}
+.detapes li::before{content:counter(e);position:absolute;top:-1.5vmin;left:0;width:2.8vmin;
+  height:2.8vmin;border-radius:50%;background:var(--vert);color:#fff;
+  font:700 1.55vmin/2.8vmin var(--sans);text-align:center}
+.detapes b{display:block;margin:1.6vmin 0 .9vmin;
+  font:600 clamp(14px,2.15vmin,25px)/1.3 var(--sans);color:var(--encre)}
+.detapes p{margin:0;font:400 clamp(12px,1.9vmin,22px)/1.4 var(--sans);color:var(--encre-2)}
+.sombre .detapes li{border-top-color:rgba(63,201,138,.45)}
+.sombre .detapes b{color:#fff}
+.sombre .detapes p{color:rgba(255,255,255,.76)}
+.sombre .dplan li{border-color:rgba(255,255,255,.25)}
+.sombre .dplan li::before{color:var(--vert-v)}
+.sombre .dplan b{color:#fff}
+.sombre .dplan span{color:rgba(255,255,255,.76)}
+
+/* ---- onboarding : bornes sur fond sombre, et le ton « nous » ---- */
+.dbornes .nous h3::before{background:var(--vert-v)}
+.dbornes .nous{border-top:.4vmin solid var(--vert-v);padding-top:2.4vmin}
+.sombre .dbornes li{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.8)}
+.sombre .dbornes .oui{border-top-color:var(--vert-v)}
+.sombre .dbornes .oui h3::before{background:var(--vert-v)}
+.sombre .dbornes .non{border-top-color:#E0A47A}
+.sombre .dbornes .non h3::before{background:#E0A47A}
+.sombre .dbornes .nous{border-top-color:#fff}
+.sombre .dbornes .nous h3::before{background:#fff}
+
+/* flux : des etapes reliees par des fleches */
+.dflux{margin:5vmin 0 0;padding:0;list-style:none;display:flex;gap:3.4vmin}
+.dflux li{position:relative;flex:1;padding:2.6vmin 2.4vmin;border:1px solid var(--trait);
+  border-radius:1.4vmin;background:#fff}
+.dflux li+li::before{content:"→";position:absolute;left:-3.1vmin;top:50%;transform:translateY(-50%);
+  font:600 2.6vmin/1 var(--sans);color:var(--vert)}
+.dflux b{display:block;font:600 clamp(15px,2.35vmin,28px)/1.25 var(--sans);color:var(--encre)}
+.dflux p{margin:1.2vmin 0 0;font:400 clamp(12px,1.85vmin,21px)/1.4 var(--sans);color:var(--encre-2)}
+.dflux li.ici{background:var(--vert);border-color:var(--vert);transform:translateY(-1.2vmin);
+  box-shadow:0 2vmin 4vmin -2vmin rgba(0,67,42,.55)}
+.dflux li.ici b,.dflux li.ici p{color:#fff}
+.fici{position:absolute;top:-1.4vmin;left:2.4vmin;padding:.6vmin 1.4vmin;border-radius:99px;
+  background:#002718;color:var(--vert-v);font:700 1.3vmin/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase}
+.sombre .dflux li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+.sombre .dflux li+li::before{color:var(--vert-v)}
+.sombre .dflux b{color:#fff}
+.sombre .dflux p{color:rgba(255,255,255,.76)}
+.dflux.court{margin-top:3.6vmin;gap:2.6vmin}
+.dflux.court li{padding:1.5vmin 1vmin;text-align:center;border-radius:99px}
+.dflux.court li+li::before{left:-2.3vmin;font-size:2vmin}
+.dflux.court b{font-size:clamp(12px,1.85vmin,21px)}
+
+/* regle : le numero en grand, ce qu'on evite, ce qu'on fait */
+.dregle{display:grid;grid-template-columns:1.2fr 1fr;gap:7vmin;align-items:center}
+.rgn{display:block;margin:0 0 1vmin;font:700 clamp(64px,17vmin,200px)/.82 var(--sans);
+  letter-spacing:-.06em;color:transparent;-webkit-text-stroke:.28vmin var(--vert)}
+.sombre .rgn{-webkit-text-stroke-color:var(--vert-v)}
+.rgchamps{margin:3.4vmin 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:1.2vmin}
+.rgchamps li{padding:1vmin 1.8vmin;border-radius:99px;background:var(--vert-c);color:var(--vert-f);
+  font:600 clamp(12px,1.75vmin,20px)/1 var(--sans)}
+.sombre .rgchamps li{background:rgba(63,201,138,.16);color:#fff}
+.rgd{display:grid;gap:2.4vmin}
+.rgd div{padding:2.6vmin 3vmin;border-radius:1.4vmin;border-left:.6vmin solid}
+.rgd h3{margin:0 0 1.4vmin;font:700 1.5vmin/1 var(--sans);letter-spacing:.16em;
+  text-transform:uppercase}
+.rgd ul{margin:0;padding:0;list-style:none}
+.rgd li{padding:1.1vmin 0;font:400 clamp(14px,2.2vmin,26px)/1.36 var(--serif)}
+.rgnon{background:#FBF3EE;border-color:#9C4C17}
+.rgnon h3{color:#9C4C17}
+.rgnon li{color:var(--encre-2)}
+.rgoui{background:var(--vert-c);border-color:var(--vert)}
+.rgoui h3{color:var(--vert-f)}
+.rgoui li{color:var(--encre)}
+.sombre .rgnon{background:rgba(224,164,122,.1);border-color:#E0A47A}
+.sombre .rgnon h3{color:#E0A47A}
+.sombre .rgnon li{color:rgba(255,255,255,.72)}
+.sombre .rgoui{background:rgba(63,201,138,.14);border-color:var(--vert-v)}
+.sombre .rgoui h3{color:var(--vert-v)}
+.sombre .rgoui li{color:#fff}
+
+/* echelle : les pourquoi en escalier, jusqu'au besoin */
+.dech{margin:4.4vmin 0 0;padding:0;list-style:none;display:grid;gap:1.4vmin}
+.dech li{margin-left:calc(var(--i) * 7vmin);display:flex;align-items:baseline;gap:2.4vmin;
+  padding:1.6vmin 2.4vmin;border-left:.4vmin solid var(--vert-t)}
+.dech .q,.dechfin .q{font:700 1.5vmin/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--vert-f);min-width:26vmin}
+.dech .r{font:400 clamp(16px,2.6vmin,31px)/1.3 var(--serif);color:var(--encre)}
+.dechfin{margin:3vmin 0 0 21vmin;display:grid;grid-template-columns:1.4fr 1fr;gap:2.4vmin}
+.dechfin div{padding:2.4vmin 3vmin;border-radius:1.4vmin}
+.dechfin .q{display:block;min-width:0;margin-bottom:1.2vmin}
+.dechfin b{font:600 clamp(17px,2.8vmin,33px)/1.25 var(--sans)}
+.dechfin .besoin{background:var(--vert);color:#fff}
+.dechfin .besoin .q{color:rgba(255,255,255,.75)}
+.dechfin .sol{border:.25vmin dashed var(--vert-t);color:var(--encre-2)}
+.dechfin .sol b{font-weight:400}
+
+/* statuts */
+.dstatuts{display:grid;grid-template-columns:repeat(4,1fr);gap:2vmin;margin:4.2vmin 0 0}
+.st{padding:2.2vmin 2.4vmin;border-radius:1.2vmin;border-top:.6vmin solid;background:#F6F8F7}
+.st b{display:block;font:700 clamp(13px,2vmin,24px)/1.2 var(--sans);color:var(--encre)}
+.st span{display:block;margin-top:.8vmin;font:400 clamp(12px,1.75vmin,20px)/1.35 var(--sans);
+  color:var(--encre-2)}
+.st.ok{border-color:var(--vert);background:var(--vert-c)}
+.st.attente{border-color:#B7791F}
+.st.idee{border-color:#5B3FA8}
+.st.plus{border-color:#8A9A91}
+.st.hors{border-color:#9C4C17}
+
+@media (max-aspect-ratio:1/1){
+  .dflux{flex-direction:column;gap:2vmin}
+  .dflux li+li::before{content:"↓";left:50%;top:-2vmin;transform:translateX(-50%)}
+  .dregle{grid-template-columns:1fr;gap:3vmin}
+  .dstatuts{grid-template-columns:1fr 1fr}
+  .dechfin{margin-left:0;grid-template-columns:1fr}
+  .dech li{margin-left:calc(var(--i) * 3vmin);flex-direction:column;gap:.6vmin}
+}
+
+/* ---- dix diapositives : deux d'avant fondues en une ---- */
+.dcite.petit{margin:0 0 3vmin;font-size:clamp(18px,3.1vmin,38px);max-width:34em}
+.ddouble{display:grid;grid-template-columns:1fr 1fr;gap:6vmin;margin:3.6vmin 0 0;align-items:start}
+/* deux bandes pleine largeur l'une sous l'autre : les familles cote a cote, les etapes en ligne */
+.ddouble.empile{grid-template-columns:1fr;gap:4vmin;margin-top:2.8vmin}
+.empile .mfs{display:grid;grid-template-columns:2fr 1fr;gap:3vmin}
+.empile .mv{font-size:clamp(30px,6vmin,72px)}
+.empile .betapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3vmin}
+.empile .betapes li,.empile .betapes li:first-child{border-top:1px solid var(--trait);padding-top:1.6vmin}
+.empile .betapes li::before,.empile .betapes li:first-child::before{top:1.6vmin}
+.bloc{min-width:0}
+.bk{margin:0 0 1.4vmin;font:700 1.55vmin/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--vert-f)}
+.sombre .bk{color:var(--vert-v)}
+.bt{margin:0 0 1.6vmin;font:600 clamp(15px,2.3vmin,27px)/1.3 var(--sans)}
+.bc{margin:0 0 1.6vmin;font:400 clamp(13px,1.95vmin,23px)/1.4 var(--sans);color:var(--encre-2)}
+.sombre .bc{color:rgba(255,255,255,.74)}
+.bp{margin:2vmin 0 0;font:400 clamp(14px,2.1vmin,25px)/1.38 var(--serif);color:var(--vert-f)}
+.sombre .bp{color:var(--vert-v)}
+.bpts{margin:0;padding:0;list-style:none}
+.bpts li{position:relative;padding:1.6vmin 0 1.6vmin 3.6vmin;border-top:1px solid var(--trait);
+  font:400 clamp(14px,2.2vmin,26px)/1.38 var(--sans)}
+.bpts li:first-child{border-top:0}
+.bpts li::before{content:"";position:absolute;left:0;top:2.8vmin;width:2vmin;height:.35vmin;
+  background:var(--vert)}
+.sombre .bpts li{border-top-color:rgba(255,255,255,.18)}
+.sombre .bpts li::before{background:var(--vert-v)}
+.b-cite{padding:3vmin 3.4vmin;border-radius:1.4vmin;background:var(--vert-c)}
+.bcite{margin:0;font:400 clamp(18px,3vmin,36px)/1.25 var(--serif);letter-spacing:-.01em;
+  color:var(--encre)}
+.b-cite .bp{color:var(--encre-2);font-family:var(--sans)}
+.betapes,.blignes{margin:0;padding:0;list-style:none;counter-reset:be}
+.betapes li,.blignes li{padding:1.3vmin 0;border-top:1px solid var(--trait)}
+.betapes li:first-child,.blignes li:first-child{border-top:0;padding-top:0}
+.betapes li{counter-increment:be;position:relative;padding-left:4.6vmin}
+.betapes li::before{content:counter(be);position:absolute;left:0;top:1.3vmin;width:2.8vmin;
+  height:2.8vmin;border-radius:50%;background:var(--vert);color:#fff;
+  font:700 1.5vmin/2.8vmin var(--sans);text-align:center}
+.betapes li:first-child::before{top:0}
+.betapes b,.blignes b{display:block;font:600 clamp(14px,2.1vmin,25px)/1.3 var(--sans)}
+.betapes span,.blignes span{display:block;margin-top:.4vmin;
+  font:400 clamp(12px,1.85vmin,22px)/1.38 var(--sans);color:var(--encre-2)}
+.sombre .betapes li,.sombre .blignes li{border-top-color:rgba(255,255,255,.18)}
+.sombre .betapes li::before{color:#002718;background:var(--vert-v)}
+.sombre .betapes span,.sombre .blignes span{color:rgba(255,255,255,.76)}
+.b-devise .dev li{font-size:clamp(17px,3.1vmin,38px);margin-bottom:.9vmin}
+.b-devise .dev li:last-child{margin-top:1.8vmin}
+.b-points,.b-etapes,.b-lignes,.b-boucle,.b-statuts,.b-bornes,.b-deux,.b-mesure{position:relative}
+
+/* la boucle, en anneau ; l'enchainement d'avant, pale, en dessous */
+.anneau{position:relative;height:30vmin;max-width:64vmin;margin:0 auto}
+.anneau::before{content:"";position:absolute;inset:3.4vmin 9vmin;border:.3vmin dashed rgba(63,201,138,.6);
+  border-radius:50%}
+.anneau .n{position:absolute;padding:1.1vmin 2vmin;border-radius:99px;background:var(--vert);
+  color:#fff;white-space:nowrap;font:600 clamp(12px,1.95vmin,23px)/1.1 var(--sans)}
+.n1{top:0;left:50%;transform:translateX(-50%)}
+.n2{right:0;top:50%;transform:translateY(-50%)}
+.n3{bottom:0;left:50%;transform:translateX(-50%)}
+.n4{left:0;top:50%;transform:translateY(-50%)}
+.anneau .f{position:absolute;font:600 2.8vmin/1 var(--sans);font-style:normal;color:var(--vert-v)}
+.f1{top:5.5vmin;right:15vmin}
+.f2{bottom:5.5vmin;right:15vmin}
+.f3{bottom:5.5vmin;left:15vmin}
+.f4{top:5.5vmin;left:15vmin}
+.anneau .centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  font:italic 400 clamp(14px,2.3vmin,27px)/1.2 var(--serif);color:var(--vert-v)}
+.clair .anneau .centre,.clair .anneau .f{color:var(--vert-f)}
+.avant{margin:3vmin 0 0;opacity:.55}
+.avant .at{display:block;margin-bottom:1vmin;font:700 1.4vmin/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase}
+.avant ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.6vmin 1.4vmin}
+.avant li{font:400 clamp(12px,1.8vmin,21px)/1.3 var(--sans)}
+.avant li+li::before{content:"→";margin-right:1.4vmin}
+
+/* la boucle relevee : deux familles de cartes, le chiffre par jour en grand */
+.mfs{display:flex;flex-direction:column;gap:2.4vmin}
+.mf{min-width:0}
+.mt{margin:0 0 1.2vmin;font:700 1.45vmin/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--vert-f)}
+.mcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26vmin),1fr));gap:1.6vmin}
+.mc{--c:var(--vert-f);padding:2vmin 2.2vmin;border-radius:1.2vmin;background:#fff;
+  border-top:.6vmin solid var(--c);box-shadow:0 .3vmin 1.4vmin rgba(21,33,27,.08)}
+.mc.p1{--c:#00734A}
+.mc.p2{--c:#5B3FA8}
+.mc.p3{--c:#9C4C17}
+.mc h4{margin:0 0 1vmin;font:600 clamp(13px,1.9vmin,23px)/1.2 var(--sans);color:var(--encre)}
+.mv{display:block;font:600 clamp(34px,7.2vmin,88px)/.9 var(--sans);letter-spacing:-.04em;color:var(--c);
+  font-variant-numeric:tabular-nums}
+.mu{display:block;margin-top:.6vmin;font:600 clamp(11px,1.5vmin,18px)/1.25 var(--sans);color:var(--encre-3)}
+.md{margin:1.4vmin 0 0;padding-top:1.2vmin;border-top:1px solid var(--trait);display:flex;flex-wrap:wrap;
+  gap:.4vmin 1.6vmin;font:400 clamp(12px,1.65vmin,20px)/1.35 var(--sans);color:var(--encre-2)}
+
+/* les chiffres, puis leur repartition, sur une seule diapositive */
+.dch.court{margin-top:3.4vmin}
+.dch.court .v{font-size:clamp(34px,7.4vmin,92px)}
+.clair .dch .l{color:var(--vert-f)}
+.clair .dch .v{color:var(--encre)}
+
+/* les trois projets, cote a cote */
+.dprojets{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;margin:4vmin 0 0}
+.pj{display:flex;flex-direction:column;padding:3vmin;border-radius:1.4vmin;background:#fff;
+  color:var(--encre);border-top:.8vmin solid var(--c)}
+.pj.p1{--c:#00734A}
+.pj.p2{--c:#5B3FA8}
+.pj.p3{--c:#9C4C17}
+.pj .dgenre{align-self:flex-start;margin-bottom:1.8vmin}
+.pj h3{margin:0 0 1.4vmin;font:600 clamp(15px,2.4vmin,28px)/1.25 var(--sans)}
+.pj p{margin:0;flex:1;font:400 clamp(13px,2vmin,24px)/1.4 var(--serif);color:var(--encre-2)}
+.pjv{margin-top:2.4vmin;padding-top:2vmin;border-top:1px solid var(--trait);display:flex;
+  align-items:baseline;gap:1.4vmin}
+.pjv b{font:600 clamp(30px,6.4vmin,78px)/.95 var(--sans);letter-spacing:-.04em;color:var(--c)}
+.pjv span{font:600 clamp(12px,1.75vmin,21px)/1.25 var(--sans);color:var(--encre-3)}
+
+/* les sept reflexes en une grille */
+.dcartes{margin:4vmin 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2.2vmin}
+.dcartes li{padding:2.4vmin 2.6vmin;border-radius:1.4vmin;background:var(--vert-c);
+  border-top:.5vmin solid var(--vert)}
+.dcartes .cn{display:block;font:700 clamp(22px,4.4vmin,52px)/1 var(--sans);letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:.2vmin var(--vert)}
+.dcartes b{display:block;margin:1.2vmin 0 .9vmin;font:600 clamp(14px,2.15vmin,25px)/1.25 var(--sans);
+  color:var(--encre)}
+.dcartes span:not(.cn){display:block;font:400 clamp(12px,1.8vmin,21px)/1.4 var(--sans);
+  color:var(--encre-2)}
+
+/* blocs sur fond sombre */
+.sombre .b-cite{background:rgba(255,255,255,.08)}
+.sombre .bcite{color:#fff}
+.sombre .b-cite .bp{color:rgba(255,255,255,.7)}
+.sombre .dstatuts .st{background:rgba(255,255,255,.08)}
+.sombre .st b{color:#fff}
+.sombre .st span{color:rgba(255,255,255,.72)}
+.sombre .st.ok{background:rgba(63,201,138,.16)}
+.b-statuts .dstatuts{grid-template-columns:1fr 1fr;gap:1.2vmin;margin:0}
+.b-statuts .st{padding:1.3vmin 1.8vmin}
+.b-statuts .st span{margin-top:.3vmin}
+.b-bornes .dbornes{margin:0;gap:3vmin}
+.b-bornes .dbornes li{padding:1.1vmin 0}
+.b-deux .d2{margin:0;gap:3vmin}
+.b-deux .d2 li{font-size:clamp(13px,2vmin,24px)}
+/* echelle suivie d'un bloc (onboarding) : l'escalier se resserre, le « plutot que / dites » vient dessous */
+.dech.serre{margin-top:2.6vmin;gap:.8vmin}
+.dech.serre li{padding:1vmin 2.4vmin}
+.dechfin.serre{margin-top:1.4vmin}
+.dechfin.serre div{padding:1.5vmin 2.4vmin}
+.dechfin.serre .q{margin-bottom:.6vmin}
+.ddessous{margin:2.2vmin 0 0;padding-top:2vmin;border-top:1px solid var(--trait)}
+.ddessous .bt{margin-bottom:1.2vmin}
+.ddessous .d2 h3{margin-bottom:1.2vmin}
+.ddessous .d2 li{padding:1vmin 0}
+.ddessous .bp{margin-top:1.4vmin}
+
+/* notes de l'orateur : cachees, la touche N les montre */
+.dnotes{display:none;position:absolute;left:4vmin;right:4vmin;bottom:10vmin;z-index:5;max-height:62%;
+  overflow:auto;padding:3vmin 3.4vmin;border-radius:1.4vmin;background:#00190F;color:#fff;
+  box-shadow:0 2vmin 6vmin rgba(0,0,0,.35)}
+body.notes .dnotes{display:block}
+.dnotes .nk{margin:0 0 1vmin;font:700 1.4vmin/1 var(--sans);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--vert-v)}
+.dnotes h3{margin:0 0 2vmin;font:400 clamp(16px,2.6vmin,30px)/1.25 var(--serif)}
+.dnotes .dbornes{margin:0}
+.dnotes .dbornes li{color:rgba(255,255,255,.82);border-top-color:rgba(255,255,255,.18)}
+.dnotes .dbornes h3{font-family:var(--sans)}
+
+@media (max-aspect-ratio:1/1){
+  .ddouble,.dprojets{grid-template-columns:1fr;gap:4vmin}
+  .dcartes{grid-template-columns:1fr 1fr}
+  .anneau{height:44vmin}
+  .anneau::before{inset:5vmin 12vmin}
+  .f1,.f4{top:7vmin}
+  .f2,.f3{bottom:7vmin}
+  /* au telephone, les petites capitales descendent sous le lisible : plancher a 11px */
+  .dk,.dp,.dsur,.bk,.nk,.dgenre,.dmes h3,.d3 h3,.d3 .q,.dtab thead th,.mt,.avant .at,
+  .rgd h3,.dech .q,.dechfin .q,.fici{font-size:11px}
+  .anneau .f{font-size:14px}
+  .anneau .n{white-space:normal;max-width:32%;text-align:center;border-radius:2vmin}
+  .anneau .centre{white-space:normal;max-width:30%;text-align:center}
+  .empile .mfs,.empile .betapes{grid-template-columns:1fr}
+}
+
+/* chrome */
+.barre{position:fixed;left:0;top:0;height:.45vmin;background:var(--vert-v);z-index:40;
+  transition:width .32s ease}
+.chrome{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;
+  gap:1.6vmin;padding:2vmin 3vmin;font-size:1.7vmin}
+.chrome .creux{flex:1}
+.cbtn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:.9vmin;padding:1vmin 1.8vmin;font:600 1.6vmin/1 var(--sans)}
+.cbtn:hover{background:rgba(255,255,255,.18)}
+.cbtn.on{background:var(--vert);border-color:var(--vert)}
+.clairfond .cbtn{border-color:var(--trait);background:#fff;color:var(--encre-2)}
+.clairfond .cbtn:hover{background:var(--vert-c)}
+.clairfond .cbtn.on{background:var(--vert);border-color:var(--vert);color:#fff}
+.clairfond .compte{color:var(--encre-3)}
+.compte{font:600 1.7vmin/1 var(--sans);color:rgba(255,255,255,.65);min-width:8vmin;
+  text-align:center;font-variant-numeric:tabular-nums}
+.groupe{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:.9vmin;overflow:hidden}
+.clairfond .groupe{border-color:var(--trait)}
+.groupe .cbtn{border:0;border-radius:0}
+
+/* sommaire */
+.somm{position:fixed;inset:0;z-index:50;background:#00190F;display:none;
+  padding:8vmin;overflow:auto}
+.somm.on{display:block}
+.somm h2{margin:0 0 4vmin;font:400 4vmin/1.2 var(--serif);color:#fff}
+.somm ol{margin:0;padding:0;list-style:none;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(38vmin,1fr));gap:1.2vmin;counter-reset:s}
+.somm button{counter-increment:s;width:100%;text-align:left;display:flex;gap:2vmin;
+  padding:1.8vmin 2.4vmin;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;
+  border-radius:1vmin;font:400 2.1vmin/1.3 var(--sans)}
+.somm button::before{content:counter(s);font-weight:600;color:var(--vert-v);min-width:3vmin}
+.somm button:hover{background:rgba(255,255,255,.12);border-color:var(--vert-v)}
+
+@media (max-aspect-ratio:1/1){
+  .dch{grid-template-columns:repeat(2,1fr)}
+  .d2,.d3{grid-template-columns:1fr;gap:3vmin}
+  .dcq div{grid-template-columns:1fr;gap:.8vmin}
+  .diapo{padding:10vmin 7vmin 14vmin}
+}
+@media (prefers-reduced-motion:reduce){
+  .diapo.on{animation:none}
+  .barre{transition:none}
+}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .barre,.chrome,.somm,.dnotes{display:none!important}
+  .diapo{position:static;display:flex!important;animation:none;height:100vh;
+    break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<section class="diapo sombre"><div class="dw"><p class="dsur" data-i18n="t1">Onboarding Product Owner</p><h1 class="dh" data-i18n="t2">Avant l'atelier</h1><p class="ds" data-i18n="t3">Ce que nous allons faire ensemble, et comment en tirer le meilleur</p><p class="dp" data-i18n="t4">AI Product Engineering Methodology — version 2.0</p></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t17">Le point de départ</p><blockquote class="dcite petit" data-i18n="t18">Le premier énoncé d'un besoin ne doit jamais être tenu pour le besoin définitif.</blockquote><h2 class="dh" data-i18n="t19">Un premier modèle que l'on peut contester, pas un modèle complet</h2><p class="dchapo" data-i18n="t20">L'atelier ne cherche pas l'exhaustivité. On part du pourquoi, on déroule le travail, puis on éprouve ce qu'on a dessiné avec de vrais exemples.</p><ol class="detapes" style="grid-template-columns:repeat(3,1fr)"><li><b data-i18n="t5">Le résultat attendu</b><p data-i18n="t6">Pourquoi ce processus existe, ce qui échoue, à quoi ressemble le succès.</p></li><li><b data-i18n="t7">Le processus idéal</b><p data-i18n="t8">Du déclencheur au résultat, sans frontière d'outil ni d'équipe.</p></li><li><b data-i18n="t9">Les personas</b><p data-i18n="t10">Qui intervient, avec quel objectif, quelles décisions.</p></li><li><b data-i18n="t11">Les données</b><p data-i18n="t12">Ce qu'il faut savoir pour agir, et où cela se trouve.</p></li><li><b data-i18n="t13">Les règles</b><p data-i18n="t14">Ce qui détermine ce qui doit se passer, et les exceptions.</p></li><li><b data-i18n="t15">Les cas réels</b><p data-i18n="t16">Le cas normal, le difficile, l'incomplet, celui qui a mal tourné.</p></li></ol><p class="dp" data-i18n="t21">Vous n'avez pas à choisir l'application, la forme de l'écran ni la technologie : elles viendront après.</p></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t22">Comment ça va se passer</p><h2 class="dh" data-i18n="t23">De la conversation au prototype, en quelques jours</h2><p class="dchapo" data-i18n="t24">Cet atelier est la deuxième étape. Vous verrez très vite quelque chose de concret, et c'est en réagissant à ce concret que le besoin se précise.</p><ol class="dflux"><li><b data-i18n="t26">Préparer</b><p data-i18n="t25">Captures, exports, procédures, vrais dossiers : ils nous donnent le vocabulaire.</p></li><li class="ici"><span class="fici" data-i18n="t27">Aujourd'hui</span><b data-i18n="t29">Découvrir</b><p data-i18n="t28">L'atelier : le résultat attendu, le processus, les personas, les données.</p></li><li><b data-i18n="t31">Structurer</b><p data-i18n="t30">Nous vous rendons une synthèse courte, à valider.</p></li><li><b data-i18n="t33">Prototyper</b><p data-i18n="t32">Des écrans qui tournent, avec des exemples réalistes.</p></li><li><b data-i18n="t35">Affiner</b><p data-i18n="t34">Vous réagissez, le modèle se corrige, on recommence.</p></li></ol><p class="dp" data-i18n="t36">Plusieurs boucles sont prévues : ce n'est pas du travail refait, c'est de l'apprentissage structuré.</p></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t49">Règles du jeu</p><h2 class="dh" data-i18n="t50">La séance est enregistrée : parlons pour être compris</h2><p class="dchapo" data-i18n="t51">L'enregistrement nous sert à produire la synthèse. Ce qui ne s'entend pas clairement, ou ne se comprend pas hors de la salle, est perdu.</p><ol class="dplan"><li><b data-i18n="t37">Une conversation à la fois</b><span data-i18n="t38">Pas d'apartés : deux voix mêlées ne se retranscrivent pas.</span></li><li><b data-i18n="t39">Soyez aussi explicite que possible</b><span data-i18n="t40">« Le dossier du client X » plutôt que « celui-là » : un geste vers l'écran ne s'enregistre pas.</span></li><li><b data-i18n="t41">Expliquez les sigles</b><span data-i18n="t42">Trigrammes, noms d'applications, termes propres à la banque : on les définit la première fois.</span></li><li><b data-i18n="t43">Présentez-vous</b><span data-i18n="t44">Votre nom et votre rôle au début, pour que chaque point soit attribué.</span></li><li><b data-i18n="t45">Donnez le contexte</b><span data-i18n="t46">Qui fait quoi, dans quelle équipe, à quelle fréquence, sur quel volume.</span></li><li><b data-i18n="t47">Dites quand vous ne savez pas</b><span data-i18n="t48">« À vérifier auprès de… » devient une question ouverte, pas un trou.</span></li></ol></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t60">Quatre réflexes</p><h2 class="dh" data-i18n="t61">Ce qui fait une bonne séance</h2><ol class="dcartes"><li><span class="cn">01</span><b data-i18n="t52">Séparez bien les personas</b><span data-i18n="t53">Un persona, c'est un objectif ou une façon de travailler distincte, pas un intitulé de poste.</span></li><li><span class="cn">02</span><b data-i18n="t54">Nommez les sources de données</b><span data-i18n="t55">Pour chaque information : où elle vit aujourd'hui, qui en est propriétaire, et laquelle fait foi quand deux sources se contredisent.</span></li><li><span class="cn">03</span><b data-i18n="t56">Dites ce qui ne va pas aujourd'hui</b><span data-i18n="t57">Les difficultés actuelles sont la matière première : elles disent ce que le produit doit changer.</span></li><li><span class="cn">04</span><b data-i18n="t58">Apportez des cas réels</b><span data-i18n="t59">Un vrai dossier vaut dix descriptions.</span></li></ol></div></section><section class="diapo clair"><div class="dw"><p class="dk" data-i18n="t62">Un exemple</p><h2 class="dh" data-i18n="t63">« Il nous faut un tableau. »</h2><p class="dchapo" data-i18n="t64">Chaque demande est d'abord une demande observée. Quelques « pourquoi » suffisent à trouver le besoin, et la solution n'en est qu'une réponse parmi d'autres.</p><ol class="dech serre"><li style="--i:0"><span class="q" data-i18n="t65">Pourquoi ?</span><span class="r" data-i18n="t66">« J'ai 300 contrats. »</span></li><li style="--i:1"><span class="q" data-i18n="t67">Qu'est-ce qui ne va pas aujourd'hui ?</span><span class="r" data-i18n="t68">« Je ne peux pas les comparer rapidement. »</span></li><li style="--i:2"><span class="q" data-i18n="t69">Que devez-vous faire ?</span><span class="r" data-i18n="t70">« Trier, filtrer, repérer les exceptions. »</span></li></ol><div class="dechfin serre"><div class="besoin"><span class="q" data-i18n="t71">Le besoin</span><b data-i18n="t72">Analyser efficacement un portefeuille volumineux.</b></div><div class="sol"><span class="q" data-i18n="t73">Une solution possible</span><b data-i18n="t74">Une grille de données.</b></div></div><div class="ddessous"><div class="bloc b-deux"><h3 class="bt" data-i18n="t75">Devant le prototype, décrivez ce que vous faites</h3><div class="d2"><div class="pale"><h3 data-i18n="t78">Plutôt que</h3><ol><li data-i18n="t76">« Je n'aime pas cet écran. »</li><li data-i18n="t77">« Il me faut un autre tableau de bord. »</li></ol></div><div class=""><h3 data-i18n="t81">Dites</h3><ol><li data-i18n="t79">« Je ne vois pas quel dossier demande mon attention. »</li><li data-i18n="t80">« Je dois comparer l'avancement entre mes régions. »</li></ol></div></div><p class="bp" data-i18n="t82">Ne vous demandez pas seulement « est-ce que ça me plaît ? », mais « est-ce que je peux faire mon travail ? ».</p></div></div></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t109">Ce que nous notons</p><h2 class="dh" data-i18n="t110">Chaque information porte un statut</h2><p class="dchapo" data-i18n="t111">Vous n'avez pas à classer vous-même : nous le faisons avec l'IA, et vous le relisez dans la synthèse.</p><div class="ddouble"><div class="bloc b-statuts"><div class="dstatuts"><div class="st ok"><b data-i18n="t83">Confirmé</b><span data-i18n="t84">Validé explicitement.</span></div><div class="st attente"><b data-i18n="t85">À confirmer</b><span data-i18n="t86">Discuté, pas encore tranché.</span></div><div class="st attente"><b data-i18n="t87">Déduit</b><span data-i18n="t88">Tiré des informations disponibles.</span></div><div class="st idee"><b data-i18n="t89">Demande observée</b><span data-i18n="t90">Dit tel quel, avant d'être requalifié.</span></div><div class="st idee"><b data-i18n="t91">Idée de solution</b><span data-i18n="t92">Une façon possible d'y répondre.</span></div><div class="st idee"><b data-i18n="t93">Proposition IA</b><span data-i18n="t94">Suggéré par l'IA, à discuter.</span></div><div class="st plus"><b data-i18n="t95">Plus tard</b><span data-i18n="t96">Périmètre futur possible.</span></div><div class="st hors"><b data-i18n="t97">Hors périmètre</b><span data-i18n="t98">Explicitement exclu.</span></div></div><p class="bp" data-i18n="t99">Rien ne devient « confirmé » sans votre accord explicite.</p></div><div class="bloc b-bornes"><h3 class="bt" data-i18n="t100">Vous avez le droit de changer d'avis</h3><p class="bc" data-i18n="t101">Un avis qui change devant le prototype est une information utile, pas une incohérence.</p><div class="dbornes"><div class="oui"><h3 data-i18n="t105">Vous êtes autorisé à</h3><ul><li data-i18n="t102">Revenir sur ce que vous avez dit, contester une hypothèse.</li><li data-i18n="t103">Rejeter un élément du prototype, signaler ce qui manque.</li><li data-i18n="t104">Ajouter des exceptions, faire apparaître un nouveau besoin.</li></ul></div><div class="nous"><h3 data-i18n="t108">Nous nous engageons à</h3><ul><li data-i18n="t106">Ne jamais retenir une solution sans avoir compris le besoin.</li><li data-i18n="t107">Ne pas vous imposer un vocabulaire de produit que vous n'utilisez pas.</li></ul></div></div></div></div></div></section><section class="diapo sombre"><div class="dw"><p class="dk" data-i18n="t115">On commence</p><h2 class="dh" data-i18n="t116">Il n'y a pas de mauvaise réponse, seulement des hypothèses à tester</h2><ul class="dl"><li data-i18n="t112">Pas de perfection attendue : elle viendra itération après itération.</li><li data-i18n="t113">Prototyper tôt. Apprendre vite. Stabiliser le modèle.</li><li data-i18n="t114">Vous repartirez avec une synthèse courte, puis un prototype à essayer.</li></ul></div></section>
+<div class="barre"></div>
+<div class="chrome">
+  <div class="groupe">
+    <button class="cbtn" type="button" data-langue="fr">FR</button>
+    <button class="cbtn" type="button" data-langue="en">EN</button>
+  </div>
+  <button class="cbtn" type="button" data-action="sommaire"><span data-i18n="t125">Sommaire</span></button>
+  <button class="cbtn" type="button" data-action="plein"><span data-i18n="t126">Plein écran</span></button>
+  <div class="creux"></div>
+  <a class="cbtn" href="onboarding.pptx" data-powerpoint onclick="this.href=this.href.split('?')[0]+'?lang='+document.documentElement.lang">PowerPoint</a>
+  <a class="cbtn" href="../methodologie.html"><span data-i18n="t127">La méthodologie</span></a>
+  <div class="groupe">
+    <button class="cbtn" type="button" data-action="precedent" aria-label="Precedent">&lsaquo;</button>
+    <button class="cbtn" type="button" data-action="suivant" aria-label="Suivant">&rsaquo;</button>
+  </div>
+  <span class="compte">1 / 8</span>
+</div>
+<div class="somm"><h2 data-i18n="t128">Sommaire</h2><ol><li><button type="button" data-va="0"><span data-i18n="t117">Ouverture</span></button></li><li><button type="button" data-va="1"><span data-i18n="t118">Le point de départ</span></button></li><li><button type="button" data-va="2"><span data-i18n="t119">Comment ça va se passer</span></button></li><li><button type="button" data-va="3"><span data-i18n="t120">Règles du jeu</span></button></li><li><button type="button" data-va="4"><span data-i18n="t121">Quatre réflexes</span></button></li><li><button type="button" data-va="5"><span data-i18n="t122">Du « tableau » au besoin</span></button></li><li><button type="button" data-va="6"><span data-i18n="t123">Ce que nous notons</span></button></li><li><button type="button" data-va="7"><span data-i18n="t124">On commence</span></button></li></ol></div>
+<script>
+(function(){
+  var EN = {"t1": "Product Owner onboarding", "t2": "Before the workshop", "t3": "What we are going to do together, and how to get the most out of it", "t4": "AI Product Engineering Methodology — version 2.0", "t5": "The expected result", "t6": "Why this process exists, what fails, what success looks like.", "t7": "The ideal process", "t8": "From trigger to outcome, with no tool or team boundary.", "t9": "The personas", "t10": "Who takes part, with what goal, which decisions.", "t11": "The data", "t12": "What you need to know to act, and where it lives.", "t13": "The rules", "t14": "What determines what should happen, and the exceptions.", "t15": "The real cases", "t16": "The normal case, the hard one, the incomplete one, the one that went wrong.", "t17": "The starting point", "t18": "The first expression of a requirement should never be considered the final requirement.", "t19": "A first model that can be challenged, not a complete one", "t20": "The workshop does not aim for completeness. We start from the why, walk through the work, then test what we have drawn against real examples.", "t21": "You do not need to choose the application, the screen layout or the technology: they come later.", "t22": "How it will work", "t23": "From conversation to prototype, in a few days", "t24": "This workshop is the second step. You will quickly see something concrete, and it is by reacting to it that the need becomes clear.", "t25": "Screenshots, exports, procedures, real files: they give us the vocabulary.", "t26": "Prepare", "t27": "Today", "t28": "The workshop: expected result, process, personas, data.", "t29": "Discover", "t30": "We hand you back a short summary to validate.", "t31": "Structure", "t32": "Working screens, with realistic examples.", "t33": "Prototype", "t34": "You react, the model is corrected, we go again.", "t35": "Refine", "t36": "Several loops are planned: this is not rework, it is structured learning.", "t37": "One conversation at a time", "t38": "No side conversations: two overlapping voices cannot be transcribed.", "t39": "Be as explicit as possible", "t40": "“Client X's file” rather than “that one”: pointing at the screen is not recorded.", "t41": "Explain the acronyms", "t42": "Trigrams, application names, bank-specific terms: define them the first time.", "t43": "Introduce yourself", "t44": "Your name and role at the start, so each point can be attributed.", "t45": "Give the context", "t46": "Who does what, in which team, how often, at what volume.", "t47": "Say when you do not know", "t48": "“To check with…” becomes an open question, not a gap.", "t49": "Ground rules", "t50": "The session is recorded: let's speak to be understood", "t51": "The recording is what we use to produce the summary. Anything that cannot be heard clearly, or understood outside the room, is lost.", "t52": "Keep the personas apart", "t53": "A persona is a distinct goal or way of working, not a job title.", "t54": "Name the data sources", "t55": "For each piece of information: where it lives today, who owns it, and which one prevails when two sources disagree.", "t56": "Say what is wrong today", "t57": "Current difficulties are the raw material: they say what the product must change.", "t58": "Bring real cases", "t59": "One real file is worth ten descriptions.", "t60": "Four habits", "t61": "What makes a good session", "t62": "An example", "t63": "“We need a table.”", "t64": "Every request is first an observed request. A few “whys” are enough to find the need, and the solution is only one possible answer.", "t65": "Why?", "t66": "“I have 300 contracts.”", "t67": "What is wrong today?", "t68": "“I cannot compare them quickly.”", "t69": "What do you need to do?", "t70": "“Sort, filter and spot the exceptions.”", "t71": "The need", "t72": "Efficiently analyse a high-volume portfolio.", "t73": "One possible solution", "t74": "A data grid.", "t75": "In front of the prototype, describe what you do", "t76": "“I don't like this screen.”", "t77": "“I need another dashboard.”", "t78": "Rather than", "t79": "“I cannot see which item needs my attention.”", "t80": "“I need to compare the status across my regions.”", "t81": "Say", "t82": "Do not ask only “do I like it?”, but “can I do my job?”.", "t83": "Confirmed", "t84": "Explicitly validated.", "t85": "To confirm", "t86": "Discussed but unresolved.", "t87": "Inferred", "t88": "Derived from available information.", "t89": "Observed request", "t90": "Expressed as is, before requalification.", "t91": "Solution idea", "t92": "A possible implementation.", "t93": "AI proposal", "t94": "Suggested by AI, to be discussed.", "t95": "Later", "t96": "Potential future scope.", "t97": "Out", "t98": "Explicitly excluded.", "t99": "Nothing becomes “confirmed” without your explicit agreement.", "t100": "You are allowed to change your mind", "t101": "A changed opinion after seeing the prototype is useful information. It is not inconsistency.", "t102": "Go back on what you said, challenge an assumption.", "t103": "Reject a prototype element, point out what is missing.", "t104": "Add exceptions, bring out a new requirement.", "t105": "You are authorised to", "t106": "Never accept a solution without understanding the need.", "t107": "Not force product terminology on you that you do not use.", "t108": "We commit to", "t109": "What we record", "t110": "Every piece of information has a status", "t111": "You do not need to classify anything yourself: we do it with AI, and you review it in the summary.", "t112": "No perfection expected: it will come one iteration at a time.", "t113": "Prototype early. Learn fast. Stabilise the model.", "t114": "You will leave with a short summary, then a prototype to try.", "t115": "Let's start", "t116": "There are no wrong answers, only hypotheses to test", "t117": "Opening", "t118": "The starting point", "t119": "How it will work", "t120": "Ground rules", "t121": "Four habits", "t122": "From “table” to need", "t123": "What we record", "t124": "Let's start", "t125": "Contents", "t126": "Full screen", "t127": "The methodology", "t128": "Contents"};
+  var diapos = Array.prototype.slice.call(document.querySelectorAll('.diapo'));
+  var barre = document.querySelector('.barre');
+  var compte = document.querySelector('.compte');
+  var somm = document.querySelector('.somm');
+  var corps = document.body;
+  var i = 0;
+
+  function montre(n){
+    n = Math.max(0, Math.min(diapos.length - 1, n));
+    diapos[i].classList.remove('on');
+    i = n;
+    diapos[i].classList.add('on');
+    corps.classList.toggle('clairfond', diapos[i].classList.contains('clair'));
+    barre.style.width = ((i + 1) / diapos.length * 100) + '%';
+    compte.textContent = (i + 1) + ' / ' + diapos.length;
+    if (history.replaceState) { history.replaceState(null, '', '#' + (i + 1)); }
+  }
+  function suivant(){ montre(i + 1); }
+  function precedent(){ montre(i - 1); }
+  function sommaire(ouvre){
+    somm.classList.toggle('on', ouvre === undefined ? !somm.classList.contains('on') : ouvre);
+  }
+  function plein(){
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    var k = e.key;
+    if (somm.classList.contains('on') && (k === 'Escape' || k === 's' || k === 'S')) {
+      sommaire(false); e.preventDefault(); return;
+    }
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') {
+      suivant(); e.preventDefault();
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') {
+      precedent(); e.preventDefault();
+    } else if (k === 'Home') { montre(0); e.preventDefault(); }
+    else if (k === 'End') { montre(diapos.length - 1); e.preventDefault(); }
+    else if (k === 'f' || k === 'F') { plein(); e.preventDefault(); }
+    else if (k === 's' || k === 'S') { sommaire(); e.preventDefault(); }
+    else if (k === 'n' || k === 'N') { corps.classList.toggle('notes'); e.preventDefault(); }
+  });
+
+  /* un clic sur la diapositive avance, sauf sur un lien ou un bouton */
+  document.addEventListener('click', function(e){
+    if (e.target.closest('a, button, .somm, .chrome, .dnotes')) { return; }
+    suivant();
+  });
+
+  var depart = null;
+  document.addEventListener('touchstart', function(e){ depart = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (depart === null) { return; }
+    var d = e.changedTouches[0].clientX - depart;
+    if (Math.abs(d) > 50) { if (d < 0) { suivant(); } else { precedent(); } }
+    depart = null;
+  }, {passive:true});
+
+  document.querySelector('[data-action="suivant"]').addEventListener('click', suivant);
+  document.querySelector('[data-action="precedent"]').addEventListener('click', precedent);
+  document.querySelector('[data-action="plein"]').addEventListener('click', plein);
+  document.querySelector('[data-action="sommaire"]').addEventListener('click', function(){ sommaire(); });
+  Array.prototype.forEach.call(somm.querySelectorAll('button[data-va]'), function(b){
+    b.addEventListener('click', function(){ montre(parseInt(b.getAttribute('data-va'), 10)); sommaire(false); });
+  });
+
+  /* langue : meme mecanique que le site */
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-langue]'));
+  function pose(l){
+    document.documentElement.lang = l;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(e){
+      var k = e.getAttribute('data-i18n');
+      if (e.dataset.fr === undefined) { e.dataset.fr = e.innerHTML; }
+      e.innerHTML = (l === 'en' && EN[k] !== undefined) ? EN[k] : e.dataset.fr;
+    });
+    btns.forEach(function(b){
+      var on = b.getAttribute('data-langue') === l;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem('showcase.langue', l); } catch (e) {}
+  }
+  var demande = null, memoire = null;
+  try { demande = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { memoire = localStorage.getItem('showcase.langue'); } catch (e) {}
+  pose(demande === 'en' || demande === 'fr' ? demande : (memoire === 'en' ? 'en' : 'fr'));
+  btns.forEach(function(b){
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); pose(b.getAttribute('data-langue')); });
+  });
+
+  var depuis = parseInt((location.hash || '').replace('#', ''), 10);
+  montre(isNaN(depuis) ? 0 : depuis - 1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{# La fiche d'une exigence, figée (Bruno, 30/10/2026) : sa phrase et ses champs, son état et pourquoi, qui l'a validée,
+   quand et pourquoi, avec le justificatif ; qui l'a renvoyée ou annulée, et pourquoi ; ses écrans avant / après et son
+   historique. Commune à la page de l'exigence et à la fenêtre ouverte depuis les livraisons (card_of de app.py). #}
+<div class="card exig-fiche">
+  <div class="card-head">
+    <div class="exig-fiche-phrase">{{ f.phrase|safe }}</div>
+    <span class="exig-fiche-badges"><span class="badge badge-{{ f.ton }}"{% if f.detail %} title="{{ f.detail }}"{% endif %}>{{ f.etat }}</span>
+      <span class="badge badge-neutral">{{ f.type }}</span></span>
+  </div>
+  <dl class="exig-fiche-champs">
+    <dt>{{ t(langue, 'Persona') }}</dt><dd>{{ f.persona }}</dd>
+    <dt>{{ t(langue, 'Écran') }}</dt><dd>{{ f.ecran }}</dd>
+    {% if f.sous %}<dt>{{ t(langue, 'Sous-écrans') }}</dt><dd>{{ f.sous }}</dd>{% endif %}
+    <dt>{{ t(langue, 'Résultat attendu') }}</dt><dd>{% if f.attendu %}{{ f.attendu|mise_en_forme }}{% else %}<span class="muted">{{ t(langue, 'Pas encore écrit') }}</span>{% endif %}</dd>
+    <dt>{{ t(langue, 'Tests') }}</dt><dd>{{ tn(langue, '%d test(s) la prouve(nt)', f.tests) }}</dd>
+    {% if f.livraisons %}<dt>{{ t(langue, 'Livraisons') }}</dt><dd>{{ f.livraisons|join(', ') }}</dd>{% endif %}
+    {% if f.note %}<dt>{{ t(langue, 'Notes') }}</dt><dd>{{ f.note }}</dd>{% endif %}
+    {% if f.dates %}<dt>{{ t(langue, 'Dates') }}</dt><dd>{{ f.dates|safe }}</dd>{% endif %}
+  </dl>
+</div>
+{% if f.validation %}
+<div class="card exig-signoff">
+  <h2 class="card-title">{{ t(langue, 'Validation') }}</h2>
+  <dl class="exig-fiche-champs">
+    <dt>{{ t(langue, 'Sign-off') }}</dt><dd>{{ t(langue, '%s, le %s')|format(f.validation.par, f.validation.quand) }}</dd>
+    <dt>{{ t(langue, 'Justification') }}</dt><dd>{% if f.validation.pourquoi %}{{ f.validation.pourquoi }}{% else %}<span class="muted">{{ t(langue, 'Aucune') }}</span>{% endif %}</dd>
+    {% if f.validation.justificatif %}<dt>{{ t(langue, 'Justificatif') }}</dt>
+    <dd><a href="{{ f.validation.justificatif }}" target="_blank" rel="noopener"><img class="exig-justificatif" src="{{ f.validation.justificatif }}" alt="{{ t(langue, 'Justificatif de %s')|format(f.numero) }}" loading="lazy"></a></dd>{% endif %}
+  </dl>
+</div>
+{% elif f.etat and f.detail and f.ton in ('info', 'success') %}
+<div class="card exig-signoff"><h2 class="card-title">{{ t(langue, 'Validation') }}</h2><p>{{ f.detail }}</p></div>
+{% endif %}
+{% for titre, s in ((t(langue, 'Renvoyée à revoir'), f.renvoi), (t(langue, 'Annulée'), f.annulation)) if s %}
+<div class="card exig-signoff">
+  <h2 class="card-title">{{ titre }}</h2>
+  <dl class="exig-fiche-champs">
+    <dt>{{ t(langue, 'Par') }}</dt><dd>{{ t(langue, '%s, le %s')|format(s.par, s.quand) }}</dd>
+    <dt>{{ t(langue, 'Raison') }}</dt><dd>{{ s.pourquoi }}</dd>
+  </dl>
+</div>
+{% endfor %}
+{% if f.captures or f.historique %}
+<div class="card">{{ f.captures|safe }}{{ f.historique|safe }}</div>
+{% endif %}
